@@ -118,3 +118,5 @@ locationBuild()
 addEventListener('hashchange', () => {
   if (location.hash.startsWith('#build-')) locationBuild()
 })
+if (location.protocol === 'file:')
+  for (const link of document.querySelectorAll('a[href="play/index.html"]')) link.href = 'Nightline.html'

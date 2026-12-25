@@ -7,6 +7,7 @@ const paths = [
   'README.md',
   'Nightline.html',
   'index.html',
+  'play',
   'gallery',
   '.nojekyll',
   'docs',

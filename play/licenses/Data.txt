@@ -1,0 +1,24 @@
+Map and derived database: © OpenStreetMap contributors.
+Sources and attribution: https://www.openstreetmap.org/copyright
+Licensed under the Open Database License (ODbL) 1.0
+https://opendatacommons.org/licenses/odbl/1-0/
+Geofabrik South Korea, 23 December 2026 extract. The corridor was selected,
+rotated and simplified. Download all four derived datasets from the in-game menu.
+drive-grid.json contains the costs and connectivity of a 2.5 m grid
+derived from projected roads and obstacle footprints. Rebuild with
+scripts/drive-grid.mjs. Each base64 pair is a byte value and a run length.
+footpaths.json uses the projected roads and station features to generate
+collision-free walking paths and waiting points for the simulation. These
+routes are synthetic and do not represent observed pedestrian movements.
+corridor.json provides the playable district. district.json includes simplified
+surrounding buildings and selected street points. In district.json, h indicates
+a tagged height, l a floor-count estimate, and e a footprint-based estimate.
+The game adjusts lane and sidewalk widths, two kiosk locations, building height
+fallbacks, junctions, signs and lighting for play. It is not a navigation tool.
+
+Pavement: Asphalt 02, Poly Haven. https://polyhaven.com/a/asphalt_02
+CC0 1.0. https://creativecommons.org/publicdomain/zero/1.0/
+Original cast illustrations and albedo textures on the custom 3D model
+for Yun Haesol were made with OpenAI ImageGen. They depict fictional characters.
+Original soundtrack and engine sound: Sound. The engine loop was trimmed and
+level-adjusted. Three.js and the fonts have separate licenses below.

@@ -6,7 +6,9 @@
 
 ## 바로 플레이
 
-[웹에서 실행](https://shko241125.github.io/teheran-road/Nightline.html) · [단계별 게임 화면](https://shko241125.github.io/teheran-road/) · [로컬 개발 기록](index.html)
+[웹에서 실행](https://shko241125.github.io/teheran-road/play/) · [단계별 게임 화면](https://shko241125.github.io/teheran-road/) · [로컬 개발 기록](index.html)
+
+**느리게 열리면** [저사양 플레이](https://shko241125.github.io/teheran-road/play/?lite=1)로 바로 열 수 있습니다. 반사와 화면 해상도를 낮추고 자동 화질 변경을 끕니다. 브라우저에서 실행할 때는 위 웹 주소가 가장 작습니다.
 
 **컴퓨터**에서 [Nightline.html](Nightline.html)을 내려받아 Chrome으로 엽니다. 지도, 글꼴, 음악, 렌더러, 시뮬레이션을 파일 하나에 담았습니다. 소리는 처음에 꺼져 있습니다. 오른쪽 위 스피커 또는 M을 누르면 시작됩니다.
 
@@ -82,7 +84,7 @@ npm run lan
 | 운전 중 부스트 · 도보 중 도약 | Shift | 번개 · 도약 |
 | 경로 선택 | 1 호송 · 2 유인 | 경로 카드 |
 | 제동·달리기 | Space | 제동·달리기 |
-| 차고 | G | 일시정지 메뉴 |
+| 차고 · 인물 | G · H | 일시정지 메뉴 |
 | 하차·복구·탑승 | E | 상황별 버튼 |
 | 도로 복귀 | R | 되돌림 화살표 |
 | 카메라 전환·둘러보기 | C, V 운전석, 마우스 드래그 | 상단 카메라 버튼, 화면 드래그 |

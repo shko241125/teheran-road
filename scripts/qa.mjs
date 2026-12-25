@@ -7,9 +7,12 @@ import { portraitQA } from './portrait-qa.mjs'
 import { strideQA } from './stride-qa.mjs'
 import { chassisQA } from './chassis-qa.mjs'
 import { stillQA } from './stills.mjs'
-import {showcaseQA} from './showcase-qa.mjs'
+import { showcaseQA, onlineQA } from './showcase-qa.mjs'
+import { startQA } from './start-qa.mjs'
 const suites = {
-  showcase:showcaseQA,
+  start: startQA,
+  showcase: showcaseQA,
+  online: onlineQA,
   still: stillQA,
   chassis: chassisQA,
   stride: strideQA,
@@ -24,7 +27,15 @@ const suites = {
 }
 const testName = Object.keys(suites).find((k) => process.argv.includes('--' + k))
 const reportFile =
-  testName === 'alley' ? 'side-qa' : testName === 'profile' ? 'profile' : testName ? testName + '-qa' : 'qa'
+  testName === 'online'
+    ? null
+    : testName === 'alley'
+      ? 'side-qa'
+      : testName === 'profile'
+        ? 'profile'
+        : testName
+          ? testName + '-qa'
+          : 'qa'
 import { streetQA } from './street-qa.mjs'
 import { sideQA } from './side-qa.mjs'
 import { chromium } from 'playwright-core'
@@ -194,7 +205,7 @@ async function driveBranch(p, route) {
   }, route)
 }
 try {
-  const suite = { open, snap, checks }
+  const suite = { open, snap, checks, browser }
   if (testName) await suites[testName](suite)
   else {
     await skyQA(suite)
@@ -415,7 +426,7 @@ try {
   await browser.close()
   console.log('Errors', errors.length)
   fs.writeFileSync(
-    'docs/' + reportFile + '.json',
+    reportFile ? 'docs/' + reportFile + '.json' : '.tools/online.json',
     JSON.stringify({ version: browser.version(), timing, checks, result, errors }, null, 2)
   )
   if (errors.length) process.exitCode = 1

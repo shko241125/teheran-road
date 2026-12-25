@@ -1,10 +1,12 @@
 @font-face {
   font-family: ui;
-  src: url(fonts/ui.woff2);
+  src: url(fonts/lean.woff2);
+  font-display: swap;
 }
 @font-face {
   font-family: speed;
   src: url(fonts/speed.woff2);
+  font-display: swap;
   font-weight: 700;
   font-style: italic;
 }
@@ -2866,4 +2868,40 @@ dialog p,
   body.inCabin #toast.show {
     bottom: 21%;
   }
+}
+
+#loading {
+  z-index: 1500;
+  font-family: system-ui, sans-serif;
+  padding: 20px;
+  text-align: center;
+  overflow: auto;
+}
+#loading progress {
+  border: none;
+  width: min(230px, 70vw);
+  height: 4px;
+  border-radius: 12px;
+  background: #ffffff29;
+  color: var(--accent);
+  accent-color: var(--accent);
+  overflow: hidden;
+}
+#loading progress::-webkit-progress-bar {
+  background: transparent;
+}
+#loading progress::-webkit-progress-value {
+  background: var(--accent);
+  transition: width 0.24s;
+}
+#loading a,
+#loading button {
+  font:
+    700 14px system-ui,
+    sans-serif;
+  min-height: 42px;
+  padding: 12px 20px;
+}
+#loading a {
+  color: var(--accent);
 }

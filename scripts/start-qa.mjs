@@ -1,0 +1,160 @@
+import fs from 'node:fs'
+import assert from 'node:assert/strict'
+import { pathToFileURL } from 'node:url'
+import { resolve } from 'node:path'
+export async function startQA({ browser, checks }) {
+  const tag = (process.argv.find((v) => v.startsWith('--tag='))?.slice(6) ?? 'current').replace(
+    /[^a-z0-9_-]/gi,
+    ''
+  )
+  const live = process.argv.includes('--live')
+  const baseline = process.argv.includes('--v01')
+  const rows = []
+  const tests = live
+    ? [
+        [
+          'public',
+          true,
+          'https://shko241125.github.io/teheran-road/' + (baseline ? 'Nightline.html' : 'play/'),
+          8,
+        ],
+      ]
+    : [
+        ['mobile', true, 'http://127.0.0.1:4173/', 8],
+        ['desktop', false, 'http://127.0.0.1:4173/', 0],
+        ['offline', false, pathToFileURL(resolve('Nightline.html')).href, 0],
+      ]
+  for (const [kind, mobile, url, rate] of tests) {
+    const width = mobile ? 390 : 1440,
+      height = mobile ? 844 : 900
+    const p = await browser.newPage({
+      viewport: { width, height },
+      deviceScaleFactor: 1,
+      hasTouch: mobile,
+      isMobile: mobile,
+    })
+    const errors = []
+    p.on('pageerror', (e) => {
+      errors.push(e.message)
+      console.log(e.message.slice(0, 240))
+    })
+    const cdp = await p.context().newCDPSession(p)
+    await cdp.send('Network.enable')
+    if (rate)
+      await cdp.send('Network.emulateNetworkConditions', {
+        offline: false,
+        latency: 60,
+        downloadThroughput: (rate * 1e6) / 8,
+        uploadThroughput: 1e6 / 8,
+        connectionType: 'cellular4g',
+      })
+    await p.addInitScript(() => {
+      window.firstActive = 0
+      window.longTasks = []
+      new PerformanceObserver((o) =>
+        window.longTasks.push(...o.getEntries().map((e) => [e.startTime | 0, e.duration | 0]))
+      ).observe({ type: 'longtask', buffered: true })
+      const watching = new MutationObserver(() => {
+        if (document.getElementById('loading')?.hidden) {
+          window.firstActive = performance.now()
+          window.firstPainted = 0
+          requestAnimationFrame(() => {
+            window.firstPainted = performance.now()
+          })
+          watching.disconnect()
+        }
+      })
+      watching.observe(document, { attributes: true, attributeFilter: ['hidden'], subtree: true })
+    })
+    for (let i = 0; i < (live ? 2 : 1); i++) {
+      if (i) await p.reload({ waitUntil: 'commit', timeout: 30000 })
+      else await p.goto(url, { waitUntil: 'commit', timeout: 30000 })
+      if (!live && kind === 'mobile' && !i) {
+        await p.waitForSelector('#loading:visible')
+        await p.screenshot({ path: 'docs/screens/start-loading.jpg', quality: 92, type: 'jpeg' })
+      }
+      await p.waitForFunction(() => window.firstPainted > 0, null, { timeout: 45000 })
+      await p.keyboard.press('v')
+      await p.waitForFunction(() => document.body.classList.contains('inCabin'), null, { timeout: 10000 })
+      await p.waitForTimeout(200)
+      const data = await p.evaluate(() => {
+        const nav = performance.getEntriesByType('navigation')[0]
+        const rs = performance.getEntriesByType('resource').filter((v) => !v.name.startsWith('data:'))
+        const m = (e) => ({
+          path: e.name.split('/').at(-1).split('?')[0],
+          duration: Math.round(e.duration),
+          start: e.startTime | 0,
+          finish: e.responseEnd | 0,
+          transferred: e.transferSize,
+          encoded: e.encodedBodySize,
+        })
+        return {
+          active: Math.round(firstActive),
+          painted: Math.round(firstPainted),
+          fcp: Math.round(performance.getEntriesByName('first-contentful-paint')[0]?.startTime || 0),
+          net: m(nav),
+          requests: rs.map(m),
+          critical: Math.round(
+            (nav.transferSize +
+              rs.filter((v) => v.startTime < firstActive).reduce((a, r) => a + r.transferSize, 0)) /
+              1024
+          ),
+          long: longTasks,
+          marks: performance.getEntriesByType('mark').map((v) => [v.name, v.startTime | 0]),
+        }
+      })
+      rows.push({ kind, cached: !!i, rateMbps: rate, ...data })
+      console.log(
+        kind,
+        i,
+        'active',
+        data.active,
+        'first paint',
+        data.fcp,
+        'input checked',
+        data.painted,
+        'KB',
+        data.critical,
+        'long',
+        data.long.slice(0, 6),
+        'marks',
+        data.marks
+      )
+      assert.equal(errors.length, 0)
+    }
+    await p.close()
+  }
+  if (!live) {
+    const p = await browser.newPage({ viewport: { width: 780, height: 466 } })
+    // Simulate a tab going into the background before its first animation.
+    await p.addInitScript(() => {
+      const raf = window.requestAnimationFrame.bind(window)
+      let blocked = true
+      window.requestAnimationFrame = (f) =>
+        raf((time) => {
+          if (blocked && window.nightline) {
+            blocked = false
+            Object.defineProperty(document, 'hidden', { configurable: true, value: true })
+            document.dispatchEvent(new Event('visibilitychange'))
+            delete document.hidden
+          }
+          f(time)
+        })
+    })
+    await p.goto('http://127.0.0.1:4173/?qa&lite=1')
+    await p.waitForFunction(() => window.nightline && document.querySelector('#loading').hidden, null, {
+      timeout: 12000,
+    })
+    assert.equal(await p.evaluate(() => nightline.info().quality), 0)
+    assert.equal(await p.evaluate(() => nightline.info().paused), false)
+    await p.keyboard.press('h')
+    await p.waitForFunction(() => !!nightline.garage.inspecting)
+    await p.keyboard.press('Escape')
+    await p.keyboard.press('e')
+    await p.waitForFunction(() => nightline.game.walk)
+    await p.close()
+    checks.push('Early visibility change, low quality, direct H and lazy first exit')
+  }
+  fs.writeFileSync('docs/simulation/start-' + tag + '.json', JSON.stringify(rows, null, 2) + '\n')
+  checks.push('Measured startup through first interactive render and verified cockpit input')
+}

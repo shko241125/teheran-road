@@ -1,0 +1,64 @@
+[
+  {
+    "kind": "public",
+    "cached": false,
+    "rateMbps": 8,
+    "active": 8546,
+    "painted": 8607,
+    "fcp": 2500,
+    "net": {
+      "path": "Nightline.html",
+      "duration": 8589,
+      "start": 0,
+      "finish": 7592,
+      "transferred": 7357223,
+      "encoded": 7356923
+    },
+    "requests": [],
+    "critical": 7185,
+    "long": [
+      [
+        2458,
+        52
+      ],
+      [
+        7591,
+        645
+      ],
+      [
+        8236,
+        312
+      ]
+    ],
+    "marks": []
+  },
+  {
+    "kind": "public",
+    "cached": true,
+    "rateMbps": 8,
+    "active": 8190,
+    "painted": 8243,
+    "fcp": 2272,
+    "net": {
+      "path": "Nightline.html",
+      "duration": 8226,
+      "start": 0,
+      "finish": 7427,
+      "transferred": 7357223,
+      "encoded": 7356923
+    },
+    "requests": [],
+    "critical": 7185,
+    "long": [
+      [
+        7427,
+        554
+      ],
+      [
+        7981,
+        211
+      ]
+    ],
+    "marks": []
+  }
+]

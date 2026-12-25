@@ -71,14 +71,21 @@ export function atmosphere(scene) {
   sun.position.set(-40, 55, -70)
   scene.add(hemi, sun)
   scene.fog = new T.FogExp2(0xd98c9f, 0.00235)
-  const surface = new T.TextureLoader().load(asphalt)
+  // A neutral surface keeps the street lit while the detail texture
+  // is still in flight on a slow connection.
+  const fallback = new T.DataTexture(new Uint8Array([128, 123, 126, 255]), 1, 1)
+  fallback.needsUpdate = true
+  const surface = new T.TextureLoader().load(asphalt, (map) => {
+    uniforms.paving.value = map
+    fallback.dispose()
+  })
   surface.wrapS = surface.wrapT = T.RepeatWrapping
   surface.anisotropy = 4
   const target = new T.WebGLRenderTarget(640, 360, { depthBuffer: true, minFilter: T.LinearFilter })
   const uniforms = {
     night,
     weather,
-    paving: { value: surface },
+    paving: { value: fallback },
     lanes: { value: coverage() },
     mirror: { value: target.texture },
     resolution: { value: new T.Vector2() },

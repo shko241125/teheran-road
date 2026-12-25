@@ -9,6 +9,7 @@
     <meta name="theme-color" content="#10131e" />
     <link rel="icon" href="data:," />
     <title>테헤란로 심야선</title>
+    <link rel="preload" href="game.js" as="script" fetchpriority="high" />
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
@@ -364,7 +365,11 @@
       <button id="resume">계속하기</button>
     </dialog>
     <div id="loading">
-      <svg><use href="#logo" /></svg><b>테헤란로 심야선</b><span>삼성역 주변을 불러오는 중</span>
+      <svg><use href="#logo" /></svg><b>테헤란로 심야선</b>
+      <progress max="5" value="1" aria-label="게임 실행 단계"></progress>
+      <span role="status">주행 프로그램을 불러오는 중</span>
+      <button id="resumeLoad" hidden>다시 불러오기</button>
+      <a id="lite" href="?lite=1" hidden>저사양 모드로 열기</a>
     </div>
     <div
       id="samples"
@@ -380,6 +385,46 @@
     <audio id="music" src="audio/pulse.mp3" preload="none" loop></audio>
     <audio id="rain" src="audio/rain.mp3" preload="none" loop></audio>
     <audio id="engine" src="audio/motor.mp3" preload="none" loop></audio>
-    <script src="game.js"></script>
+    <script>
+      ;(function () {
+        const loader = document.getElementById('loading'),
+          label = loader.querySelector('span'),
+          bar = loader.querySelector('progress')
+        const retry = document.getElementById('resumeLoad'),
+          lite = document.getElementById('lite')
+        retry.onclick = () => location.reload()
+        let stopped = false
+        function issue(message, hard = true) {
+          if (stopped || loader.hidden) return
+          label.textContent = message
+          stopped = hard
+          retry.hidden = lite.hidden = false
+        }
+        window.sceneBoot = (step, labelText) => {
+          if (stopped) return
+          if (step === 5) {
+            loader.hidden = true
+            clearTimeout(tip)
+          }
+          bar.value = step
+          label.textContent = labelText
+          performance.mark('nightline-' + step)
+        }
+        window.startupIssue = issue
+        const tip = setTimeout(
+          () => issue('연결이 느립니다. 기다리거나 가벼운 모드로 열어 보세요.', false),
+          9500
+        )
+        addEventListener(
+          'error',
+          (e) => {
+            if (e.target?.id === 'runtime') issue('게임 파일을 받지 못했습니다. 연결을 확인해 주세요.')
+            else if (e.error) issue('시작 중 문제가 발생했습니다. 가벼운 모드로 다시 열어 보세요.')
+          },
+          true
+        )
+      })()
+    </script>
+    <script id="runtime" src="game.js"></script>
   </body>
 </html>

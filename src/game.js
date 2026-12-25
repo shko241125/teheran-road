@@ -40,6 +40,9 @@ import { drawMap, installAtlas } from './map.js'
 import { currentStreet } from './road-index.js'
 import { updateTrip } from './trip.js'
 import driveGrid from '../data/drive-grid.json' with { type: 'json' }
+const boot = window.sceneBoot
+boot(2, '삼성역과 도로를 준비하는 중')
+const lite = new URLSearchParams(location.search).get('lite') === '1'
 const $ = (id) => document.getElementById(id)
 const text = (id, value) => {
   if ($(id).textContent !== value) $(id).textContent = value
@@ -66,8 +69,8 @@ let motion = !matchMedia('(prefers-reduced-motion: reduce)').matches
 const pressed = new Set()
 let paused = false,
   audioOn = false,
-  quality = touch ? 1 : 2,
-  auto = true,
+  quality = lite ? 0 : touch ? 1 : 2,
+  auto = !lite,
   fps = 60,
   frameTime = 0,
   frameCount = 0,
@@ -150,25 +153,52 @@ try {
 const canvas = $('game')
 let renderer
 try {
-  renderer = new T.WebGLRenderer({ canvas, antialias: !touch, powerPreference: 'high-performance' })
+  renderer = new T.WebGLRenderer({
+    canvas,
+    antialias: !touch && !lite,
+    powerPreference: 'high-performance',
+  })
 } catch (e) {
-  $('loading').querySelector('span').textContent = 'WebGL 2를 지원하는 브라우저에서 열어 주세요.'
+  window.startupIssue('WebGL 2를 시작할 수 없습니다. 브라우저의 하드웨어 가속을 확인해 주세요.')
   throw e
 }
 renderer.info.autoReset = false
 const scene = new T.Scene(),
   camera = new T.PerspectiveCamera(61, 1, 0.075, 1800)
+performance.mark('context')
 const render = atmosphere(scene),
   drawSkyline = skyline(scene),
-  updateCity = buildCity(scene),
-  vehicles = [],
-  walker = runner(),
+  updateCity = buildCity(scene)
+boot(3, '차량과 교통을 준비하는 중')
+const vehicles = [],
   updateLights = trafficLights(scene),
   updateTraffic = traffic(scene),
   updatePeds = pedestrians(scene),
   updateBus = shuttle(scene),
   updateBeacons = missionScenery(scene)
-scene.add(walker.root)
+let walker = null,
+  activeFrame = false
+// Only pause once the first frame has reached the canvas.
+canvas.addEventListener('webglcontextlost', (e) => {
+  e.preventDefault()
+  clearInput()
+  $('loading').hidden = false
+  $('loading').querySelector('span').textContent = '그래픽을 다시 연결하는 중입니다.'
+  $('lite').hidden = $('resumeLoad').hidden = false
+})
+canvas.addEventListener('webglcontextrestored', () => {
+  if (activeFrame) $('loading').hidden = true
+  last = performance.now()
+})
+function ensureWalker() {
+  if (!walker) {
+    walker = runner()
+    walker.root.visible = false
+    scene.add(walker.root)
+  }
+  return walker
+}
+performance.mark('traffic')
 function getVehicle(id) {
   if (!vehicles[id]) {
     const v = (vehicles[id] = id === 1 ? moa() : coupe())
@@ -179,6 +209,7 @@ function getVehicle(id) {
   return vehicles[id]
 }
 let player = getVehicle(game.vehicleId)
+performance.mark('vehicle')
 let drawCourtyard, drawEcho
 const garage = createGarage(renderer, game, getVehicle, (commit, crew) => {
   player.root.visible = false
@@ -488,6 +519,7 @@ function replay(opposite) {
 $('other').onclick = () => replay(true)
 $('replay').onclick = () => replay(false)
 function command(k) {
+  if (!activeFrame) return
   if (garage.open) {
     garage.command(k)
     return
@@ -499,8 +531,8 @@ function command(k) {
     else if (k === 'Digit2' || k === 'Numpad2') selectRoute('decoy')
     return
   }
-  if (k === 'KeyG' && !game.interaction) {
-    openGarage()
+  if ((k === 'KeyG' || k === 'KeyH') && !game.interaction) {
+    openGarage(k === 'KeyH')
     return
   }
   if (k === 'Escape' || k === 'KeyP') {
@@ -546,12 +578,12 @@ addEventListener('keydown', (e) => {
   )
     e.preventDefault()
   if (!e.repeat) command(e.code)
-  if (!paused && !game.interaction) keys.add(e.code)
+  if (activeFrame && !paused && !game.interaction) keys.add(e.code)
 })
 addEventListener('keyup', (e) => keys.delete(e.code))
 addEventListener('blur', clearInput)
 document.addEventListener('visibilitychange', () => {
-  if (document.hidden && !paused) panel()
+  if (document.hidden && !paused && activeFrame) panel()
 })
 document.querySelectorAll('[data-key]').forEach((b) => {
   b.onpointerdown = (e) => {
@@ -674,6 +706,7 @@ function frame(now) {
   const elapsed = (now - last) * 0.001,
     dt = clamp(elapsed, 0.0001, 0.12)
   last = now
+  if (renderer.getContext().isContextLost()) return
   if (garage.open) {
     garage.draw(now, dt, motion)
     return
@@ -726,7 +759,8 @@ function frame(now) {
     game,
     motion
   )
-  walker.root.visible = walk
+  if (walk || game.echo?.phase === 'call') ensureWalker()
+  if (walker) walker.root.visible = walk
   if (walk) {
     walker.root.position.set(x, Math.max(rescue?.phase ? 0.048 : 0, curbY(x, z)), z)
     walker.root.rotation.y = -a
@@ -903,7 +937,10 @@ function frame(now) {
     t
   )
   hud(dt)
-  $('loading').hidden = true
+  if (!activeFrame) {
+    activeFrame = true
+    boot(5, '출발 준비 완료')
+  }
   frameTime += elapsed
   frameCount++
   if (frameTime >= 1) {
@@ -940,7 +977,10 @@ if (location.search.includes('qa'))
     controls: input,
     center,
     audio: mix.status,
-    walker,
+    get walker() {
+      return ensureWalker()
+    },
     garage,
   }
+boot(4, '첫 화면을 그리는 중')
 requestAnimationFrame(frame)
