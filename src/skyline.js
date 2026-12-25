@@ -1,10 +1,11 @@
+import { cellSize, keyAt, unpackSurroundings } from './perimeter.js'
 import { night, airShader } from './weather.js'
 import * as T from 'three'
 import district from '../data/district.json' with { type: 'json' }
 import { finish, noise } from './sky.js'
 export function skyline(scene) {
   const cells = new Map(),
-    range = 525
+    range = cellSize
   const mat = new T.ShaderMaterial({
     uniforms: { night },
     vertexShader: `
@@ -48,33 +49,86 @@ export function skyline(scene) {
           ` +
       finish,
   })
-  for (const b of district.context) {
-    const x = Math.floor(b[1] / range),
-      z = Math.floor(b[2] / range),
-      key = x * 100 + z
-    if (!cells.has(key)) cells.set(key, { x: (x + 0.5) * range, z: (z + 0.5) * range, items: [] })
-    cells.get(key).items.push(b)
-  }
-  const cube = new T.BoxGeometry(),
+  const { layer } = district,
+    cube = new T.BoxGeometry(),
     dummy = new T.Object3D()
-  for (const c of cells.values()) {
-    const m = (c.mesh = new T.InstancedMesh(cube, mat, c.items.length))
-    for (const [i, [id, x, z, w, d, h, rotation]] of c.items.entries()) {
+  function append(rows) {
+    const touched = new Set()
+    for (const b of rows) {
+      const [, x, z, w, d, h, rotation] = b
+      const key = keyAt(b)
+      if (!cells.has(key)) {
+        const mesh = new T.InstancedMesh(cube, mat, capacity[key])
+        mesh.count = 0
+        mesh.name = 'surroundings'
+        mesh.userData.first = 0
+        mesh.visible = false
+        scene.add(mesh)
+        cells.set(key, {
+          x: (Math.floor(x / range) + 0.5) * range,
+          z: (Math.floor(z / range) + 0.5) * range,
+          mesh,
+        })
+      }
+      const { mesh } = cells.get(key)
       dummy.position.set(x, (h - 1) / 2, z)
       dummy.rotation.y = rotation / 100
       dummy.scale.set(w, h + 1, d)
       dummy.updateMatrix()
-      m.setMatrixAt(i, dummy.matrix)
+      mesh.setMatrixAt(mesh.count++, dummy.matrix)
+      touched.add(mesh)
     }
-    m.computeBoundingSphere()
-    scene.add(m)
-    delete c.items
+    for (const mesh of touched) {
+      mesh.instanceMatrix.needsUpdate = true
+      mesh.computeBoundingSphere()
+    }
   }
-  return (x, z, quality) => {
+  const capacity = layer?.cells || {}
+  if (!layer)
+    for (const row of district.context) {
+      const k = keyAt(row)
+      capacity[k] = (capacity[k] || 0) + 1
+    }
+  append(district.context)
+  for (const c of cells.values()) c.mesh.userData.first = c.mesh.count
+  let state = layer ? 'waiting' : 'ready'
+  function draw(x, z, quality) {
     for (const c of cells.values()) {
       const dx = Math.max(0, Math.abs(c.x - x) - range * 0.5),
         dz = Math.max(0, Math.abs(c.z - z) - range * 0.5)
       c.mesh.visible = dx * dx + dz * dz < (quality === 0 ? 500 : quality === 1 ? 810 : 1140) ** 2
     }
   }
+  draw.status = () => ({
+    state,
+    count: district.context.length,
+    cells: cells.size,
+    instances: Array.from(cells.values()).reduce((n, c) => n + c.mesh.count, 0),
+  })
+  draw.extend = async () => {
+    if (!layer || state === 'ready' || state === 'reading') return
+    state = 'reading'
+    let all
+    const controller = new AbortController()
+    const cutoff = setTimeout(() => controller.abort(), 12000)
+    try {
+      const response = await fetch(layer.url, { signal: controller.signal, priority: 'low' })
+      if (!response.ok) throw Error('No background data')
+      all = unpackSurroundings(district.context, layer, await response.json())
+    } catch {
+      state = 'partial'
+      return
+    } finally {
+      clearTimeout(cutoff)
+    }
+    // Append only the records from the second payload. Restore the public
+    // dataset in its source order before making a downloadable Blob.
+    const existing = new Set(district.context)
+    append(all.filter((b) => !existing.has(b)))
+    district.context = all
+    delete district.layer
+    performance.mark('perimeter')
+    state = 'ready'
+  }
+  return draw
 }

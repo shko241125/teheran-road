@@ -1,0 +1,308 @@
+{
+  "samples": [
+    {
+      "name": "phone",
+      "before": {
+        "state": "reading",
+        "count": 1056,
+        "cells": 72,
+        "instances": 1056
+      },
+      "after": {
+        "state": "ready",
+        "count": 5977,
+        "cells": 83,
+        "instances": 5977
+      },
+      "drift": {
+        "medals": 0,
+        "viewBtn": 0,
+        "sound": 0,
+        "menu": 0,
+        "KeyA": 0,
+        "KeyD": 0,
+        "hand": 0,
+        "KeyS": 0,
+        "KeyW": 0,
+        "turbo": 0,
+        "KeyR": 0,
+        "use": 0
+      },
+      "order": [
+        "nightline-2",
+        "context",
+        "nightline-3",
+        "traffic",
+        "vehicle",
+        "nightline-4",
+        "nightline-5",
+        "typefaces",
+        "perimeter"
+      ],
+      "speedWhileHeld": 13.078113174684672,
+      "samples": [
+        {
+          "label": "start",
+          "w": 390,
+          "h": 844,
+          "any": 0,
+          "visible": 0,
+          "mean": 0,
+          "peak": 0,
+          "instances": 5977,
+          "initial": 1056
+        },
+        {
+          "label": "middle",
+          "w": 390,
+          "h": 844,
+          "any": 0,
+          "visible": 0,
+          "mean": 0,
+          "peak": 0,
+          "instances": 5977,
+          "initial": 1056
+        },
+        {
+          "label": "west",
+          "w": 390,
+          "h": 844,
+          "any": 0,
+          "visible": 0,
+          "mean": 0,
+          "peak": 0,
+          "instances": 5977,
+          "initial": 1056
+        },
+        {
+          "label": "across",
+          "w": 390,
+          "h": 844,
+          "any": 0,
+          "visible": 0,
+          "mean": 0,
+          "peak": 0,
+          "instances": 5977,
+          "initial": 1056
+        },
+        {
+          "label": "roof",
+          "w": 390,
+          "h": 844,
+          "any": 21959,
+          "visible": 20132,
+          "mean": 2.166994774577713,
+          "peak": 44,
+          "instances": 5977,
+          "initial": 1056
+        }
+      ]
+    },
+    {
+      "name": "small",
+      "before": {
+        "state": "reading",
+        "count": 1056,
+        "cells": 72,
+        "instances": 1056
+      },
+      "after": {
+        "state": "ready",
+        "count": 5977,
+        "cells": 83,
+        "instances": 5977
+      },
+      "drift": {
+        "medals": 0,
+        "viewBtn": 0,
+        "sound": 0,
+        "menu": 0,
+        "KeyA": 0,
+        "KeyD": 0,
+        "hand": 0,
+        "KeyS": 0,
+        "KeyW": 0,
+        "turbo": 0,
+        "KeyR": 0,
+        "use": 0
+      },
+      "order": [
+        "nightline-2",
+        "context",
+        "nightline-3",
+        "traffic",
+        "vehicle",
+        "nightline-4",
+        "nightline-5",
+        "typefaces",
+        "perimeter"
+      ],
+      "speedWhileHeld": 13.078113174684672,
+      "samples": [
+        {
+          "label": "start",
+          "w": 320,
+          "h": 640,
+          "any": 0,
+          "visible": 0,
+          "mean": 0,
+          "peak": 0,
+          "instances": 5977,
+          "initial": 1056
+        },
+        {
+          "label": "middle",
+          "w": 320,
+          "h": 640,
+          "any": 0,
+          "visible": 0,
+          "mean": 0,
+          "peak": 0,
+          "instances": 5977,
+          "initial": 1056
+        },
+        {
+          "label": "west",
+          "w": 320,
+          "h": 640,
+          "any": 0,
+          "visible": 0,
+          "mean": 0,
+          "peak": 0,
+          "instances": 5977,
+          "initial": 1056
+        },
+        {
+          "label": "across",
+          "w": 320,
+          "h": 640,
+          "any": 0,
+          "visible": 0,
+          "mean": 0,
+          "peak": 0,
+          "instances": 5977,
+          "initial": 1056
+        },
+        {
+          "label": "roof",
+          "w": 320,
+          "h": 640,
+          "any": 13653,
+          "visible": 12489,
+          "mean": 2.1582861328125,
+          "peak": 44,
+          "instances": 5977,
+          "initial": 1056
+        }
+      ]
+    },
+    {
+      "name": "wide",
+      "before": {
+        "state": "reading",
+        "count": 1056,
+        "cells": 72,
+        "instances": 1056
+      },
+      "after": {
+        "state": "ready",
+        "count": 5977,
+        "cells": 83,
+        "instances": 5977
+      },
+      "drift": {
+        "medals": 1,
+        "viewBtn": 0,
+        "sound": 0,
+        "fullscreen": 0,
+        "menu": 0
+      },
+      "order": [
+        "nightline-2",
+        "context",
+        "nightline-3",
+        "traffic",
+        "vehicle",
+        "nightline-4",
+        "nightline-5",
+        "typefaces",
+        "perimeter"
+      ],
+      "speedWhileHeld": 12.457544912107247,
+      "samples": [
+        {
+          "label": "start",
+          "w": 1440,
+          "h": 900,
+          "any": 0,
+          "visible": 0,
+          "mean": 0,
+          "peak": 0,
+          "instances": 5977,
+          "initial": 1056
+        },
+        {
+          "label": "middle",
+          "w": 1440,
+          "h": 900,
+          "any": 0,
+          "visible": 0,
+          "mean": 0,
+          "peak": 0,
+          "instances": 5977,
+          "initial": 1056
+        },
+        {
+          "label": "west",
+          "w": 1440,
+          "h": 900,
+          "any": 0,
+          "visible": 0,
+          "mean": 0,
+          "peak": 0,
+          "instances": 5977,
+          "initial": 1056
+        },
+        {
+          "label": "across",
+          "w": 1440,
+          "h": 900,
+          "any": 0,
+          "visible": 0,
+          "mean": 0,
+          "peak": 0,
+          "instances": 5977,
+          "initial": 1056
+        },
+        {
+          "label": "roof",
+          "w": 1440,
+          "h": 900,
+          "any": 90149,
+          "visible": 73453,
+          "mean": 1.9758132716049384,
+          "peak": 44,
+          "instances": 5977,
+          "initial": 1056
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "recovery": {
+    "deliveries": 2,
+    "broken": {
+      "state": "partial",
+      "count": 1056,
+      "cells": 72,
+      "instances": 1056
+    },
+    "recovered": {
+      "state": "ready",
+      "count": 5977,
+      "cells": 83,
+      "instances": 5977
+    }
+  },
+  "offlineHTTP": []
+}

@@ -1,3 +1,4 @@
+import { loadingShot } from './loading-shot.mjs'
 import assert from 'node:assert/strict'
 export async function launchQA({ browser, checks }) {
   const p = await browser.newPage({ viewport: { width: 1360, height: 840 } })
@@ -22,14 +23,14 @@ export async function launchQA({ browser, checks }) {
   await held
   await p.waitForSelector('#loading:visible')
   await p.waitForTimeout(200)
-  await p.screenshot({ path: 'docs/screens/start-wide.jpg', quality: 95 })
+  await loadingShot(p, 'start-wide', 95)
   await p.setViewportSize({ width: 390, height: 844 })
-  await p.screenshot({ path: 'docs/screens/start-phone.jpg', quality: 95 })
+  await loadingShot(p, 'start-phone', 95)
   release()
   await p.waitForSelector('#lite:visible')
   assert.match(await p.locator('#loading [role=status]').textContent(), /파일을 받지 못/)
   assert.match(await p.locator('#lite').getAttribute('href'), /mission=paper/)
-  await p.screenshot({ path: 'docs/screens/start-recover.jpg', quality: 95 })
+  await loadingShot(p, 'start-recover', 95)
   await p.locator('#lite').click()
   await p.waitForFunction(() => window.nightline && document.getElementById('loading').hidden)
   assert.ok(await p.evaluate(() => nightline.info().quality === 0 && nightline.game.stage === 8))

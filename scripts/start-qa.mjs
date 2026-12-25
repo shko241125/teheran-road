@@ -1,3 +1,4 @@
+import { loadingShot } from './loading-shot.mjs'
 import { createFileServer } from './http.mjs'
 import { once } from 'node:events'
 import { fileURLToPath } from 'node:url'
@@ -6,11 +7,13 @@ import assert from 'node:assert/strict'
 import { pathToFileURL } from 'node:url'
 import { resolve } from 'node:path'
 export async function startQA({ browser, checks }) {
-  if (!process.argv.includes('--versus10')) return run(browser, checks)
-  if (process.argv.includes('--live') || process.argv.includes('--versus08'))
-    throw Error('Use --versus10 on its own')
+  const versions = process.argv.filter((a) => /^--versus(1\d|[2-9]\d)$/.test(a))
+  if (!versions.length) return run(browser, checks)
+  const reference = versions[0].slice(8)
+  if (versions.length > 1 || process.argv.includes('--live') || process.argv.includes('--versus08'))
+    throw Error('Select exactly one prior build')
   const root = fileURLToPath(new URL('../', import.meta.url))
-  const prior = resolve(root, '.tools/prior10')
+  const prior = resolve(root, '.tools/prior' + reference)
   for (const dir of [root, prior])
     for (const file of ['play/index.html', 'play/game.js', 'Nightline.html'])
       fs.accessSync(resolve(dir, file))
@@ -26,7 +29,7 @@ export async function startQA({ browser, checks }) {
     }
   }
   try {
-    return await run(browser, checks, { current: await open(root), before: await open(prior) })
+    return await run(browser, checks, { current: await open(root), before: await open(prior), reference })
   } finally {
     for (const server of servers) {
       server.close()
@@ -34,14 +37,14 @@ export async function startQA({ browser, checks }) {
     }
   }
 }
-async function run(browser, checks, versus10 = null) {
+async function run(browser, checks, comparison = null) {
   const tag = (process.argv.find((v) => v.startsWith('--tag='))?.slice(6) ?? 'current').replace(
     /[^a-z0-9_-]/gi,
     ''
   )
   const live = process.argv.includes('--live')
   const baseline = process.argv.includes('--v01')
-  const slow = (live || !!versus10) && process.argv.includes('--slow')
+  const slow = (live || !!comparison) && process.argv.includes('--slow')
   const rows = []
   const tests = live
     ? [
@@ -57,16 +60,16 @@ async function run(browser, checks, versus10 = null) {
         ['desktop', false, 'http://127.0.0.1:4173/', 0],
         ['offline', false, pathToFileURL(resolve('Nightline.html')).href, 0],
       ]
-  if (versus10) {
+  if (comparison) {
     for (const item of tests)
-      item[2] = item[0] === 'offline' ? versus10.current.offline : versus10.current.web
+      item[2] = item[0] === 'offline' ? comparison.current.offline : comparison.current.web
   }
   if (slow) {
     const uri = tests[0][2]
     tests.splice(0, 1, ['slow', true, uri, 1], ['slow-lite', true, uri + '?lite=1', 1])
   }
   // Alternate order to balance a warm GPU/shader cache on repeated cold document loads.
-  const compare = !!versus10 || (process.argv.includes('--versus08') && !live)
+  const compare = !!comparison || (process.argv.includes('--versus08') && !live)
   const repeat = Math.min(
     7,
     Math.max(1, Number(process.argv.find((a) => a.startsWith('--repeat='))?.slice(9)) || 1)
@@ -76,10 +79,10 @@ async function run(browser, checks, versus10 = null) {
     for (const [kind, mobile, url, rate] of slow && run % 2 ? [...tests].reverse() : tests) {
       for (const old of compare ? (run % 2 ? [false, true] : [true, false]) : [false]) {
         const target =
-          old && versus10
+          old && comparison
             ? kind === 'offline'
-              ? versus10.before.offline
-              : url.replace(versus10.current.web, versus10.before.web)
+              ? comparison.before.offline
+              : url.replace(comparison.current.web, comparison.before.web)
             : old
               ? kind === 'offline'
                 ? pathToFileURL(resolve('.tools/start08/Nightline.html')).href
@@ -137,7 +140,7 @@ async function run(browser, checks, versus10 = null) {
       else await p.goto(url, { waitUntil: 'commit', timeout: 30000 })
       if (!live && kind === 'mobile' && !i && !run && !compare) {
         await p.waitForSelector('#loading:visible')
-        await p.screenshot({ path: 'docs/screens/start-loading.jpg', quality: 92, type: 'jpeg' })
+        await loadingShot(p, 'start-loading', 92)
       }
       await p.waitForFunction(() => window.firstPainted > 0, null, { timeout: 45000 })
       await p.keyboard.press('v')
@@ -175,7 +178,7 @@ async function run(browser, checks, versus10 = null) {
         rateMbps: rate,
         ...(slow ? { latencyMs: 150, cpuThrottle: 4 } : {}),
         run,
-        ...(versus10 ? { reference10: old } : { reference08: old }),
+        ...(comparison ? { ['reference' + comparison.reference]: old } : { reference08: old }),
         ...data,
       })
       console.log(
@@ -215,7 +218,7 @@ async function run(browser, checks, versus10 = null) {
           f(time)
         })
     })
-    await p.goto((versus10?.current.web || 'http://127.0.0.1:4173/') + '?qa&lite=1')
+    await p.goto((comparison?.current.web || 'http://127.0.0.1:4173/') + '?qa&lite=1')
     await p.waitForFunction(() => window.nightline && document.querySelector('#loading').hidden, null, {
       timeout: 12000,
     })
@@ -234,13 +237,16 @@ async function run(browser, checks, versus10 = null) {
       for (const old of compare ? [true, false] : [false])
         for (const cached of live ? [false, true] : [false]) {
           const group = rows.filter(
-            (r) => (r.reference10 ?? r.reference08) === old && r.kind === kind && r.cached === cached
+            (r) =>
+              (comparison ? r['reference' + comparison.reference] : r.reference08) === old &&
+              r.kind === kind &&
+              r.cached === cached
           )
           const med = (fn) => group.map(fn).sort((a, b) => a - b)[Math.floor(group.length / 2)]
           console.log(
             [
               kind,
-              old ? (versus10 ? '10' : '08') : 'current',
+              old ? (comparison ? comparison.reference : '08') : 'current',
               cached ? 'warm' : 'fresh',
               med((r) => r.active),
               med((r) => r.fcp),

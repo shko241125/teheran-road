@@ -8,6 +8,7 @@ function reader(chars) {
       code
     do {
       code = chars.charCodeAt(index++) - 40
+      if (!(code >= 0 && code < 64) || weight > 0x40000000) throw Error('Malformed survey delta')
       n += (code & 31) * weight
       weight *= 32
     } while (code >= 32)

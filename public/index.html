@@ -467,6 +467,13 @@
           if (stopped) return
           if (step === 5) {
             loader.hidden = true
+            const fonts = document.getElementById('webFonts')
+            if (fonts)
+              requestAnimationFrame(() => {
+                document.head.append(fonts.content)
+                fonts.remove()
+                performance.mark('typefaces')
+              })
             clearTimeout(tip)
           }
           bar.value = step

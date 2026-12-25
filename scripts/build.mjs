@@ -1,5 +1,8 @@
 import { makeStudio } from './studio-build.mjs'
-import { packMap } from './pack-map.mjs'
+import { packMap, encodeMap } from './pack-map.mjs'
+import { splitSurroundings, unpackSurroundings } from '../src/perimeter.js'
+import { deepStrictEqual } from 'node:assert'
+import { resolve } from 'node:path'
 import { build } from 'esbuild'
 import { cpSync, mkdirSync, copyFileSync, readFileSync, writeFileSync } from 'node:fs'
 import { createHash } from 'node:crypto'
@@ -32,12 +35,38 @@ const splitGrid = {
     })
   },
 }
+const district = JSON.parse(readFileSync('data/district.json'))
+const { seed, later, limits } = splitSurroundings(district)
+const [, [, num, stream]] = encodeMap({ context: later })
+const background = JSON.stringify([num, stream])
+const layer = { ...limits, bytes: stream.length, url: 'data/skyline.json?v=' + id(background) }
+deepStrictEqual(
+  { ...seed, context: unpackSurroundings(seed.context, layer, JSON.parse(background)) },
+  district
+)
+const splitPerimeter = {
+  name: 'split-background',
+  setup(builder) {
+    builder.onLoad({ filter: /[/\\]district\.json$/ }, () => {
+      const [, args] = encodeMap({ ...seed, layer })
+      const params = args.map((a) => JSON.stringify(a))
+      return {
+        loader: 'js',
+        resolveDir: resolve('src'),
+        contents:
+          "import {unpackContext} from './unpack-map.js';export default unpackContext(" +
+          params.join(',') +
+          ');',
+      }
+    })
+  },
+}
 const [embedded, web] = await Promise.all([
   build({ ...shared, loader: { ...loaders, '.jpg': 'dataurl' }, plugins: [packMap] }),
   build({
     ...shared,
     loader: { ...loaders, '.jpg': 'file' },
-    plugins: [packMap, splitGrid],
+    plugins: [splitPerimeter, packMap, splitGrid],
     outdir: 'dist',
     assetNames: 'media/[name]',
     entryNames: 'game',
@@ -52,9 +81,26 @@ const webCSS = css.replace(
   `src:url(fonts/initial.woff2); font-display:swap; }
 @font-face{font-family:ui;src:url(fonts/extra.woff2);unicode-range:${readFileSync('public/fonts/ranges.txt', 'utf8').trim()};`
 )
+// Keep the two typefaces out of the transfer queue while the 3D game downloads.
+// A template is inert. Activating it on the first playable frame preserves the
+// normal font cascade while allowing the controls to work on the system fonts.
+const faces = []
+const instantCSS = webCSS.replace(/@font-face\s*\{[^{}]*\}/g, (face) => {
+  faces.push(face)
+  return ''
+})
+if (faces.length !== 3 || instantCSS.includes('woff2')) throw Error('Unexpected web font layout')
 const webHTML = html
   .replaceAll('"game.js"', '"game.js?v=' + version + '"')
-  .replace(/<link rel="stylesheet" href="style\.css"\s*\/?\s*>/, () => '<style>' + webCSS + '</style>')
+  .replace(
+    /<link rel="stylesheet" href="style\.css"\s*\/?\s*>/,
+    () =>
+      '<style>' +
+      instantCSS +
+      '</style><template id="webFonts"><style>' +
+      faces.join('') +
+      '</style></template>'
+  )
 for (const dir of ['dist', 'play']) {
   mkdirSync(dir + '/data', { recursive: true })
   mkdirSync(dir + '/media', { recursive: true })
@@ -65,6 +111,7 @@ for (const dir of ['dist', 'play']) {
     copyFileSync('public/fonts/' + font + '.woff2', dir + '/fonts/' + font + '.woff2')
   for (const name of ['corridor', 'district', 'footpaths', 'drive-grid', 'details'])
     copyFileSync('data/' + name + '.json', dir + '/data/' + name + '.json')
+  writeFileSync(dir + '/data/skyline.json', background)
   writeFileSync(dir + '/style.css', webCSS)
   writeFileSync(dir + '/index.html', webHTML)
 }

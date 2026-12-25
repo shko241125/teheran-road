@@ -54,6 +54,14 @@ const text = (id, value) => {
   if ($(id).textContent !== value) $(id).textContent = value
 }
 $('licenses').textContent = [dataCredit, threeCredit, uiCredit, speedCredit].join('\n\n')
+// Never serialize a partially populated map. While only the first layer is
+// ready, the existing link still points at the complete district file.
+function prepareDistrict() {
+  if (!$('credits').open || districtData.layer || $('district').href.startsWith('blob:')) return
+  $('district').href = URL.createObjectURL(
+    new Blob([JSON.stringify(districtData)], { type: 'application/json' })
+  )
+}
 $('credits').ontoggle = () => {
   if ($('credits').open && !$('download').href.startsWith('blob:')) {
     $('download').href = URL.createObjectURL(
@@ -68,10 +76,8 @@ $('credits').ontoggle = () => {
     $('detailsFile').href = URL.createObjectURL(
       new Blob([JSON.stringify(details)], { type: 'application/json' })
     )
-    $('district').href = URL.createObjectURL(
-      new Blob([JSON.stringify(districtData)], { type: 'application/json' })
-    )
   }
+  prepareDistrict()
 }
 const touch = matchMedia('(pointer:coarse)').matches
 let motion = !matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -192,6 +198,18 @@ performance.mark('context')
 const render = atmosphere(scene),
   drawSkyline = skyline(scene),
   updateCity = buildCity(scene)
+let retries = 0,
+  retryHandle
+async function fillDistrict() {
+  if (!districtData.layer) return
+  clearTimeout(retryHandle)
+  await drawSkyline.extend()
+  if (!districtData.layer) {
+    window.removeEventListener('online', fillDistrict)
+    prepareDistrict()
+  } else if (drawSkyline.status().state === 'partial' && retries++ < 2)
+    retryHandle = setTimeout(fillDistrict, 2200 * retries)
+}
 boot(3, '차량과 교통을 준비하는 중')
 const vehicles = [],
   updateLights = trafficLights(scene),
@@ -759,7 +777,9 @@ function hud(dt) {
     const a = angleDelta(heading + orbit, Math.atan2(point.x - game.x, game.z - point.z))
     const behind = Math.abs(a) > 1.45
     const tx = behind ? (a > 0 ? 0.89 : 0.11) : clamp(target.x * 0.5 + 0.5, 0.1, 0.9)
-    const ty = behind ? 0.5 : clamp(0.5 - target.y * 0.5, r ? 0.408 : 0.35, 0.61)
+    const shortRadio = game.radio && innerHeight <= 800 && innerWidth < innerHeight && innerWidth <= 550
+    const floor = Math.max(r ? 0.408 : 0.35, shortRadio ? Math.min(0.5, 284 / innerHeight) : 0)
+    const ty = behind ? 0.5 : clamp(0.5 - target.y * 0.5, floor, 0.61)
     $('target').classList.toggle('flip', tx > 0.55)
     $('target').style.left = tx * 100 + '%'
     $('target').style.top = ty * 100 + '%'
@@ -1023,6 +1043,10 @@ function frame(now) {
   if (!activeFrame) {
     activeFrame = true
     boot(5, '출발 준비 완료')
+    if (districtData.layer) {
+      window.addEventListener('online', fillDistrict)
+      requestAnimationFrame(fillDistrict)
+    }
     const studio = new URLSearchParams(location.search).get('studio')
     if (studio === 'ascent') {
       openGarage(true)
@@ -1059,6 +1083,8 @@ if (location.search.includes('qa'))
     get perspective() {
       return cameraMode
     },
+    scene,
+    perimeter: drawSkyline.status,
     loadedCars: () => vehicles.flatMap((v, i) => (v ? [i] : [])),
     get vehicle() {
       return player
