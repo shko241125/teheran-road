@@ -1,15 +1,47 @@
+import { createFileServer } from './http.mjs'
+import { once } from 'node:events'
+import { fileURLToPath } from 'node:url'
 import fs from 'node:fs'
 import assert from 'node:assert/strict'
 import { pathToFileURL } from 'node:url'
 import { resolve } from 'node:path'
 export async function startQA({ browser, checks }) {
+  if (!process.argv.includes('--versus10')) return run(browser, checks)
+  if (process.argv.includes('--live') || process.argv.includes('--versus08'))
+    throw Error('Use --versus10 on its own')
+  const root = fileURLToPath(new URL('../', import.meta.url))
+  const prior = resolve(root, '.tools/prior10')
+  for (const dir of [root, prior])
+    for (const file of ['play/index.html', 'play/game.js', 'Nightline.html'])
+      fs.accessSync(resolve(dir, file))
+  const servers = []
+  async function open(dir) {
+    const s = createFileServer(resolve(dir, 'play'))
+    servers.push(s)
+    s.listen(0, '127.0.0.1')
+    await once(s, 'listening')
+    return {
+      web: 'http://127.0.0.1:' + s.address().port + '/',
+      offline: pathToFileURL(resolve(dir, 'Nightline.html')).href,
+    }
+  }
+  try {
+    return await run(browser, checks, { current: await open(root), before: await open(prior) })
+  } finally {
+    for (const server of servers) {
+      server.close()
+      server.closeAllConnections()
+    }
+  }
+}
+async function run(browser, checks, versus10 = null) {
   const tag = (process.argv.find((v) => v.startsWith('--tag='))?.slice(6) ?? 'current').replace(
     /[^a-z0-9_-]/gi,
     ''
   )
   const live = process.argv.includes('--live')
   const baseline = process.argv.includes('--v01')
-  const slow = live && process.argv.includes('--slow')
+  const slow = (live || !!versus10) && process.argv.includes('--slow')
   const rows = []
   const tests = live
     ? [
@@ -25,12 +57,16 @@ export async function startQA({ browser, checks }) {
         ['desktop', false, 'http://127.0.0.1:4173/', 0],
         ['offline', false, pathToFileURL(resolve('Nightline.html')).href, 0],
       ]
+  if (versus10) {
+    for (const item of tests)
+      item[2] = item[0] === 'offline' ? versus10.current.offline : versus10.current.web
+  }
   if (slow) {
     const uri = tests[0][2]
     tests.splice(0, 1, ['slow', true, uri, 1], ['slow-lite', true, uri + '?lite=1', 1])
   }
   // Alternate order to balance a warm GPU/shader cache on repeated cold document loads.
-  const compare = process.argv.includes('--versus08') && !live
+  const compare = !!versus10 || (process.argv.includes('--versus08') && !live)
   const repeat = Math.min(
     7,
     Math.max(1, Number(process.argv.find((a) => a.startsWith('--repeat='))?.slice(9)) || 1)
@@ -39,11 +75,16 @@ export async function startQA({ browser, checks }) {
   for (let run = 0; run < repeat; run++) {
     for (const [kind, mobile, url, rate] of slow && run % 2 ? [...tests].reverse() : tests) {
       for (const old of compare ? (run % 2 ? [false, true] : [true, false]) : [false]) {
-        const target = old
-          ? kind === 'offline'
-            ? pathToFileURL(resolve('.tools/start08/Nightline.html')).href
-            : url.replace('4173', '4176')
-          : url
+        const target =
+          old && versus10
+            ? kind === 'offline'
+              ? versus10.before.offline
+              : url.replace(versus10.current.web, versus10.before.web)
+            : old
+              ? kind === 'offline'
+                ? pathToFileURL(resolve('.tools/start08/Nightline.html')).href
+                : url.replace('4173', '4176')
+              : url
         slots.push([kind, mobile, target, rate, run, old])
       }
     }
@@ -134,7 +175,7 @@ export async function startQA({ browser, checks }) {
         rateMbps: rate,
         ...(slow ? { latencyMs: 150, cpuThrottle: 4 } : {}),
         run,
-        reference08: old,
+        ...(versus10 ? { reference10: old } : { reference08: old }),
         ...data,
       })
       console.log(
@@ -174,7 +215,7 @@ export async function startQA({ browser, checks }) {
           f(time)
         })
     })
-    await p.goto('http://127.0.0.1:4173/?qa&lite=1')
+    await p.goto((versus10?.current.web || 'http://127.0.0.1:4173/') + '?qa&lite=1')
     await p.waitForFunction(() => window.nightline && document.querySelector('#loading').hidden, null, {
       timeout: 12000,
     })
@@ -192,12 +233,14 @@ export async function startQA({ browser, checks }) {
     for (const [kind] of tests)
       for (const old of compare ? [true, false] : [false])
         for (const cached of live ? [false, true] : [false]) {
-          const group = rows.filter((r) => r.reference08 === old && r.kind === kind && r.cached === cached)
+          const group = rows.filter(
+            (r) => (r.reference10 ?? r.reference08) === old && r.kind === kind && r.cached === cached
+          )
           const med = (fn) => group.map(fn).sort((a, b) => a - b)[Math.floor(group.length / 2)]
           console.log(
             [
               kind,
-              old ? '08' : 'current',
+              old ? (versus10 ? '10' : '08') : 'current',
               cached ? 'warm' : 'fresh',
               med((r) => r.active),
               med((r) => r.fcp),

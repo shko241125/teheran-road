@@ -1,3 +1,4 @@
+import { packMap } from './pack-map.mjs'
 import { build } from 'esbuild'
 import { cpSync, mkdirSync, copyFileSync, readFileSync, writeFileSync } from 'node:fs'
 import { createHash } from 'node:crypto'
@@ -31,11 +32,11 @@ const splitGrid = {
   },
 }
 const [embedded, web] = await Promise.all([
-  build({ ...shared, loader: { ...loaders, '.jpg': 'dataurl' } }),
+  build({ ...shared, loader: { ...loaders, '.jpg': 'dataurl' }, plugins: [packMap] }),
   build({
     ...shared,
     loader: { ...loaders, '.jpg': 'file' },
-    plugins: [splitGrid],
+    plugins: [packMap, splitGrid],
     outdir: 'dist',
     assetNames: 'media/[name]',
     entryNames: 'game',
