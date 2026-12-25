@@ -28,6 +28,12 @@ export async function shareQA({ open, checks, browser }) {
     const errors = []
     p.on('pageerror', (e) => errors.push(e.message))
     if (online) {
+      p.on('response', (r) => {
+        if (r.status() >= 400) {
+          console.log('failed resource', r.status(), r.url().split('?')[0])
+          errors.push([r.status(), r.url().split('?')[0]])
+        }
+      })
       const response = await p.goto(publicEntry)
       assert.equal(response.status(), 200)
       await p.waitForFunction(() => document.querySelector('#loading')?.hidden)
@@ -120,7 +126,31 @@ export async function shareQA({ open, checks, browser }) {
     if (c) await dispatch(c, 'touchEnd')
     else await p.keyboard.up('w')
     await snap('drive')
-    data.push({ w, h, source, url, runtime, image, boxes, speed, errors })
+    let road
+    if (online && touch) {
+      const home = new URL('../', url)
+      const journal = await p.goto(new URL('#build-26', home).href)
+      assert.equal(journal.status(), 200)
+      await p.waitForFunction(
+        () =>
+          document.querySelector('#version')?.innerText.includes('26') &&
+          document.querySelector('#mainImage')?.naturalWidth
+      )
+      await click('#sceneLink')
+      await p.waitForSelector('#cover[hidden]', { state: 'attached', timeout: 32000 })
+      await click('#camera')
+      await click('#marks')
+      await click('#models button:nth-child(3)')
+      assert.equal(await p.locator('#label').innerText(), '왜건')
+      assert.equal(await p.locator('#marks').getAttribute('aria-pressed'), 'true')
+      road = p.url()
+      assert.equal(road, new URL('gallery/v26/road.html', home).href)
+      await snap('observer')
+      await click('#drive')
+      await p.waitForFunction(() => document.querySelector('#loading')?.hidden)
+      assert.equal(p.url(), url)
+    }
+    data.push({ w, h, source, url, runtime, image, boxes, speed, road, errors })
     assert.deepEqual(errors, [])
     console.log(w, source, runtime, url)
     await p.close()

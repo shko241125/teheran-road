@@ -50,7 +50,9 @@ import { arrivalQA } from './arrival-qa.mjs'
 import { zoneQA } from './zone-qa.mjs'
 import { firstRoad } from './first-road.mjs'
 import { shareQA } from './share-qa.mjs'
+import { hostedQA } from './hosted-qa.mjs'
 const suites = {
+  hosted: hostedQA,
   share: shareQA,
   observer: observerQA,
   tyres: tyresQA,
@@ -152,7 +154,7 @@ async function open(w, h, mobile = false, standalone = false, query = '') {
   page.on('console', (msg) => {
     if (msg.type() === 'error') {
       errors.push(msg.text().slice(0, 1500))
-      console.log(errors.at(-1))
+      console.log(errors.at(-1), msg.location().url.split('?')[0], msg.location().lineNumber)
     }
   })
   page.on('pageerror', (e) => {

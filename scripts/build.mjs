@@ -1,3 +1,5 @@
+import { pageImages } from './page-images.mjs'
+const pictures = pageImages()
 import { makeObserver } from './observer-build.mjs'
 import { startZone } from './start-zone.mjs'
 import { makeStudio } from './studio-build.mjs'
@@ -93,10 +95,9 @@ const [embedded, web] = await Promise.all([
   build({ ...shared, loader: { ...loaders, '.jpg': 'dataurl' }, plugins: [packMap] }),
   build({
     ...shared,
-    loader: { ...loaders, '.jpg': 'file' },
-    plugins: [zone.plugin, splitPerimeter, packMap, splitGrid, webBook],
+    loader: loaders,
+    plugins: [pictures.plugin, zone.plugin, splitPerimeter, packMap, splitGrid, webBook],
     outdir: 'dist',
-    assetNames: 'media/[name]',
     entryNames: 'game',
     format: 'esm',
     splitting: true,
@@ -156,6 +157,7 @@ for (const dir of ['dist', 'play']) {
   mkdirSync(dir + '/stages', { recursive: true })
   mkdirSync(dir + '/data', { recursive: true })
   mkdirSync(dir + '/media', { recursive: true })
+  for (const [path, bytes] of pictures.files) writeFileSync(dir + '/' + path, bytes)
   mkdirSync(dir + '/fonts', { recursive: true })
   for (const f of web.outputFiles) writeFileSync(dir + '/' + relative('dist', f.path), f.contents)
   // Old content-addressed bundles are no longer referenced by this

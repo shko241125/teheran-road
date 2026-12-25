@@ -14,12 +14,13 @@ const types = {
   '.json': 'application/json',
   '.txt': 'text/plain; charset=utf-8',
 }
-export function createFileServer(dir) {
+export function createFileServer(dir, mount = '/') {
   const root = path.resolve(dir)
   return http.createServer((req, res) => {
     try {
-      const u = new URL(req.url, 'http://localhost'),
-        route = u.pathname
+      const u = new URL(req.url, 'http://localhost')
+      if (!u.pathname.startsWith(mount)) throw Error()
+      const route = '/' + u.pathname.slice(mount.length)
       const file = path.resolve(root, '.' + route + (route.endsWith('/') ? 'index.html' : ''))
       if (!file.startsWith(root + '/')) throw Error()
       const stat = fs.statSync(file)

@@ -1,0 +1,9 @@
+{
+  "version": "159.0.8154.113",
+  "timing": [],
+  "checks": [
+    "All four texture responses match their originals at the repository subpath and both maps decode on Haesol"
+  ],
+  "result": [],
+  "errors": []
+}
