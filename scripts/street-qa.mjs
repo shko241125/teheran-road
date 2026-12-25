@@ -81,6 +81,7 @@ export async function streetQA({ open, snap, checks }) {
       d = await get('district')
     const f = await get('footpathFile')
     const g = await get('gridFile')
+    const details = await get('detailsFile')
     const counts = (s) => [...atob(s)].reduce((n, c, i) => (i % 2 ? n + c.charCodeAt(0) : n), 0)
     return [
       c.buildings.length,
@@ -93,9 +94,28 @@ export async function streetQA({ open, snap, checks }) {
       g.step,
       counts(g.fees),
       counts(g.links),
+      Object.keys(details.facades).length,
+      details.parts.length,
+      details.furniture.length,
+      details.walkways.length,
     ]
   })
-  assert.deepEqual(stats, [3416, 5977, 347, 1615, 110, 307, 1269, 2.5, 307 * 1269, 307 * 1269])
-  checks.push('Street furniture, exterior context and in-game downloads of all four derived datasets')
+  assert.deepEqual(stats, [
+    3416,
+    5977,
+    347,
+    1615,
+    110,
+    307,
+    1269,
+    2.5,
+    307 * 1269,
+    307 * 1269,
+    535,
+    33,
+    422,
+    165,
+  ])
+  checks.push('Street furniture, exterior context and in-game downloads of all five derived datasets')
   await p.close()
 }

@@ -71,6 +71,8 @@ const browser = await chromium.launch({
 })
 const path = 'docs/screens'
 fs.mkdirSync(path, { recursive: true })
+fs.mkdirSync('docs/simulation', { recursive: true })
+fs.mkdirSync('.tools', { recursive: true })
 const errors = [],
   result = [],
   timing = [],
