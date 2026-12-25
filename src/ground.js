@@ -1,4 +1,5 @@
 import * as T from 'three'
+import detail from '../data/details.json' with { type: 'json' }
 import { roads, center, parks } from './world.js'
 const roadWidth = {
   primary: 16,
@@ -14,6 +15,15 @@ const roadWidth = {
   path: 1.6,
 }
 export { roadWidth }
+// This higher precision survey also includes steps, raised links and cycle lanes.
+// Draw only ground level links, once, before streets overwrite their intersections.
+export const surfaceLinks = detail.walkways.flatMap(([id, t, p]) => {
+  if (t.bridge === 'yes' || t.tunnel === 'yes' || Number(t.layer || 0) !== 0 || p.length < 2) return []
+  const cycle = t.highway === 'cycleway'
+  const width = Number.parseFloat(t.width) || (cycle ? 2.6 : roadWidth[t.highway] || 1.8)
+  return [{ id, p, cycle, width: Math.min(5, Math.max(1.45, width)) }]
+})
+const surveyed = new Set(detail.walkways.map((a) => a[0]))
 // A single road coverage texture keeps side roads, the avenue and puddles on
 // the same reflecting plane without overlapping, opaque road-width boxes.
 export function coverage() {
@@ -32,8 +42,15 @@ export function coverage() {
     trace(polygon)
     ctx.fill()
   }
+  for (const { p, cycle, width } of surfaceLinks) {
+    trace(p)
+    ctx.lineWidth = width
+    ctx.strokeStyle = cycle ? '#00ff00' : '#007400'
+    ctx.stroke()
+  }
   for (const small of [true, false]) {
-    for (const { p, t } of roads) {
+    for (const { id, p, t } of roads) {
+      if (surveyed.has(id)) continue
       let width = roadWidth[t.highway]
       if (!width || width < 4 !== small) continue
       if (t.name === '테헤란로' && t.highway === 'primary') continue

@@ -1,3 +1,4 @@
+import { avenueTrees } from './canopy.js'
 import { districts } from './landmarks.js'
 import { names, facadeSeed } from './tower-plan.js'
 import { night, airShader, feeder } from './weather.js'
@@ -176,26 +177,38 @@ export function signTexture(title, small, background, ink = '#fff', type = 0) {
   })
 }
 const cube = new T.BoxGeometry(),
-  flat = new T.PlaneGeometry(),
-  leaf = new T.IcosahedronGeometry(1, 0)
+  flat = new T.PlaneGeometry()
 const basic = new T.MeshBasicMaterial(),
   lit = new T.MeshLambertMaterial()
 const pavement = new T.MeshLambertMaterial()
 pavement.onBeforeCompile = (shader) => {
   shader.vertexShader =
-    'varying vec3 ground;\n' +
+    'varying vec3 ground; varying vec2 paving;\n' +
     shader.vertexShader.replace(
       '#include <project_vertex>',
-      '#include <project_vertex>\nground=(modelMatrix*instanceMatrix*vec4(position,1.)).xyz;'
+      '#include <project_vertex>\nground=(modelMatrix*instanceMatrix*vec4(position,1.)).xyz;paving=vec2(position.x*6.94+3.47,position.z*8.1);'
     )
   shader.fragmentShader =
-    'varying vec3 ground;\n' +
+    'varying vec3 ground;varying vec2 paving;\n' +
     shader.fragmentShader.replace(
       '#include <opaque_fragment>',
       `
- vec2 f=fract(ground.xz*vec2(1.,1.7));
- float v=step(.024,f.x)*step(.041,f.y);
- outgoingLight*=mix(1.,.67+.33*v,1.-smoothstep(5.,39.,distance(ground,cameraPosition)));
+ float fade=1.-smoothstep(12.,63.,distance(ground,cameraPosition));
+ float across=abs(paving.x-3.47);
+ vec2 block=vec2(paving.x/.48,paving.y/.405);
+ vec2 f=abs(fract(block)-.5);
+ float grout=smoothstep(.461,.494,max(f.x,f.y));
+ float tiles=fract(52.982*fract(dot(floor(block),vec2(.067,.00583))));
+ float stripe=step(2.55,across)+step(across,.206);
+ outgoingLight*=1.+fade*(.31*tiles-.26*stripe-.39*grout+.03);
+ float guide=across;
+ if(guide<.161){
+    float rib=step(.33,fract((guide+.021)*12.5));
+    float join=step(.952,fract(paving.y*3.33));
+    vec3 yellow=vec3(.693,.382,.063)*(.614+.31*rib-.275*join);
+    outgoingLight=mix(outgoingLight,yellow,.51+.43*fade);
+ }
+ outgoingLight+=vec3(.022,.018,.012)*fade*tiles;
  #include <opaque_fragment>`
     )
 }
@@ -272,6 +285,7 @@ export function buildCity(scene) {
         x: Math.floor(x / 220) * 220 + 110,
         z: Math.floor(z / 170) * 170 + 85,
         wall: [],
+        lod: [],
         props: new Map(),
         group: new T.Group(),
         large: new T.Group(),
@@ -437,25 +451,10 @@ export function buildCity(scene) {
     }
   }
   const light = 0xffdec3
-  function tree(x, z, scale = 1) {
-    item(x, 2.06, z, 0.32, 4.1, 0.32, 0x423346)
-    for (let i = 0; i < 11; i++) {
-      let h = hash(x * z + i)
-      item(
-        x + Math.cos(i * 2) * (1.7 - h),
-        3.45 + h * 3.5,
-        z + Math.sin(i * 2) * (1.7 - h),
-        (1.21 + h * 0.49) * scale,
-        (1.27 + h * 0.44) * scale,
-        (1.21 + h * 0.58) * scale,
-        [0x294741, 0x395c48, 0x666543, 0x293749, 0x2c5142][i % 5],
-        i,
-        leaf
-      )
-    }
-  }
+  const tree = avenueTrees(item, canvasTexture)
   for (const p of parks)
-    for (let i = 0; i < p.length; i += 2) if (Math.abs(p[i][0] - center(p[i][1])) > 22) tree(...p[i])
+    for (let i = 0; i < p.length; i += 2)
+      if (Math.abs(p[i][0] - center(p[i][1])) > 22) tree(...p[i], 1, false)
   for (const { x, z, side: s, lamp } of avenueProps) {
     if (lamp) {
       item(x, 4.86, z, 0.14, 9.7, 0.14, 0x34314b)
@@ -491,7 +490,9 @@ export function buildCity(scene) {
       const tex = blades[Math.floor(hash(s * 23 + z) * blades.length)]
       sign(x, 6.74, z, 1.63, 4.27, 0, tex)
       item(x, 0.44, z, 0.51, 0.88, 0.58, 0x344654)
-      item(x, 3.89, z, 0.102, 7.77, 0.137, 0x23293b)
+      item(x, 2.304, z, 0.115, 4.608, 0.137, 0x23293b)
+      item(x, 4.573, z, 1.65, 0.068, 0.114, 0x32354a)
+      for (const side of [-1, 1]) item(x + side * 0.83, 6.74, z, 0.034, 4.324, 0.098, 0x273040)
       bright(x, 8.95, z, 1.65, 0.051, 0.113, 0xffc791)
     }
   }
@@ -551,6 +552,7 @@ export function buildCity(scene) {
         inst.setMatrixAt(i, m)
         inst.setColorAt(i, new T.Color(color))
       })
+      if (geo.userData.sparse) c.lod.push({ inst, geo })
       c.group.add(inst)
     }
     c.props.clear()
@@ -564,6 +566,8 @@ export function buildCity(scene) {
     for (const c of chunks.values()) {
       let d = Math.max(Math.abs(c.x - x) - 110, Math.abs(c.z - z) - 85)
       c.group.visible = d < (quality ? 295 : 185)
+      if (c.group.visible)
+        for (const { inst, geo } of c.lod) inst.geometry = quality && d < 96 ? geo : geo.userData.sparse
       c.large.visible = d < (quality ? 680 : 400)
     }
   }

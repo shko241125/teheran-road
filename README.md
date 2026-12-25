@@ -22,7 +22,7 @@ npm run lan
 
 **차고에서 운전 자세 보기**　G → 운전자를 누르면 차량 유리 너머로 해솔의 조향 동작을 볼 수 있습니다. 실내를 선택해 핸들·계기판·변속기를 둘러보세요. [차량 제작과 검증](docs/VEHICLES.md)
 
-[삼성역에서 역삼역까지 건물 비교](https://shko241125.github.io/teheran-road/#build-06) · [모델링 기준과 사진 출처](docs/ARCHITECTURE.md)
+[거리와 출구 전후 비교](https://shko241125.github.io/teheran-road/#build-07) · [삼성역에서 역삼역까지 건물 비교](https://shko241125.github.io/teheran-road/#build-06) · [모델링 기준과 사진 출처](docs/ARCHITECTURE.md)
 
 ## 현장 기사 윤해솔
 

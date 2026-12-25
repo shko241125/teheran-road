@@ -112,6 +112,12 @@ function place(type, x, z, id, label) {
       for (const back of main ? [0, -0.59] : [push, 0, push - 1.7]) {
         const X = base + sx * back + sz * q,
           Z = z + sz * back - sx * q
+        if (type === 'light') {
+          const nearest = facingRoad(X, Z, false, 4)
+          // Reflect the 1.12 width scale of the road atlas. Never force the
+          // pole back into traffic when a sidewalk is narrower than the base.
+          if (!nearest || nearest.dist < nearest.w * 0.56 + 0.15) continue
+        }
         if (available(X, Z, yaw, w, d)) {
           const curb = Math.abs(X - center(Z))
           const y =

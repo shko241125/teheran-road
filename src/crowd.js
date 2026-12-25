@@ -1,3 +1,4 @@
+import { weather } from './weather.js'
 import { callSite } from './echo.js'
 import * as T from 'three'
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js'
@@ -54,26 +55,69 @@ function human(style, detail) {
   tube(0, 0.928, 0.012, 0.18, 0.173, 0.128, 0.94, trouser, 0)
   tube(0, 1.15, 0, 0.16, 0.468, 0.122, 1.235, jacket, 0)
   piece(ball, 0, 1.362, 0, 0.229, 0.105, 0.137, jacket, 0)
-  if (coat) tube(0, 0.924, 0, 0.215, 0.29, 0.158, 0.764, jacket, 0)
+  if (coat) tube(0, 0.933, 0.014, 0.223, 0.309, 0.174, 0.83, jacket, 0)
   tube(0, 1.457, 0, 0.065, 0.188, 0.061, 0.93, skin, 0)
-  piece(ball, 0, 1.604, -0.022, 0.113, 0.148, 0.126, skin, 6)
-  piece(ball, 0, 1.679, 0.004, 0.126, 0.105, 0.145, hair, 6)
-  piece(ball, 0, 1.626, 0.063, 0.119, 0.139, 0.091, hair, 6)
-  if (style === 3 || style === 1) piece(ball, 0, 1.528, 0.119, 0.09, 0.189, 0.084, hair, 6, -0.32)
+
+  // Elliptical sections with a narrow chin and a forward jaw. Only the closest
+  // instance batch needs the separate eyelids, bridge, ear and cheek detail.
+  const small = new T.SphereGeometry(1, 6, 4)
   if (detail) {
-    piece(ball, 0, 1.565, -0.032, 0.099, 0.111, 0.111, skin, 6)
-    piece(ball, 0, 1.601, -0.14, 0.018, 0.026, 0.019, skin, 6)
-    piece(box, 0, 1.546, -0.142, 0.039, 0.008, 0.005, 0xaa5551, 6)
-    piece(ball, -0.052, 1.704, -0.102, 0.094, 0.036, 0.045, hair, 6, 0.1, 0.37)
+    const profile = [
+      [1.474, 0.008, -0.062, 0.014],
+      [1.484, 0.042, -0.057, 0.047],
+      [1.507, 0.066, -0.034, 0.074],
+      [1.539, 0.082, -0.017, 0.094],
+      [1.571, 0.094, -0.009, 0.104],
+      [1.608, 0.092, -0.006, 0.104],
+      [1.651, 0.094, -0.004, 0.106],
+      [1.688, 0.084, 0.004, 0.096],
+      [1.712, 0.061, 0.004, 0.069],
+      [1.728, 0.004, 0.004, 0.004],
+    ]
+    const head = new T.SphereGeometry(1, 16, profile.length - 1)
+    const v = head.attributes.position
+    for (let k = 0; k < v.count; k++) {
+      const [y, w, d, r] = profile.at(-1 - Math.floor(k / 17))
+      const a = ((k % 17) * Math.PI) / 8
+      const zz = Math.sin(a)
+      v.setXYZ(k, -w * Math.cos(a), y, d + r * zz - (zz < 0 ? 0.007 * Math.sin(a * 2) ** 2 : 0))
+    }
+    head.computeVertexNormals()
+    piece(head, 0, 0, 0, 1, 1, 1, skin, 6)
+    piece(small, 0, 1.565, -0.112, 0.012, 0.029, 0.012, skin, 6, 0.19)
+    piece(small, 0, 1.548, -0.121, 0.015, 0.009, 0.011, skin, 6)
+    piece(small, 0, 1.523, -0.111, 0.023, 0.005, 0.005, 0x9e484a, 6)
+    piece(small, 0, 1.516, -0.109, 0.016, 0.004, 0.004, 0xce826d, 6)
+  } else piece(ball, 0, 1.603, -0.012, 0.097, 0.133, 0.111, skin, 6)
+  piece(ball, 0, 1.672, 0.005, 0.106, 0.083, 0.121, hair, 6)
+  piece(ball, 0, 1.613, 0.055, 0.103, 0.111, 0.075, hair, 6)
+  if (phone) piece(ball, 0, 1.686, 0.12, 0.065, 0.069, 0.063, hair, 6)
+  if (coffee) piece(ball, 0, 1.554, 0.089, 0.109, 0.145, 0.065, hair, 6, -0.19)
+  if (detail) {
+    const part = phone || umbrella ? 1 : -1
+    piece(ball, part * 0.039, 1.678, -0.084, 0.082, 0.033, 0.04, hair, 6, 0.08, -part * 0.46)
+    piece(ball, -part * 0.054, 1.665, -0.078, 0.059, 0.031, 0.037, hair, 6, 0.24, part * 0.65)
     for (const side of [-1, 1]) {
-      piece(ball, side * 0.111, 1.606, -0.003, 0.023, 0.034, 0.018, skin, 6)
-      piece(ball, side * 0.049, 1.614, -0.14, 0.011, 0.009, 0.006, ink, 6)
-      piece(box, side * 0.051, 1.642, -0.133, 0.042, 0.009, 0.004, hair, 6, 0, side * -0.103)
+      piece(small, side * 0.095, 1.569, -0.002, 0.017, 0.026, 0.014, skin, 6)
+      piece(small, side * 0.095, 1.61, -0.023, 0.009, 0.047, 0.031, hair, 6, -0.24)
+      piece(small, side * 0.034, 1.583, -0.107, 0.017, 0.006, 0.004, 0xf1dfcf, 6)
+      piece(small, side * 0.034, 1.583, -0.111, 0.006, 0.006, 0.003, ink, 6)
+      piece(small, side * 0.034, 1.589, -0.108, 0.019, 0.0027, 0.003, hair, 6, 0, side * 0.04)
+      piece(small, side * 0.036, 1.606, -0.107, 0.022, 0.004, 0.004, hair, 6, 0, -side * 0.11)
       if (phone) {
-        piece(box, side * 0.046, 1.615, -0.148, 0.074, 0.044, 0.012, 0x423752, 6)
-        piece(box, side * 0.046, 1.615, -0.156, 0.056, 0.027, 0.004, 0xa493ac, 6)
+        piece(box, side * 0.036, 1.583, -0.117, 0.058, 0.036, 0.008, 0x423752, 6)
+        piece(box, side * 0.036, 1.583, -0.122, 0.048, 0.024, 0.004, 0x726877, 6)
+        piece(box, side * 0.076, 1.588, -0.064, 0.008, 0.007, 0.11, ink, 6)
+        if (side > 0) piece(box, 0, 1.584, -0.116, 0.023, 0.006, 0.006, ink, 6)
       }
-      if (coat) piece(box, side * 0.057, 1.311, -0.132, 0.065, 0.194, 0.013, 0xede5df, 0, 0, -side * 0.39)
+      if (coat) {
+        piece(box, side * 0.051, 1.322, -0.126, 0.043, 0.21, 0.019, 0xdfd6d0, 0, 0, -side * 0.393)
+        piece(box, side * 0.118, 1.072, -0.091, 0.074, 0.018, 0.016, ink, 0, 0, side * 0.38)
+      }
+    }
+    if (coat) {
+      piece(box, 0, 1.349, -0.133, 0.027, 0.102, 0.011, 0x3e4355, 0)
+      for (const y of [1.018, 1.103, 1.188]) piece(small, 0.015, y, -0.13, 0.008, 0.008, 0.005, steel, 0)
     }
     piece(box, 0, 1.156, -0.131, 0.012, 0.419, 0.014, ink, 0)
     if (!coat) {
@@ -118,19 +162,30 @@ function human(style, detail) {
       } else {
         tube(0.227, 1.567, -0.19, 0.012, 1.029, 0.012, 1, steel, 0, 0.209)
         tube(0.227, 1.127, -0.288, 0.025, 0.138, 0.025, 1, ink, 0, 0.209)
-        piece(
-          new T.SphereGeometry(1, 12, 4, 0, Math.PI * 2, 0, Math.PI * 0.483),
-          0.185,
-          1.852,
-          -0.048,
-          0.585,
-          0.226,
-          0.59,
-          jacket,
-          0,
-          -0.052
-        )
-        tube(0.185, 1.861, -0.048, 0.58, 0.047, 0.585, 1.007, ink, 0, -0.052)
+
+        // Eight stitched gores with a scalloped edge. A thin open annulus
+        // around the rim keeps the underside hollow when seen at eye level.
+        const steps = detail ? 48 : 16,
+          bands = detail ? 6 : 3
+        const canopy = new T.SphereGeometry(1, steps, bands, 0, Math.PI * 2, 0, Math.PI * 0.5)
+        const cv = canopy.attributes.position
+        for (let i = 0; i < cv.count; i++) {
+          const a = ((i % (steps + 1)) / steps) * Math.PI * 2
+          const u = Math.floor(i / (steps + 1)) / bands
+          const rib = 1 - Math.cos(a * 8)
+          const radius = u * (1 - 0.024 * rib)
+          cv.setXYZ(i, -Math.cos(a) * radius, 1 - u * u + 0.085 * rib * u, Math.sin(a) * radius)
+        }
+        canopy.computeVertexNormals()
+        piece(canopy, 0.185, 1.85, -0.048, 0.585, 0.226, 0.59, jacket, 0, -0.052)
+        const inside = canopy.clone()
+        for (let i = 0; i < inside.index.count; i += 3) {
+          const a = inside.index.getX(i)
+          inside.index.setX(i, inside.index.getX(i + 1))
+          inside.index.setX(i + 1, a)
+        }
+        inside.computeVertexNormals()
+        piece(inside, 0.185, 1.849, -0.048, 0.585, 0.226, 0.59, ink, 0, -0.052)
         if (detail) tube(0.183, 2.075, -0.066, 0.022, 0.059, 0.023, 0.72, ink, 0)
       }
     } else {
@@ -281,7 +336,8 @@ export function pedestrians(scene) {
         )
       }
       if (fade <= 0) continue
-      const m = groups[a.style + (ds < near * near ? 4 : 0)]
+      const style = a.style === 2 && weather.value.y < 0.05 ? a.id % 2 : a.style
+      const m = groups[style + (ds < near * near ? 4 : 0)]
       if (m.count >= max) continue
       const i = m.count++,
         g = m.geometry.attributes

@@ -58,3 +58,25 @@ test('The bus bay, dismount walk and seven guided turns remain open after adding
   for (let z = -261; z < 2886; z += 2)
     for (let side of [-1, 1]) assert.equal(hitsFixture(center(z) + 13.44 * side, z, 1.36), false)
 })
+
+import { surfaceLinks } from '../src/ground.js'
+import { facingRoad } from '../src/transit-layout.js'
+import survey from '../data/details.json' with { type: 'json' }
+test('Ground atlas has unique, correctly graded foot and cycle paths', () => {
+  const ids = new Set(surfaceLinks.map((a) => a.id))
+  assert.equal(ids.size, 159)
+  assert.equal(surfaceLinks.length, ids.size)
+  assert.equal(surfaceLinks.filter((a) => a.cycle).length, 17)
+  for (const [id, t] of survey.walkways) if (t.bridge === 'yes' || +t.layer > 0) assert.ok(!ids.has(id))
+  for (const { width, p } of surfaceLinks) assert.ok(width >= 1.45 && width <= 5 && p.length >= 2)
+})
+test('Surveyed side street lights stand clear of the vehicle surface', () => {
+  const lamps = streetSites.filter((p) => p.type === 'light')
+  assert.ok(lamps.length >= 70)
+  for (const l of lamps) {
+    assert.ok(survey.furniture.some(([id, t]) => id === l.id && t === 'street_lamp'))
+    const road = facingRoad(l.x, l.z, false, 4)
+    assert.ok(road && road.dist >= road.w * 0.56 + 0.15)
+    assert.ok(hitsFixture(l.x, l.z, 0.1))
+  }
+})

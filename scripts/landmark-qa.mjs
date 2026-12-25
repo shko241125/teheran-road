@@ -14,6 +14,18 @@ const views = [
   ['plaza', 2465, [154, 2.1, 2507], [241, 26, 2417], 62, 1],
   ['ride', 2477, [86, 2, 2488], [68, 6, 2390], 64, 1],
 ]
+const pavement = [
+  ['rain-walk', 1223, [61, 1.61, 1237], [68, 2.1, 1219], 56, 2],
+  ['samsung-walk', 2453, [99, 1.73, 2474], [97.8, 2.31, 2449], 58, 1],
+  ['crossing', 2447, [89, 1.41, 2483], [62, 3.8, 2456], 59, 2],
+  ['boulevard', 1740, [56, 1.41, 1756], [37, 3.1, 1650], 52, 1],
+  ['canopy', 2434, [85.2, 1.24, 2444], [98, 3.8, 2427], 51, 1],
+  ['subway', 1223, [61, 1.61, 1237], [68, 2.1, 1219], 56, 2],
+  ['walk', 1146, [58, 1.72, 1131], [65, 1.7, 1153], 49, 1],
+  ['yeoksam-walk', 91, [1, 1.71, 107], [-11, 2.47, 90], 50, 2],
+  ['rainway', 2465, [80, 1.32, 2490], [78, 2.85, 2420], 62, 3],
+  ['west-gate', 60, [16, 1.73, 78], [30, 2.12, 68], 55, 1],
+]
 export async function landmarkQA({ open, checks }) {
   const p = await open(1520, 946)
   await lens(p)
@@ -22,9 +34,9 @@ export async function landmarkQA({ open, checks }) {
     .find((k) => k.startsWith('--view='))
     ?.slice(7)
     .split(',')
-  for (const [name, z, eye, aim, fov, light] of views) {
+  for (const [name, z, eye, aim, fov, light] of process.argv.includes('--paving') ? pavement : views) {
     if (filter && !filter.includes(name)) continue
-    await capture(p, { z, eye, aim, fov, light, rain: 1 })
+    await capture(p, { z, eye, aim, fov, light, rain: name.startsWith('rain') ? 3 : 1 })
     const count = await p.evaluate(() => nightline.info())
     assert.ok(count.draws > 0)
     console.log(name, count.draws, count.triangles)

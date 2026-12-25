@@ -95,7 +95,7 @@ export async function streetQA({ open, snap, checks }) {
       counts(g.links),
     ]
   })
-  assert.deepEqual(stats, [3416, 5977, 347, 1613, 110, 307, 1269, 2.5, 307 * 1269, 307 * 1269])
+  assert.deepEqual(stats, [3416, 5977, 347, 1615, 110, 307, 1269, 2.5, 307 * 1269, 307 * 1269])
   checks.push('Street furniture, exterior context and in-game downloads of all four derived datasets')
   await p.close()
 }

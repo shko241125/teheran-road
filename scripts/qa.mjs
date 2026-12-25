@@ -35,13 +35,15 @@ const testName = Object.keys(suites).find((k) => process.argv.includes('--' + k)
 const reportFile =
   testName === 'online'
     ? null
-    : testName === 'alley'
-      ? 'side-qa'
-      : testName === 'profile'
-        ? 'profile'
-        : testName
-          ? testName + '-qa'
-          : 'qa'
+    : testName === 'landmarks' && process.argv.includes('--paving')
+      ? 'paving-qa'
+      : testName === 'alley'
+        ? 'side-qa'
+        : testName === 'profile'
+          ? 'profile'
+          : testName
+            ? testName + '-qa'
+            : 'qa'
 import { streetQA } from './street-qa.mjs'
 import { sideQA } from './side-qa.mjs'
 import { chromium } from 'playwright-core'

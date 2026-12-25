@@ -126,6 +126,11 @@ export function atmosphere(scene) {
    stone*=mix(vec3(1.),vec3(.48,.54,.73),night);
    stone+=reflection*(reflections*.103*(.55+wet));
    stone=mix(stone,vec3(.115,.208,.18)+grit*.9,land.b*.91);
+   // The green-only channel distinguishes footpaths and red cycle lanes.
+   float path=(1.-smoothstep(.03,.24,land.r))*smoothstep(.08,.384,land.g);
+   vec3 surface=mix(vec3(.34,.327,.34),vec3(.38,.136,.096),smoothstep(.53,.88,land.g));
+   surface*=mix(vec3(1.),vec3(.45,.48,.62),night);
+   stone=mix(stone,surface+grit*.55-pressure*.067+reflection*wet*.14,path);
    // Paving and flush marker lights in front of the convention halls.
    // Keep the road coverage mask authoritative over these decorative slabs.
    if(P.x>111.&&P.x<337.&&P.z>2240.&&P.z<2491.){

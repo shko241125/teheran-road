@@ -1,5 +1,28 @@
 const builds = [
   {
+    id: '07',
+    label: '거리와 사람',
+    title: '선릉역 9번 출구에서',
+    description:
+      '테헤란로를 걷는 사람의 눈높이로 내려왔습니다. 같은 자리에서 비가 내릴 때의 우산과 야간 조명, 역 출구와 가로수의 변화를 살펴보세요.',
+    notes: [
+      '삼성 219, 선릉 220, 역삼 221을 출구 번호와 구분했습니다.',
+      '골목과 차도가 겹치지 않게 가로등을 옮기고 보행과 주행 경로를 다시 계산했습니다.',
+      '가로수는 가까이 다가가면 잔가지와 잎이 드러납니다. 비가 오면 일부 행인이 우산을 씁니다.',
+    ],
+    verified: '거리 열 시점과 보행자 1,725명의 경로 점검\n역 시설과 노면 재질은 게임용으로 재구성',
+    shots: [
+      ['landmark-rain-walk', '선릉역 9번 출구 · 소나기', 'old-subway'],
+      ['landmark-subway', '선릉역 9번 출구 · 비가 그친 뒤', 'old-subway'],
+      ['landmark-canopy', '삼성역 · 가로수와 보호판', 'old-canopy'],
+      ['landmark-samsung-walk', '삼성역 · 보행 유도선과 간판', 'old-samsung-walk'],
+      ['landmark-west-gate', '역삼역 7번과 8번 출구', 'old-west-gate'],
+      ['landmark-walk', '선릉역 · 지하철과 보도', 'old-walk'],
+      ['landmark-yeoksam-walk', '역삼역 · 유리 벽을 비추는 노을', 'old-yeoksam-walk'],
+      ['landmark-rainway', '삼성동 · 비 내리는 심야', 'old-rainway'],
+    ],
+  },
+  {
     id: '06',
     label: '도심 건축',
     title: '유리벽에 비친 심야선',

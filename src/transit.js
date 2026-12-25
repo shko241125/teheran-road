@@ -38,12 +38,39 @@ function signage(canvasTexture, chunk, chunks) {
     c.textAlign = 'center'
     c.fillStyle = square ? '#ffcf36' : 'white'
     const family = 'Arial, "Apple SD Gothic Neo", sans-serif'
-    c.font = '900 ' + (subtitle ? 48 : square ? 76 : 61) + 'px ' + family
-    c.fillText(title, w * 0.5, subtitle ? 58 : 81, square ? 92 : w - 26)
-    if (subtitle) {
-      c.fillStyle = kind === 'bus' ? '#bfe3ff' : '#c3ffc7'
-      c.font = 'bold 27px ' + family
-      c.fillText(subtitle, w * 0.5, 92, w - 27)
+    if (kind === 'exit') {
+      const [station, num] = title.trim().split(/\s+/)
+      const code = station === '삼성역' ? '219' : station === '선릉역' ? '220' : '221'
+      c.fillStyle = '#122735'
+      c.fillRect(0, 0, w, h)
+      c.fillStyle = '#2ec57c'
+      c.fillRect(0, 0, w, 7)
+      c.beginPath()
+      c.arc(56, 57, 39, 0, Math.PI * 2)
+      c.fill()
+      c.fillStyle = '#101c23'
+      c.font = '900 33px ' + family
+      c.fillText(code, 56, 69)
+      c.fillStyle = '#fafcff'
+      c.font = '900 55px ' + family
+      c.fillText(station, 196, 61, 178)
+      c.font = 'bold 28px ' + family
+      c.fillText(subtitle.split(' ')[0], 196, 94, 193)
+      c.fillStyle = '#ffca37'
+      c.fillRect(303, 7, 97, 105)
+      c.fillStyle = '#112638'
+      c.font = '900 63px ' + family
+      c.fillText(num.replace('번', ''), 349, 68, 80)
+      c.font = '900 23px ' + family
+      c.fillText('출구', 349, 96)
+    } else {
+      c.font = '900 ' + (subtitle ? 48 : square ? 76 : 61) + 'px ' + family
+      c.fillText(title, w * 0.5, subtitle ? 58 : 81, square ? 92 : w - 26)
+      if (subtitle) {
+        c.fillStyle = kind === 'bus' ? '#bfe3ff' : '#c3ffc7'
+        c.font = 'bold 27px ' + family
+        c.fillText(subtitle, w * 0.5, 92, w - 27)
+      }
     }
     c.restore()
     const l = (x + (square ? 145 : 5)) / 2048,
@@ -124,6 +151,9 @@ export function furnishTransit({ item, bright, glow, canvasTexture, chunk, chunk
       const l = half - 0.11,
         f = edge - 0.1
       box(l, 1.82, f, 0.23, 3.64, 0.24, ink)
+      box(l, 0.175, f, 0.34, 0.35, 0.32, steel)
+      box(l, 1.858, f + 0.122, 0.046, 2.883, 0.018, aluminium)
+      for (const h of [0.37, 1.14, 3.285]) box(l, h, f, 0.253, 0.052, 0.27, 0x93a3ac)
       box(l, 3.84, f, 0.885, 0.895, 0.32, 0x152b2f)
       for (const s of [-1, 1])
         plate(l, 3.84, f + s * 0.166, 0.86, 0.865, num, '', s === 1 ? 0 : Math.PI, 'number')
@@ -141,7 +171,17 @@ export function furnishTransit({ item, bright, glow, canvasTexture, chunk, chunk
         box(0, 0.375, f, w - 0.15, 0.75, 0.225, wall)
         box(0, 0.785, f, w - 0.05, 0.071, 0.272, aluminium)
         box(0, 1.746, f, w - 0.32, 1.85, 0.046, 0x63b3ce, 0, glass)
-        box(0, 1.06, f - side * 0.125, w - 0.14, 0.057, 0.061, 0x929097)
+        // Paired rails, contrasting glass safety bands and low granite panels.
+        box(0, 0.096, f, w - 0.08, 0.171, 0.243, 0x292c37)
+        box(0, 1.06, f - side * 0.156, w - 0.14, 0.052, 0.054, 0xb8bfc4)
+        box(0, 1.518, f, w - 0.34, 0.072, 0.057, 0x89a6ab)
+        box(0, 1.617, f, w - 0.34, 0.023, 0.057, 0xd9d8c3)
+        for (const i of [-0.42, -0.21, 0, 0.21, 0.42]) {
+          box(i * w, 0.93, f - side * 0.155, 0.032, 0.27, 0.034, aluminium)
+          box(i * w, 0.42, f, 0.019, 0.552, 0.234, steel)
+        }
+        for (const i of [-0.438, -0.337, -0.246, 0.246, 0.337, 0.438])
+          box(i * w, 1.518, f, 0.138, 0.075, 0.059, 0x157a65)
         box(0, 2.62, f, w + 0.19, 0.14, 0.207, steel)
         led(0, 2.529, f - side * 0.045, w - 0.33, 0.043, 0.07, 0xffeba9)
         for (let t of [-0.467, -0.182, 0.182, 0.467]) {
@@ -179,7 +219,15 @@ export function furnishTransit({ item, bright, glow, canvasTexture, chunk, chunk
         for (const c of [-0.458, -0.176, 0.176, 0.458])
           box(w * c, level + 0.042, f, 0.094, 0.091, d / 6.3, steel, slope)
       }
-      for (let j = 0; j < 10; j++) led(half + 0.31, 0.02, -1.213 + j * 0.263, 0.242, 0.035, 0.238, 0xdca43d)
+      for (let j = 0; j < 10; j++) {
+        const pos = -1.186 + j * 0.263
+        box(half + 0.31, 0.022, pos, 0.245, 0.038, 0.241, 0xdca43d)
+        for (const i of [-1, 0, 1]) box(half + 0.31 + i * 0.073, 0.045, pos, 0.031, 0.013, 0.17, 0xf6c554)
+      }
+      for (const s of [-1, 1]) {
+        if (s < 0) box(s * (half - 0.089), 1.49, 0, 0.051, 0.073, d - 0.256, 0x7f999a)
+        box(s * (half - 0.092), 2.162, 0, 0.069, 0.064, d - 0.184, steel)
+      }
       box(-half + 0.08, 1.205, 0, 0.16, 2.38, d - 0.14, 0x1d2531)
       continue
     }
