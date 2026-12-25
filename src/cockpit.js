@@ -4,9 +4,8 @@ import { seatedDriver, dressedSleeves } from './occupant.js'
 import { createSleeves } from './sleeves.js'
 import * as T from 'three'
 import { mesh, box, bar, oval, material, unlit, rubber, charcoal, chrome, trim, bake } from './models.js'
-import { canvasTexture } from './city.js'
+import { canvasTexture } from './surface.js'
 import { cord, run } from './coachwork.js'
-import { cabinMap } from './map.js'
 import { clamp } from './sim.js'
 
 const leather = 0x1c1c26,
@@ -117,7 +116,7 @@ function gloves(rig) {
   hands.visible = false
   return hands
 }
-export function cockpit(parent, id) {
+export function cockpit(parent, id, cabinMap = () => {}) {
   const g = new T.Group()
   g.name = 'cabin'
   parent.add(g)

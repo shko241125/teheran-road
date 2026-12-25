@@ -22,7 +22,7 @@ import {
   chrome,
   material,
 } from './models.js'
-import { canvasTexture } from './city.js'
+import { canvasTexture } from './surface.js'
 import { night } from './weather.js'
 const ice = 0x85ffe2,
   obsidian = 0x0b101b
@@ -263,7 +263,7 @@ function pod(g, roof) {
   bar(g, [-0.64, 1.58, 1.41], [-0.646, 1.908, 1.592], 0.008, shell)
   oval(g, -0.646, 1.908, 1.592, 0.012, 0.017, 0.012, shell)
 }
-export function moa() {
+export function moa(cabinMap) {
   const root = new T.Group(),
     g = new T.Group()
   root.add(g)
@@ -274,7 +274,7 @@ export function moa() {
   const roll = createWheels(root, 1)
   const body = buildBody(g, 1, paint)
   const wipe = glazing(g, body, paint, roof)
-  const tickCab = cockpit(g, 1)
+  const tickCab = cockpit(g, 1, cabinMap)
   const headlights = front(g, paint, roof)
   const { brakes, pulses } = hatch(g, paint, roof)
   const lights = runningLights(g, 1)

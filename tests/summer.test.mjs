@@ -19,7 +19,7 @@ import {
   lightAt,
   openSummer,
 } from '../src/summer.js'
-import { atriumYaw, hallSpace, tankX, tankZ } from '../src/steel-plan.js'
+import { atriumYaw, inAtrium, hallSpace, tankX, tankZ } from '../src/steel-plan.js'
 import qr from '../src/summer-qr.json' with { type: 'json' }
 const core = readFileSync(new URL('../src/sim.wasm', import.meta.url))
 function play(core) {
@@ -47,6 +47,7 @@ test('All angles of camera walk stay inside the room and clear furniture', () =>
     ]) {
       const [x, z] = orbitPoint(a, r)
       assert.ok(!solid(x, z, 0.36, h))
+      if (r === orbitRadius) assert.ok(inAtrium(x, z, 0))
       assert.ok(Math.abs(angleDelta(a, orbitAngle(x, z))) < 1e-11)
     }
   }

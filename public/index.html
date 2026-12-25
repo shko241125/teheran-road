@@ -584,6 +584,19 @@
         <path d="M49 72H32M55 67H4M358 43H383M370 39H399" stroke="#ffadb1" opacity=".62" />
       </svg>
       <div class="launchRoute">
+        <svg class="launchBus" viewBox="0 0 80 31" aria-hidden="true">
+          <path d="M6 22H1M7 17H3M6 11H0" stroke="#ff8781" stroke-linecap="round" stroke-width="1.5" />
+          <rect x="17" y="1" width="33" height="5" rx="2" fill="#6986a1" />
+          <path d="M10 4Q10 3 14 3H63Q68 3 69 7L72 18V26H10Z" fill="#c7fc57" />
+          <path d="M10 15H71L72 20H10Z" fill="#75baa6" />
+          <path d="M12 6H52V16H12ZM55 6H60V24H55ZM63 6H66L69 16H63Z" fill="#202943" />
+          <path d="M16 7V15M26 7V15M36 7V15M46 7V15" stroke="#b0e8ec" stroke-width="1.3" />
+          <g fill="#11182d" stroke="#d3e4ff">
+            <circle cx="23" cy="25" r="4" />
+            <circle cx="50" cy="25" r="4" />
+          </g>
+          <path d="M69 21H74" stroke="#fffacf" stroke-width="3" />
+        </svg>
         <progress max="5" value="1" aria-label="게임 실행 단계"></progress>
         <div aria-hidden="true"><i>삼성</i><i>선릉</i><i>역삼</i></div>
       </div>
@@ -616,9 +629,44 @@
         simple.searchParams.set('lite', '1')
         lite.href = simple.href
         retry.onclick = () => location.reload()
-        let stopped = false
+        let stopped = false,
+          watcher
+        function position(value) {
+          bar.value = value
+          loader.style.setProperty('--trip', value * 20 + '%')
+        }
+        // Count completed requests only. A slow connection can hold the
+        // entry for several seconds. No retry, HEAD or extra download.
+        const watch = setTimeout(() => {
+          if (stopped || bar.value >= 2 || !window.PerformanceObserver) return
+          const missing = new Set(
+            Array.from(document.querySelectorAll('link[rel="modulepreload"]'), (n) => n.href)
+          )
+          const total = missing.size
+          if (!total) return
+          try {
+            watcher = new PerformanceObserver((list) => {
+              if (stopped || bar.value >= 2 || !retry.hidden) return
+              for (const item of list.getEntries()) {
+                if (item.responseStatus >= 400 || !(item.decodedBodySize > 0)) continue
+                missing.delete(item.name)
+              }
+              const done = total - missing.size
+              position(1 + (0.95 * done) / total)
+              label.textContent = '주행 파일 불러오는 중　' + done + ' / ' + total
+            })
+            watcher.observe({ type: 'resource', buffered: true })
+          } catch {
+            watcher?.disconnect()
+          }
+        }, 650)
+        function stopWatch() {
+          clearTimeout(watch)
+          watcher?.disconnect()
+        }
         function issue(message, hard = true) {
           if (stopped || loader.hidden) return
+          stopWatch()
           label.textContent = message
           stopped = hard
           retry.hidden = lite.hidden = false
@@ -636,7 +684,8 @@
             loader.hidden = true
             clearTimeout(tip)
           }
-          bar.value = step
+          stopWatch()
+          position(step)
           label.textContent = labelText
           performance.mark('nightline-' + step)
         }

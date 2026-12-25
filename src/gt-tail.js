@@ -2,7 +2,7 @@ import * as T from 'three'
 import { run, cord, patch } from './coachwork.js'
 import { plateTag } from './fascia.js'
 import { flare, bake, bar } from './models.js'
-import { canvasTexture } from './city.js'
+import { canvasTexture } from './surface.js'
 import { fascia, deck, band, graphite, dark, alloy, milled, lens } from './gt-panel.js'
 const { sin, cos, PI, abs, max, min, sqrt } = Math
 const ruby = new T.MeshPhongMaterial({

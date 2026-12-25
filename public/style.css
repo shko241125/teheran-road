@@ -4088,3 +4088,22 @@ html:not(.portraits) .portrait {
 #settings #summerMission span {
   color: #a2f7e1;
 }
+
+#loading .launchBus {
+  position: absolute;
+  bottom: calc(100% + 1px);
+  width: clamp(38px, 11vw, 55px);
+  height: auto;
+  aspect-ratio: 80/31;
+  left: var(--trip, 20%);
+  transform: translateX(-50%);
+  transition: left 0.24s ease-out;
+  filter: drop-shadow(0 2px 2px #060a18);
+  stroke: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  #loading .launchBus,
+  #loading progress::-webkit-progress-value {
+    transition: none;
+  }
+}

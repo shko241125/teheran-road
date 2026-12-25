@@ -1,9 +1,4 @@
-import { paperText, route as paperRoute } from './paper.js'
 import { mayJump } from './leap.js'
-import { echoHUD, echoEnding } from './echo-hud.js'
-import { echoText } from './echo-cues.js'
-import { alleyHUD, alleyEnding } from './alley-hud.js'
-import { rescueText } from './rescue.js'
 import { guidance } from './coach.js'
 import portraits from './cast.jpg'
 import {
@@ -101,11 +96,11 @@ function coach(g, touch) {
   if (paper) {
     const p = paper,
       options = $('paperChoices'),
-      gate = paperRoute[p.index],
+      gate = g.stories.paperRoute[p.index],
       chain = $('paperChain')
     if (!chain.childElementCount)
-      for (const item of paperRoute) chain.appendChild(document.createElement('i'))
-    for (let i = 0; i < paperRoute.length; i++) {
+      for (const item of g.stories.paperRoute) chain.appendChild(document.createElement('i'))
+    for (let i = 0; i < g.stories.paperRoute.length; i++) {
       const status = i < p.index ? (p.mask & (1 << i) ? 'good' : 'lost') : i === p.index ? 'now' : ''
       if (chain.children[i].className !== status) chain.children[i].className = status
     }
@@ -151,8 +146,8 @@ function coach(g, touch) {
 }
 export function episodeHUD(g, motion, touch) {
   drawInteraction(g)
-  alleyHUD(g, touch)
-  echoHUD(g)
+  g.stories?.alleyHUD(g, touch)
+  g.stories?.echoHUD(g)
   coach(g, touch)
   const m = g.mission,
     r = g.radio
@@ -168,11 +163,11 @@ export function episodeHUD(g, motion, touch) {
     g.stage === 9
       ? g.summer.words
       : g.stage === 8
-        ? paperText(g)
+        ? g.stories.paperText(g)
         : g.stage === 7
-          ? echoText(g)
+          ? g.stories.echoText(g)
           : g.stage === 6
-            ? rescueText(g)
+            ? g.stories.rescueText(g)
             : narrative(g)
   text('chapter', chapter)
   text('goal', goal)
@@ -270,7 +265,7 @@ export function updatePanel(g, mode) {
   }
   if (!isEnd) return
   if (g.rescue?.phase === 'done') {
-    alleyEnding(g)
+    g.stories.alleyEnding(g)
     return
   }
   const showScore = (items) =>
@@ -298,7 +293,7 @@ export function updatePanel(g, mode) {
       ]) + awards
     return
   }
-  if (g.echo?.phase === 'done') return echoEnding(g, awards, showScore)
+  if (g.echo?.phase === 'done') return g.stories.echoEnding(g, awards, showScore)
   if (narrativeEnd) {
     $('panel').querySelector('h2').textContent = m.route === 'decoy' ? '미끼 작전 성공' : '219번 도착'
     text(

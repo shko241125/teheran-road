@@ -1,5 +1,5 @@
 import { weather } from './weather.js'
-import { callSite } from './echo.js'
+import { callSite } from './story-stops.js'
 import * as T from 'three'
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js'
 import { population, move, yieldTo } from './footpaths.js'

@@ -7,7 +7,7 @@ import { segments } from './road-index.js'
 import { names } from './junctions.js'
 import { roads, buildings, center, stations, parks, crossings } from './world.js'
 import { alleys } from './alley.js'
-import { onWheels } from './rescue.js'
+import { onWheels } from './story-stops.js'
 
 import { trace, lamps, screens } from './episode.js'
 import { clamp } from './sim.js'

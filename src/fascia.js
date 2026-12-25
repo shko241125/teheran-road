@@ -1,6 +1,6 @@
 import * as T from 'three'
 import { mesh, box, oval } from './models.js'
-import { canvasTexture } from './city.js'
+import { canvasTexture } from './surface.js'
 const { PI, sin, cos } = Math
 const black = 0x080b10,
   brushed = 0x758196

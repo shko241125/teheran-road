@@ -324,3 +324,19 @@
 - [처음 열기](simulation/start-normal30.json)와 [느린 회선](simulation/start-slow30.json)을 직전 공개판과 세 번씩 번갈아 측정했다. 첫 조작 중앙값은 8 Mbps·60ms에서 1.075→1.043초, 1 Mbps·150ms·CPU 4배 감속에서 5.289→5.298초, 같은 환경의 저사양은 5.180→5.186초였다. 첫 조작까지 수신량은 439→440KiB였다. 초기 주행과 관계없는 촬영용 스타일·QR·모델은 인물 파일에 묶었다.
 - 첫 화면 직후 5.2초 가속에서 [일반](simulation/first-held30.json)은 313프레임, [저속](simulation/first-heldslow30.json)은 303프레임으로 후진은 모두 0회였다. 저속에서 캐릭터 파일을 받는 시각이 첫 조작 후 2.003→2.482초로 밀렸다. 다음 단계에서 첫 조작과 하차 시각을 함께 측정해 준비 순서를 조절한다.
 - 단위 시험 185개, [본편과 보조 임무 19항목·151장면](simulation/qa30.json)을 오류 없이 마쳤다. 키보드 가속·추격·터치 단일 파일에서 150프레임씩 평균 60fps, 간격 95백분위 16.7·16.8·16.7ms였다. [조향](simulation/turns30.json), [스틱](simulation/stick30.json), [하차 및 연결 복구](simulation/arrival30.json), [시내 신호](simulation/street30.json), [구간별 수신과 충돌 88,836점](simulation/heldmap30.json)도 통과했다.
+
+### 30판 공개 서버 확인
+
+- [f506de1](https://github.com/shko241125/teheran-road/commit/f506de1) 웹 배포가 끝난 뒤 기본 주소와 [사진 임무](https://shko241125.github.io/teheran-road/play/?mission=summer)에서 동일한 버전 `07581abd08ca`를 받았다. [공개 서버에서 촬영한 세 번의 기록](simulation/summer-live30.json)은 996점, 981점, 991점이었다. 저장한 JPEG 세 장에서 촬영용 주소를 읽었으며 [기본 초대장](simulation/invite-public30.json)의 주소는 기본 주행으로 유지했다.
+- [공유 주소와 첫 가속](simulation/share-public30.json), [기존 탭에서 하차](simulation/transition-public30.json), [배포 질감](simulation/pages-media30.json), [오프라인 재생·차고 및 소나기·편지 미션](simulation/online30.json)을 확인했다. 로컬 압축 파일 4개도 무결성 검사를 통과했다.
+- 공개판의 첫 조작과 다시 열기 시간 중앙값은 [8 Mbps·60ms](simulation/start-posted30.json)에서 1.086초와 0.499초, [1 Mbps·150ms·CPU 4배 감속](simulation/start-postedslow30.json)에서 5.368초와 1.385초였다. 같은 저속에서 경량 설정은 5.208초와 1.249초였다. Chrome 휴대폰 에뮬레이션으로 각 조건을 세 번 실행했다.
+
+## 31판 · 지도를 받는 사이에
+
+- [출발 시각표](https://shko241125.github.io/teheran-road/gallery/v31/departure.html)에 첫 주행·하차·유리홀 진입 일곱 조건의 실행 기록을 연결했다. 각 실행을 재생하거나 시계를 직접 움직여 파일 수신, 선택한 차의 조립, 도시 준비, 첫 화면이 겹치는 구간을 볼 수 있다. [검사 25건](showcase-qa.json)은 파일과 웹에서 1,450·390·320px로 실행했다.
+- 30판에서 지연된 하차를 조사했다. 첫 주행에서 쓰는 도로·버스·기존 저장 지점은 남기고, 선택 임무와 조연을 걷기 장비와 함께 준비한다. 선택 차는 도시 정보를 기다리며 미리 조립한다. 첫 요청은 여섯 방식 중 3D 렌더러를 먼저 받는 방식이 가장 빨랐다. 650ms에 아직 실행 파일을 받는 중이면 안내판에 셔틀과 받은 파일 수가 표시된다. [설계, 측정 기준, 재현](STARTUP.md#31판--차가-준비되는-동안).
+- [1Mbps·150ms·CPU 4배 감속](simulation/start-slow31.json)에서 첫 조작 중앙값 5.316→4.963초, 저사양 5.212→4.849초다. [8Mbps·60ms](simulation/start-normal31.json)에서는 1.072→1.011초, 초기 전송량은 440→429KiB였다. [버튼 입력부터 보행까지](simulation/boarding31.json)는 1Mbps에서 3.699→2.498초로 줄었고 8Mbps에서는 0.516→0.549초로 늘었다. 데스크톱 크롬에서 휴대폰 입력과 화면을 에뮬레이션했다.
+- [촬영으로 직행](simulation/photo-time31.json)할 때 서쪽 건물 자료를 기다리지 않는다. 1Mbps에서 8.252→7.135초, 8Mbps에서 1.834→1.481초다. [응답을 멈추고 첫 셔터와 지도 전환](simulation/queue-check31.json), [가로·세로와 오프라인에서 다시 찍기, 저장과 QR](simulation/summer31.json)을 확인했다. [대기 취소와 재시도](simulation/arrival31.json), [지도 수신 전후 충돌 88,836곳](simulation/heldmap31.json), [저장 차량 3종의 계기판](simulation/delivery31.json)도 비교했다.
+- 185개 단위 테스트 통과. [게임 19항목과 151장](simulation/qa31.json), [작은 화면 66개 조합](simulation/narrow-qa31.json), [터치 스틱](simulation/stick31.json), [앞바퀴와 추격](simulation/turns31.json), [주행 첫 5.2초](simulation/first-heldslow31.json)에서 시동 뒤 입력과 이동을 확인했다. 느린 회선에서 30ms 초과 간격은 9→3개였지만 최대 간격은 36.3→38.5ms였다. [이전 탭 하차](simulation/transition-local31.json), [실제 설치 경로](simulation/mounted-media31.json), [공유와 수동 복사](simulation/share-local31.json)도 통과했다.
+- [8Mbps 비교를 별도로 세 번 더 실행](simulation/start-repeat31.json)했다. 첫 묶음은 결과 저장을 마친 뒤 테스트 브라우저 종료가 25초를 넘겼다. 다음 묶음에서는 첫 주행 중앙값이 1.070→1.041초였고 종료도 정상이었다. 시각표는 처음 세 표본을 유지한다.
+- 실행 모듈은 `1c03640cfa83`, 단일 HTML은 8,509,274바이트다. 다음에는 무전 중 입 모양이 실제 한국어 대사에 맞춰 바뀌도록 표정과 시선, 고개 동작을 조정하고 메시가 늘어날 때의 하차 비용을 다시 잰다.

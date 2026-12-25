@@ -50,6 +50,66 @@ export async function showcaseQA({ open, checks }) {
       return fail
     })
     assert.deepEqual(all, [])
+    await p.getByRole('button', { name: '첫 조작', exact: true }).click()
+    assert.equal(await p.locator('#sceneLink').getAttribute('href'), 'gallery/v31/departure.html')
+    await p.locator('#sceneLink').click()
+    await p.waitForSelector('#panels .track.ready')
+    await p.evaluate(() => document.fonts.ready)
+    await snap('departure')
+    for (const [pick, key] of [
+      ['quick', 'quick'],
+      ['lite', 'lite'],
+      ['board', 'board'],
+      ['quick', 'fastBoard'],
+      ['slow', 'board'],
+      ['photo', 'photo'],
+      ['quick', 'fastPhoto'],
+      ['slow', 'photo'],
+      ['ride', 'ride'],
+    ]) {
+      await p.locator('[data-pick=' + pick + ']').click()
+      assert.equal(await p.locator('.track.ready').count(), 2)
+      assert.ok(
+        await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1),
+        'departure layout ' + w + ' ' + key
+      )
+      if (key === 'lite') assert.match(await p.locator('#play').getAttribute('href'), /lite=1/)
+      if (key.toLowerCase().includes('photo')) {
+        assert.match(await p.locator('#play').getAttribute('href'), /mission=summer/)
+        assert.ok(await p.locator('[data-pick=lite]').isHidden())
+      }
+      for (const choice of [0, 1, 2, 3]) {
+        await p.locator('#trial button').nth(choice).click()
+        const total = await p.evaluate(
+          ([key, choice]) => {
+            const v = departures[key][1]
+            return (v.trials[choice ? choice - 1 : v.middle].active / 1000).toFixed(3) + '초'
+          },
+          [key, choice]
+        )
+        assert.equal(await p.locator('#departure').textContent(), total)
+      }
+    }
+    await p.locator('[data-pick=photo]').click()
+    await p.locator('#toggle').click()
+    await p.waitForFunction(() => {
+      const r = document.getElementById('cursor')
+      return Number(r.value) > 180 && Number(r.value) < Number(r.max)
+    })
+    await p.locator('#toggle').click()
+    assert.equal(await p.locator('.track.ready').count(), 0)
+    await p.locator('#cursor').press('End')
+    await p.locator('summary').click()
+    assert.equal(await p.locator('#samples td.median').count(), 2)
+    assert.equal(await p.locator('.track.ready').count(), 2)
+    assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1))
+    await snap('departure-photo')
+    await p.locator('header a').first().click()
+    await p.waitForSelector('#mainImage')
+    assert.match(await p.locator('#version').innerText(), /31/)
+    checks.push(
+      'Seven road, exit and aquarium profiles, three runs each, timeline and median at ' + w + ' px'
+    )
     await p.getByRole('button', { name: '도로 카메라', exact: true }).click()
     assert.equal(await p.locator('#sceneLink').getAttribute('href'), 'gallery/v26/road.html')
     await p.locator('#sceneLink').click()

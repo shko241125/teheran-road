@@ -4,17 +4,16 @@ import { westSurvey } from './west.js'
 import { roadView } from './road-view.js'
 import { doubleTurn } from './sidestep.js'
 import { updateEnvironment, timeNames, rainNames } from './weather.js'
-import { readEcho, endingShot } from './echo.js'
+import { readEcho, endingShot } from './story-stops.js'
 import { operateRadio, terminalShot } from './field.js'
 import { trafficLights } from './traffic-lights.js'
 import { walkCamera } from './foot-camera.js'
 import { solid as blocked } from './clearance.js'
 import * as T from 'three'
-import { loadSide, shelter, onWheels, owner } from './rescue.js'
+import { shelter, onWheels, owner } from './story-stops.js'
 import { eyePoint } from './cockpit.js'
 import { fleet, installVehicle, selectPaint } from './vehicles.js'
-import { seolho } from './seolho.js'
-import { moa } from './moa.js'
+import { takeVehicle } from './vehicle-cache.js'
 import { mixer } from './audio.js'
 import details from '../data/details.json' with { type: 'json' }
 import register from '../data/register.json' with { type: 'json' }
@@ -31,19 +30,19 @@ import { stepTime, clamp } from './sim.js'
 import { thumbPad } from './thumb-pad.js'
 import { buildCity } from './city.js'
 import { area, center, fillBuildings, buildings } from './world.js'
-import { Game, badges, gates, relay, distance, angleDelta } from './play.js'
+import { Session, badges, gates, relay, distance, angleDelta } from './session.js'
 import { atmosphere } from './sky.js'
 import { crewGate } from './crew-gate.js'
 import { traffic } from './motorpool.js'
 import { pedestrians } from './crowd.js'
 import { plazaY, stairFrame } from './square-plan.js'
 import { curbY } from './footpaths.js'
-import { coupe, shuttle } from './models.js'
+import { shuttle } from './models.js'
 import { missionScenery } from './signals.js'
 import { readCheckpoint, restore, whereSaved } from './progress.js'
 import { episodeHUD, updatePanel, showPortraits } from './comms.js'
 import { stationBay, trace, lamps, screens } from './episode.js'
-import { drawMap, installAtlas, refreshMap } from './map.js'
+import { drawMap, installAtlas, refreshMap, cabinMap } from './map.js'
 import { inAtrium } from './steel-plan.js'
 import { currentStreet } from './road-index.js'
 import { updateTrip } from './trip.js'
@@ -141,7 +140,7 @@ function save(g) {
   } catch {}
 }
 const mix = mixer(toast)
-const game = new Game(binary, save, toast, mix.event)
+const game = new Session(binary, save, toast, mix.event)
 game.lighting = 0
 game.precip = 0
 try {
@@ -268,6 +267,9 @@ const kit = crewGate({
     audioState()
   },
 })
+// Consult the loader only when an optional story is active. A late or
+// failed import cannot replace the module the player actually resumed.
+Object.defineProperty(game, 'stories', { get: () => kit.current?.stories })
 const walkers = new Map()
 function ensureWalker() {
   const climb = !!game.climb
@@ -284,7 +286,7 @@ performance.mark('traffic')
 function getVehicle(id, build = true) {
   if (!build) return vehicles[id]
   if (!vehicles[id]) {
-    const v = (vehicles[id] = id === 2 ? seolho() : id === 1 ? moa() : coupe())
+    const v = (vehicles[id] = takeVehicle(id, cabinMap))
     v.root.visible = false
     v.paint.color.setHex(selectPaint(id, game.paint[id]))
     scene.add(v.root)
@@ -630,7 +632,7 @@ $('sideMission').onclick = () => {
   resume()
 }
 $('continueSide').onclick = () => {
-  if (loadSide(game, game.rescueSave)) resume()
+  if (game.stories.loadSide(game, game.rescueSave)) resume()
   else toast('이 저장 위치를 불러올 수 없습니다')
 }
 $('continueRun').onclick = () => {
@@ -673,7 +675,7 @@ for (const id of [
 ]) {
   const action = $(id).onclick
   $(id).onclick = () => {
-    if (['paperMission', 'squareVisit'].includes(id)) kit.run(action)
+    if (['paperMission', 'squareVisit', 'summerMission'].includes(id)) kit.run(action)
     else kit.run(() => kit.run(action), undefined, true)
   }
 }
@@ -1013,7 +1015,10 @@ function warmDetails() {
   const crew = kit.request().catch(() => {})
   if (!west.current) west.warm()
   let waiting = true
-  const timer = setTimeout(load, 850)
+  // A 1 Mbps connection needs about 1.4 s for the rig and district. Giving
+  // the fonts, paving and portraits equal priority earlier delays boarding.
+  // On faster connections load() runs as soon as the rig arrives.
+  const timer = setTimeout(load, 1750)
   crew.then(load)
   function load() {
     if (!waiting) return
@@ -1047,7 +1052,10 @@ function frame(now) {
     )
     return
   }
-  if (!west.current && game.z < 1950) {
+  // All camera paths and tank obstacles are in the stored east survey.
+  // The farther district can still arrive during the photo walk. A player
+  // who finishes and walks outside rejoins the usual boundary check.
+  if (!west.current && game.z < 1950 && !(game.summer && inAtrium(game.x, game.z, 0))) {
     kit.run(
       () => {},
       () => panel(),
@@ -1407,17 +1415,22 @@ if (location.search.includes('qa'))
       return getGarage() || { open: false }
     },
   }
-const launchSummer = new URLSearchParams(location.search).get('mission') === 'summer'
-if (launchSummer) game.visitSteel()
-else if (new URLSearchParams(location.search).get('mission') === 'paper') game.startPaper()
-else if (new URLSearchParams(location.search).get('visit') === 'plaza') game.visitPlaza()
-else if (new URLSearchParams(location.search).get('visit') === 'glass') game.visitGlass()
-else if (new URLSearchParams(location.search).get('visit') === 'steel') game.visitSteel()
-if (game.walk || new URLSearchParams(location.search).has('studio')) {
+const launchParams = new URLSearchParams(location.search)
+const launchSummer = launchParams.get('mission') === 'summer'
+const launchPaper = launchParams.get('mission') === 'paper'
+const directEpisode = launchSummer || launchPaper
+if (!directEpisode) {
+  const visit = launchParams.get('visit')
+  if (visit === 'plaza') game.visitPlaza()
+  else if (visit === 'glass') game.visitGlass()
+  else if (visit === 'steel') game.visitSteel()
+}
+if (directEpisode || game.walk || launchParams.has('studio')) {
   boot(4, '해솔과 현장 장비를 준비하는 중')
   kit.request().then(
     () => {
       if (launchSummer) kit.current.openSummer(game)
+      else if (launchPaper) game.startPaper()
       last = performance.now()
       requestAnimationFrame(frame)
     },

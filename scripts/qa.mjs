@@ -53,6 +53,8 @@ import { shareQA } from './share-qa.mjs'
 import { textureQA } from './texture-qa.mjs'
 import { hostedQA } from './hosted-qa.mjs'
 const suites = {
+  queue: async (s) => (await import('./queue-qa.mjs')).queueQA(s),
+  delivery: async (s) => (await import('./delivery-qa.mjs')).deliveryQA(s),
   summerLayout: async (s) => (await import('./summer-layout.mjs')).summerLayout(s),
   summer: async (s) => (await import('./summer-qa.mjs')).summerQA(s),
   sparks: async (s) => (await import('./sparks-qa.mjs')).sparksQA(s),

@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#111322" />
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="departure.css" />
+    <title>삼성역 출발 시각표 · 테헤란로 심야선</title>
+  </head>
+  <body>
+    <header>
+      <a href="../../index.html#build-31">← 제작 기록</a
+      ><span><i aria-hidden="true">ϟ</i> 테헤란로 심야선</span
+      ><a id="play" href="../../play/">직접 운전 ↗</a>
+    </header>
+    <main>
+      <div class="cover">
+        <div>
+          <div class="line"><b>219</b> 삼성역 &nbsp; ／ &nbsp; 출발 기록</div>
+          <h1><span id="until">출발까지</span> <strong id="departure"></strong></h1>
+          <p id="result" aria-live="polite"></p>
+        </div>
+        <img id="cover" alt="삼성역 앞 해태 GT" src="launch31-drive.jpg" />
+      </div>
+      <section aria-label="기록 고르기">
+        <div class="row">
+          <div id="mode" class="group" role="group" aria-label="장면">
+            <button data-pick="ride" aria-pressed="true">첫 주행</button>
+            <button data-pick="board" aria-pressed="false">하차</button>
+            <button data-pick="photo" aria-pressed="false">유리홀 촬영</button>
+          </div>
+          <div id="network" class="group" role="group" aria-label="회선">
+            <button data-pick="slow" aria-pressed="true">1 Mbps</button>
+            <button data-pick="quick" aria-pressed="false">8 Mbps</button>
+            <button data-pick="lite" aria-pressed="false">1 Mbps 저사양</button>
+          </div>
+        </div>
+        <div class="row settings">
+          <span id="setting"></span>
+          <div id="trial" class="group" role="group" aria-label="실행 순서">
+            <button aria-pressed="true">중앙값</button><button aria-pressed="false">1회</button
+            ><button aria-pressed="false">2회</button><button aria-pressed="false">3회</button>
+          </div>
+        </div>
+      </section>
+      <section class="logs" aria-label="출발 비교">
+        <div id="panels"></div>
+        <div class="player">
+          <button id="toggle">▶ 재생</button
+          ><input
+            type="range"
+            id="cursor"
+            aria-label="기록 재생 시각"
+            min="0"
+            max="1"
+            value="1"
+            step="1"
+          /><output id="timer" for="cursor"></output>
+        </div>
+      </section>
+      <section class="explain">
+        <div>
+          <h2 id="reason"></h2>
+          <p id="measure"></p>
+        </div>
+        <p>
+          휴대폰 크기의 크롬에서 매번 새 창을 열어 두 판을 세 번씩 교대로 실행했습니다. 주행과 촬영은
+          페이지를 연 뒤 첫 조작까지, 하차는 버튼을 누른 뒤 해솔이 보일 때까지 쟀습니다. 실제 기기와 회선에
+          따라 달라집니다.
+        </p>
+      </section>
+      <details>
+        <summary>측정값 모두 보기</summary>
+        <table>
+          <caption>
+            각 실행에서 걸린 시간과 중앙값
+          </caption>
+          <thead>
+            <tr>
+              <th>버전</th>
+              <th>1회</th>
+              <th>2회</th>
+              <th>3회</th>
+            </tr>
+          </thead>
+          <tbody id="samples"></tbody>
+        </table>
+        <p>
+          막대는 같은 시계 위에 있습니다. 겹친 구간은 한 번만 계산합니다. 파일 수신은 첫 스크립트 요청부터
+          마지막 응답까지, 차량은 선택한 차의 조립 구간, 화면은 장면이 입력을 받을 때까지입니다. 차량 조립
+          뒤 계기판에 도로가 그려집니다. 하차 기록은 첫 터치부터 장비 파일 수신이 끝날 때까지와 그 뒤 도보
+          화면이 나올 때까지를 나눴습니다.
+        </p>
+      </details>
+    </main>
+    <script src="departures.js"></script>
+    <script src="departure.js"></script>
+  </body>
+</html>

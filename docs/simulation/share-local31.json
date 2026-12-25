@@ -1,0 +1,134 @@
+[
+  {
+    "w": 1360,
+    "h": 866,
+    "source": "web",
+    "url": "https://shko241125.github.io/teheran-road/play/",
+    "runtime": "game.js?v=1c03640cfa83",
+    "image": "https://shko241125.github.io/teheran-road/gallery/v19/gt19-street-0.jpg",
+    "boxes": [
+      [
+        447,
+        532.890625,
+        85.890625,
+        31,
+        true
+      ],
+      [
+        767.359375,
+        868,
+        100.640625,
+        44,
+        true
+      ],
+      [
+        877,
+        913,
+        36,
+        36,
+        true
+      ]
+    ],
+    "speed": 22,
+    "errors": []
+  },
+  {
+    "w": 390,
+    "h": 844,
+    "source": "web",
+    "url": "https://shko241125.github.io/teheran-road/play/",
+    "runtime": "game.js?v=1c03640cfa83",
+    "image": "https://shko241125.github.io/teheran-road/gallery/v19/gt19-street-0.jpg",
+    "boxes": [
+      [
+        38,
+        101.421875,
+        63.421875,
+        24,
+        true
+      ],
+      [
+        221.046875,
+        310,
+        88.953125,
+        44,
+        true
+      ],
+      [
+        316,
+        352,
+        36,
+        36,
+        true
+      ]
+    ],
+    "speed": 22,
+    "errors": []
+  },
+  {
+    "w": 320,
+    "h": 568,
+    "source": "file",
+    "url": "https://shko241125.github.io/teheran-road/play/",
+    "runtime": null,
+    "image": "https://shko241125.github.io/teheran-road/gallery/v19/gt19-street-0.jpg",
+    "boxes": [
+      [
+        38,
+        92.78125,
+        54.78125,
+        20,
+        true
+      ],
+      [
+        172.046875,
+        240,
+        67.953125,
+        44,
+        true
+      ],
+      [
+        246,
+        282,
+        36,
+        36,
+        true
+      ]
+    ],
+    "speed": 22,
+    "errors": []
+  },
+  {
+    "w": 844,
+    "h": 390,
+    "source": "file",
+    "url": "https://shko241125.github.io/teheran-road/play/",
+    "runtime": null,
+    "image": "https://shko241125.github.io/teheran-road/gallery/v19/gt19-street-0.jpg",
+    "boxes": [
+      [
+        181,
+        266.890625,
+        85.890625,
+        31,
+        true
+      ],
+      [
+        517.359375,
+        618,
+        100.640625,
+        44,
+        true
+      ],
+      [
+        627,
+        663,
+        36,
+        36,
+        true
+      ]
+    ],
+    "speed": 22,
+    "errors": []
+  }
+]

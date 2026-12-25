@@ -5,7 +5,7 @@ import { coachFinish } from './finish.js'
 import { createWheels, suspension } from './running-gear.js'
 import * as T from 'three'
 import { curvedBox, packRigid } from './mesh-buffers.js'
-import { canvasTexture, haloTexture } from './city.js'
+import { canvasTexture, haloTexture } from './surface.js'
 
 const cube = new T.BoxGeometry(),
   sphere = new T.SphereGeometry(1, 16, 12)
@@ -161,7 +161,7 @@ function bake(parent) {
   }
   for (let [mat, list] of groups) mesh(parent, packRigid(list), mat)
 }
-export function coupe() {
+export function coupe(cabinMap) {
   const root = new T.Group(),
     g = new T.Group()
   root.name = 'Haetae'
@@ -172,7 +172,7 @@ export function coupe() {
   const roll = createWheels(root, 0)
   const body = buildBody(g, 0, paint)
   const { wipe, lights } = haetae(g, body, paint)
-  const tickCab = cockpit(g, 0)
+  const tickCab = cockpit(g, 0, cabinMap)
   bake(g)
   const jets = []
   for (const sign of [-1, 1]) {

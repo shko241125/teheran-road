@@ -162,3 +162,51 @@ node scripts/arrival-chart.mjs
 npm run build
 npm run qa -- --showcase
 ```
+
+## 31판 · 차가 준비되는 동안
+
+[출발 시각표에서 직접 비교](https://shko241125.github.io/teheran-road/gallery/v31/departure.html) · [기록 생성](../scripts/departure-chart.mjs)
+
+삼성역에서 차를 몰기까지, 출발 직후 하차하기까지, 촬영 링크를 열기까지를 각각 따로 쟀다. 30판 `07581abd08ca`와 31판 `1c03640cfa83`을 같은 Mac의 Chrome에서 한 번씩 교대로 열었다. 세 번의 독립 실행 중 중앙값이다. 게임 화면은 390 × 844로 설정했다. 다운로드 8Mbps는 지연 60ms와 기본 CPU, 1Mbps는 지연 150ms와 CPU 4배 감속이다. 업로드는 1Mbps로 고정했다. 실제 스마트폰의 GPU나 셀룰러 회선은 측정하지 않았다.
+
+| 동작 | 환경 | 30판 | 31판 | 차이 |
+| --- | --- | ---: | ---: | ---: |
+| 첫 주행 | 8Mbps | 1,072ms | 1,011ms | −61ms |
+| 첫 주행 | 1Mbps | 5,316ms | 4,963ms | −353ms |
+| 첫 주행 | 1Mbps 저사양 | 5,212ms | 4,849ms | −363ms |
+| 하차 터치 → 해솔 표시 | 8Mbps | 516ms | 549ms | +33ms |
+| 하차 터치 → 해솔 표시 | 1Mbps | 3,699ms | 2,498ms | −1,201ms |
+| 유리홀에서 첫 촬영 가능 | 8Mbps | 1,834ms | 1,481ms | −353ms |
+| 유리홀에서 첫 촬영 가능 | 1Mbps | 8,252ms | 7,135ms | −1,117ms |
+
+- [일반](simulation/start-normal31.json)과 [느린 환경](simulation/start-slow31.json)의 출발은 첫 프레임을 제출하고 진행 화면을 숨겼을 때다. 다음 프레임에 V로 운전석에 들어간다. 주행 전송량은 440→429KiB다. 데스크톱은 520→515ms, 단일 HTML은 651→643ms였다. 작은 차이는 별도의 개선으로 해석하기 어렵다.
+- [하차 시험](simulation/boarding31.json)은 첫 주행 화면을 기다리고 실제 터치 입력을 보낸다. `pointerdown`부터 도보 HUD와 해솔의 모델이 함께 보이는 프레임을 관찰할 때까지를 계산한다. 12회 모두 다시 차에 탔다. 페이지를 연 순간부터 도보 확인까지는 8Mbps에서 1,717→1,710ms, 1Mbps에서 9,364→7,761ms였다. 8Mbps에서 버튼을 누른 뒤의 대기만 보면 33ms 늘었다. 캐릭터 쪽 실행 파일에 이야기가 추가되고 모델을 구성하는 비용도 남는다.
+- [촬영 진입](simulation/photo-time31.json)은 전용 주소를 열어 처음으로 촬영 위치를 움직일 수 있을 때까지다. 어긋난 상태에서 첫 터치도 보냈다. 두 판 모두 삼각형 218,974개를 그렸고, 새 판에서는 시작 중 서쪽 지도를 기다리는 별도 대화상자가 뜨지 않았다.
+- [일반 출발](simulation/first-held31.json)과 [느린 출발](simulation/first-heldslow31.json)에서 첫 화면에 W를 눌러 5.2초를 달렸다. 새 판은 각각 313·305프레임, 뒤로 이동한 표본 0회였다. 느린 조건의 95백분위는 21.6→19.1ms였고 최대 간격은 36.3→38.5ms였다. 30ms를 넘긴 표본은 9→3개로 줄었다. 각 조건에서 한 번의 주행이며 화면 갱신 간격은 GPU 실행 시간과 다르다.
+
+### 순서 선택과 검증
+
+1. [느린 회선](simulation/start-order31.json)과 [8Mbps](simulation/start-orderfast31.json)에서 여섯 가지 요청 순서를 한 번씩 비교했다. 모두 한꺼번에 요청하면 1Mbps에서 5,303ms였다. 렌더러를 문서 앞에서 먼저 받고, 차체와 도시 모듈을 본문 끝에서 준비했을 때 4,953ms로 가장 짧았다. 이 조합을 다시 세 번씩 비교했다. 네트워크가 빠를 때는 먼저 준비된 쪽이 조립하며, 별도 타이머를 기다리지 않는다.
+2. [차량 조립](../src/vehicle-cache.js)을 지형 데이터와 분리했다. 저장된 차 한 대를 먼저 구성하고 계기판만 지도에 연결한다. 미리 선택한 차와 실제 설정이 달라졌다면 현재 선택을 따른다. [두 화면과 차량 세 대](simulation/delivery31.json)의 저장 도색, 부품 수, 삼각형 수, 내비게이션 640×280 화소가 일치했다. 고정 카메라 18장 중 모바일 9장은 RGB 값도 같았다. PC 해태 GT의 실내는 576,928화소 중 2,818곳이 달랐다. 한 색상당 절대 차이의 평균은 0~255 중 최대 0.0064다.
+3. 첫 운전에서 쓰지 않는 이야기와 인물은 함께 불러온다. 첫 프레임 뒤의 장비 요청을 사진·보도·글꼴보다 앞에 뒀다. 장비가 늦어도 나머지 시각 자료는 1.75초 뒤에 요청한다. 조립 구간의 막대는 미리 만들 때 차체 제작 시간, 그렇지 않을 때 교통 준비 직후부터 차량 등록까지의 시간이다. 파일 수신은 첫 스크립트 요청부터 출발에 필요한 마지막 스크립트 응답까지의 간격이다. 중첩 시간은 합산하지 않는다.
+4. [시작 지연과 재시도](simulation/queue-check31.json)를 검사했다. 진행 화면은 650ms 뒤부터 관찰 가능한 파일 중 정상 수신이 끝난 고유 주소만 센다. 응답 크기 정보가 없으면 기존 단계 표시를 쓴다. 선릉·역삼 자료를 멈춘 상태에서도 유리홀의 수조를 촬영할 수 있다. 전체 지도를 열 때는 수신을 기다리고 사진을 유지한다. 두 구역 연결 전후 [충돌 비교 88,836곳](simulation/heldmap31.json)의 차이는 0개였다.
+5. 메뉴에서 지도가 먼저 왔을 때, 인물이 먼저 왔을 때, 기다리던 임무를 취소한 뒤 다른 임무를 선택했을 때, 인물 모듈을 다시 받았을 때를 검사했다. [시작 화면 재시도](simulation/launch-qa31.json), [물리 키를 누른 중 화면 크기 변경](simulation/resize31.json), [초기 하차](simulation/arrival31.json)도 별도로 확인했다.
+
+### 로컬 재현
+
+비교 대상은 30판의 `play/` 및 `Nightline.html`을 `.tools/prior30` 아래에 보관한다. 파일 하나만 실행하거나 네트워크에 연결된 휴대폰에서는 [바로 플레이](https://shko241125.github.io/teheran-road/play/)와 [촬영 링크](https://shko241125.github.io/teheran-road/play/?mission=summer)를 쓸 수 있다.
+
+```sh
+npm run build
+npm test
+npm run qa -- --start --versus30 --repeat=3 --tag=normal31
+npm run qa -- --start --versus30 --slow --repeat=3 --tag=slow31
+npm run qa -- --firstRoad --versus30 --tag=held31
+npm run qa -- --firstRoad --versus30 --slow --tag=heldslow31
+npm run qa -- --queue --prior30 --quick --tag=queue-check31
+npm run qa -- --queue --prior30 --board --timing --repeat=3 --tag=boarding31
+npm run qa -- --queue --prior30 --timing --repeat=3 --tag=photo-time31
+npm run qa -- --delivery --prior30
+node scripts/departure-chart.mjs
+npm run build
+```

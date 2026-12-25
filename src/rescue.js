@@ -9,11 +9,12 @@ const spot = (g, p) => {
   g.s[0] = p.x
 }
 const routeName = (r) => (r.leg ? '219번 정류장' : '달빛 사진관')
+import { owner, shelter, onWheels } from './story-stops.js'
+export { owner, shelter, onWheels }
 export const waypoints = 7
-export const owner = { x: center(85) + 18.99, z: 85, a: 2.99 }
-export const shelter = { x: center(74) + 13.43, z: 74, a: bearing(74), v: 0 }
+
 export const directionName = (d) => (d > 0 ? '우회전' : '좌회전')
-export const onWheels = (r) => r?.phase === 'outbound' || r?.phase === 'inbound'
+
 export function startRescue(g) {
   g.newRun()
   g.stage = 6

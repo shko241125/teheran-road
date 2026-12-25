@@ -1,0 +1,282 @@
+[
+  {
+    "case": "script",
+    "width": 390,
+    "height": 844,
+    "summer": false,
+    "count": 1,
+    "files": 5,
+    "status": "주행 파일 불러오는 중　4 / 5",
+    "value": 1.76,
+    "vehicle": [
+      129,
+      460,
+      171,
+      477
+    ],
+    "route": [
+      43,
+      478,
+      347,
+      481
+    ],
+    "message": [
+      114,
+      547,
+      276,
+      565
+    ],
+    "isBooted": false
+  },
+  {
+    "case": "script",
+    "width": 1330,
+    "height": 790,
+    "summer": true,
+    "count": 1,
+    "files": 6,
+    "status": "주행 파일 불러오는 중　5 / 6",
+    "value": 1.7916666666666665,
+    "vehicle": [
+      582,
+      449,
+      637,
+      471
+    ],
+    "route": [
+      470,
+      472,
+      860,
+      475
+    ],
+    "message": [
+      584,
+      538,
+      746,
+      556
+    ],
+    "isBooted": false
+  },
+  {
+    "case": "script",
+    "width": 568,
+    "height": 320,
+    "summer": false,
+    "count": 1,
+    "files": 5,
+    "status": "주행 파일 불러오는 중　4 / 5",
+    "value": 1.76,
+    "vehicle": [
+      219,
+      173,
+      274,
+      194
+    ],
+    "route": [
+      156,
+      195,
+      412,
+      198
+    ],
+    "message": [
+      203,
+      243,
+      365,
+      261
+    ],
+    "isBooted": false
+  },
+  {
+    "case": "script",
+    "width": 320,
+    "height": 568,
+    "summer": true,
+    "count": 1,
+    "files": 6,
+    "status": "주행 파일 불러오는 중　5 / 6",
+    "value": 1.7916666666666665,
+    "vehicle": [
+      106,
+      311,
+      144,
+      325
+    ],
+    "route": [
+      35,
+      326,
+      285,
+      329
+    ],
+    "message": [
+      79,
+      383,
+      241,
+      401
+    ],
+    "isBooted": false
+  },
+  {
+    "case": "district",
+    "previous": true,
+    "menu": false,
+    "requests": 1,
+    "loaded": false,
+    "busy": true,
+    "stage": 9,
+    "modal": true,
+    "photo": false,
+    "west": false
+  },
+  {
+    "case": "recover",
+    "previous": true,
+    "menu": false,
+    "survey": {
+      "raw": 3416,
+      "buildings": 3415,
+      "west": false
+    },
+    "photos": 0,
+    "paused": false
+  },
+  {
+    "case": "district",
+    "previous": true,
+    "menu": true,
+    "requests": 1,
+    "loaded": true,
+    "busy": true,
+    "stage": 0,
+    "modal": true,
+    "photo": false,
+    "west": false
+  },
+  {
+    "case": "recover",
+    "previous": true,
+    "menu": true,
+    "survey": {
+      "raw": 3416,
+      "buildings": 3415,
+      "west": false
+    },
+    "photos": 0,
+    "paused": false
+  },
+  {
+    "case": "district",
+    "previous": false,
+    "menu": false,
+    "requests": 1,
+    "loaded": true,
+    "busy": false,
+    "stage": 9,
+    "modal": false,
+    "photo": true,
+    "west": false
+  },
+  {
+    "case": "recover",
+    "previous": false,
+    "menu": false,
+    "survey": {
+      "raw": 3416,
+      "buildings": 3415,
+      "west": false
+    },
+    "photos": 1,
+    "paused": false
+  },
+  {
+    "case": "district",
+    "previous": false,
+    "menu": true,
+    "requests": 1,
+    "loaded": true,
+    "busy": false,
+    "stage": 9,
+    "modal": false,
+    "photo": true,
+    "west": false
+  },
+  {
+    "case": "recover",
+    "previous": false,
+    "menu": true,
+    "survey": {
+      "raw": 3416,
+      "buildings": 3415,
+      "west": false
+    },
+    "photos": 1,
+    "paused": false
+  },
+  {
+    "case": "menu",
+    "mode": "district-first",
+    "button": "side",
+    "first": {
+      "stage": 0,
+      "name": "선릉역 · 역삼역",
+      "pause": true
+    },
+    "final": {
+      "stage": 6,
+      "ready": true,
+      "west": true,
+      "dialog": false
+    },
+    "attempts": 1
+  },
+  {
+    "case": "menu",
+    "mode": "crew-first",
+    "button": "echo",
+    "first": {
+      "stage": 0,
+      "name": "선릉역 · 역삼역",
+      "pause": true
+    },
+    "final": {
+      "stage": 7,
+      "ready": true,
+      "west": true,
+      "dialog": false
+    },
+    "attempts": 1
+  },
+  {
+    "case": "menu",
+    "mode": "cancel",
+    "button": "paper",
+    "first": {
+      "stage": 0,
+      "name": "해솔의 장비",
+      "pause": true
+    },
+    "final": {
+      "stage": 8,
+      "ready": true,
+      "west": true,
+      "dialog": false
+    },
+    "attempts": 1
+  },
+  {
+    "case": "menu",
+    "mode": "retry",
+    "button": "summer",
+    "first": {
+      "stage": 0,
+      "name": "해솔의 장비",
+      "pause": true
+    },
+    "final": {
+      "stage": 9,
+      "ready": true,
+      "west": false,
+      "dialog": false
+    },
+    "attempts": 2
+  }
+]

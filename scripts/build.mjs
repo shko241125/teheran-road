@@ -113,6 +113,7 @@ const [embedded, web] = await Promise.all([
   build({ ...shared, loader: { ...loaders, '.jpg': 'dataurl' }, plugins: [packMap] }),
   build({
     ...shared,
+    entryPoints: ['src/game.js', 'src/early-body.js'],
     loader: loaders,
     logOverride: { 'import-is-undefined': 'error' },
     charset: 'utf8',
@@ -127,7 +128,7 @@ const [embedded, web] = await Promise.all([
       splitDetails,
     ],
     outdir: 'dist',
-    entryNames: 'game',
+    entryNames: '[name]',
     format: 'esm',
     splitting: true,
     chunkNames: 'stages/[name]-[hash]',
@@ -140,6 +141,10 @@ if (!entry || entry.contents.length > 3500000)
 const previous = previousRelease()
 const releases = reuseStages(web, engine, previous)
 const version = id(releases.linked.get('game.js'))
+const early = releases.linked.get('early-body.js')
+if (!early || early.length > 1800 || early.includes('</script'))
+  throw Error('Early vehicle entry must remain a short local import')
+releases.linked.delete('early-body.js')
 const stagePaths = Object.entries(web.metafile.outputs).filter(
   ([k]) => k.startsWith('dist/stages/') && k.endsWith('.js')
 )
@@ -156,10 +161,20 @@ function visit(path) {
   }
 }
 visit('dist/game.js')
+const preload = (path) => '<link rel="modulepreload" href="' + path + '" fetchpriority="high">'
 const preloads = [...eager]
+  .filter((path) => path !== engine.path)
   .map(releases.path)
-  .map((path) => '<link rel="modulepreload" href="' + path + '" fetchpriority="high">')
+  .map(preload)
   .join('')
+// Give the shared renderer the head of the document. The car can be
+// assembled while the browser still receives the corridor, without any
+// duplicate entry points or a timer on fast and cached visits.
+const warmCar = '<script type="module" async>' + early + '</script>'
+const driveScripts = preloads + preload('game.js') + warmCar
+for (const branch of web.metafile.outputs['dist/early-body.js'].imports) {
+  if (!eager.has(branch.path.slice(5))) throw Error('Unexpected early dependency ' + branch.path)
+}
 const originalCSS = css.replace(
   'src: url(fonts/lean.woff2);',
   `src:url(fonts/initial.woff2); font-display:swap; }
@@ -183,11 +198,11 @@ const preloadKit =
   '";document.head.append(link)}</script>'
 const webHTML = html
   .replace(/>\s*\n\s*</g, '><')
+  .replace(/<link rel="preload" href="game\.js"[^>]*>/, () => preload(engine.path) + preloadKit)
   .replace(
-    /<link rel="preload" href="game\.js"[^>]*>/,
-    () => preloads + '<link rel="modulepreload" href="game.js" fetchpriority="high">' + preloadKit
+    '<script id="runtime"',
+    () => driveScripts + '<script id="runtime" type="module" data-crew="' + kitPath + '"'
   )
-  .replace('<script id="runtime"', () => '<script id="runtime" type="module" data-crew="' + kitPath + '"')
   .replaceAll('"game.js"', '"game.js?v=' + version + '"')
   .replace(
     /<link rel="stylesheet" href="style\.css"\s*\/?\s*>/,
@@ -241,7 +256,9 @@ if (process.argv.includes('--warm-control')) {
   const key = id(raw.linked.get('game.js'))
   let control = webHTML.replaceAll('game.js?v=' + version, 'game.js?v=' + key)
   for (const [name, code] of raw.linked) {
-    control = control.replaceAll('"' + releases.path(name) + '"', '"' + name + '"')
+    control = control
+      .replaceAll('"' + releases.path(name) + '"', '"' + name + '"')
+      .replaceAll('"./' + releases.path(name) + '"', '"./' + name + '"')
     writeFileSync(dir + '/' + name, code)
   }
   writeFileSync(dir + '/index.html', control)

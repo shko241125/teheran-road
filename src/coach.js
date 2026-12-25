@@ -1,7 +1,4 @@
-import { paperCoach } from './paper.js'
-import { echoCoach } from './echo-cues.js'
 import { laneAdvice } from './trafficguide.js'
-import { instructions } from './alley-hud.js'
 import { center, bearing } from './world.js'
 import { angleDelta, distance, laneAt } from './driving.js'
 import { stationBay, finishLine } from './episode.js'
@@ -9,9 +6,9 @@ import { stationBay, finishLine } from './episode.js'
 // A line of three quick taps should never produce a fourth suggestion in transit.
 export function guidance(g, touch) {
   if (g.interaction || g.stage === 9) return null
-  if (g.stage === 8) return paperCoach(g, touch)
-  if (g.stage === 7) return echoCoach(g, touch)
-  if (g.stage === 6) return instructions(g, touch)
+  if (g.stage === 8) return g.stories.paperCoach(g, touch)
+  if (g.stage === 7) return g.stories.echoCoach(g, touch)
+  if (g.stage === 6) return g.stories.instructions(g, touch)
   const use = touch ? '버튼' : 'E'
   const gas = touch ? '↑' : 'W'
   if (g.stage === 1 && !g.walk) return { code: 'KeyE', msg: touch ? '하차 버튼' : 'E로 하차' }

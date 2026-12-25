@@ -38,14 +38,17 @@ export async function coachProfile({ open, checks }) {
         if (basename(path) === 'models.js')
           src = src
             .replace('  bake(g)\n  const jets', '  performance.mark("car-interior");bake(g)\n  const jets')
-            .replace(/(const tickCab\s*=\s*cockpit\(g,\s*0\))/, '$1;performance.mark("car-cab")')
+            .replace(
+              /(const tickCab\s*=\s*cockpit\(g,\s*0(?:,\s*cabinMap)?\))/,
+              '$1;performance.mark("car-cab")'
+            )
         return { contents: src, loader: 'js' }
       })
     },
   }
   const bin = await build({
     stdin: {
-      contents: `import {coupe} from './src/models.js';window.bench=()=>{const car=coupe();performance.mark("car-ready");let tris=0,calls=0;car.root.traverseVisible(n=>{if(n.isMesh){tris+=(n.geometry.index?.count??n.geometry.attributes.position.count)/3;calls++}});return {tris,calls,marks:performance.getEntriesByType('mark').filter(m=>m.name.startsWith('car-')).map(m=>[m.name.slice(4),m.startTime])}}`,
+      contents: `import {coupe} from './src/models.js';import {cabinMap} from './src/map.js';window.bench=()=>{const car=coupe(cabinMap);performance.mark("car-ready");let tris=0,calls=0;car.root.traverseVisible(n=>{if(n.isMesh){tris+=(n.geometry.index?.count??n.geometry.attributes.position.count)/3;calls++}});return {tris,calls,marks:performance.getEntriesByType('mark').filter(m=>m.name.startsWith('car-')).map(m=>[m.name.slice(4),m.startTime])}}`,
       resolveDir: base,
     },
     bundle: true,

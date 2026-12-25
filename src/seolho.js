@@ -7,7 +7,7 @@ import { fastback } from './fastback.js'
 import { coachFinish } from './finish.js'
 import { cockpit } from './cockpit.js'
 import { createWheels, suspension } from './running-gear.js'
-import { canvasTexture } from './city.js'
+import { canvasTexture } from './surface.js'
 import { phaseAt } from './light-bars.js'
 
 const { sin, cos, abs, PI } = Math,
@@ -454,7 +454,7 @@ function back(g, chart, paint, stop, reverse, signals) {
     }
   return { wing, panel }
 }
-export function seolho() {
+export function seolho(cabinMap) {
   const root = new T.Group(),
     g = new T.Group()
   root.name = 'Seolho'
@@ -465,7 +465,7 @@ export function seolho() {
   const roll = createWheels(root, 2),
     spring = suspension(2, g)
   const wipe = touringGlass(g, chart, paint)
-  const cab = cockpit(g, 2)
+  const cab = cockpit(g, 2, cabinMap)
   const stop = unlit(0xe92d34),
     reverse = unlit(0x4a5262),
     signals = [unlit(0x52291a), unlit(0x52291a)]

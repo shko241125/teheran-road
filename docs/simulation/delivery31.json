@@ -1,0 +1,416 @@
+{
+  "rows": [
+    {
+      "touch": true,
+      "id": 0,
+      "samples": [
+        {
+          "car": 0,
+          "models": [
+            0
+          ],
+          "title": "Haetae",
+          "tint": 15855333,
+          "parts": 56,
+          "tris": 254899,
+          "nav": 1,
+          "gl": 0,
+          "timing": {
+            "nightline-5": 535
+          }
+        },
+        {
+          "car": 0,
+          "models": [
+            0
+          ],
+          "title": "Haetae",
+          "tint": 15855333,
+          "parts": 56,
+          "tris": 254899,
+          "nav": 1,
+          "gl": 0,
+          "timing": {
+            "body-start": 45,
+            "body-ready": 137,
+            "body-used": 336,
+            "nightline-5": 507
+          }
+        }
+      ],
+      "diffs": {
+        "nav0": {
+          "width": 640,
+          "height": 280,
+          "changed": 0,
+          "max": 0,
+          "mean": 0
+        },
+        "front": {
+          "width": 390,
+          "height": 844,
+          "changed": 0,
+          "max": 0,
+          "mean": 0
+        },
+        "rear": {
+          "width": 390,
+          "height": 844,
+          "changed": 0,
+          "max": 0,
+          "mean": 0
+        },
+        "cabin": {
+          "width": 390,
+          "height": 844,
+          "changed": 0,
+          "max": 0,
+          "mean": 0
+        }
+      }
+    },
+    {
+      "touch": true,
+      "id": 1,
+      "samples": [
+        {
+          "car": 1,
+          "models": [
+            1
+          ],
+          "title": "",
+          "tint": 9989597,
+          "parts": 46,
+          "tris": 213996,
+          "nav": 1,
+          "gl": 0,
+          "timing": {
+            "nightline-5": 483
+          }
+        },
+        {
+          "car": 1,
+          "models": [
+            1
+          ],
+          "title": "",
+          "tint": 9989597,
+          "parts": 46,
+          "tris": 213996,
+          "nav": 1,
+          "gl": 0,
+          "timing": {
+            "body-start": 45,
+            "body-ready": 109,
+            "body-used": 307,
+            "nightline-5": 473
+          }
+        }
+      ],
+      "diffs": {
+        "nav0": {
+          "width": 640,
+          "height": 280,
+          "changed": 0,
+          "max": 0,
+          "mean": 0
+        },
+        "front": {
+          "width": 390,
+          "height": 844,
+          "changed": 0,
+          "max": 0,
+          "mean": 0
+        },
+        "rear": {
+          "width": 390,
+          "height": 844,
+          "changed": 0,
+          "max": 0,
+          "mean": 0
+        },
+        "cabin": {
+          "width": 390,
+          "height": 844,
+          "changed": 0,
+          "max": 0,
+          "mean": 0
+        }
+      }
+    },
+    {
+      "touch": true,
+      "id": 2,
+      "samples": [
+        {
+          "car": 2,
+          "models": [
+            2
+          ],
+          "title": "Seolho",
+          "tint": 16431149,
+          "parts": 50,
+          "tris": 229659,
+          "nav": 1,
+          "gl": 0,
+          "timing": {
+            "nightline-5": 508
+          }
+        },
+        {
+          "car": 2,
+          "models": [
+            2
+          ],
+          "title": "Seolho",
+          "tint": 16431149,
+          "parts": 50,
+          "tris": 229659,
+          "nav": 1,
+          "gl": 0,
+          "timing": {
+            "body-start": 46,
+            "body-ready": 129,
+            "body-used": 334,
+            "nightline-5": 516
+          }
+        }
+      ],
+      "diffs": {
+        "nav0": {
+          "width": 640,
+          "height": 280,
+          "changed": 0,
+          "max": 0,
+          "mean": 0
+        },
+        "front": {
+          "width": 390,
+          "height": 844,
+          "changed": 0,
+          "max": 0,
+          "mean": 0
+        },
+        "rear": {
+          "width": 390,
+          "height": 844,
+          "changed": 0,
+          "max": 0,
+          "mean": 0
+        },
+        "cabin": {
+          "width": 390,
+          "height": 844,
+          "changed": 0,
+          "max": 0,
+          "mean": 0
+        }
+      }
+    },
+    {
+      "touch": false,
+      "id": 0,
+      "samples": [
+        {
+          "car": 0,
+          "models": [
+            0
+          ],
+          "title": "Haetae",
+          "tint": 15855333,
+          "parts": 56,
+          "tris": 254899,
+          "nav": 1,
+          "gl": 0,
+          "timing": {
+            "nightline-5": 542
+          }
+        },
+        {
+          "car": 0,
+          "models": [
+            0
+          ],
+          "title": "Haetae",
+          "tint": 15855333,
+          "parts": 56,
+          "tris": 254899,
+          "nav": 1,
+          "gl": 0,
+          "timing": {
+            "body-start": 46,
+            "body-ready": 142,
+            "body-used": 344,
+            "nightline-5": 529
+          }
+        }
+      ],
+      "diffs": {
+        "nav0": {
+          "width": 640,
+          "height": 280,
+          "changed": 0,
+          "max": 0,
+          "mean": 0
+        },
+        "front": {
+          "width": 968,
+          "height": 596,
+          "changed": 58,
+          "max": 22,
+          "mean": 0.00013982102908277405
+        },
+        "rear": {
+          "width": 968,
+          "height": 596,
+          "changed": 3,
+          "max": 1,
+          "mean": 0.0000017333185423484386
+        },
+        "cabin": {
+          "width": 968,
+          "height": 596,
+          "changed": 2818,
+          "max": 100,
+          "mean": 0.006390745465638693
+        }
+      }
+    },
+    {
+      "touch": false,
+      "id": 1,
+      "samples": [
+        {
+          "car": 1,
+          "models": [
+            1
+          ],
+          "title": "",
+          "tint": 9989597,
+          "parts": 46,
+          "tris": 213996,
+          "nav": 1,
+          "gl": 0,
+          "timing": {
+            "nightline-5": 490
+          }
+        },
+        {
+          "car": 1,
+          "models": [
+            1
+          ],
+          "title": "",
+          "tint": 9989597,
+          "parts": 46,
+          "tris": 213996,
+          "nav": 1,
+          "gl": 0,
+          "timing": {
+            "nightline-5": 491
+          }
+        }
+      ],
+      "diffs": {
+        "nav0": {
+          "width": 640,
+          "height": 280,
+          "changed": 0,
+          "max": 0,
+          "mean": 0
+        },
+        "front": {
+          "width": 968,
+          "height": 596,
+          "changed": 0,
+          "max": 0,
+          "mean": 0
+        },
+        "rear": {
+          "width": 968,
+          "height": 596,
+          "changed": 0,
+          "max": 0,
+          "mean": 0
+        },
+        "cabin": {
+          "width": 968,
+          "height": 596,
+          "changed": 0,
+          "max": 0,
+          "mean": 0
+        }
+      }
+    },
+    {
+      "touch": false,
+      "id": 2,
+      "samples": [
+        {
+          "car": 2,
+          "models": [
+            2
+          ],
+          "title": "Seolho",
+          "tint": 16431149,
+          "parts": 50,
+          "tris": 229659,
+          "nav": 1,
+          "gl": 0,
+          "timing": {
+            "nightline-5": 516
+          }
+        },
+        {
+          "car": 2,
+          "models": [
+            2
+          ],
+          "title": "Seolho",
+          "tint": 16431149,
+          "parts": 50,
+          "tris": 229659,
+          "nav": 1,
+          "gl": 0,
+          "timing": {
+            "body-start": 46,
+            "body-ready": 127,
+            "body-used": 331,
+            "nightline-5": 522
+          }
+        }
+      ],
+      "diffs": {
+        "nav0": {
+          "width": 640,
+          "height": 280,
+          "changed": 0,
+          "max": 0,
+          "mean": 0
+        },
+        "front": {
+          "width": 968,
+          "height": 596,
+          "changed": 0,
+          "max": 0,
+          "mean": 0
+        },
+        "rear": {
+          "width": 968,
+          "height": 596,
+          "changed": 0,
+          "max": 0,
+          "mean": 0
+        },
+        "cabin": {
+          "width": 968,
+          "height": 596,
+          "changed": 0,
+          "max": 0,
+          "mean": 0
+        }
+      }
+    }
+  ],
+  "issues": []
+}
