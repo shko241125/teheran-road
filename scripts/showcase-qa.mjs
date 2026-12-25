@@ -22,6 +22,11 @@ export async function showcaseQA({ open, checks }) {
     await p.waitForTimeout(350)
     await snap('chapter')
     await p.locator('#strip button').nth(1).click()
+    if (await p.locator('.frame .compare input').isVisible()) {
+      const divider = p.locator('.frame .compare input')
+      await divider.press('ArrowRight')
+      assert.equal(await divider.inputValue(), '51')
+    }
     await p.locator('#zoom').click()
     await p.waitForFunction(() => document.querySelector('dialog img').naturalWidth > 0)
     await snap('zoom')

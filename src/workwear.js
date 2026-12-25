@@ -1,3 +1,4 @@
+import { neck } from './neck.js'
 import * as T from 'three'
 import suitMap from './haesol-gear.jpg'
 import { mesh, bar, box, oval, material, trim, chrome, bake, unlit } from './models.js'
@@ -897,32 +898,7 @@ export function suit(body, hips) {
   chest(body)
   radioPack(body)
   belt(hips)
-  pattern(
-    body,
-    565,
-    [
-      [135, 36, 49, 48, 0, -6],
-      [158, 32, 44, 44, 0, -4],
-      [178, 30.5, 44, 44, 0, -1],
-      [192, 31, 45, 46],
-      [215, 35, 48, 49],
-      [232, 37, 49, 51],
-    ],
-    {
-      color: 0x925d4a,
-      nu: 40,
-      nv: 28,
-      warp: (h, co, s) => ({
-        swell:
-          0.0025 * Math.exp(-(((Math.abs(s) - 0.47 - (190 - h) * 0.008) / 0.14) ** 2)) * (co > 0 ? 1 : 0),
-      }),
-      panels: (h, a, f, co) => {
-        const dark = clamp((202 - h) / 41, 0, 1) * clamp((co + 0.16) * 0.99, 0, 1)
-        const n = new T.Color(0xb97e67).lerp(new T.Color(0x774234), dark)
-        return { x: 354, opacity: 0, color: n.getHex() }
-      },
-    }
-  )
+  neck(body)
   const sides = []
   for (const s of [-1, 1]) {
     const limbs = { ...trousers(hips, s), ...sleeve(body, s) }

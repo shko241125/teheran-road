@@ -14,11 +14,11 @@ const arc = [
   [0.8, 196],
   [0.97, 249],
   [1.093, 314],
-  [1.184, 377],
-  [1.226, 442],
-  [1.267, 547],
-  [1.308, 599],
-  [1.34, 558],
+  [1.16, 378],
+  [1.205, 436],
+  [1.223, 520],
+  [1.262, 608],
+  [1.315, 571],
   [1.409, 514],
   [1.55, 482],
   [1.677, 503],
@@ -116,6 +116,8 @@ function crown() {
           `
      #include <color_fragment>
      float w=strand.x*6.283185;
+     float cut=sin(w*124.8)+.64*sin(w*793.)+.47*sin(w*317.)+.32*cos(w*1413.);
+     if(strand.y<.0063+.0136*cut) discard;
      float comb=w-.0015*cos(w*39.+strand.y*10.);
      float coarse=sin(comb*174.)*.24+cos(342.*comb+1.)*.265;
      float thin=sin(comb*631.+sin(w*331.))*.196+sin(comb*899.+strand.y*8.)*.155;
@@ -175,6 +177,25 @@ export function coiffure(hair, roots) {
     )
   }
   for (const s of [-1, 1]) {
+    // Short curved sideburns soften the silhouette where the tail pulls
+    // the temple hair back. Follow the actual cheek and temple surfaces.
+    for (let i = 0; i < 113; i++) {
+      const u = hash(74.16 * i + 18 * s + 1),
+        v = hash(672.86 * i + 69),
+        w = hash(937.15 * i + s * 21)
+      const start = 1.109 + 0.266 * u
+      const angle = start + 0.024 * v
+      const h = rootDepth(start * s) - 64 - 47 * v
+      const depth = 85 + 121 * w + 29 * Math.sin(7.2 * u)
+      const points = []
+      for (let j = 0; j <= 9; j++) {
+        const t = j / 9
+        const a = (angle - (0.092 - 0.06 * v) * t + 0.014 * Math.sin(6 * t + u * 13) + 0.066 * t * t) * s
+        const p = skinPoint(a, h + t * depth, 0.59 + 0.61 * Math.sin(PI * t) + 0.61 * w)
+        points.push(p)
+      }
+      roots.line(points, 0.000086 + 0.000137 * v, 0.52, 0.006, null, 1.13, 10, 4)
+    }
     // Each bundle is built of unequal curved fibres. Keep a gap at the ear
     // so the radio and the physical ear remain visible from the side.
     for (let i = 0; i < 36; i++) {

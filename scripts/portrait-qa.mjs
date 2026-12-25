@@ -12,7 +12,8 @@ export async function portraitQA({ open, snap, checks }) {
     const g = mesh.geometry
     const keep = subject.update.bind(subject)
     const state = (window.faceControl = { blink: 0, breath: 0 })
-    subject.update = (dt, v, t, h, e, look) => keep(dt, v, t, h, e, look, state.breath, state.blink)
+    subject.update = (dt, v, t, h, e, look, speak) =>
+      keep(dt, v, t, h, e, look, state.breath ?? speak, state.blink)
     const f32 = [...Object.values(g.attributes), ...g.morphAttributes.position, ...g.morphAttributes.normal]
     return {
       vertices: g.attributes.position.count,
@@ -28,6 +29,11 @@ export async function portraitQA({ open, snap, checks }) {
   await p.mouse.move(374, 373, { steps: 4 })
   await p.mouse.up()
   await snap(p, 'portrait-front')
+  await p.locator('#frameRack button').nth(4).click()
+  await snap(p, 'portrait-gaze')
+  await p.evaluate(() => (faceControl.blink = 0.47))
+  await snap(p, 'portrait-half')
+  await p.locator('#frameRack button').nth(3).click()
   await p.evaluate(() => (faceControl.blink = 1))
   await snap(p, 'portrait-blink')
   await p.evaluate(() => {
@@ -41,6 +47,13 @@ export async function portraitQA({ open, snap, checks }) {
   )
   assert.ok(state[2] > 0.82 && state[1] > 0.72)
   await p.evaluate(() => (faceControl.breath = 0))
+  await p.locator('#moodRack button').nth(1).click()
+  await p.evaluate(() => (faceControl.breath = null))
+  await p.locator('#moodRack button').nth(3).click()
+  await p.waitForFunction(
+    () => nightline.garage.inspecting.head.getObjectByName('Haesol • face').morphTargetInfluences[2] > 0.55
+  )
+  await snap(p, 'portrait-radio')
   await p.locator('#moodRack button').nth(1).click()
   await p.mouse.move(374, 373)
   await p.mouse.down()

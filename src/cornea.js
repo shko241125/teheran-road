@@ -1,0 +1,160 @@
+import * as T from 'three'
+import { aperture, fixation, centre, orbital } from './eye-motion.js'
+import { night } from './weather.js'
+
+// Coordinates on the tear film are measured from the iris at rest. Separate
+// the iris parallax from the corneal catchlights and the occluding upper lid.
+const vertexShader = `
+ attribute vec2 region;
+ varying vec2 locationPx,edges,viewFacing;
+ void main(){
+   vec4 eyePoint=modelViewMatrix*vec4(position,1.);
+   vec3 toView=normalize(-eyePoint.xyz);
+   viewFacing=vec2(dot(normalize(normalMatrix[0]),toView),dot(normalize(normalMatrix[1]),toView));
+   locationPx=region;edges=uv;
+   gl_Position=projectionMatrix*eyePoint;
+ }
+`
+const fragmentShader = `
+ varying vec2 locationPx,edges,viewFacing;
+ uniform vec2 gaze;
+ uniform float shield,evening;
+ uniform vec3 irisMotion;
+ float square(float a){return a*a;}
+ float random2(vec2 p) {
+   vec3 q=fract(p.xyx*vec3(.1073,.1031,.0973));
+   q+=dot(q,q.yzx+37.49);
+   return fract((q.x+q.y)*q.z);
+ }
+ float fibre(float phase,float freq,float blur){
+   vec2 v=vec2(phase*freq,1.499);
+   float rate=fract(v.x);
+   float x=mix(random2(floor(v)),random2(floor(v)+vec2(1.,0.)),smoothstep(.0,1.,rate));
+   return (x-.5)*(1.-smoothstep(.64,1.33,blur*freq));
+ }
+ void main(){
+   float u=edges.x, v=edges.y;
+   float up=irisMotion.x,down=1.-irisMotion.y;
+   float aperture=clamp((v-up)/max(.002,down-up),0.,1.);
+   // A shallow convex lens over the stroma. The iris sits back from the
+   // surface, so it appears to shift with respect to the reflected light.
+   vec2 view=viewFacing*vec2(1.,-1.);
+   vec2 disk=(locationPx-gaze-view*3.85)*vec2(.0316,.03185);
+   disk*=1.-.066*min(1.,dot(disk,disk));
+   float r=length(disk),b=atan(disk.y,disk.x+.0001);
+   float aa=clamp(fwidth(r)*.51,.016,.19);
+   float limbus=1.-smoothstep(.934-aa,1.015+aa,r);
+   float burn=smoothstep(.18,.445,r)*(1.-smoothstep(.728,.956,r));
+   float pixel=aa/max(.24,r);
+   float angle=b+.033*cos(7.*b+3.8*r)+.021*sin(22.*b+r)+.066*(r-.54);
+   float spokes=fibre(angle,17.,pixel)+.72*fibre(angle-r*.11,31.,pixel)+.28*fibre(angle+r*.101,49.,pixel);
+   float collarette=exp(-square((r-.56-.043*cos(11.*b)-.017*sin(19.*b))*17.));
+   float sun=.34+.187*disk.y+.385*spokes+.16*collarette+.083*cos(19.*r+2.77*sin(9.*b));
+   vec3 brown=mix(vec3(.124,.068,.052),vec3(.518,.302,.143),clamp(sun,0.,1.));
+   brown*=.59+.44*burn;
+   brown=mix(brown,vec3(.072,.046,.042),smoothstep(.754,.969,r));
+   float pupil=.414+irisMotion.z;
+   vec3 iris=mix(vec3(.018,.016,.022),brown,smoothstep(pupil-aa,pupil+.044+aa,r));
+   vec3 white=mix(vec3(.55,.338,.312),vec3(.761,.706,.684),smoothstep(.01,.302,u));
+   white=mix(white,vec3(.481,.351,.338),smoothstep(.554,1.,u));
+   float tearDuct=exp(-square((u-.076)/.081)-square((v-.53)/.34));
+   white=mix(white,vec3(.63,.283,.21),tearDuct*.83);
+   float veins=0.;
+   for(int i=0;i<5;++i){
+      float k=float(i);
+      float wave=.155+k*.172+.087*sin(u*(7.+k)+2.9*k)+.016*cos(46.*u+.117*k)+.008*cos(152.*u+5.*k);
+      veins+=exp(-square((v-wave)*98.));
+   }
+   white*=1.-vec3(.03,.177,.205)*veins*(1.-smoothstep(.11,.33,min(u,1.-u)));
+   white*=1.-.085*(1.-smoothstep(.944,1.171,r));
+   vec3 c=mix(white,iris,limbus);
+   float occlusion=1.-.546*exp(-5.65*aperture)-.146*exp(-13.*(1.-aperture));
+   c*=occlusion*(.951-.128*evening);
+   c*=1.-.216*shield;
+   // Horizon strip and two distinct reflected sources at eye height.
+   vec2 cornea=locationPx-gaze*.45-view*14.25;
+   float broadBand=exp(-square((cornea.y+9.6+.004*cornea.x*cornea.x)*.113))*(1.-smoothstep(12.,43.,abs(cornea.x)));
+   c+=vec3(.077,.106,.138)*broadBand;
+   vec2 lamp=cornea+vec2(-8.11,9.56);
+   lamp.x-=lamp.y*.31;
+   vec2 reach=abs(lamp);
+   float lowpass=aa*14.;
+   float catchlight=(1.-smoothstep(1.46,3.16+lowpass,max(reach.x*.8,reach.y)))*.654;
+   catchlight+=.125*exp(-dot(lamp,lamp)*.021);
+   vec2 second=cornea+vec2(11.46,5.2);
+   catchlight+=.489*exp(-dot(second,second)*.157);
+   c+=vec3(.96,.994,1.)*catchlight*smoothstep(.017,.148,aperture);
+   float water=exp(-square((aperture-.952)*24.))*(.65+.19*sin(23.*u)+.14*cos(72.*u));
+   c+=vec3(.13,.142,.158)*water*smoothstep(.032,.19,u)*(1.-smoothstep(.68,.95,u));
+   c+=vec3(.134,.128,.154)*tearDuct*exp(-square((v-.46)*9.));
+   float fade=smoothstep(.0,.065,v)*(1.-smoothstep(.945,1.,v))*smoothstep(.0,.069,u)*(1.-smoothstep(.915,1.,u));
+   fade*=smoothstep(up-.044,up+.026,v)*(1.-smoothstep(down-.017,down+.038,v));
+   gl_FragColor=vec4(pow(max(c,vec3(0.)),vec3(2.2)),fade);
+   #include <colorspace_fragment>
+ }
+`
+export function eyes(parent, eyeline, scale) {
+  const points = [],
+    st = [],
+    region = [],
+    ids = []
+  const cols = 56,
+    rows = 20
+  for (const s of [-1, 1]) {
+    for (let j = 0; j <= rows; j++)
+      for (let i = 0; i <= cols; i++) {
+        const u = i / cols,
+          v = j / rows
+        const { x, top, bottom, edge } = orbital(s, u)
+        const h = top + (bottom - top) * v
+        const n = points.length / 3
+        const bulge = edge * Math.sin(Math.PI * v)
+        points.push(
+          x * scale * 0.001,
+          (565 - h) * scale * 0.001,
+          eyeline(x, h) - 0.000315 - 0.000764 * bulge
+        )
+        st.push(u, v)
+        region.push(x - centre(s), h - (s > 0 ? 564 : 565))
+        if (i && j) ids.push(n - cols - 2, n - 1, n, n, n - cols - 1, n - cols - 2)
+      }
+  }
+  const g = new T.BufferGeometry()
+  for (const [name, data, n] of [
+    ['position', points, 3],
+    ['uv', st, 2],
+    ['region', region, 2],
+  ])
+    g.setAttribute(name, new T.Float32BufferAttribute(data, n))
+  g.setIndex(ids)
+  const gaze = { value: new T.Vector2() },
+    shield = { value: 0 },
+    irisMotion = { value: new T.Vector3() }
+  const evening = { value: 0 }
+  const material = new T.ShaderMaterial({
+    uniforms: { gaze, shield, irisMotion, evening },
+    side: T.DoubleSide,
+    transparent: true,
+    depthWrite: false,
+    vertexShader,
+    fragmentShader,
+  })
+  const eyes = new T.Mesh(g, material)
+  eyes.name = 'Haesol • corneas'
+  eyes.onBeforeRender = (_, scene) => {
+    evening.value = scene.userData.depot ? 0 : night.value
+  }
+  parent.add(eyes)
+  let pupil = 0.025,
+    lastTime = -1
+  return (time, look, cover, shut, feeling) => {
+    const dt = Math.min(0.12, Math.max(0, time - lastTime))
+    lastTime = time
+    gaze.value.set(...fixation(time, look, feeling))
+    const light = (cover ? 0.046 : 0) + evening.value * 0.076 + 0.018 * Math.sin(0.914 * time)
+    pupil += (light - pupil) * (1 - Math.exp(-dt * 4.67))
+    irisMotion.value.set(...aperture(feeling, shut), pupil)
+    shield.value = cover ? 1 : 0
+    eyes.visible = shut < 0.934
+  }
+}

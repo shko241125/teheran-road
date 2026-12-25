@@ -48,3 +48,9 @@
 1. `npm run qa -- --portrait`로 실제 셰이더를 열고 눈을 완전히 감은 순간과 세 가지 얼굴 변형을 확인한다.
 2. `npm run qa -- --stride`로 키보드와 Chrome 터치 에뮬레이션에서 도약, 정지, 발소리, 타이어 소리와 비를 확인한다. 별도 240프레임 동작에서 신발 메시의 최저점을 확인한다. 주행하던 차에 막힌 첫 시험에서는 정지 도약이 됐다. 방향을 되돌린 후 다시 달리고 최고점에서 전진 속도 6.35m/s를 확인하도록 바꿨다. [프레임별 원자료](simulation/movement.json)
 3. `node --test tests/foot-control.test.mjs`로 4가지 렌더링 속도에서 3,744개 다리 자세를 검사하고 Rust/Wasm과 JS의 입력 일치, 착지음이 한 번 재생되는지와 연속 입력 억제를 확인한다. 실제 휴대폰의 손가락 간격, 지연 시간이나 지속 성능은 별도 시험 대상이다.
+
+## 빌드 03에서 달라진 얼굴
+
+차고에서 ‘무전 이어셋’을 고르고 ‘눈빛’을 선택하면 [각막과 눈꺼풀](screens/portrait-gaze.jpg)을 가까이 볼 수 있다. [Epic의 눈 재질 설명](https://dev.epicgames.com/documentation/metahuman/eye-material-tools?lang=en-US)에서 홍채와 동공, 눈물막을 구분하는 원리를 참고했다. [각막 셰이더](../src/cornea.js)는 직접 작성했다. 눈꺼풀이 덮는 만큼 각막에 그림자가 생기고, 시선과 반사점은 각각 다른 거리만큼 이동한다. 동공은 헬멧, 야간 상태와 미세 운동에 반응한다. [눈꺼풀과 시선 계산](../src/eye-motion.js)은 24~120Hz의 모의 프레임에서 검사했다.
+
+[무전](screens/portrait-radio.jpg)은 듣는 틈을 둔 무음 표정 미리보기다. 손으로 정한 일곱 구간에 맞춰 턱과 입술이 움직인다. [안도](screens/portrait-reply.jpg)에서는 입꼬리를 양쪽에서 조금 다르게 당기고 광대와 코 옆의 접힘을 표현한다. [옆얼굴](screens/portrait-ear.jpg)은 귀 안쪽의 굴곡과 관자놀이 잔머리, 턱과 목 사이 그늘을 보강했다. [브라우저 검사 결과](portrait-qa.json)

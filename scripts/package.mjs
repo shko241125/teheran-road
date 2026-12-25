@@ -28,7 +28,7 @@ for (const [name, files, dir] of [
   ['Nightline-web.zip', ['.'], 'dist'],
 ]) {
   const file = resolve(temp, name)
-  execFileSync('zip', ['-q', '-r', file, ...files, '-x', '*.DS_Store'], { cwd: dir })
+  execFileSync('zip', ['-q', '-r', file, ...files, '-x', '*.DS_Store', 'docs/REVIEWS.md'], { cwd: dir })
   execFileSync('unzip', ['-tq', file])
   renameSync(file, name)
   console.log('Verified ' + name)

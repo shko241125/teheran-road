@@ -72,11 +72,22 @@ const tint = `
  diffuseColor.rgb*=1.+vec3(.084,-.05,-.058)*mouth;
  // Mouth cavity is a narrow strip between the two actual lip ridges.
  // A crescent of the upper teeth appears only on an open syllable.
+ float creasePath=14.46+.083*(h-788.)-.00021*(h-808.)*(h-808.);
+ float fold=patchAt(vec2((ax-creasePath)/1.13,(h-867.)/83.));
+ float foldShadow=patchAt(vec2((ax-creasePath+.78)/2.75,(h-873.)/85.));
+ float worry=patchAt(vec2((ax-4.26+.012*(h-464.))/.72,(h-484.)/44.));
+ float eyeCrease=patchAt(vec2((h-627.+.101*(ax-31.)*(ax-31.))/5.8,(ax-33.)/13.36));
+ float orbit=patchAt(vec2((h-507.+.06*(ax-32.)*(ax-32.))/5.2,(ax-33.)/13.7));
+ float detailFold=(.12+.88*smile)*fold+.67*focus*worry+.47*(.23+smile)*eyeCrease+.32*orbit;
+ diffuseColor.rgb*=1.-socket*(detailFold*.14+(.029+.065*smile)*foldShadow);
+ height-=socket*.25*detailFold;
+ float jaw= smoothstep(952.,1153.,h)*(1.-smoothstep(-.62,-.33,outline.x)*.48);
+ diffuseColor.rgb*=1.-.26*jaw;
  float gap=smoothstep(.12,.74,inner);
  vec3 oral=mix(vec3(.059,.011,.014),vec3(.018,.003,.006),smoothstep(.16,.87,inner));
  float tooth=smoothstep(.52,.87,expression.y)*(1.-smoothstep(9.8,15.2,ax))
    *(1.-smoothstep(940.,940.67,h))*smoothstep(938.9,939.6,h);
- oral=mix(oral,vec3(.272,.201,.179)*(.92+.08*cos(mm.x*1.26)),tooth);
+ oral=mix(oral,vec3(.315,.246,.206)*(.915+.085*cos(mm.x*.818+3.14)),tooth);
  diffuseColor.rgb=mix(diffuseColor.rgb,oral,gap);
 `
 const surface = `

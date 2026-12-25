@@ -1,3 +1,4 @@
+import { radioCue } from './eye-motion.js'
 import * as T from 'three'
 import { flightFrame, totalJump } from './leap.js'
 import { axles } from './running-gear.js'
@@ -214,6 +215,7 @@ export function createGarage(renderer, game, getVehicle, onFinish) {
         if (i === 2) helmet = j === 0
         if (i === 3) {
           expression = j
+          previewT = 0
           frameIndex = Math.max(2, frameIndex)
           pace = 0
         }
@@ -336,7 +338,7 @@ export function createGarage(renderer, game, getVehicle, onFinish) {
   }
   function step(d) {
     if (crew) {
-      frameIndex = (frameIndex + d + 4) % 4
+      frameIndex = (frameIndex + d + 5) % 5
       mark()
       return
     }
@@ -387,10 +389,10 @@ export function createGarage(renderer, game, getVehicle, onFinish) {
     const { camera, turntable, shadow } = room
     camera.aspect = aspect
     if (crew) {
-      const d = [3.67, 1.589, 0.884, 1.143][frameIndex],
-        up = [pace === 3 ? 1.052 : 0.877, 1.322, 1.566, 1.566][frameIndex]
-      const span = [pace === 3 ? 1.35 : 1.19, 0.48, 0.208, 0.147][frameIndex],
-        width = [0.5, 0.405, 0.184, 0.152][frameIndex]
+      const d = [3.67, 1.589, 0.884, 1.143, 1.204][frameIndex],
+        up = [pace === 3 ? 1.052 : 0.877, 1.322, 1.566, 1.566, 1.573][frameIndex]
+      const span = [pace === 3 ? 1.35 : 1.19, 0.48, 0.208, 0.147, 0.061][frameIndex],
+        width = [0.5, 0.405, 0.184, 0.152, 0.074][frameIndex]
       camera.fov = (2 * Math.atan(Math.max(span, width / aspect) / d) * 180) / Math.PI
       camera.position.set(0, up + Math.sin(height) * d, Math.cos(height) * d)
       camera.lookAt(0, up, 0)
@@ -402,14 +404,15 @@ export function createGarage(renderer, game, getVehicle, onFinish) {
         const lead = Math.floor(time / 2.12) % 2 ? 1 : -1
         travel = { jump: tick < 0 || tick > totalJump ? null : { ...flightFrame(tick), lead } }
       }
+      const cue = expression === 3 ? radioCue(previewT) : null
       inspect.update(
         dt * (pace === 3 ? 0.67 : 1),
         [0, 2.35, 6.35, 5.33][pace],
         0,
         helmet,
-        [0, -1, 1][expression],
-        [0, 0.45, -0.36][expression],
-        0,
+        cue?.expression ?? [0, -1, 1][expression],
+        cue?.gaze ?? [0, 0.45, -0.36][expression],
+        cue?.jaw ?? 0,
         0,
         travel
       )

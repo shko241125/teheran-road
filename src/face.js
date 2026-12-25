@@ -1,3 +1,5 @@
+import { aperture, orbital, blinkAt } from './eye-motion.js'
+import { eyes } from './cornea.js'
 import * as T from 'three'
 import { skinSurface } from './dermis.js'
 import { clamp } from './sim.js'
@@ -215,10 +217,15 @@ function sculpt(g) {
         ? 3.45 * corner + 0.82 * apple + 0.49 * ala
         : -2.22 * brow - 0.62 * corner - 0.83 * arch
       const dy = relief
-        ? 5.37 * corner + 0.71 * mouth + 2.92 * apple + 0.84 * arch + 1.43 * temple + 0.77 * ala
+        ? (3.61 + 0.016 * x) * corner +
+          1.2 * mouth +
+          2.92 * apple +
+          0.84 * arch +
+          1.43 * temple +
+          0.77 * ala
         : -3.43 * brow + 0.67 * arch - 1.65 * corner + 0.4 * jaw - 0.43 * temple
       const dz = relief
-        ? 3.28 * corner - 0.76 * mouth - 1.83 * apple + 0.72 * jaw
+        ? 2.69 * corner - 0.84 * mouth - 1.83 * apple + 0.72 * jaw
         : -1.11 * brow - 0.71 * mouth - 0.87 * arch
       pose[i] += dx * s * front * 0.001
       pose[i + 1] += dy * front * 0.001
@@ -240,20 +247,12 @@ function sculpt(g) {
 let geometry
 // Shared parametric contour for the corneal surface, both lids, waterline,
 // and individual lashes. The eyelids meet below the iris centre.
-function orbital(side, t) {
-  const x = (side > 0 ? 89 + 164 * t : 98 + 159 * t) * side
-  const edge = Math.pow(Math.max(0, Math.sin(t * Math.PI)), 0.723)
-  const middle = (side > 0 ? 593 : 592) - 26.3 * t
-  const top = middle - (46.13 - 2.79 * t) * edge
-  const bottom = middle + (16.11 + 2.19 * t) * edge
-  return { x, top, bottom, edge }
-}
 function eyeline(x, h) {
   const [w, f] = profile(h)
   return sample(x * scale, h, w, f) * 0.001
 }
 function eyelid(group, side, mat) {
-  const n = 42,
+  const n = 66,
     count = n + 1,
     p = new Float32Array(count * 10 * 3),
     uv = new Float32Array(count * 10 * 2),
@@ -276,7 +275,7 @@ function eyelid(group, side, mat) {
     l = [],
     faces = []
   for (const lower of [false, true])
-    for (let i = lower ? 8 : 5; i < n - 1; i++) {
+    for (let i = lower ? 13 : 7; i < n - 1; i++) {
       if (lower && i % 3 === 0) continue
       const u = i / n,
         rnd = 0.5 + 0.5 * Math.sin((i + side * 0.37) * 41.3434)
@@ -285,7 +284,7 @@ function eyelid(group, side, mat) {
         i,
         lower,
         spread: side * (u * u * 0.56 + 0.08 + 0.091 * Math.sin(i * 46)),
-        width: (lower ? 0.000078 : 0.000121) + 0.000047 * rnd,
+        width: (lower ? 0.000061 : 0.000129) + 0.000047 * rnd,
         length:
           (lower ? 0.00098 : 0.00191) +
           (lower ? 0.00115 : 0.00283) * Math.sin((u - 0.15) * 2.31) +
@@ -295,6 +294,12 @@ function eyelid(group, side, mat) {
       faces.push(k, k + 1, k + 2, k + 1, k + 2, k + 3, k + 2, k + 3, k + 4)
       l.push(...Array(15).fill(0))
     }
+  const liner = roots.length * 5
+  for (let i = 0; i < count; i++) {
+    l.push(0, 0, 0, 0, 0, 0)
+    const k = liner + i * 2
+    if (i > 0) faces.push(k - 2, k - 1, k, k - 1, k, k + 1)
+  }
   const lashes = new T.BufferGeometry()
   lashes.setIndex(faces)
   const curl = new T.Float32BufferAttribute(l, 3).setUsage(T.DynamicDrawUsage)
@@ -309,12 +314,7 @@ function eyelid(group, side, mat) {
     if (last === shut && Math.abs(mood - expression) < 0.008) return
     last = shut
     mood = expression
-    const focus = Math.max(0, -expression),
-      relaxed = Math.max(0, expression)
-    const tClose = 0.058 + 0.073 * focus + 0.022 * relaxed
-    const bClose = 0.039 + 0.058 * focus + 0.119 * relaxed
-    const high = tClose + (0.8 - tClose) * shut,
-      low = bClose + (0.245 - bClose) * shut
+    const [high, low] = aperture(expression, shut)
     for (let i = 0; i <= n; i++) {
       const { x, top, bottom, edge } = coords[i]
       const d = bottom - top
@@ -324,13 +324,13 @@ function eyelid(group, side, mat) {
         const topRow = j < 5
         const n2 = topRow ? j : 9 - j
         const w = n2 / 4
-        const a = topRow ? top - 4 - 17 * edge * shut : bottom + 4 + 6 * edge * shut
-        const b = topRow ? hTop + 1.3 : hBottom - 1.3
+        const a = topRow ? top - 6 - 14 * edge * shut : bottom + 5 + 4 * edge * shut
+        const b = topRow ? hTop + 1.12 : hBottom - 1.04
         const h = a + (b - a) * w
         const thickness =
           0.00007 +
-          0.00123 * edge * smooth(Math.min(1, w * 2.83)) +
-          0.00062 * edge * shut * Math.sin(w * Math.PI)
+          0.00131 * edge * smooth(Math.min(1, w * 2.83)) +
+          0.00088 * edge * shut * Math.sin(w * Math.PI)
         const id = i + j * count
         p[3 * id] = x * scale * 0.001
         p[3 * id + 1] = (565 - h) * scale * 0.001
@@ -352,7 +352,7 @@ function eyelid(group, side, mat) {
       const x = p[a],
         y = p[a + 1],
         z = p[a + 2] - 0.00006
-      const rise = length * (lower ? -0.57 : 0.37 + 0.16 * rnd - 0.69 * shut)
+      const rise = length * (lower ? -0.57 : 0.41 + 0.21 * rnd - 0.84 * shut)
       const dx = length * spread
       const dip = lower ? -0.00011 : -0.00048
       const k = j * 5
@@ -362,118 +362,18 @@ function eyelid(group, side, mat) {
       curl.setXYZ(k + 3, x + dx * 0.4 + width * 0.76, y + rise * 0.3 + dip, z - length * 0.57)
       curl.setXYZ(k + 4, x + dx, y + rise, z - length)
     }
+    for (let i = 0; i < count; i++) {
+      const id = 3 * (i + 4 * count)
+      const edge = coords[i].edge
+      const rise = 0.00057 * edge * (0.51 + (0.76 * i) / n)
+      const v = liner + i * 2,
+        z = p[id + 2] - 0.000165
+      curl.setXYZ(v, p[id], p[id + 1] - 0.000022, z)
+      curl.setXYZ(v + 1, p[id], p[id + 1] + rise, z - 0.00009)
+    }
     curl.needsUpdate = true
     g.attributes.position.needsUpdate = g.attributes.uv.needsUpdate = true
     g.computeVertexNormals()
-  }
-}
-// The tear line and iris sit on two small curved surfaces fitted inside the
-// eyelids. Gaze changes the direction of the iris. The corneal reflections
-// move with the viewer, while the eyelid still occludes them during a blink.
-function eyes(parent) {
-  const points = [],
-    st = [],
-    region = [],
-    ids = []
-  const cols = 38,
-    rows = 13
-  for (const s of [-1, 1]) {
-    for (let j = 0; j <= rows; j++)
-      for (let i = 0; i <= cols; i++) {
-        const v = i / cols
-        const { x, top, bottom, edge: lid } = orbital(s, v)
-        const h = top + ((bottom - top) * j) / rows
-        const [width, depth] = profile(h)
-        const z = sample(x * scale, h, width, depth)
-        const n = points.length / 3
-        const bulge = lid * Math.sin((j * Math.PI) / rows)
-        points.push(x * scale * 0.001, (565 - h) * scale * 0.001, (z - 0.32 - 0.63 * bulge) * 0.001)
-        st.push(v, j / rows)
-        region.push(x - (s > 0 ? 156 : -161), h - (s > 0 ? 565 : 566))
-        if (i && j) ids.push(n - cols - 2, n - 1, n, n, n - cols - 1, n - cols - 2)
-      }
-  }
-  const g = new T.BufferGeometry()
-  g.setAttribute('position', new T.Float32BufferAttribute(points, 3))
-  g.setAttribute('uv', new T.Float32BufferAttribute(st, 2))
-  g.setAttribute('region', new T.Float32BufferAttribute(region, 2))
-  g.setIndex(ids)
-  const eye = { value: new T.Vector2() },
-    shield = { value: 0 },
-    irisMotion = { value: new T.Vector3() }
-  const material = new T.ShaderMaterial({
-    uniforms: { gaze: eye, shield, irisMotion },
-    side: T.DoubleSide,
-    transparent: true,
-    depthWrite: false,
-    vertexShader: `
-     attribute vec2 region;varying vec2 locationPx,edges,viewFacing;
-     void main(){
-      vec4 eyePoint=modelViewMatrix*vec4(position,1.);
-      vec3 toView=normalize(-eyePoint.xyz);
-      viewFacing=vec2(dot(normalMatrix[0],toView),dot(normalMatrix[1],toView));
-      locationPx=region;edges=uv;
-      gl_Position=projectionMatrix*eyePoint;
-     }`,
-    fragmentShader: `
-     varying vec2 locationPx,edges,viewFacing;
-     uniform vec2 gaze;
-     uniform float shield;
-     uniform vec3 irisMotion;
-     void main(){
-       vec2 iris=(locationPx-gaze-viewFacing*vec2(3.1,-2.2))*vec2(.0293,.0296);
-       float r=length(iris);
-       float u=edges.x,v=edges.y;
-       float aa=clamp(fwidth(r)*.48,.034,.165);
-       float limbus=1.-smoothstep(.967-aa,1.016+aa,r);
-       float b=atan(iris.y,iris.x+.00001);
-       float threads=cos(102.*b+3.*sin(3.*b)+4.5*r)*.087+sin(53.*b+r*2.9)*.15+cos(81.*b-3.*r)*.13;
-       float ring=.45+.245*iris.y+threads+.12*cos(21.*r+2.8*sin(9.*b));
-       vec3 irisTone=mix(vec3(.094,.055,.059),vec3(.394,.219,.106),clamp(ring,0.,1.));
-       irisTone*=.62+.33*sin(3.14*r);
-       irisTone*=1.-.5*smoothstep(.718,.993,r);
-       irisTone=mix(vec3(.041,.027,.038),irisTone,smoothstep(.365+irisMotion.z,.449+irisMotion.z,r));
-       vec3 white=mix(vec3(.427,.253,.235),vec3(.615,.544,.533),smoothstep(.03,.33,u));
-       white=mix(white,vec3(.335,.261,.248),smoothstep(.58,1.,u));
-       vec3 c=mix(white,irisTone,limbus);
-       float upper=irisMotion.x;
-       float lower=1.-irisMotion.y;
-       float aperture=clamp((v-upper)/max(.001,lower-upper),0.,1.);
-       c*=.395+.564*smoothstep(.015,.73,aperture);
-       c*=1.-.243*shield;
-       // An overhead strip and two soft boxes reflect on the cornea.
-       vec2 glint=locationPx+vec2(-6.1,8.8)+vec2(-1.,1.)*viewFacing*12.3-gaze*.38;
-       vec2 softbox=abs(glint*vec2(.78,.94));
-       float broad=1.-smoothstep(1.4,3.1+aa*12.,max(softbox.x,softbox.y));
-       vec2 ghost=glint-vec2(8.,2.1);
-       float gleam=.708*broad+.534*exp(-dot(ghost,ghost)*.16);
-       c+=vec3(.86,.914,1.)*gleam;
-       c+=vec3(.093,.128,.156)*exp(-28.*pow(abs(aperture-.255),2.))*(1.-smoothstep(.51,.81,u));
-       float water=exp(-390.*pow(abs(aperture-.925),2.))*(.56+.22*sin(23.*u)+.19*cos(72.*u));
-       c+=vec3(.115,.119,.125)*water*smoothstep(.08,.185,u)*(1.-smoothstep(.7,.93,u));
-       float fade=smoothstep(.0,.067,v)*(1.-smoothstep(.957,1.,v))*smoothstep(.0,.085,u)*(1.-smoothstep(.868,1.,u));
-       gl_FragColor=vec4(pow(max(c,vec3(0.)),vec3(2.2)),fade);
-       #include <colorspace_fragment>
-     }`,
-  })
-  const mesh = new T.Mesh(g, material)
-  parent.add(mesh)
-  return (t, look, cover, blink, emotion) => {
-    const gaze = eye.value
-    const flash = Math.tanh(4 * Math.sin(1.463 * t))
-    gaze.set(
-      look * 9.8 + 1.705 * flash + Math.sin(2.29 * t) * 0.91,
-      1.12 * Math.sin(t * 1.07) + 0.85 * Math.cos(t * 3.4)
-    )
-    const relax = Math.max(0, emotion),
-      focus = Math.max(0, -emotion)
-    irisMotion.value.set(
-      (0.058 + 0.073 * focus + 0.022 * relax) * (1 - blink) + 0.8 * blink,
-      (0.039 + 0.058 * focus + 0.119 * relax) * (1 - blink) + 0.245 * blink,
-      (cover ? 0.047 : 0) + 0.018 * Math.sin(0.91 * t)
-    )
-    shield.value = cover ? 1 : 0
-    mesh.visible = blink < 0.86
   }
 }
 // Separate, tapered brow fibres. Reuse the same displacement fields used
@@ -557,7 +457,7 @@ export function face(parent) {
     `
       )
   }
-  const pupils = eyes(parent)
+  const pupils = eyes(parent, eyeline, scale)
   const lids = [eyelid(parent, 1, shade), eyelid(parent, -1, shade)]
   return (t, covered, emotion = 0, look = 0, breath = 0, shut = 0) => {
     skin.morphTargetInfluences[2] = clamp(breath, 0, 1)
@@ -565,13 +465,9 @@ export function face(parent) {
     skin.morphTargetInfluences[0] = clamp(-emotion, 0, 1)
     skin.morphTargetInfluences[1] = clamp(emotion, 0, 1)
     mat.userData.helmet.value = covered ? 1 : 0
-    const blink = Math.max(
-      shut,
-      1 - Math.abs(((t + 1.03) % 4.77) - 2.97) / 0.137,
-      1 - Math.abs((t % 7.294) - 5.49) / 0.101
-    )
-    shade.userData.shut.value = smooth(blink)
-    pupils(t, look, covered, smooth(blink), emotion)
-    for (const f of lids) f(smooth(blink), emotion)
+    const blink = blinkAt(t, shut)
+    shade.userData.shut.value = blink
+    pupils(t, look, covered, blink, emotion)
+    for (const f of lids) f(blink, emotion)
   }
 }

@@ -1,5 +1,28 @@
 const builds = [
   {
+    id: '03',
+    label: '눈빛과 표정',
+    title: '눈을 맞추는 순간',
+    description:
+      '해솔이 무전을 주고받을 때 눈동자가 먼저 움직이고 입술과 턱이 뒤따릅니다. 말을 마치고 상대의 답을 기다리는 순간까지 살펴보세요.',
+    notes: [
+      '일시정지 → 윤해솔 → 무전 이어셋 → 눈빛 순서로 엽니다.',
+      '‘무전’은 소리 없이 표정과 시선을 보여 줍니다.',
+      '정면과 옆얼굴은 구분선을 끌어 첫 공개판과 비교할 수 있습니다.',
+    ],
+    verified: '근접 렌더링 8장면 검사\n24·30·60·120Hz의 눈 깜빡임 확인',
+    shots: [
+      ['portrait-gaze', '홍채와 눈물막'],
+      ['portrait-front', '정면 · 시선과 표정', 'v01/portrait-front'],
+      ['portrait-brow', '집중할 때의 눈썹과 이마'],
+      ['portrait-reply', '안도와 미소'],
+      ['portrait-radio', '무전 중의 입 모양'],
+      ['portrait-ear', '옆모습 · 귀와 머리카락', 'v01/portrait-ear'],
+      ['portrait-half', '반쯤 감은 눈'],
+      ['portrait-blink', '두 눈을 감은 순간'],
+    ],
+  },
+  {
     id: '02',
     label: '실행 속도',
     title: '먼저 출발하고, 필요한 순간에 로딩',
@@ -10,7 +33,8 @@ const builds = [
       '로딩 중 다른 탭을 다녀와도 시작할 수 있습니다.',
       '연결이 오래 걸리면 로딩 화면의 저사양 모드로 전환할 수 있습니다.',
     ],
-    verified: '지역 서버에서 첫 주행 화면까지 1.72초\nChrome 모바일 에뮬레이션 · 8Mbps · 지연 60ms',
+    verified:
+      '공개판 첫 주행 준비 8.55초 → 2.14초 · 재접속 0.58초\nChrome 모바일 에뮬레이션 · 8Mbps · 지연 60ms',
     shots: [
       ['start-road', '삼성역 첫 출발 화면'],
       ['start-loading', '실행 단계 표시'],
