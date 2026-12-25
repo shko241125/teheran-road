@@ -8,6 +8,8 @@
 
 [웹에서 실행](https://shko241125.github.io/teheran-road/play/) · [단계별 게임 화면](https://shko241125.github.io/teheran-road/) · [로컬 개발 기록](index.html)
 
+[저녁 소나기 주행](https://shko241125.github.io/teheran-road/play/?weather=shower) · [같은 속도에서 물보라 비교](https://shko241125.github.io/teheran-road/#build-10) · [구현과 검증](docs/SPRAY.md)
+
 **느리게 열리면** [저사양 플레이](https://shko241125.github.io/teheran-road/play/?lite=1)로 바로 열 수 있습니다. 반사와 화면 해상도를 낮추고 자동 화질 변경을 끕니다. 브라우저에서 실행할 때는 위 웹 주소가 가장 작습니다. [첫 실행 실측과 개선 과정](docs/STARTUP.md)을 확인할 수 있습니다.
 
 **컴퓨터**에서 [Nightline.html](Nightline.html)을 내려받아 Chrome으로 엽니다. 지도, 글꼴, 음악, 렌더러, 시뮬레이션을 파일 하나에 담았습니다. 소리는 처음에 꺼져 있습니다. 오른쪽 위 스피커 또는 M을 누르면 시작됩니다.

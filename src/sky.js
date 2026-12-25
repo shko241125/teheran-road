@@ -1,3 +1,4 @@
+import { wheelSpray } from './spray.js'
 import { night, weather, airShader, drizzle } from './weather.js'
 import * as T from 'three'
 import { coverage } from './ground.js'
@@ -5,7 +6,8 @@ import asphalt from './asphalt.jpg'
 import { vert, finish, noise } from './glsl.js'
 export { vert, finish, noise }
 export function atmosphere(scene) {
-  const drops = drizzle(scene)
+  const drops = drizzle(scene),
+    spray = wheelSpray(scene)
   const sky = new T.Mesh(
     new T.SphereGeometry(1400, 48, 24),
     new T.ShaderMaterial({
@@ -189,7 +191,20 @@ export function atmosphere(scene) {
   const side = new T.PerspectiveCamera(35, 3.84, 0.25, 382)
   let lastSide = -1e9,
     priorCar = null
-  return function render(renderer, camera, x, z, a, level, inset, player, inside = false, time = 0) {
+  return function render(
+    renderer,
+    camera,
+    x,
+    z,
+    a,
+    level,
+    inset,
+    player,
+    inside = false,
+    time = 0,
+    game,
+    brake
+  ) {
     hemi.intensity = 1.68 - night.value * 0.67
     sun.intensity = 2.3 - night.value * 1.04
     sun.color.copy(warm).lerp(cold, night.value)
@@ -232,8 +247,10 @@ export function atmosphere(scene) {
     if (useMirror && priorCar !== player) for (const { pane } of player.mirrors) pane.material = mirrorCoat
     priorCar = useMirror ? player : null
     drops(true, level)
+    spray(game, inside ? 0 : level, uniforms.resolution.value.y, brake)
     renderer.render(scene, camera)
     drops(false, level)
+    spray(null)
     if (inset) {
       const { width, height, left, bottom } = inset
       const top = innerHeight - bottom

@@ -64,9 +64,11 @@ function select(i) {
   by('blurb').textContent = chapter.description
   by('test').textContent = chapter.verified
   const launch = by('sceneLink')
-  const extra = { '08': ['별의 답장 플레이', '?mission=paper'], '09': ['저사양 모드로 플레이', '?lite=1'] }[
-    chapter.id
-  ]
+  const extra = {
+    '08': ['별의 답장 플레이', '?mission=paper'],
+    '09': ['저사양 모드로 플레이', '?lite=1'],
+    10: ['소나기 속 주행', '?weather=shower'],
+  }[chapter.id]
   launch.hidden = !extra
   if (extra) {
     launch.firstChild.textContent = extra[0] + ' '

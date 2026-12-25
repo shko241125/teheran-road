@@ -1,3 +1,4 @@
+import { wetQA, rainQA } from './wet-qa.mjs'
 import { launchQA } from './launch-qa.mjs'
 import { meshQA } from './mesh-qa.mjs'
 import { gridQA } from './grid-qa.mjs'
@@ -17,6 +18,8 @@ import { stillQA } from './stills.mjs'
 import { showcaseQA, onlineQA } from './showcase-qa.mjs'
 import { startQA } from './start-qa.mjs'
 const suites = {
+  wet: wetQA,
+  rain: rainQA,
   launch: launchQA,
   mesh: meshQA,
   grid: gridQA,

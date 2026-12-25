@@ -1,0 +1,26 @@
+{
+  "version": "159.0.8154.113",
+  "timing": [],
+  "checks": [
+    {
+      "scenario": "shower normal",
+      "fps": 60,
+      "draws": 45,
+      "peak": 1,
+      "outside": 0,
+      "quality": 2,
+      "level": 3
+    },
+    {
+      "scenario": "shower lite",
+      "fps": 60,
+      "draws": 0,
+      "peak": 0,
+      "outside": 0,
+      "quality": 0,
+      "level": 3
+    }
+  ],
+  "result": [],
+  "errors": []
+}

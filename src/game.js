@@ -45,6 +45,8 @@ import { updateTrip } from './trip.js'
 import driveGrid from '../data/drive-grid.json' with { type: 'json' }
 const boot = window.sceneBoot
 boot(2, '삼성역과 도로를 준비하는 중')
+const shower = new URLSearchParams(location.search).get('weather') === 'shower'
+const seasonal = {}
 const lite = new URLSearchParams(location.search).get('lite') === '1'
 const $ = (id) => document.getElementById(id)
 const text = (id, value) => {
@@ -111,8 +113,8 @@ function save(g) {
       JSON.stringify({
         motion,
         steer: g.steeringAssist,
-        lighting: g.lighting,
-        precip: g.precip,
+        lighting: seasonal.lighting ?? g.lighting,
+        precip: seasonal.precip ?? g.precip,
         helmet: g.helmet !== false,
         car: g.vehicleId,
         paint: g.paint,
@@ -162,6 +164,12 @@ try {
   if (typeof prefs.motion === 'boolean') motion = prefs.motion
   if (typeof prefs.steer === 'boolean') game.steeringAssist = prefs.steer
 } catch {}
+if (shower) {
+  seasonal.lighting = game.lighting
+  seasonal.precip = game.precip
+  game.lighting = 2
+  game.precip = 3
+}
 const canvas = $('game')
 let renderer
 try {
@@ -511,6 +519,7 @@ for (const [k, name, opts] of [
   ['precip', '비', rainNames],
 ]) {
   $(k).onclick = () => {
+    delete seasonal[k]
     game[k] = (game[k] + 1) % opts.length
     text(k, name + ' · ' + opts[game[k]])
     save(game)
@@ -991,7 +1000,9 @@ function frame(now) {
     rear ? $('rear').getBoundingClientRect() : null,
     player,
     inside,
-    t
+    t,
+    game,
+    controls.brake
   )
   hud(dt)
   if (!activeFrame) {

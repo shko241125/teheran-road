@@ -1,5 +1,24 @@
 const builds = [
   {
+    id: '10',
+    label: '빗길 주행',
+    title: '후미등 아래 피어나는 물안개',
+    description:
+      '소나기가 쏟아지는 테헤란로입니다. 가속하면 타이어 옆으로 튄 물방울이 붉은 후미등을 지나며 옅은 안개로 흩어집니다. 화면의 경계선을 좌우로 끌어 이전 주행과 비교해 보세요.',
+    notes: [
+      '해태 GT와 모아 R의 앞뒤 차축 너비와 바퀴 위치를 따로 적용했습니다.',
+      '물방울은 차가 회전해도 날아가던 방향을 유지합니다.',
+      '저사양 모드와 화면 효과 줄임에서는 물보라를 끕니다.',
+    ],
+    verified: 'Chrome · 시속 72~112km, 네 시점 비교\n물보라 최대 1,536개 · 주 화면에서 한 번에 렌더링',
+    shots: [
+      ['rain-sunset', '노을 속 해태 GT', 'before-rain-sunset'],
+      ['rain-curve', '심야의 물안개', 'before-rain-curve'],
+      ['rain-wheel', '뒷바퀴 근접 촬영', 'before-rain-wheel'],
+      ['rain-tail', '저녁 퇴근길', 'before-rain-tail'],
+    ],
+  },
+  {
     id: '09',
     label: '빠른 시작',
     title: '기다림을 줄인 첫 주행',
