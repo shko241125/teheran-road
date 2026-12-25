@@ -1,0 +1,122 @@
+[
+  {
+    "mode": "delay",
+    "requests": [
+      "stages/crew-kit-P6BZYURR.js"
+    ],
+    "errors": [],
+    "failed": [],
+    "finish": {
+      "walk": true,
+      "paused": false,
+      "page": false,
+      "kit": "ready",
+      "wait": false,
+      "car": 0,
+      "speed": 0,
+      "mode": 0,
+      "frames": 1
+    }
+  },
+  {
+    "mode": "cancel",
+    "requests": [
+      "stages/crew-kit-P6BZYURR.js"
+    ],
+    "errors": [],
+    "failed": [],
+    "finish": {
+      "walk": false,
+      "paused": true,
+      "page": true,
+      "kit": "ready",
+      "wait": false,
+      "car": 2,
+      "speed": 20.52152183315639,
+      "mode": 0,
+      "frames": 1
+    }
+  },
+  {
+    "mode": "retry",
+    "requests": [
+      "stages/crew-kit-P6BZYURR.js",
+      "stages/crew-kit-P6BZYURR.js?retry=1"
+    ],
+    "errors": [],
+    "failed": [
+      "net::ERR_FAILED"
+    ],
+    "finish": {
+      "walk": true,
+      "paused": false,
+      "page": false,
+      "kit": "ready",
+      "wait": false,
+      "car": 0,
+      "speed": 0,
+      "mode": 0,
+      "frames": 1
+    }
+  },
+  {
+    "mode": "touchMenu",
+    "requests": [
+      "stages/crew-kit-P6BZYURR.js"
+    ],
+    "errors": [],
+    "failed": [],
+    "finish": {
+      "walk": false,
+      "paused": true,
+      "page": true,
+      "kit": "ready",
+      "wait": false,
+      "car": 0,
+      "speed": 0,
+      "mode": 0,
+      "frames": 1
+    }
+  },
+  {
+    "mode": "direct",
+    "requests": [
+      "stages/crew-kit-P6BZYURR.js",
+      "stages/crew-kit-P6BZYURR.js",
+      "stages/crew-kit-P6BZYURR.js"
+    ],
+    "errors": [],
+    "failed": [
+      "net::ERR_FAILED",
+      "net::ERR_FAILED"
+    ],
+    "finish": {
+      "walk": true,
+      "paused": false,
+      "page": false,
+      "kit": "ready",
+      "wait": false,
+      "car": 0,
+      "speed": 0,
+      "mode": 4,
+      "frames": 1
+    }
+  },
+  {
+    "mode": "offline",
+    "requests": [],
+    "errors": [],
+    "failed": [],
+    "finish": {
+      "walk": true,
+      "paused": false,
+      "page": false,
+      "kit": "ready",
+      "wait": false,
+      "car": 0,
+      "speed": 0,
+      "mode": 0,
+      "frames": 1
+    }
+  }
+]

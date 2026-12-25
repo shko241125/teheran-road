@@ -105,3 +105,63 @@ test('revisiting only reuses unchanged chunks, updating early and late imports c
     /published module changed/
   )
 })
+
+test('the street, survey and vehicle can run while the game and graphics driver wait', () => {
+  const html = read('play/index.html')
+  const [primary, rest] = html.split('<template id="pendingModules">')
+  assert.ok(rest)
+  const pending = rest.slice(0, rest.indexOf('</template>'))
+  const hints = (s) => [...s.matchAll(/<link rel="modulepreload" href="([^"]+)"/g)].map((m) => m[1])
+  const early = hints(primary),
+    late = hints(pending)
+  const drivers = (s) =>
+    [...s.matchAll(/<script type="module" async>([\s\S]*?)<\/script>/g)].map((m) => m[1])
+  assert.equal(drivers(primary).length, 3)
+  assert.equal(drivers(pending).length, 1)
+  for (const script of drivers(primary)) {
+    for (const [, path] of script.matchAll(/"\.\/(stages\/[^"]+\.js)"/g))
+      assert.ok(early.includes(path), path)
+  }
+  assert.ok(early.some((x) => x.startsWith('stages/engine-')))
+  assert.ok(late.some((x) => x.startsWith('stages/device-')))
+  assert.ok(late.includes('game.js?v=' + hash('play/game.js')))
+  assert.ok(!early.some((x) => late.includes(x)))
+  assert.equal(primary.match(/id="vehicleFile"/g)?.length, 1)
+  assert.ok(pending.includes('id="runtime"'))
+  assert.ok(!primary.includes('id="runtime"'))
+  const standalone = read('Nightline.html')
+  assert.ok(!standalone.includes('<template id="pendingModules">'))
+  assert.ok(!standalone.includes('id="vehicleFile"'))
+})
+
+test('the quick start comparison follows measured active times without adding game resources', () => {
+  const report = read('gallery/v37/measure.js')
+  const records = JSON.parse(report.slice(report.indexOf('{')))
+  const quick = read('gallery/v37/ready.html')
+  assert.ok(quick.includes('href="../../play/"') && quick.includes('href="../../play/?lite=1"'))
+  assert.ok(!quick.includes('modulepreload') && !quick.includes('src="../../play/'))
+  for (const link of ['h2', 'h1']) {
+    for (const [group, kind] of [
+      ['busy', 'slow'],
+      ['light', 'slow-lite'],
+      ['quick', 'mobile'],
+    ]) {
+      const samples = records[link][group]
+      const original = JSON.parse(
+        read('docs/simulation/start-' + link + (group === 'quick' ? 'fast' : 'slow') + '37.json')
+      )
+      for (const [i, runs] of samples.entries()) {
+        const rows = original.filter((r) => r.kind === kind && r.reference36 === (i === 0))
+        assert.equal(runs.length, 3)
+        assert.deepEqual(
+          runs.map((q) => q.active),
+          rows.map((q) => q.active)
+        )
+        for (const q of runs) {
+          assert.ok(q.geometry > 0 && q.vehicle >= q.geometry && q.active >= q.city && q.active >= q.driver)
+          assert.equal(q.released > 0, i === 1)
+        }
+      }
+    }
+  }
+})

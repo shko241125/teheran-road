@@ -424,3 +424,20 @@
 - [여섯 화면](simulation/lap36.json)에서 전체 주소 1,488~1,574자, 짧은 주소 119~145자를 직접 생성해 대조했다. 같은 탭과 별도 브라우저에서 친구 기록을 불러오고 저장한 기록에 다시 도전했다. [주행 노트](simulation/lines36.json)는 일곱 화면에서 세 차종의 열 구간을 모두 대조하고 게임을 시작했다. 320×568에서 재생 버튼이 아래로 잘려 여백을 줄이고, 구간을 바꾸면 버튼이 재생으로 돌아가도록 고쳤다. [작은 화면 66개 상황](simulation/narrow36.json), [조향](simulation/turns36.json), [하차](simulation/arrival36.json), [11개 거리 장면](simulation/street36.json), [서쪽 지도 지연·손상 복구](simulation/heldmap36.json)도 확인했다.
 - 직접 도전 링크에 진입할 때도 삼성에서 출발한다고 나오던 대기 화면을 역삼→선릉→삼성 순서로 고쳤다. 위의 로컬 실행 시간 표본은 이 문구 수정 직전에 수집했다. 웹 실행부의 코드는 같다. 대기 화면을 포함한 공개 주소는 배포 후 다시 측정한다.
 - [전체 플레이](simulation/qa36.json) 19항목과 화면 151장 검사 통과. PC 직진, 뒤를 보며 추격, 모바일 크기의 오프라인 실행을 각 150프레임 측정한 평균은 모두 60fps다. [갤러리](showcase-qa.json), [주소 복사](simulation/share-local36.json), [35판에서 하차 요청 후 새 게임 파일로 전환](simulation/transition-local36.json), [실제 웹 경로의 도로와 얼굴](simulation/mounted-media36.json)도 확인했다.
+
+### 36판 공개 서버 확인
+
+- [92cd679 배포](https://github.com/shko241125/teheran-road/actions/runs/51794334422) 완료. [첫 화면](https://shko241125.github.io/teheran-road/), [기본 게임](https://shko241125.github.io/teheran-road/play/), [역삼 출발](https://shko241125.github.io/teheran-road/play/?mission=pace&ride=gt&paint=0&weather=sunset), [별의 주행 노트 10번](https://shko241125.github.io/teheran-road/gallery/v36/line.html?ride=gt&gate=10) 모두 HTTP 200과 배포 HTML 일치. 네 가지 ZIP 묶음도 확인했다.
+- [기록차와 친구 링크](simulation/pace-live36.json), [노트의 구간 90개](simulation/lines-live36.json), [맞춤 드라이브 초대장](simulation/pass-live36.json), [기본 QR](simulation/invite-public36.json), [복사한 주소](simulation/share-public36.json), [35판에서 하차](simulation/transition-public36.json), [공개 미디어](simulation/pages-media36.json), [설치 없이 저장해 주행, 소나기와 종이비행기](simulation/online36.json)를 확인했다.
+- Chrome 390×844에서 세 번씩 잰 첫 조작 시간 중앙값. [8Mbps와 60ms 지연](simulation/start-posted36.json)에서 첫 접속 1.075초, 재방문 0.473초. [1Mbps와 150ms 지연, CPU 4배 감속](simulation/start-postedslow36.json)은 5.016초와 1.380초, 저사양은 4.877초와 1.251초. 전송량은 438KiB로 로컬과 2KiB 차이가 나지만 느린 첫 접속은 로컬보다 694ms 더 걸렸다. 다음 판에서 요청이 한 연결을 나눠 쓰는 경우를 재현한다.
+
+## 37판 · 출발 신호
+
+[출발 안내와 비교](https://shko241125.github.io/teheran-road/gallery/v37/ready.html) · [다섯 장면](https://shko241125.github.io/teheran-road/#build-37) · [측정 방법](DEPARTURE.md)
+
+- 처음에는 36판의 웹 실행 시간이 로컬과 공개 서버에서 다르게 나왔다. HTTP/2로 여러 요청이 한 연결을 공유하는 시험을 추가했다. 도형 엔진·차량·지도·거리 자료를 먼저 받고, 차량 모듈이 들어오면 그래픽 드라이버와 실행부가 이어서 내려오도록 했다. 조기 실행 여부는 다른 다운로드가 끝나는 시점에 따라 결정되고 별도 지연 시간은 없다.
+- [1Mbps와 CPU 4배 감속](simulation/start-h2slow37.json)에서 36판과 37판을 번갈아 세 번씩 비교했다. HTTP/2 모바일 첫 조작 중앙값은 4.998→4.374초, 저사양 4.835→4.280초. [8Mbps](simulation/start-h2fast37.json)에서는 1.028→0.909초다. [HTTP/1.1의 8Mbps](simulation/start-h1fast37.json)는 0.937→0.860초, [1Mbps](simulation/start-h1slow37.json)는 4.289→4.344초, 저사양 4.172→4.215초. 느린 HTTP/1.1과 네트워크 제한이 없는 일부 PC 설정에서 시간이 조금 늘었다. 웹 실행부 149,290바이트와 해시 `ec3bf8fb4bdc` 유지. 36판과 같은 그래픽 코드를 쓴다.
+- [첫 장면 18개 조건](simulation/frames37.json)에서 17개 차량 형상 버퍼, 삼각형 수와 그리기 횟수가 이전 판과 일치했다. 일반 실행은 8,595,120픽셀 중 한 픽셀의 한 색이 1단계 달랐다. 미리 만들기를 모두 건너뛴 실행은 같은 픽셀 수에서 차이 0개였다. [연결 지연과 복구 7종](simulation/module37.json), [저사양 전환](simulation/launch37.json), [누른 키와 화면 전환](simulation/resize37.json)을 확인했다. [브라우저 종료 지연](simulation/cleanup37.json)은 시험이 모두 끝난 후 별도로 기록했다.
+- 단위 검사 218개 통과. 단일 HTML 8,620,100바이트. 속도 비교의 처음 표본에는 갤러리 문구를 추가하기 전의 오프라인 글꼴이 들어 있다. 웹판은 출발 후 글꼴을 받는다.
+- [출발 안내 여덟 화면](simulation/ready37.json)은 측정값 192쌍을 모두 대조하고 PC, 터치, 단일 HTML에서 실제 출발했다. 일반과 저사양 버튼, 재생과 좌우 시간 조정이 작동한다. [대기 중 다른 미션 선택과 재시도](simulation/queue37.json), [스틱](simulation/stick37.json), [조향](simulation/turns37.json), [하차](simulation/arrival37.json), [거리](simulation/street37.json), [서쪽 지도 오류 복구](simulation/heldmap37.json), [작은 화면 66개 상황](simulation/narrow37.json)을 확인했다.
+- [전체 진행](simulation/qa37.json) 19항목·151장면에서 오류 0건. PC 직진과 추격, 모바일 크기 오프라인에서 각 150프레임 평균 60fps, 95백분위 간격 16.7~16.8ms. [갤러리](showcase-qa.json), [주소 복사](simulation/share-local37.json), [36판 탭을 유지한 채 하차](simulation/transition-local37.json), [웹 미디어 경로](simulation/mounted-media37.json)도 통과했다. 다음에는 공개 서버의 실제 접속과 재방문 시간을 측정하고 해솔의 고개와 시선에 집중한다.

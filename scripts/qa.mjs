@@ -52,7 +52,39 @@ import { firstRoad } from './first-road.mjs'
 import { shareQA } from './share-qa.mjs'
 import { textureQA } from './texture-qa.mjs'
 import { hostedQA } from './hosted-qa.mjs'
+// Keep each page in its own browser context, but avoid repeatedly launching
+// Chrome for checks that do not measure a cold start or a fresh GPU process.
+// Retain the per-suite reports for the journal and the aggregate for CI.
+async function sequence(names, suite) {
+  for (const name of names) {
+    const offset = [checks.length, result.length, timing.length, errors.length]
+    await suites[name](suite)
+    const part = {
+      version: browser.version(),
+      timing: timing.slice(offset[2]),
+      checks: checks.slice(offset[0]),
+      result: result.slice(offset[1]),
+      errors: errors.slice(offset[3]),
+    }
+    fs.writeFileSync(
+      name === 'online' ? '.tools/online.json' : 'docs/' + name + '-qa.json',
+      JSON.stringify(part, null, 2)
+    )
+    console.log(name, part.checks.length, 'checks', part.errors.length, 'errors')
+    assert.deepEqual(part.errors, [])
+  }
+}
 const suites = {
+  routeCheck: (s) => sequence(['turns', 'stick', 'arrival', 'street', 'zone', 'narrow'], s),
+  siteCheck: (s) =>
+    sequence(
+      process.argv.includes('--live')
+        ? ['invite', 'hosted', 'transition', 'share', 'online']
+        : ['showcase', 'share', 'transition', 'hosted'],
+      s
+    ),
+  readyPage: async (s) => (await import('./ready-qa.mjs')).readyQA(s),
+  modules: async (s) => (await import('./module-gate-qa.mjs')).moduleGate(s),
   voices: async (s) => (await import('./voices-qa.mjs')).voicesQA(s),
   pass: async (s) => (await import('./pass-qa.mjs')).passQA(s),
   ridePrint: async (s) => (await import('./ride-print.mjs')).ridePrint(s),

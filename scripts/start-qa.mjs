@@ -18,19 +18,26 @@ export async function startQA({ browser, checks }) {
   for (const dir of [root, prior])
     for (const file of ['play/index.html', 'play/game.js', 'Nightline.html'])
       fs.accessSync(resolve(dir, file))
+  const h2 = process.argv.includes('--h2')
   const servers = []
   async function open(dir) {
-    const s = createFileServer(resolve(dir, 'play'))
+    const create = h2 ? (await import('./loopback-h2.mjs')).loopbackH2 : createFileServer
+    const s = create(resolve(dir, 'play'))
     servers.push(s)
     s.listen(0, '127.0.0.1')
     await once(s, 'listening')
     return {
-      web: 'http://127.0.0.1:' + s.address().port + '/',
+      web: (h2 ? 'https' : 'http') + '://127.0.0.1:' + s.address().port + '/',
       offline: pathToFileURL(resolve(dir, 'Nightline.html')).href,
     }
   }
   try {
-    return await run(browser, checks, { current: await open(root), before: await open(prior), reference })
+    return await run(browser, checks, {
+      current: await open(root),
+      before: await open(prior),
+      reference,
+      h2,
+    })
   } finally {
     for (const server of servers) {
       server.close()
@@ -101,6 +108,7 @@ async function run(browser, checks, comparison = null) {
       deviceScaleFactor: 1,
       hasTouch: mobile,
       isMobile: mobile,
+      ignoreHTTPSErrors: !!comparison?.h2 && url.startsWith('https://127.0.0.1:'),
     })
     const errors = []
     p.on('pageerror', (e) => {
@@ -163,6 +171,7 @@ async function run(browser, checks, comparison = null) {
           painted: Math.round(firstPainted),
           fcp: Math.round(performance.getEntriesByName('first-contentful-paint')[0]?.startTime || 0),
           net: m(nav),
+          protocol: nav.nextHopProtocol,
           requests: rs.map(m),
           critical: Math.round(
             (nav.transferSize +
@@ -173,6 +182,7 @@ async function run(browser, checks, comparison = null) {
           marks: performance.getEntriesByType('mark').map((v) => [v.name, v.startTime | 0]),
         }
       })
+      if (comparison?.h2 && kind !== 'offline') assert.equal(data.protocol, 'h2')
       rows.push({
         kind,
         cached: !!i,
@@ -204,7 +214,10 @@ async function run(browser, checks, comparison = null) {
     await p.close()
   }
   if (!live) {
-    const p = await browser.newPage({ viewport: { width: 780, height: 466 } })
+    const p = await browser.newPage({
+      viewport: { width: 780, height: 466 },
+      ignoreHTTPSErrors: !!comparison?.h2,
+    })
     // Simulate a tab going into the background before its first animation.
     await p.addInitScript(() => {
       const raf = window.requestAnimationFrame.bind(window)

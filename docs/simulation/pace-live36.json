@@ -1,0 +1,1039 @@
+[
+  {
+    "w": 1410,
+    "h": 850,
+    "id": 0,
+    "touch": false,
+    "offline": false,
+    "errors": [],
+    "start": {
+      "id": 0,
+      "gates": 0,
+      "hits": 0,
+      "time": 0,
+      "total": 4685,
+      "kind": "line",
+      "hidden": false,
+      "speed": 0,
+      "z": 74,
+      "delta": null,
+      "road": {
+        "fps": 53.19672938439319,
+        "quality": 2,
+        "paused": false,
+        "draws": 416,
+        "triangles": 1327499
+      },
+      "stage": 5,
+      "profile": 0,
+      "ghost": null,
+      "target": [
+        672,
+        174,
+        67,
+        128
+      ],
+      "intro": [
+        38,
+        233,
+        322,
+        95
+      ],
+      "best": null,
+      "mission": [
+        38,
+        110,
+        263,
+        105
+      ],
+      "stick": null,
+      "button": null,
+      "share": null,
+      "retry": null,
+      "result": null,
+      "width": 1410
+    },
+    "drive": {
+      "id": 0,
+      "gates": 0,
+      "hits": 0,
+      "time": 1.866666666666665,
+      "total": 4685,
+      "kind": "line",
+      "hidden": false,
+      "speed": 21.8498566152186,
+      "z": 84.3291596361927,
+      "delta": null,
+      "road": {
+        "fps": 59.99999999999997,
+        "quality": 2,
+        "paused": false,
+        "draws": 414,
+        "triangles": 1460181
+      },
+      "stage": 5,
+      "profile": 0,
+      "ghost": [
+        true,
+        37067,
+        91.6400000006437
+      ],
+      "target": [
+        673,
+        177,
+        66,
+        128
+      ],
+      "intro": null,
+      "best": null,
+      "mission": [
+        38,
+        110,
+        263,
+        105
+      ],
+      "stick": null,
+      "button": null,
+      "share": null,
+      "retry": null,
+      "result": null,
+      "width": 1410
+    },
+    "mid": {
+      "id": 0,
+      "gates": 4,
+      "hits": 4,
+      "time": 55.14999999999815,
+      "total": 4685,
+      "kind": "line",
+      "hidden": false,
+      "speed": 48.34677934580968,
+      "z": 1197.6580545778736,
+      "delta": 834,
+      "road": {
+        "fps": 57.05292150304933,
+        "quality": 2,
+        "paused": false,
+        "draws": 410,
+        "triangles": 1206167
+      },
+      "stage": 5,
+      "profile": 0,
+      "ghost": [
+        false,
+        37067,
+        336.47652800459116
+      ],
+      "target": [
+        663,
+        181,
+        68,
+        128
+      ],
+      "intro": null,
+      "best": null,
+      "mission": [
+        38,
+        110,
+        263,
+        105
+      ],
+      "stick": null,
+      "button": null,
+      "share": null,
+      "retry": null,
+      "result": null,
+      "width": 1410
+    },
+    "end": {
+      "id": 0,
+      "gates": 10,
+      "hits": 10,
+      "score": 121.76666666666104,
+      "time": 121.76666666666104,
+      "total": 4685,
+      "url": 1461,
+      "hasTrail": true,
+      "kind": "line",
+      "hidden": false,
+      "speed": 0,
+      "z": 2500.0584118267047,
+      "delta": 2621,
+      "road": {
+        "fps": 57.05292150304933,
+        "quality": 2,
+        "paused": true,
+        "draws": 365,
+        "triangles": 1273877
+      },
+      "stage": 4,
+      "profile": 0,
+      "ghost": [
+        false,
+        37067,
+        336.47652800459116
+      ],
+      "target": null,
+      "intro": null,
+      "best": [
+        709,
+        382,
+        229,
+        46
+      ],
+      "mission": [
+        38,
+        110,
+        263,
+        105
+      ],
+      "stick": null,
+      "button": null,
+      "share": [
+        472,
+        436,
+        466,
+        46
+      ],
+      "retry": [
+        472,
+        382,
+        229,
+        46
+      ],
+      "result": [
+        472,
+        143,
+        466,
+        392
+      ],
+      "width": 1410
+    },
+    "size": 1542,
+    "short": 119,
+    "best": {
+      "id": 0,
+      "gates": 0,
+      "hits": 0,
+      "score": 121.76666666666104,
+      "time": 0,
+      "total": 7306,
+      "kind": "best",
+      "hidden": false,
+      "speed": 0,
+      "z": 74,
+      "delta": null,
+      "road": {
+        "fps": 57.05292150304933,
+        "quality": 2,
+        "paused": false,
+        "draws": 365,
+        "triangles": 1273877
+      },
+      "stage": 5,
+      "profile": 0,
+      "ghost": [
+        false,
+        37067,
+        336.47652800459116
+      ],
+      "target": null,
+      "intro": null,
+      "best": null,
+      "mission": [
+        38,
+        110,
+        263,
+        105
+      ],
+      "stick": null,
+      "button": null,
+      "share": null,
+      "retry": null,
+      "result": null,
+      "width": 1410
+    },
+    "friend": {
+      "id": 0,
+      "gates": 0,
+      "hits": 0,
+      "score": 121.76666666666104,
+      "time": 0,
+      "total": 7306,
+      "kind": "friend",
+      "hidden": false,
+      "speed": 0,
+      "z": 74,
+      "delta": null,
+      "road": {
+        "fps": 57.05292150304933,
+        "quality": 2,
+        "paused": false,
+        "draws": 416,
+        "triangles": 1366059
+      },
+      "stage": 5,
+      "profile": 0,
+      "ghost": [
+        false,
+        37067,
+        336.47652800459116
+      ],
+      "target": [
+        672,
+        174,
+        67,
+        128
+      ],
+      "intro": [
+        38,
+        233,
+        283,
+        72
+      ],
+      "best": null,
+      "mission": [
+        38,
+        110,
+        263,
+        105
+      ],
+      "stick": null,
+      "button": null,
+      "share": null,
+      "retry": null,
+      "result": null,
+      "width": 1410
+    },
+    "newTab": "friend",
+    "shortened": 7306
+  },
+  {
+    "w": 390,
+    "h": 844,
+    "id": 1,
+    "touch": true,
+    "offline": false,
+    "errors": [],
+    "start": {
+      "id": 1,
+      "gates": 0,
+      "hits": 0,
+      "time": 0,
+      "total": 4673,
+      "kind": "line",
+      "hidden": false,
+      "speed": 0,
+      "z": 74,
+      "delta": null,
+      "road": {
+        "fps": 60,
+        "quality": 1,
+        "paused": false,
+        "draws": 337,
+        "triangles": 1016627
+      },
+      "stage": 5,
+      "profile": 1,
+      "ghost": null,
+      "target": [
+        170,
+        237,
+        51,
+        97
+      ],
+      "intro": [
+        16,
+        164,
+        297,
+        53
+      ],
+      "best": null,
+      "mission": [
+        16,
+        62,
+        154,
+        73
+      ],
+      "stick": [
+        16,
+        683,
+        142,
+        142
+      ],
+      "button": [
+        300,
+        701,
+        74,
+        54
+      ],
+      "share": null,
+      "retry": null,
+      "result": null,
+      "width": 390
+    },
+    "drive": {
+      "id": 1,
+      "gates": 0,
+      "hits": 0,
+      "time": 1.6833333333333322,
+      "total": 4673,
+      "kind": "line",
+      "hidden": false,
+      "speed": 22.838036172869494,
+      "z": 83.64094576619644,
+      "delta": null,
+      "road": {
+        "fps": 59.99999999999997,
+        "quality": 1,
+        "paused": false,
+        "draws": 338,
+        "triangles": 1106085
+      },
+      "stage": 5,
+      "profile": 1,
+      "ghost": [
+        true,
+        18416,
+        91.23443754643476
+      ],
+      "target": [
+        170,
+        238,
+        50,
+        97
+      ],
+      "intro": null,
+      "best": null,
+      "mission": [
+        16,
+        62,
+        154,
+        73
+      ],
+      "stick": [
+        16,
+        683,
+        142,
+        142
+      ],
+      "button": [
+        300,
+        701,
+        74,
+        54
+      ],
+      "share": null,
+      "retry": null,
+      "result": null,
+      "width": 390
+    },
+    "mid": {
+      "id": 1,
+      "gates": 4,
+      "hits": 4,
+      "time": 55.34999999999814,
+      "total": 4673,
+      "kind": "line",
+      "hidden": false,
+      "speed": 47.93533459970928,
+      "z": 1197.649390786272,
+      "delta": 858,
+      "road": {
+        "fps": 58.99999999999996,
+        "quality": 1,
+        "paused": false,
+        "draws": 289,
+        "triangles": 943081
+      },
+      "stage": 5,
+      "profile": 1,
+      "ghost": [
+        false,
+        18416,
+        346.0540809381607
+      ],
+      "target": [
+        163,
+        241,
+        51,
+        97
+      ],
+      "intro": null,
+      "best": null,
+      "mission": [
+        16,
+        62,
+        154,
+        73
+      ],
+      "stick": [
+        16,
+        683,
+        142,
+        142
+      ],
+      "button": [
+        300,
+        701,
+        74,
+        54
+      ],
+      "share": null,
+      "retry": null,
+      "result": null,
+      "width": 390
+    },
+    "end": {
+      "id": 1,
+      "gates": 10,
+      "hits": 10,
+      "score": 121.96666666666103,
+      "time": 121.96666666666103,
+      "total": 4673,
+      "url": 1473,
+      "hasTrail": true,
+      "kind": "line",
+      "hidden": false,
+      "speed": 0,
+      "z": 2500.137695370136,
+      "delta": 2645,
+      "road": {
+        "fps": 58.99999999999996,
+        "quality": 1,
+        "paused": true,
+        "draws": 290,
+        "triangles": 991615
+      },
+      "stage": 4,
+      "profile": 1,
+      "ghost": [
+        false,
+        18416,
+        346.0540809381607
+      ],
+      "target": null,
+      "intro": null,
+      "best": [
+        199,
+        386,
+        153,
+        46
+      ],
+      "mission": [
+        16,
+        62,
+        154,
+        73
+      ],
+      "stick": [
+        16,
+        683,
+        142,
+        142
+      ],
+      "button": [
+        300,
+        701,
+        74,
+        54
+      ],
+      "share": [
+        38,
+        440,
+        314,
+        46
+      ],
+      "retry": [
+        38,
+        386,
+        153,
+        46
+      ],
+      "result": [
+        38,
+        127,
+        314,
+        411
+      ],
+      "width": 390
+    },
+    "size": 1555,
+    "short": 120,
+    "best": {
+      "id": 1,
+      "gates": 0,
+      "hits": 0,
+      "score": 121.96666666666103,
+      "time": 0,
+      "total": 7318,
+      "kind": "best",
+      "hidden": false,
+      "speed": 0,
+      "z": 74,
+      "delta": null,
+      "road": {
+        "fps": 58.99999999999996,
+        "quality": 1,
+        "paused": false,
+        "draws": 290,
+        "triangles": 991615
+      },
+      "stage": 5,
+      "profile": 1,
+      "ghost": [
+        false,
+        18416,
+        346.0540809381607
+      ],
+      "target": null,
+      "intro": null,
+      "best": null,
+      "mission": [
+        16,
+        62,
+        154,
+        73
+      ],
+      "stick": [
+        16,
+        683,
+        142,
+        142
+      ],
+      "button": [
+        300,
+        701,
+        74,
+        54
+      ],
+      "share": null,
+      "retry": null,
+      "result": null,
+      "width": 390
+    },
+    "friend": {
+      "id": 1,
+      "gates": 0,
+      "hits": 0,
+      "score": 121.96666666666103,
+      "time": 0,
+      "total": 7318,
+      "kind": "friend",
+      "hidden": false,
+      "speed": 0,
+      "z": 74,
+      "delta": null,
+      "road": {
+        "fps": 58.99999999999996,
+        "quality": 1,
+        "paused": false,
+        "draws": 339,
+        "triangles": 1122975
+      },
+      "stage": 5,
+      "profile": 1,
+      "ghost": [
+        false,
+        18416,
+        346.0540809381607
+      ],
+      "target": [
+        170,
+        237,
+        51,
+        97
+      ],
+      "intro": [
+        16,
+        164,
+        240,
+        53
+      ],
+      "best": null,
+      "mission": [
+        16,
+        62,
+        164,
+        73
+      ],
+      "stick": [
+        16,
+        683,
+        142,
+        142
+      ],
+      "button": [
+        300,
+        701,
+        74,
+        54
+      ],
+      "share": null,
+      "retry": null,
+      "result": null,
+      "width": 390
+    },
+    "newTab": "friend",
+    "shortened": 7318
+  },
+  {
+    "w": 568,
+    "h": 320,
+    "id": 2,
+    "touch": true,
+    "offline": false,
+    "errors": [],
+    "start": {
+      "id": 2,
+      "gates": 0,
+      "hits": 0,
+      "time": 0,
+      "total": 4676,
+      "kind": "line",
+      "hidden": false,
+      "speed": 0,
+      "z": 74,
+      "delta": null,
+      "road": {
+        "fps": 60,
+        "quality": 0,
+        "paused": false,
+        "draws": 149,
+        "triangles": 411783
+      },
+      "stage": 5,
+      "profile": 2,
+      "ghost": null,
+      "target": [
+        261,
+        44,
+        46,
+        70
+      ],
+      "intro": null,
+      "best": null,
+      "mission": [
+        12,
+        62,
+        154,
+        73
+      ],
+      "stick": [
+        12,
+        188,
+        122,
+        122
+      ],
+      "button": [
+        481,
+        204,
+        75,
+        45
+      ],
+      "share": null,
+      "retry": null,
+      "result": null,
+      "width": 568
+    },
+    "drive": {
+      "id": 2,
+      "gates": 0,
+      "hits": 0,
+      "time": 1.7666666666666653,
+      "total": 4676,
+      "kind": "line",
+      "hidden": false,
+      "speed": 22.829105477594837,
+      "z": 83.91895494331108,
+      "delta": null,
+      "road": {
+        "fps": 60.00393468424156,
+        "quality": 0,
+        "paused": false,
+        "draws": 148,
+        "triangles": 450778
+      },
+      "stage": 5,
+      "profile": 2,
+      "ghost": [
+        true,
+        30731,
+        91.32806451682119
+      ],
+      "target": [
+        262,
+        45,
+        45,
+        70
+      ],
+      "intro": null,
+      "best": null,
+      "mission": [
+        12,
+        62,
+        154,
+        73
+      ],
+      "stick": [
+        12,
+        188,
+        122,
+        122
+      ],
+      "button": [
+        481,
+        204,
+        75,
+        45
+      ],
+      "share": null,
+      "retry": null,
+      "result": null,
+      "width": 568
+    },
+    "mid": {
+      "id": 2,
+      "gates": 4,
+      "hits": 4,
+      "time": 55.4166666666648,
+      "total": 4676,
+      "kind": "line",
+      "hidden": false,
+      "speed": 48.32020200840731,
+      "z": 1197.7599777145651,
+      "delta": 854,
+      "road": {
+        "fps": 60.00393468424153,
+        "quality": 0,
+        "paused": false,
+        "draws": 174,
+        "triangles": 444759
+      },
+      "stage": 5,
+      "profile": 2,
+      "ghost": [
+        false,
+        30731,
+        345.1310370195854
+      ],
+      "target": [
+        258,
+        46,
+        46,
+        70
+      ],
+      "intro": null,
+      "best": null,
+      "mission": [
+        12,
+        62,
+        154,
+        73
+      ],
+      "stick": [
+        12,
+        188,
+        122,
+        122
+      ],
+      "button": [
+        481,
+        204,
+        75,
+        45
+      ],
+      "share": null,
+      "retry": null,
+      "result": null,
+      "width": 568
+    },
+    "end": {
+      "id": 2,
+      "gates": 10,
+      "hits": 10,
+      "score": 122.03333333332769,
+      "time": 122.03333333332769,
+      "total": 4676,
+      "url": 1467,
+      "hasTrail": true,
+      "kind": "line",
+      "hidden": false,
+      "speed": 0,
+      "z": 2500.161133412902,
+      "delta": 2646,
+      "road": {
+        "fps": 60.00393468424153,
+        "quality": 0,
+        "paused": true,
+        "draws": 141,
+        "triangles": 439968
+      },
+      "stage": 4,
+      "profile": 2,
+      "ghost": [
+        false,
+        30731,
+        345.1310370195854
+      ],
+      "target": null,
+      "intro": null,
+      "best": [
+        339,
+        133,
+        194,
+        38
+      ],
+      "mission": [
+        12,
+        62,
+        154,
+        73
+      ],
+      "stick": [
+        12,
+        188,
+        122,
+        122
+      ],
+      "button": [
+        481,
+        204,
+        75,
+        45
+      ],
+      "share": [
+        339,
+        177,
+        194,
+        38
+      ],
+      "retry": [
+        339,
+        90,
+        194,
+        38
+      ],
+      "result": [
+        35,
+        79,
+        498,
+        192
+      ],
+      "width": 568
+    },
+    "size": 1574,
+    "short": 145,
+    "best": {
+      "id": 2,
+      "gates": 0,
+      "hits": 0,
+      "score": 122.03333333332769,
+      "time": 0,
+      "total": 7322,
+      "kind": "best",
+      "hidden": false,
+      "speed": 0,
+      "z": 74,
+      "delta": null,
+      "road": {
+        "fps": 60.00393468424153,
+        "quality": 0,
+        "paused": false,
+        "draws": 141,
+        "triangles": 439968
+      },
+      "stage": 5,
+      "profile": 2,
+      "ghost": [
+        false,
+        30731,
+        345.1310370195854
+      ],
+      "target": null,
+      "intro": null,
+      "best": null,
+      "mission": [
+        12,
+        62,
+        154,
+        73
+      ],
+      "stick": [
+        12,
+        188,
+        122,
+        122
+      ],
+      "button": [
+        481,
+        204,
+        75,
+        45
+      ],
+      "share": null,
+      "retry": null,
+      "result": null,
+      "width": 568
+    },
+    "friend": {
+      "id": 2,
+      "gates": 0,
+      "hits": 0,
+      "score": 122.03333333332769,
+      "time": 0,
+      "total": 7322,
+      "kind": "friend",
+      "hidden": false,
+      "speed": 0,
+      "z": 74,
+      "delta": null,
+      "road": {
+        "fps": 60.00393468424153,
+        "quality": 0,
+        "paused": false,
+        "draws": 151,
+        "triangles": 463041
+      },
+      "stage": 5,
+      "profile": 2,
+      "ghost": [
+        false,
+        30731,
+        345.1310370195854
+      ],
+      "target": [
+        261,
+        44,
+        46,
+        70
+      ],
+      "intro": null,
+      "best": null,
+      "mission": [
+        12,
+        62,
+        154,
+        73
+      ],
+      "stick": [
+        12,
+        188,
+        122,
+        122
+      ],
+      "button": [
+        481,
+        204,
+        75,
+        45
+      ],
+      "share": null,
+      "retry": null,
+      "result": null,
+      "width": 568
+    },
+    "newTab": "friend",
+    "shortened": 7322
+  }
+]

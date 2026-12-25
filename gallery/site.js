@@ -66,6 +66,7 @@ function select(i) {
   const launch = by('sceneLink')
   const studio = chapter.id === '14' && document.documentElement.dataset.studio
   const extra = {
+    37: ['출발 시각 비교', ''],
     36: ['별과 기록 대결', '?mission=pace&ride=gt&paint=0&weather=sunset'],
     35: ['차 골라 초대하기', ''],
     34: ['물시계 정원 걷기', '?visit=grove'],
@@ -101,6 +102,7 @@ function select(i) {
   if (extra) {
     launch.firstChild.textContent = extra[0] + ' '
     const replay = {
+      37: 'gallery/v37/ready.html',
       35: 'gallery/v35/pass.html',
       31: 'gallery/v31/departure.html',
       27: 'gallery/invite.html',

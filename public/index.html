@@ -657,7 +657,10 @@
         const watch = setTimeout(() => {
           if (stopped || bar.value >= 2 || !window.PerformanceObserver) return
           const missing = new Set(
-            Array.from(document.querySelectorAll('link[rel="modulepreload"]'), (n) => n.href)
+            [
+              ...document.querySelectorAll('link[rel="modulepreload"]'),
+              ...(document.querySelector('#pendingModules')?.content.querySelectorAll('link') || []),
+            ].map((n) => new URL(n.getAttribute('href'), document.baseURI).href)
           )
           const total = missing.size
           if (!total) return
@@ -698,6 +701,7 @@
         window.sceneBoot = (step, labelText) => {
           if (stopped) return
           if (step === 5) {
+            retry.hidden = lite.hidden = true
             loader.hidden = true
             clearTimeout(tip)
           }

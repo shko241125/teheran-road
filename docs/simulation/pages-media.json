@@ -15,16 +15,16 @@
       "path": "/teheran-road/play/media/cast.jpg"
     },
     {
-      "name": "haesol-face.jpg",
-      "bytes": 446303,
-      "status": 200,
-      "path": "/teheran-road/play/media/haesol-face.jpg"
-    },
-    {
       "name": "haesol-gear.jpg",
       "bytes": 373719,
       "status": 200,
       "path": "/teheran-road/play/media/haesol-gear.jpg"
+    },
+    {
+      "name": "haesol-face.jpg",
+      "bytes": 446303,
+      "status": 200,
+      "path": "/teheran-road/play/media/haesol-face.jpg"
     }
   ],
   "decoded": {
@@ -37,6 +37,6 @@
       1263
     ]
   },
-  "runtime": "game.js?v=8289a83b8c67",
+  "runtime": "game.js?v=ec3bf8fb4bdc",
   "errors": []
 }

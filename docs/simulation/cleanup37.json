@@ -1,0 +1,10 @@
+{
+  "version": "159.0.8154.113",
+  "timing": [],
+  "checks": [
+    "Startup resumes after late delivery, failure, unsupported hints, repeat loads and the slow connection notice"
+  ],
+  "result": [],
+  "errors": [],
+  "slowBrowserCleanupMs": 25621
+}

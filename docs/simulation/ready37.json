@@ -1,0 +1,146 @@
+[
+  {
+    "w": 1380,
+    "h": 920,
+    "file": false,
+    "packed": false,
+    "errors": [],
+    "requests": [
+      "ready.html",
+      "ready.css",
+      "measure.js",
+      "ready.js",
+      "speed.woff2"
+    ],
+    "top": 309.640625,
+    "pairs": 24,
+    "speed": 21,
+    "go": "start"
+  },
+  {
+    "w": 390,
+    "h": 844,
+    "file": false,
+    "packed": false,
+    "errors": [],
+    "requests": [
+      "ready.html",
+      "ready.css",
+      "measure.js",
+      "ready.js",
+      "speed.woff2"
+    ],
+    "top": 209.4375,
+    "pairs": 24,
+    "speed": 21,
+    "go": "start"
+  },
+  {
+    "w": 568,
+    "h": 320,
+    "file": false,
+    "packed": false,
+    "errors": [],
+    "requests": [
+      "ready.html",
+      "ready.css",
+      "measure.js",
+      "ready.js",
+      "speed.woff2"
+    ],
+    "top": 175.875,
+    "pairs": 24,
+    "speed": 21,
+    "go": "?lite=1"
+  },
+  {
+    "w": 740,
+    "h": 355,
+    "file": false,
+    "packed": false,
+    "errors": [],
+    "requests": [
+      "ready.html",
+      "ready.css",
+      "measure.js",
+      "ready.js",
+      "speed.woff2"
+    ],
+    "top": 175.875,
+    "pairs": 24,
+    "speed": 21,
+    "go": "start"
+  },
+  {
+    "w": 320,
+    "h": 568,
+    "file": false,
+    "packed": false,
+    "errors": [],
+    "requests": [
+      "ready.html",
+      "ready.css",
+      "measure.js",
+      "ready.js",
+      "speed.woff2"
+    ],
+    "top": 209.4375,
+    "pairs": 24,
+    "speed": 21,
+    "go": "start"
+  },
+  {
+    "w": 768,
+    "h": 1024,
+    "file": false,
+    "packed": true,
+    "errors": [],
+    "requests": [
+      "ready.html",
+      "ready.css",
+      "measure.js",
+      "ready.js",
+      "speed.woff2"
+    ],
+    "top": 277.71875,
+    "pairs": 24,
+    "speed": 21,
+    "go": "?lite=1"
+  },
+  {
+    "w": 1024,
+    "h": 768,
+    "file": false,
+    "packed": false,
+    "errors": [],
+    "requests": [
+      "ready.html",
+      "ready.css",
+      "measure.js",
+      "ready.js",
+      "speed.woff2"
+    ],
+    "top": 293.765625,
+    "pairs": 24,
+    "speed": 21,
+    "go": "start"
+  },
+  {
+    "w": 1440,
+    "h": 900,
+    "file": true,
+    "packed": false,
+    "errors": [],
+    "requests": [
+      "ready.html",
+      "ready.css",
+      "measure.js",
+      "ready.js",
+      "speed.woff2"
+    ],
+    "top": 309.640625,
+    "pairs": 24,
+    "speed": 21,
+    "go": "Nightline.html"
+  }
+]

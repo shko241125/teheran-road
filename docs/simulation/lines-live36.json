@@ -1,0 +1,44 @@
+[
+  {
+    "w": 1392,
+    "h": 860,
+    "packed": false,
+    "file": false,
+    "errors": [],
+    "layout": {
+      "width": 1392,
+      "heading": 341.09375,
+      "controls": 731.21875
+    },
+    "compared": 30,
+    "departed": true
+  },
+  {
+    "w": 390,
+    "h": 844,
+    "packed": false,
+    "file": false,
+    "errors": [],
+    "layout": {
+      "width": 390,
+      "heading": 167.921875,
+      "controls": 646.21875
+    },
+    "compared": 30,
+    "departed": true
+  },
+  {
+    "w": 568,
+    "h": 320,
+    "packed": false,
+    "file": false,
+    "errors": [],
+    "layout": {
+      "width": 568,
+      "heading": 94.46875,
+      "controls": 295.984375
+    },
+    "compared": 30,
+    "departed": true
+  }
+]

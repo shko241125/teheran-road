@@ -6,6 +6,10 @@
 
 게임에서 오른쪽 위 일시정지 또는 Esc → **링크 복사**를 누르면 공개 플레이 주소가 복사됩니다. 게임 진행 상황은 각자 쓰는 브라우저에 남습니다. 복사 권한이 없으면 나타나는 주소를 직접 선택할 수 있습니다.
 
+**[출발 신호 · 실행 시간 비교](https://shko241125.github.io/teheran-road/gallery/v37/ready.html)** · [게임 바로 시작](https://shko241125.github.io/teheran-road/play/) · [저사양으로 시작](https://shko241125.github.io/teheran-road/play/?lite=1) · [측정 조건과 실행 순서](docs/DEPARTURE.md)
+
+접속이 느릴 때는 주행 파일 숫자가 계속 올라가는지 확인하세요. 연결이 끊겼다면 **다시 불러오기**로 초대 링크의 설정을 유지할 수 있습니다. 37판에서 차체와 거리 자료를 먼저 받도록 바꿨습니다. 1Mbps와 CPU 4배 감속으로 모사한 모바일 첫 조작은 로컬 HTTP/2에서 4.998초에서 4.374초로 단축됐습니다. 같은 조건에서 HTTP/1.1은 4.289초에서 4.344초로 늘었습니다.
+
 **[별보다 먼저 · 기록 도전](https://shko241125.github.io/teheran-road/play/?mission=pace&ride=gt&paint=0&weather=sunset)** · [빗속에서 설호 S로 도전](https://shko241125.github.io/teheran-road/play/?mission=pace&ride=seolho&paint=1&weather=shower) · [별의 주행 노트](https://shko241125.github.io/teheran-road/gallery/v36/line.html?ride=gt&gate=10) · [기록차와 도전 링크](docs/PACE.md) · [주행 화면](https://shko241125.github.io/teheran-road/#build-36)
 
 역삼역에서 삼성역까지 별의 파란 기록차와 달려 보세요. 완주하면 번호를 눌러 열 구간을 비교하고 **도전 링크 복사**로 친구에게 기록을 보낼 수 있습니다. **게임 속 주행 경로 포함**을 끄면 차와 구간 시간만 담은 짧은 링크를 만듭니다. 두 사람이 각자의 브라우저에서 따로 도전합니다.

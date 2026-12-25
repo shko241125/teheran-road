@@ -160,20 +160,6 @@ function visit(path) {
 }
 visit('dist/game.js')
 const preload = (path) => '<link rel="modulepreload" href="' + path + '" fetchpriority="high">'
-// Parse the street bundles after the first style sheet. This lets the
-// browser start with geometry alone, then work on Samseong while it
-// finishes fetching the driver and simulation. No timers or duplicate URLs.
-const cityChunks = [...eager].filter((path) => {
-  const files = web.metafile.outputs['dist/' + path]?.inputs
-  return files && (files['src/city.js'] || files['data/corridor.json'])
-})
-if (cityChunks.length !== 2) throw Error('Expected separate corridor and streets')
-const cityLinks = cityChunks.map(releases.path).map(preload).join('')
-const preloads = [...eager]
-  .filter((path) => path !== engine.path && !cityChunks.includes(path))
-  .map(releases.path)
-  .map(preload)
-  .join('')
 const starters = warmEntries.map((name) => {
   const code = releases.linked.get(name)
   if (!code || code.length > 1800 || /<\/script/i.test(code))
@@ -184,7 +170,70 @@ const starters = warmEntries.map((name) => {
   }
   return '<script type="module" async>' + code + '</script>'
 })
-const driveScripts = preloads + preload('game.js') + starters.join('')
+// Begin the vehicle, survey and street builders together. Fetch the
+// graphics driver and game when the vehicle model arrives, so they
+// share the second part of the transfer with geometry preparation.
+const initial = new Set([engine.path])
+const first = [],
+  second = []
+for (const [i, name] of warmEntries.entries()) {
+  if (name === 'early-display.js') {
+    second.push(starters[i])
+    continue
+  }
+  first.push(starters[i])
+  for (const item of web.metafile.outputs['dist/' + name].imports) initial.add(item.path.slice(5))
+}
+const body = [...initial].filter((path) => web.metafile.outputs['dist/' + path]?.inputs['src/models.js'])
+if (body.length !== 1 || initial.has(engine.device)) throw Error('Expected vehicle model before driver')
+const startLinks = [...initial]
+  .filter((path) => path !== engine.path)
+  .map((path) => {
+    const line = preload(releases.path(path))
+    return path === body[0]
+      ? line.replace('>', ' id="vehicleFile" onload="this.dataset.done=1" onerror="this.dataset.done=1">')
+      : line
+  })
+  .join('')
+const lateLinks = [...eager]
+  .filter((path) => !initial.has(path))
+  .map(releases.path)
+  .map(preload)
+  .join('')
+const driveScripts =
+  first.join('') + '<template id="pendingModules">' + lateLinks + preload('game.js') + second.join('')
+// Modulepreload may complete before the bottom of the document is parsed.
+// A non-supporting browser starts everything immediately. A browser that
+// omits the link event still dispatches the window load event.
+function resumeModules() {
+  const file = document.getElementById('vehicleFile')
+  const later = document.getElementById('pendingModules')
+  function run() {
+    if (!later.isConnected) return
+    performance.mark('lane-two')
+    const contents = later.content
+    later.remove()
+    for (const el of [...contents.children]) {
+      if (el.tagName === 'LINK') document.head.appendChild(el)
+      else {
+        const s = document.createElement('script')
+        for (const a of el.attributes) s.setAttribute(a.name, a.value)
+        s.textContent = el.textContent
+        document.body.appendChild(s)
+      }
+    }
+  }
+  if (file.dataset.done || !file.relList?.supports?.('modulepreload')) run()
+  else {
+    file.addEventListener('load', run, { once: true })
+    file.addEventListener('error', run, { once: true })
+    window.addEventListener('load', run, { once: true })
+  }
+}
+const go =
+  '</template><script>' +
+  (await transform('(' + resumeModules.toString() + ')()', { target: 'es2020', minify: true })).code +
+  '</script>'
 const originalCSS = css.replace(
   'src: url(fonts/lean.woff2);',
   `src:url(fonts/initial.woff2); font-display:swap; }
@@ -221,6 +270,7 @@ const webHTML = html
       grovePath +
       '"'
   )
+  .replace('src="game.js"></script>', () => 'src="game.js"></script>' + go)
   .replaceAll('"game.js"', '"game.js?v=' + version + '"')
   .replace(
     /<link rel="stylesheet" href="style\.css"\s*\/?\s*>/,
@@ -228,7 +278,7 @@ const webHTML = html
       '<style>' +
       instantCSS +
       '</style>' +
-      cityLinks +
+      startLinks +
       '<template id="webFonts"><style>' +
       faces.join('') +
       '</style></template>'
@@ -339,6 +389,10 @@ writeFileSync(
 writeFileSync(
   'dist/showcase/gallery/v36/line.html',
   readFileSync('gallery/v36/line.html', 'utf8').replaceAll('href="../../play/', 'href="../../../')
+)
+writeFileSync(
+  'dist/showcase/gallery/v37/ready.html',
+  readFileSync('gallery/v37/ready.html', 'utf8').replaceAll('href="../../play/', 'href="../../../')
 )
 mkdirSync('dist/showcase/public/fonts', { recursive: true })
 writeFileSync(
