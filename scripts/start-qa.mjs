@@ -9,6 +9,7 @@ export async function startQA({ browser, checks }) {
   )
   const live = process.argv.includes('--live')
   const baseline = process.argv.includes('--v01')
+  const slow = live && process.argv.includes('--slow')
   const rows = []
   const tests = live
     ? [
@@ -24,6 +25,10 @@ export async function startQA({ browser, checks }) {
         ['desktop', false, 'http://127.0.0.1:4173/', 0],
         ['offline', false, pathToFileURL(resolve('Nightline.html')).href, 0],
       ]
+  if (slow) {
+    const uri = tests[0][2]
+    tests.splice(0, 1, ['slow', true, uri, 1], ['slow-lite', true, uri + '?lite=1', 1])
+  }
   // Alternate order to balance a warm GPU/shader cache on repeated cold document loads.
   const compare = process.argv.includes('--versus08') && !live
   const repeat = Math.min(
@@ -32,7 +37,7 @@ export async function startQA({ browser, checks }) {
   )
   const slots = []
   for (let run = 0; run < repeat; run++) {
-    for (const [kind, mobile, url, rate] of tests) {
+    for (const [kind, mobile, url, rate] of slow && run % 2 ? [...tests].reverse() : tests) {
       for (const old of compare ? (run % 2 ? [false, true] : [true, false]) : [false]) {
         const target = old
           ? kind === 'offline'
@@ -59,10 +64,11 @@ export async function startQA({ browser, checks }) {
     })
     const cdp = await p.context().newCDPSession(p)
     await cdp.send('Network.enable')
+    if (slow) await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 })
     if (rate)
       await cdp.send('Network.emulateNetworkConditions', {
         offline: false,
-        latency: 60,
+        latency: slow ? 150 : 60,
         downloadThroughput: (rate * 1e6) / 8,
         uploadThroughput: 1e6 / 8,
         connectionType: 'cellular4g',
@@ -122,7 +128,15 @@ export async function startQA({ browser, checks }) {
           marks: performance.getEntriesByType('mark').map((v) => [v.name, v.startTime | 0]),
         }
       })
-      rows.push({ kind, cached: !!i, rateMbps: rate, run, reference08: old, ...data })
+      rows.push({
+        kind,
+        cached: !!i,
+        rateMbps: rate,
+        ...(slow ? { latencyMs: 150, cpuThrottle: 4 } : {}),
+        run,
+        reference08: old,
+        ...data,
+      })
       console.log(
         kind,
         i,

@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import assert from 'node:assert/strict'
@@ -71,7 +72,7 @@ export async function showcaseQA({ open, checks }) {
   checks.push('Local and hosted build journals, gallery, full screen, play link and all images')
 }
 
-export async function onlineQA({ open, checks }) {
+export async function onlineQA({ open, checks, browser }) {
   const p = await open(1360, 836)
   const url = 'https://shko241125.github.io/teheran-road/'
   const response = await p.goto(url, { waitUntil: 'domcontentloaded', timeout: 30000 })
@@ -81,6 +82,26 @@ export async function onlineQA({ open, checks }) {
   })
   const stage = await p.locator('#version').innerText()
   console.log('Live', stage)
+  if (process.argv.includes('--check-download')) {
+    const pending = p.waitForEvent('download', { timeout: 25000 })
+    await p.locator('a.down').click()
+    const download = await pending
+    const file = resolve('.tools/offline-download.html')
+    assert.equal(download.suggestedFilename(), 'Nightline.html')
+    await download.saveAs(file)
+    assert.ok(readFileSync(file).equals(readFileSync('Nightline.html')))
+    const offline = await browser.newPage()
+    await offline.context().setOffline(true)
+    await offline.goto(pathToFileURL(file).href)
+    await offline.waitForFunction(() => document.getElementById('loading')?.hidden)
+    await offline.keyboard.press('v')
+    await offline.waitForFunction(() => document.body.classList.contains('inCabin'))
+    await offline.close()
+    checks.push(
+      'Downloaded standalone matches release bytes and opens without network, including cabin view'
+    )
+    console.log('Downloaded copy matches and runs offline')
+  }
   await p.locator('nav a').first().click()
   await p.screenshot({
     path: '.tools/online-' + stage.replace(/[^0-9]/g, '') + '.jpg',
