@@ -52,7 +52,7 @@
         </div>
         <nav>
           <button id="medals" title="배지" aria-label="획득 배지">
-            <svg><use href="#trophy" /></svg><b id="count">0 / 17</b>
+            <svg><use href="#trophy" /></svg><b id="count">0 / 20</b>
           </button>
           <button id="viewBtn" aria-label="시점 변경" title="시점 변경 (C) · 운전석 (V)">
             <svg viewBox="0 0 24 24">
@@ -379,8 +379,52 @@
       <button id="resume">계속하기</button>
     </dialog>
     <div id="loading">
-      <svg><use href="#logo" /></svg><b>테헤란로 심야선</b>
-      <progress max="5" value="1" aria-label="게임 실행 단계"></progress>
+      <div class="launchTitle">
+        <svg><use href="#logo" /></svg><b>테헤란로 심야선<small>TEHERAN / NIGHTLINE</small></b>
+      </div>
+      <svg class="launchSky" viewBox="0 0 404 142" aria-hidden="true">
+        <defs>
+          <linearGradient id="sunset" x1="0" y1="0" x2="0" y2="1">
+            <stop stop-color="#ffce8e" />
+            <stop offset="1" stop-color="#ff517d" />
+          </linearGradient>
+          <linearGradient id="fadeTower" x1="0" y1="0" x2="0" y2="1">
+            <stop stop-color="#495173" />
+            <stop offset="1" stop-color="#232740" />
+          </linearGradient>
+          <pattern id="office" width="9" height="7" patternUnits="userSpaceOnUse">
+            <rect width="6" height="3" fill="#ff9881" opacity=".5" />
+          </pattern>
+          <path
+            id="tower"
+            d="M13 132V95H29V75H46V122H54V61H74V43H91V26H102V12H123V114H132V86H145V101H163V68H188V127H197V91H204V73H227V132H245V102H261V82H269V111H281V53L306 31V109H319V60H347V104H363V87H383V120H396V140H13Z"
+          />
+        </defs>
+        <circle cx="242" cy="83" r="54" fill="url(#sunset)" />
+        <path
+          d="M0 111L56 82L122 111L145 96L190 111L237 91L268 112L313 84L340 90L404 71V140H0Z"
+          fill="#644062"
+        />
+        <use href="#tower" fill="url(#fadeTower)" />
+        <path
+          d="M78 126V51H90V126ZM108 114V17H119V114ZM135 114V88H145V114ZM165 114V75H181V114ZM208 131V77H224V131ZM287 118V60H300V118ZM323 114V67H343V114Z"
+          fill="url(#office)"
+        />
+        <path
+          d="M4 139V119H41V96H60V111H73V130H98V91H125V116H166V129H182V112H199V123H213V102H232V121H245V127H290V96H333V111H357V103H372V139Z"
+          fill="#141a2c"
+        />
+        <path
+          d="M98 93H125M185 115H196M214 104H232M293 99H333M294 104H333"
+          stroke="#96d3ff"
+          stroke-width="2"
+        />
+        <path d="M49 72H32M55 67H4M358 43H383M370 39H399" stroke="#ffadb1" opacity=".62" />
+      </svg>
+      <div class="launchRoute">
+        <progress max="5" value="1" aria-label="게임 실행 단계"></progress>
+        <div aria-hidden="true"><i>삼성</i><i>선릉</i><i>역삼</i></div>
+      </div>
       <span role="status">주행 프로그램을 불러오는 중</span>
       <button id="resumeLoad" hidden>다시 불러오기</button>
       <a id="lite" href="?lite=1" hidden>저사양 모드로 열기</a>
@@ -406,6 +450,9 @@
           bar = loader.querySelector('progress')
         const retry = document.getElementById('resumeLoad'),
           lite = document.getElementById('lite')
+        const simple = new URL(location.href)
+        simple.searchParams.set('lite', '1')
+        lite.href = simple.href
         retry.onclick = () => location.reload()
         let stopped = false
         function issue(message, hard = true) {

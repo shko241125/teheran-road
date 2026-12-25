@@ -15,11 +15,27 @@ const shared = {
   logLevel: 'warning',
 }
 const loaders = { '.wasm': 'binary', '.txt': 'text' }
+// Free-roam routing is requested from the atlas. Keep the graph in the
+// offline build, and keep its small coordinate header in the web entry.
+const splitGrid = {
+  name: 'split-route-grid',
+  setup(build) {
+    build.onLoad({ filter: /[/\\]drive-grid\.json$/ }, ({ path }) => {
+      const source = readFileSync(path)
+      const { fees, links, ...header } = JSON.parse(source)
+      return {
+        loader: 'json',
+        contents: JSON.stringify({ ...header, url: 'data/drive-grid.json?v=' + id(source) }),
+      }
+    })
+  },
+}
 const [embedded, web] = await Promise.all([
   build({ ...shared, loader: { ...loaders, '.jpg': 'dataurl' } }),
   build({
     ...shared,
     loader: { ...loaders, '.jpg': 'file' },
+    plugins: [splitGrid],
     outdir: 'dist',
     assetNames: 'media/[name]',
     entryNames: 'game',
@@ -29,20 +45,25 @@ const entry = web.outputFiles.find((f) => f.path.endsWith('/game.js'))
 if (!entry || entry.contents.length > 3500000)
   throw Error('Web entry size budget exceeded, check for inline assets')
 const version = id(entry.contents)
+const webCSS = css.replace(
+  'src: url(fonts/lean.woff2);',
+  `src:url(fonts/initial.woff2); font-display:swap; }
+@font-face{font-family:ui;src:url(fonts/extra.woff2);unicode-range:${readFileSync('public/fonts/ranges.txt', 'utf8').trim()};`
+)
 const webHTML = html
   .replaceAll('"game.js"', '"game.js?v=' + version + '"')
-  .replaceAll('"style.css"', '"style.css?v=' + id(css) + '"')
+  .replace(/<link rel="stylesheet" href="style\.css"\s*\/?\s*>/, () => '<style>' + webCSS + '</style>')
 for (const dir of ['dist', 'play']) {
   mkdirSync(dir + '/data', { recursive: true })
   mkdirSync(dir + '/media', { recursive: true })
   mkdirSync(dir + '/fonts', { recursive: true })
   for (const f of web.outputFiles) writeFileSync(dir + '/' + relative('dist', f.path), f.contents)
   for (const name of ['licenses', 'audio']) cpSync('public/' + name, dir + '/' + name, { recursive: true })
-  for (const font of ['speed', 'lean'])
+  for (const font of ['speed', 'initial', 'extra'])
     copyFileSync('public/fonts/' + font + '.woff2', dir + '/fonts/' + font + '.woff2')
   for (const name of ['corridor', 'district', 'footpaths', 'drive-grid', 'details'])
     copyFileSync('data/' + name + '.json', dir + '/data/' + name + '.json')
-  writeFileSync(dir + '/style.css', css)
+  writeFileSync(dir + '/style.css', webCSS)
   writeFileSync(dir + '/index.html', webHTML)
 }
 // Keep old web bookmarks lightweight. This redirect never runs in a downloaded file.

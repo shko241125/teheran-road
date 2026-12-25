@@ -56,9 +56,9 @@ $('credits').ontoggle = () => {
     $('download').href = URL.createObjectURL(
       new Blob([JSON.stringify(mapData)], { type: 'application/json' })
     )
-    $('gridFile').href = URL.createObjectURL(
-      new Blob([JSON.stringify(driveGrid)], { type: 'application/json' })
-    )
+    $('gridFile').href =
+      driveGrid.url ||
+      URL.createObjectURL(new Blob([JSON.stringify(driveGrid)], { type: 'application/json' }))
     $('footpathFile').href = URL.createObjectURL(
       new Blob([JSON.stringify(footpathData)], { type: 'application/json' })
     )

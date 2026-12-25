@@ -1,0 +1,9 @@
+{
+  "version": "159.0.8154.113",
+  "timing": [],
+  "checks": [
+    "Blocked script exposes the retry UI. Lite mode keeps the selected episode. Retrying reaches a drivable frame."
+  ],
+  "result": [],
+  "errors": []
+}

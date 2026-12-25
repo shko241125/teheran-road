@@ -1,4 +1,4 @@
-import { anchor } from './wayfinding.js'
+import { anchor, gridReady, loadGrid } from './wayfinding.js'
 import { updateTrip } from './trip.js'
 import { streetSites } from './transit-layout.js'
 import { segments } from './road-index.js'
@@ -344,8 +344,10 @@ export function installAtlas(game, close, notify) {
     view.x -= (y * ratio) / view.k
     render()
   }
-  function choose(a, b) {
+  let selection = 0
+  async function choose(a, b) {
     if (game.stage !== 4) return
+    const request = ++selection
     const rawZ = view.z + a / view.k,
       rawX = view.x - b / view.k
     if (rawX < -345 || rawX > 460 || rawZ < -293 || rawZ > 2907) {
@@ -364,6 +366,17 @@ export function installAtlas(game, close, notify) {
         label = name
         break
       }
+    }
+    if (!gridReady()) {
+      $('maphint').textContent = '선택한 위치까지 가는 길을 준비하는 중입니다.'
+      try {
+        await loadGrid()
+      } catch {
+        if (active() && request === selection)
+          $('maphint').textContent = '경로를 받지 못했습니다. 연결을 확인하고 목적지를 다시 눌러 주세요.'
+        return
+      }
+      if (request !== selection || !active() || game.stage !== 4) return
     }
     const dest = anchor(x, z)
     if (!dest) {
@@ -462,6 +475,8 @@ export function installAtlas(game, close, notify) {
   }
   document.addEventListener('keydown', key, true)
   return () => {
+    selection++
+    if (game.stage === 4 && !gridReady()) loadGrid().catch(() => {})
     pointers.clear()
     drag = false
     previous = null

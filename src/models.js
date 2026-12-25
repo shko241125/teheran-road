@@ -6,8 +6,7 @@ import { buildBody } from './coachwork.js'
 import { coachFinish } from './finish.js'
 import { createWheels, suspension } from './running-gear.js'
 import * as T from 'three'
-import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js'
-import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js'
+import { curvedBox, joinParts } from './mesh-buffers.js'
 import { canvasTexture, haloTexture } from './city.js'
 
 const cube = new T.BoxGeometry(),
@@ -37,7 +36,7 @@ const unlit = (color) => {
   return mat
 }
 function box(parent, x, y, z, w, h, d, color, r = 0) {
-  const m = mesh(parent, r ? new RoundedBoxGeometry(w, h, d, 2, r) : cube, material(color), x, y, z)
+  const m = mesh(parent, r ? curvedBox(w, h, d, r, !!color?.map) : cube, material(color), x, y, z)
   if (!r) m.scale.set(w, h, d)
   return m
 }
@@ -143,7 +142,7 @@ function bake(parent) {
   const groups = new Map()
   for (const m of [...parent.children]) {
     if (!m.isMesh || m.isInstancedMesh || m.userData.keep) continue
-    const geo = m.geometry.index ? m.geometry.toNonIndexed() : m.geometry.clone()
+    const geo = m.geometry.clone()
     if (!geo.hasAttribute('uv'))
       geo.setAttribute('uv', new T.BufferAttribute(new Float32Array(geo.attributes.position.count * 2), 2))
     m.updateMatrix()
@@ -167,7 +166,7 @@ function bake(parent) {
     groups.get(mat).push(geo)
     parent.remove(m)
   }
-  for (let [mat, list] of groups) mesh(parent, mergeGeometries(list), mat)
+  for (let [mat, list] of groups) mesh(parent, joinParts(list), mat)
 }
 export function coupe() {
   const root = new T.Group(),

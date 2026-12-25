@@ -1,0 +1,10 @@
+{
+  "version": "159.0.8154.113",
+  "timing": [],
+  "checks": [
+    "Web atlas remains usable after a malformed reply. Concurrent selections use one request. A valid grid is kept in memory.",
+    "Closing the map cancels the pending selection"
+  ],
+  "result": [],
+  "errors": []
+}

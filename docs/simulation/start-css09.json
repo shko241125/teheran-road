@@ -1,0 +1,242 @@
+[
+  {
+    "kind": "mobile",
+    "cached": false,
+    "rateMbps": 8,
+    "active": 1525,
+    "painted": 1538,
+    "fcp": 144,
+    "net": {
+      "path": "",
+      "duration": 0,
+      "start": 0,
+      "finish": 90,
+      "transferred": 21162,
+      "encoded": 20862
+    },
+    "requests": [
+      {
+        "path": "game.js",
+        "duration": 756,
+        "start": 74,
+        "finish": 830,
+        "transferred": 601567,
+        "encoded": 601267
+      },
+      {
+        "path": "initial.woff2",
+        "duration": 224,
+        "start": 88,
+        "finish": 312,
+        "transferred": 62672,
+        "encoded": 62372
+      },
+      {
+        "path": "speed.woff2",
+        "duration": 149,
+        "start": 88,
+        "finish": 237,
+        "transferred": 24096,
+        "encoded": 23796
+      }
+    ],
+    "critical": 693,
+    "long": [
+      [
+        850,
+        374
+      ],
+      [
+        1224,
+        302
+      ]
+    ],
+    "marks": [
+      [
+        "nightline-2",
+        924
+      ],
+      [
+        "context",
+        934
+      ],
+      [
+        "nightline-3",
+        1037
+      ],
+      [
+        "traffic",
+        1089
+      ],
+      [
+        "vehicle",
+        1215
+      ],
+      [
+        "nightline-4",
+        1224
+      ],
+      [
+        "nightline-5",
+        1524
+      ]
+    ]
+  },
+  {
+    "kind": "desktop",
+    "cached": false,
+    "rateMbps": 0,
+    "active": 691,
+    "painted": 713,
+    "fcp": 48,
+    "net": {
+      "path": "",
+      "duration": 713,
+      "start": 0,
+      "finish": 2,
+      "transferred": 21162,
+      "encoded": 20862
+    },
+    "requests": [
+      {
+        "path": "game.js",
+        "duration": 55,
+        "start": 5,
+        "finish": 60,
+        "transferred": 601567,
+        "encoded": 601267
+      },
+      {
+        "path": "initial.woff2",
+        "duration": 17,
+        "start": 15,
+        "finish": 32,
+        "transferred": 62672,
+        "encoded": 62372
+      },
+      {
+        "path": "speed.woff2",
+        "duration": 17,
+        "start": 15,
+        "finish": 32,
+        "transferred": 24096,
+        "encoded": 23796
+      },
+      {
+        "path": "asphalt.jpg",
+        "duration": 5,
+        "start": 418,
+        "finish": 422,
+        "transferred": 732007,
+        "encoded": 731707
+      },
+      {
+        "path": "extra.woff2",
+        "duration": 22,
+        "start": 721,
+        "finish": 743,
+        "transferred": 95400,
+        "encoded": 95100
+      }
+    ],
+    "critical": 1408,
+    "long": [
+      [
+        67,
+        350
+      ],
+      [
+        445,
+        247
+      ]
+    ],
+    "marks": [
+      [
+        "nightline-2",
+        119
+      ],
+      [
+        "context",
+        130
+      ],
+      [
+        "nightline-3",
+        233
+      ],
+      [
+        "traffic",
+        284
+      ],
+      [
+        "vehicle",
+        407
+      ],
+      [
+        "nightline-4",
+        417
+      ],
+      [
+        "nightline-5",
+        690
+      ]
+    ]
+  },
+  {
+    "kind": "offline",
+    "cached": false,
+    "rateMbps": 0,
+    "active": 748,
+    "painted": 771,
+    "fcp": 48,
+    "net": {
+      "path": "Nightline.html",
+      "duration": 751,
+      "start": 0,
+      "finish": 76,
+      "transferred": 8667236,
+      "encoded": 8666936
+    },
+    "requests": [],
+    "critical": 8464,
+    "long": [
+      [
+        100,
+        382
+      ],
+      [
+        482,
+        267
+      ]
+    ],
+    "marks": [
+      [
+        "nightline-2",
+        181
+      ],
+      [
+        "context",
+        192
+      ],
+      [
+        "nightline-3",
+        298
+      ],
+      [
+        "traffic",
+        349
+      ],
+      [
+        "vehicle",
+        471
+      ],
+      [
+        "nightline-4",
+        480
+      ],
+      [
+        "nightline-5",
+        747
+      ]
+    ]
+  }
+]

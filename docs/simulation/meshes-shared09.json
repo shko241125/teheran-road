@@ -1,0 +1,14 @@
+{
+  "gt": {
+    "count": 50,
+    "bytes": 5980102,
+    "vertices": 121703,
+    "triangles": 178773
+  },
+  "walker": {
+    "count": 56,
+    "bytes": 10379428,
+    "vertices": 197854,
+    "triangles": 345850
+  }
+}

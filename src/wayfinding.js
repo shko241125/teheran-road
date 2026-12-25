@@ -30,11 +30,49 @@ let fees,
   rank,
   stamp = 0,
   tail = 0
+let loading
+function mount(data) {
+  const a = decode(data.fees),
+    b = decode(data.links)
+  // Publish both arrays together so a failed response can be retried.
+  fees = a
+  links = b
+}
 function init() {
-  if (!fees) {
-    fees = decode(raw.fees)
-    links = decode(raw.links)
+  if (!fees) mount(raw)
+}
+export function gridReady() {
+  return !!fees || !raw.url
+}
+export async function loadGrid() {
+  if (gridReady()) {
+    init()
+    return
   }
+  if (!loading)
+    loading = (async () => {
+      const controller = new AbortController()
+      const timer = setTimeout(() => controller.abort(), 10000)
+      try {
+        const response = await fetch(raw.url, { signal: controller.signal })
+        if (!response.ok) throw Error('Route grid unavailable')
+        const data = await response.json()
+        if (
+          data.minX !== minX ||
+          data.minZ !== minZ ||
+          data.w !== w ||
+          data.h !== h ||
+          data.step !== step ||
+          JSON.stringify(data.neighbors) !== JSON.stringify(neighbors)
+        )
+          throw Error('Wrong route coordinates')
+        mount(data)
+      } finally {
+        clearTimeout(timer)
+        loading = null
+      }
+    })()
+  return loading
 }
 export function clearSegment(x, z, u, v, r = 1.3) {
   const n = Math.ceil(Math.hypot(u - x, v - z) / 0.72)

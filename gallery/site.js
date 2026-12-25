@@ -64,12 +64,17 @@ function select(i) {
   by('blurb').textContent = chapter.description
   by('test').textContent = chapter.verified
   const launch = by('sceneLink')
-  launch.hidden = chapter.id !== '08'
-  if (!launch.hidden)
+  const extra = { '08': ['별의 답장 플레이', '?mission=paper'], '09': ['저사양 모드로 플레이', '?lite=1'] }[
+    chapter.id
+  ]
+  launch.hidden = !extra
+  if (extra) {
+    launch.firstChild.textContent = extra[0] + ' '
     launch.href =
       (location.protocol === 'file:'
         ? 'Nightline.html'
-        : document.querySelector('.play').getAttribute('href')) + '?mission=paper'
+        : document.querySelector('.play').getAttribute('href')) + extra[1]
+  }
   by('items').replaceChildren(
     ...chapter.notes.map((note) => {
       const node = document.createElement('li')

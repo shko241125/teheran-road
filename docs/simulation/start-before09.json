@@ -1,0 +1,250 @@
+[
+  {
+    "kind": "mobile",
+    "cached": false,
+    "rateMbps": 8,
+    "active": 1755,
+    "painted": 1766,
+    "fcp": 236,
+    "net": {
+      "path": "",
+      "duration": 0,
+      "start": 0,
+      "finish": 77,
+      "transferred": 6912,
+      "encoded": 6612
+    },
+    "requests": [
+      {
+        "path": "game.js",
+        "duration": 977,
+        "start": 75,
+        "finish": 1052,
+        "transferred": 720611,
+        "encoded": 720311
+      },
+      {
+        "path": "style.css",
+        "duration": 91,
+        "start": 75,
+        "finish": 167,
+        "transferred": 12837,
+        "encoded": 12537
+      },
+      {
+        "path": "lean.woff2",
+        "duration": 394,
+        "start": 168,
+        "finish": 563,
+        "transferred": 149112,
+        "encoded": 148812
+      },
+      {
+        "path": "speed.woff2",
+        "duration": 144,
+        "start": 169,
+        "finish": 314,
+        "transferred": 24096,
+        "encoded": 23796
+      }
+    ],
+    "critical": 892,
+    "long": [
+      [
+        1070,
+        378
+      ],
+      [
+        1449,
+        307
+      ]
+    ],
+    "marks": [
+      [
+        "nightline-2",
+        1146
+      ],
+      [
+        "context",
+        1158
+      ],
+      [
+        "nightline-3",
+        1261
+      ],
+      [
+        "traffic",
+        1314
+      ],
+      [
+        "vehicle",
+        1440
+      ],
+      [
+        "nightline-4",
+        1449
+      ],
+      [
+        "nightline-5",
+        1754
+      ]
+    ]
+  },
+  {
+    "kind": "desktop",
+    "cached": false,
+    "rateMbps": 0,
+    "active": 702,
+    "painted": 725,
+    "fcp": 48,
+    "net": {
+      "path": "",
+      "duration": 726,
+      "start": 0,
+      "finish": 1,
+      "transferred": 6912,
+      "encoded": 6612
+    },
+    "requests": [
+      {
+        "path": "game.js",
+        "duration": 68,
+        "start": 3,
+        "finish": 71,
+        "transferred": 720611,
+        "encoded": 720311
+      },
+      {
+        "path": "style.css",
+        "duration": 4,
+        "start": 4,
+        "finish": 8,
+        "transferred": 12837,
+        "encoded": 12537
+      },
+      {
+        "path": "lean.woff2",
+        "duration": 18,
+        "start": 15,
+        "finish": 33,
+        "transferred": 149112,
+        "encoded": 148812
+      },
+      {
+        "path": "speed.woff2",
+        "duration": 18,
+        "start": 15,
+        "finish": 33,
+        "transferred": 24096,
+        "encoded": 23796
+      },
+      {
+        "path": "asphalt.jpg",
+        "duration": 3,
+        "start": 430,
+        "finish": 434,
+        "transferred": 732007,
+        "encoded": 731707
+      }
+    ],
+    "critical": 1607,
+    "long": [
+      [
+        79,
+        351
+      ],
+      [
+        456,
+        248
+      ]
+    ],
+    "marks": [
+      [
+        "nightline-2",
+        131
+      ],
+      [
+        "context",
+        142
+      ],
+      [
+        "nightline-3",
+        244
+      ],
+      [
+        "traffic",
+        295
+      ],
+      [
+        "vehicle",
+        419
+      ],
+      [
+        "nightline-4",
+        430
+      ],
+      [
+        "nightline-5",
+        702
+      ]
+    ]
+  },
+  {
+    "kind": "offline",
+    "cached": false,
+    "rateMbps": 0,
+    "active": 751,
+    "painted": 774,
+    "fcp": 48,
+    "net": {
+      "path": "Nightline.html",
+      "duration": 754,
+      "start": 0,
+      "finish": 76,
+      "transferred": 8666219,
+      "encoded": 8665919
+    },
+    "requests": [],
+    "critical": 8463,
+    "long": [
+      [
+        100,
+        382
+      ],
+      [
+        483,
+        269
+      ]
+    ],
+    "marks": [
+      [
+        "nightline-2",
+        182
+      ],
+      [
+        "context",
+        192
+      ],
+      [
+        "nightline-3",
+        297
+      ],
+      [
+        "traffic",
+        347
+      ],
+      [
+        "vehicle",
+        472
+      ],
+      [
+        "nightline-4",
+        480
+      ],
+      [
+        "nightline-5",
+        750
+      ]
+    ]
+  }
+]

@@ -1,8 +1,7 @@
 // Original urban battery exchange tender, BR-07. Metres, forward is local -Z.
 // All static trim and ribs share a vertex-coloured draw, separate from LEDs.
 import * as T from 'three'
-import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
-import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js'
+import { curvedBox, joinParts } from './mesh-buffers.js'
 import { canvasTexture, haloTexture } from './city.js'
 const metal = 0x6b7188,
   rim = 0xb4c2df,
@@ -22,7 +21,7 @@ function collect(parent, material) {
     geo.rotateY(b)
     geo.rotateZ(r)
     geo.translate(x, y, z)
-    const g = geo.index ? geo.toNonIndexed() : geo
+    const g = geo
     const col = new T.Color(c),
       n = g.attributes.position.count,
       data = new Float32Array(n * 3)
@@ -30,10 +29,9 @@ function collect(parent, material) {
     g.setAttribute('color', new T.BufferAttribute(data, 3))
     queue.push(g)
   }
-  put.round = (c, x, y, z, w, h, d, b = 0.062) =>
-    put(c, x, y, z, 1, 1, 1, 0, 0, 0, new RoundedBoxGeometry(w, h, d, 2, b))
+  put.round = (c, x, y, z, w, h, d, b = 0.062) => put(c, x, y, z, 1, 1, 1, 0, 0, 0, curvedBox(w, h, d, b))
   put.finish = () => {
-    const g = mergeGeometries(queue)
+    const g = joinParts(queue)
     const mesh = new T.Mesh(g, material)
     parent.add(mesh)
     for (const part of queue) part.dispose()

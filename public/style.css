@@ -3163,3 +3163,122 @@ dialog p,
     min-height: 31px;
   }
 }
+
+#loading {
+  --lineWidth: min(390px, 78vw, 110vh);
+  background:
+    radial-gradient(ellipse 90% 54% at 56% 53%, #65365466, transparent),
+    linear-gradient(#101221, #1d1b32 54%, #10131f 88%);
+  isolation: isolate;
+  gap: 0;
+}
+#loading .launchTitle {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: clamp(17px, 5.6vh, 52px);
+}
+#loading .launchTitle svg {
+  width: clamp(39px, 12vw, 58px);
+  height: auto;
+  aspect-ratio: 1;
+}
+#loading .launchTitle b {
+  font-size: clamp(23px, 6.38vw, 34px);
+  line-height: 1.16;
+  letter-spacing: -0.05em;
+}
+#loading .launchTitle small {
+  display: block;
+  color: #bac0d6;
+  letter-spacing: 0.35em;
+  font-size: 0.335em;
+  text-align: left;
+  font-weight: 670;
+  margin: 6px 0 0 0.2em;
+}
+#loading svg.launchSky {
+  width: var(--lineWidth);
+  height: auto;
+  aspect-ratio: 404/142;
+}
+#loading .launchRoute {
+  position: relative;
+  width: var(--lineWidth);
+  margin-top: -2px;
+}
+#loading progress {
+  display: block;
+  width: 100%;
+  height: 3px;
+}
+#loading .launchRoute div {
+  display: flex;
+  justify-content: space-between;
+}
+#loading i {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 9px;
+  position: relative;
+  margin-top: -6px;
+  width: 10px;
+  font-size: 12px;
+  font-style: normal;
+  white-space: nowrap;
+  font-weight: 580;
+  color: #c9c9dd;
+}
+#loading i:before {
+  content: '';
+  width: 9px;
+  height: 9px;
+  box-sizing: border-box;
+  border: 2px solid #e7e6ff;
+  border-radius: 50%;
+  background: #0c1523;
+}
+#loading i:first-child:before,
+#loading progress[value='3'] + div i:nth-child(2):before,
+#loading progress[value='4'] + div i:nth-child(2):before {
+  background: var(--accent);
+  border-color: var(--accent);
+  box-shadow: 0 0 13px #cbff6f8f;
+}
+#loading span {
+  margin-top: clamp(17px, 4.5vh, 45px);
+  font-size: 14px;
+  font-weight: 570;
+  color: #ced9f2;
+  opacity: 1;
+  word-break: keep-all;
+}
+#loading #resumeLoad {
+  margin-top: 18px;
+}
+@media (max-height: 435px) {
+  #loading {
+    --lineWidth: min(355px, 70vw, 80vh);
+  }
+  #loading .launchTitle {
+    margin-bottom: 8px;
+  }
+  #loading .launchTitle b {
+    font-size: 22px;
+  }
+  #loading .launchTitle svg {
+    width: 36px;
+  }
+}
+@media (max-height: 400px) {
+  #loading:has(#lite:not([hidden])) .launchSky {
+    display: none;
+  }
+}
+#loading svg.launchSky {
+  stroke: none;
+}
+#loading .launchTitle svg {
+  stroke: none;
+}

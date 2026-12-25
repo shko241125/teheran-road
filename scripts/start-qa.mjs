@@ -24,7 +24,26 @@ export async function startQA({ browser, checks }) {
         ['desktop', false, 'http://127.0.0.1:4173/', 0],
         ['offline', false, pathToFileURL(resolve('Nightline.html')).href, 0],
       ]
-  for (const [kind, mobile, url, rate] of tests) {
+  // Alternate order to balance a warm GPU/shader cache on repeated cold document loads.
+  const compare = process.argv.includes('--versus08') && !live
+  const repeat = Math.min(
+    7,
+    Math.max(1, Number(process.argv.find((a) => a.startsWith('--repeat='))?.slice(9)) || 1)
+  )
+  const slots = []
+  for (let run = 0; run < repeat; run++) {
+    for (const [kind, mobile, url, rate] of tests) {
+      for (const old of compare ? (run % 2 ? [false, true] : [true, false]) : [false]) {
+        const target = old
+          ? kind === 'offline'
+            ? pathToFileURL(resolve('.tools/start08/Nightline.html')).href
+            : url.replace('4173', '4176')
+          : url
+        slots.push([kind, mobile, target, rate, run, old])
+      }
+    }
+  }
+  for (const [kind, mobile, url, rate, run, old] of slots) {
     const width = mobile ? 390 : 1440,
       height = mobile ? 844 : 900
     const p = await browser.newPage({
@@ -69,7 +88,7 @@ export async function startQA({ browser, checks }) {
     for (let i = 0; i < (live ? 2 : 1); i++) {
       if (i) await p.reload({ waitUntil: 'commit', timeout: 30000 })
       else await p.goto(url, { waitUntil: 'commit', timeout: 30000 })
-      if (!live && kind === 'mobile' && !i) {
+      if (!live && kind === 'mobile' && !i && !run && !compare) {
         await p.waitForSelector('#loading:visible')
         await p.screenshot({ path: 'docs/screens/start-loading.jpg', quality: 92, type: 'jpeg' })
       }
@@ -103,7 +122,7 @@ export async function startQA({ browser, checks }) {
           marks: performance.getEntriesByType('mark').map((v) => [v.name, v.startTime | 0]),
         }
       })
-      rows.push({ kind, cached: !!i, rateMbps: rate, ...data })
+      rows.push({ kind, cached: !!i, rateMbps: rate, run, reference08: old, ...data })
       console.log(
         kind,
         i,
@@ -154,6 +173,24 @@ export async function startQA({ browser, checks }) {
     await p.waitForFunction(() => nightline.game.walk)
     await p.close()
     checks.push('Early visibility change, low quality, direct H and lazy first exit')
+  }
+  if (repeat > 1) {
+    for (const [kind] of tests)
+      for (const old of compare ? [true, false] : [false])
+        for (const cached of live ? [false, true] : [false]) {
+          const group = rows.filter((r) => r.reference08 === old && r.kind === kind && r.cached === cached)
+          const med = (fn) => group.map(fn).sort((a, b) => a - b)[Math.floor(group.length / 2)]
+          console.log(
+            [
+              kind,
+              old ? '08' : 'current',
+              cached ? 'warm' : 'fresh',
+              med((r) => r.active),
+              med((r) => r.fcp),
+              med((r) => r.critical),
+            ].join(' / ')
+          )
+        }
   }
   fs.writeFileSync('docs/simulation/start-' + tag + '.json', JSON.stringify(rows, null, 2) + '\n')
   checks.push('Measured startup through first interactive render and verified cockpit input')

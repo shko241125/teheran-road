@@ -1,3 +1,6 @@
+import { launchQA } from './launch-qa.mjs'
+import { meshQA } from './mesh-qa.mjs'
+import { gridQA } from './grid-qa.mjs'
 import { paperQA } from './paper-qa.mjs'
 import { landmarkQA } from './landmark-qa.mjs'
 import { occupantQA } from './occupant-qa.mjs'
@@ -14,6 +17,9 @@ import { stillQA } from './stills.mjs'
 import { showcaseQA, onlineQA } from './showcase-qa.mjs'
 import { startQA } from './start-qa.mjs'
 const suites = {
+  launch: launchQA,
+  mesh: meshQA,
+  grid: gridQA,
   paper: paperQA,
   landmarks: landmarkQA,
   occupant: occupantQA,

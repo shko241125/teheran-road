@@ -100,6 +100,19 @@ export async function onlineQA({ open, checks }) {
   await p.waitForTimeout(530)
   await p.screenshot({ path: '.tools/online-face.jpg', type: 'jpeg' })
   console.log('Public game and inspection view OK')
+  if (process.argv.includes('--check-paper')) {
+    await p.goto(url + '#build-08')
+    await p.locator('#sceneLink').click({ timeout: 9000 })
+    await p.waitForFunction(
+      () => document.body.classList.contains('paperRun') && document.querySelector('#loading')?.hidden
+    )
+    await p.keyboard.press('e')
+    await p.keyboard.press('a')
+    await p.waitForFunction(() => document.querySelector('#paperChain i.good'), null, { timeout: 7000 })
+    await p.screenshot({ path: '.tools/online-paper.jpg', quality: 93 })
+    checks.push('Direct link into public paper mission, first pickup')
+    console.log('Public paper pickup OK')
+  }
   await p.close()
   checks.push('Public gallery opens ' + stage + ' with a loaded scene, cockpit and character preview')
 }
