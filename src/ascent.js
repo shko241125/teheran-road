@@ -1,3 +1,6 @@
+import { pouch } from './pouch.js'
+import { bone as hinge, bendPanel } from './gear-bend.js'
+import { pad } from './patella.js'
 import * as T from 'three'
 import { mesh, box, bar, oval, bake, unlit } from './models.js'
 import { pattern, pivot, braid, gloved, shoes } from './workwear.js'
@@ -130,19 +133,28 @@ function torso(body, seat) {
     body,
     565,
     [
-      [204, 43, 62, 61],
-      [206, 47, 68, 65],
+      [196, 34, 49, 51],
+      [196.9, 39, 56, 54],
+      [199, 42, 62, 58],
+      [202, 43, 63, 61],
+      [207, 46, 66, 65],
       [222, 50, 70, 67],
       [238, 60, 83, 79],
       [255, 66, 90, 81],
     ],
     {
       color: night,
-      nu: 28,
-      nv: 12,
-      power: 0.96,
-      panels: (h) => ({ color: h < 209 ? rust : night }),
-      warp: (h, co) => ({ hem: Math.max(0, co) ** 4 * (254 - h) * 0.49 }),
+      nu: 53,
+      nv: 41,
+      power: 0.974,
+      panels: (h, a, front, c) => ({
+        color: h < 197 ? night : h < 202 ? rust : h < 204 ? 0x73452d : night,
+        shade: 0.88 + 0.106 * sin(62 * Math.acos(c)) + 0.058 * cos(a * 8),
+      }),
+      warp: (h, co, s) => ({
+        hem: (Math.max(0, co) ** 4 * 0.356 + 0.04 * s) * (254 - h),
+        swell: 0.00058 * sin(62 * Math.acos(co)) + 0.00135 * cos(0.36 * h + 2.43 * s),
+      }),
     }
   )
   zip(
@@ -428,18 +440,18 @@ function arm(body, s, seat) {
       [554, 26, 37, 32],
       [575, 23, 32, 29],
       [605, 19, 27, 25],
-      [631, 18, 27, 24],
-      [651, 19, 26, 27],
+      [615, 15, 23, 21],
+      [621, 10, 15, 15],
     ],
     {
       side: s,
       power: 0.987,
       color: 0xc88360,
-      nu: 26,
-      nv: 68,
+      nu: 32,
+      nv: 76,
       surface: skin,
       panels: (h, a, f) => ({
-        color: f ? 0xce8969 : 0xc58061,
+        color: 0xcb8367,
         shade:
           1 -
           0.22 * expo((h - 345) / 16) -
@@ -665,8 +677,10 @@ function harness(hips) {
   box(hips, -0.041, 0.014, 0.174, 0.007, 0.049, 0.003, copper)
 }
 function legs(hips, s) {
-  const thigh = pivot(hips, s * 0.081, -0.031, 0),
-    shin = pivot(thigh, 0, -0.416, 0),
+  const rest = new T.Group(),
+    thigh = hinge(hips, s * 0.081, -0.031, 0),
+    shin = hinge(thigh, 0, -0.416, 0),
+    kneeGuide = hinge(thigh, 0, -0.416, 0),
     foot = pivot(shin, 0, -0.395, 0)
   const pantTone = (h, a, f) => ({
     color: abs(a) > 0.82 ? 0x35343a : f ? 0x60574c : 0x504a43,
@@ -678,7 +692,7 @@ function legs(hips, s) {
       0.09 * cos(11 * a),
   })
   const fabric = knit(
-    thigh,
+    rest,
     587,
     [
       [546, 32, 59, 63],
@@ -692,24 +706,38 @@ function legs(hips, s) {
       [773, 51, 82, 75],
       [817, 46, 73, 73],
       [847, 43, 67, 67],
-      [876, 42, 63, 62],
-      [896, 39, 59, 61],
-      [919, 23, 36, 38],
-      [923, 12, 15, 19],
+      [876, 42, 65, 62],
+      [887, 42, 64, 61],
+      [903, 42, 66, 67],
+      [931, 39, 61, 71, 0, 4],
+      [981, 39, 54, 69, 0, 7],
+      [1010, 34, 49, 63, 0, 5],
+      [1051, 30, 42, 53, 0, 2],
+      [1082, 28, 41, 47],
+      [1113, 25, 36, 43],
+      [1139, 22, 32, 35],
     ],
     {
       side: s,
-      panels: pantTone,
-      power: 0.956,
-      nu: 27,
-      nv: 55,
-      crease: 0.0035,
+      panels: (h, a, f, c) => {
+        const band = Math.abs(h - 885 + 3.8 * c - 2 * a)
+        if (band > 28 && band < 45)
+          return { color: band < 31 || band > 42 ? ink : 0x292c36, shade: 0.78 + 0.25 * cos(band * 1.4) }
+        return h > 1025 ? { color: basalt } : pantTone(h, a, f)
+      },
+      power: 0.946,
+      nu: 28,
+      nv: 126,
+      crease: 0.00356,
       warp: (h, c, a) => ({
-        wrinkle: 0.53 + 1.18 * expo((h - 841) / 41),
-        swell: 0.0026 * sin(0.121 * h + 9 * a) * expo((h - 746) / 105),
+        wrinkle: 0.515 + 0.97 * expo((h - 841) / 41) + 1.11 * expo((h - 1018) / 42),
+        swell:
+          0.0026 * sin(0.121 * h + 9 * a) * expo((h - 746) / 105) +
+          0.0043 * expo((Math.abs(h - 885 + 3.8 * c - 2 * a) - 37) / 9),
       }),
     }
   )
+  bendPanel(hips, rest.children[0], thigh, shin, 'Ascent • articulated trousers', 0.099, -1, kneeGuide)
   // Climbing harness follows each femur, with a separate binding around the padding.
   knit(
     thigh,
@@ -741,84 +769,18 @@ function legs(hips, s) {
         [695, 56],
         [721, 54],
         [768, 50],
-        [812, 45],
-        [843, 42],
-        [878, 40],
+        [802, 46],
       ].map(([h, n]) => fabric(h, n, 0.0018, off === -1)),
       0.0014,
       0x7e705a,
       23
     )
-  const patch = knit(
-    shin,
-    885,
-    [
-      [846, 26, 42, 41],
-      [862, 38, 57, 56],
-      [885, 42, 67, 61],
-      [903, 42, 69, 69],
-      [931, 39, 61, 71, 0, 4],
-      [981, 39, 54, 69, 0, 7],
-      [1010, 34, 49, 63, 0, 5],
-      [1051, 30, 42, 53, 0, 2],
-      [1082, 28, 41, 47],
-      [1113, 25, 36, 43],
-      [1139, 22, 32, 35],
-    ],
-    {
-      side: s,
-      panels: (h, a, f) => (h > 1025 ? { color: basalt } : pantTone(h, a, f)),
-      color: basalt,
-      power: 0.94,
-      nu: 26,
-      nv: 45,
-      crease: 0.0037,
-      warp: (h) => ({ wrinkle: 0.68 + 0.96 * expo((h - 1018) / 42) }),
-    }
-  )
-  for (const h of [852, 924]) {
-    const base = h === 852 ? thigh : shin
-    const r = h === 852 ? 46 : 44
-    knit(
-      base,
-      h === 852 ? 587 : 885,
-      [
-        [h - 5, r - 3, 65, 65],
-        [h, r, 73, 73],
-        [h + 10, r, 72, 74],
-        [h + 14, r - 2, 67, 65],
-      ],
-      {
-        side: s,
-        color: ink,
-        power: 0.95,
-        nu: 19,
-        nv: 6,
-      }
-    )
+  pad(kneeGuide)
+  const patch = (h, x, r) => {
+    const point = fabric(h, x, r)
+    point[1] -= shin.position.y
+    return point
   }
-  // Contoured articulated guards.
-  const pad = pivot(shin, 0, -0.004, -0.061)
-  oval(pad, 0, 0, 0, 0.056, 0.078, 0.025, ink)
-  oval(pad, 0, 0.001, -0.009, 0.052, 0.064, 0.021, 0x45454a)
-  for (let j = -2; j <= 2; j++) {
-    const y = 0.019 * j,
-      z = -0.032 + 0.0024 * j * j
-    const w = 0.035 - 0.003 * j * j
-    braid(
-      pad,
-      [
-        [-w, y + 0.003, z + 0.011],
-        [0, y - 0.004, z],
-        [w, y + 0.003, z + 0.011],
-      ],
-      0.0027,
-      0x242632,
-      10
-    )
-  }
-  box(pad, 0, 0.042, -0.028, 0.016, 0.004, 0.002, copper)
-  bake(pad)
   for (const n of [1, 2])
     braid(
       shin,
@@ -832,17 +794,9 @@ function legs(hips, s) {
       0.0011,
       n === 1 ? sand : ink
     )
-  if (s === 1) {
-    box(thigh, 0.078 * s, -0.229, 0.009, 0.029, 0.124, 0.113, 0x35353c, 0.009)
-    box(thigh, 0.094 * s, -0.199, 0.009, 0.012, 0.05, 0.109, basalt, 0.004)
-    box(thigh, 0.102 * s, -0.215, 0.007, 0.004, 0.017, 0.045, copper, 0.002)
-  } else {
-    box(thigh, -0.08, -0.21, 0.024, 0.025, 0.097, 0.079, basalt, 0.011)
-    for (let j = 0; j < 3; j++)
-      box(thigh, -0.095, -0.187 - j * 0.022, 0.024, 0.007, 0.013, 0.066, ink, 0.003)
-  }
+  pouch(thigh, s, true)
   shoes(foot, s)
-  return { thigh, shin, foot }
+  return { thigh, shin, foot, kneeGuide }
 }
 export function ascentSuit(body, hips) {
   torso(body, false)

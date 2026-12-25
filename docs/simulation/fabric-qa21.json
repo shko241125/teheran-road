@@ -1,0 +1,9 @@
+{
+  "version": "159.0.8154.113",
+  "timing": [],
+  "checks": [
+    "UV coverage at the centres of visible opaque garment triangles"
+  ],
+  "result": [],
+  "errors": []
+}

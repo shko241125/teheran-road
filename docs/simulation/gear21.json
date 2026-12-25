@@ -1,0 +1,54 @@
+[
+  {
+    "width": 1272,
+    "height": 817,
+    "climb": false,
+    "skins": 7,
+    "poses": 1152,
+    "maxDepthError": 0.04300279403465779,
+    "maxGuideError": 0,
+    "maxBend": 131.43001358188658,
+    "minCurl": 3.600889713509132,
+    "maxCurl": 48.70929264514706,
+    "minZ": 71.7949961326049
+  },
+  {
+    "width": 1272,
+    "height": 817,
+    "climb": true,
+    "skins": 7,
+    "poses": 1152,
+    "maxDepthError": 0.003334219215042622,
+    "maxGuideError": 0,
+    "maxBend": 131.43106045441235,
+    "minCurl": 3.600888510006598,
+    "maxCurl": 48.38981860285732,
+    "minZ": 64.87034625315891
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "climb": false,
+    "skins": 7,
+    "poses": 1152,
+    "maxDepthError": 0.04298890675569211,
+    "maxGuideError": 0,
+    "maxBend": 131.40556380906105,
+    "minCurl": 3.600889691381852,
+    "maxCurl": 48.70664878013626,
+    "minZ": 71.79501001988386
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "climb": true,
+    "skins": 7,
+    "poses": 1152,
+    "maxDepthError": 0.003334255776629713,
+    "maxGuideError": 0,
+    "maxBend": 131.4319227569301,
+    "minCurl": 3.60088848939257,
+    "maxCurl": 48.43901314646021,
+    "minZ": 64.87034621659733
+  }
+]

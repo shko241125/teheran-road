@@ -599,9 +599,10 @@ export function createGarage(renderer, game, getVehicle, onFinish) {
       if (!crew) return
       helmet = false
       fit(studio === 'ascent')
+      if (studio === 'gear') pace = 1
       frameIndex = studio === 'eyes' ? 4 : studio === 'haesol' ? 3 : 0
       if (!climb) {
-        spin = Math.PI + 0.193
+        spin = Math.PI + (studio === 'gear' ? 0.667 : 0.193)
         height = 0.013
       }
       mark()

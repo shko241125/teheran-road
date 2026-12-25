@@ -1,0 +1,66 @@
+{
+  "version": "159.0.8154.113",
+  "timing": [],
+  "checks": [
+    "Both outfits on desktop and touch, crouch and sprint. Check the front of each actual skinned knee in the moving joint frame."
+  ],
+  "result": [
+    {
+      "name": "gear21-web-walk",
+      "fps": 60,
+      "quality": 2,
+      "paused": true,
+      "draws": 62,
+      "triangles": 475314,
+      "x": 82.67195104991688,
+      "z": 2477,
+      "a": 0.031002531190756508,
+      "v": 0,
+      "stage": 0,
+      "walk": false
+    },
+    {
+      "name": "gear21-web-sprint",
+      "fps": 60,
+      "quality": 2,
+      "paused": true,
+      "draws": 76,
+      "triangles": 522736,
+      "x": 82.67195104991688,
+      "z": 2477,
+      "a": 0.031002531190756508,
+      "v": 0,
+      "stage": 0,
+      "walk": false
+    },
+    {
+      "name": "gear21-mobile-walk",
+      "fps": 60,
+      "quality": 1,
+      "paused": true,
+      "draws": 62,
+      "triangles": 475314,
+      "x": 82.67195104991688,
+      "z": 2477,
+      "a": 0.031002531190756508,
+      "v": 0,
+      "stage": 0,
+      "walk": false
+    },
+    {
+      "name": "gear21-mobile-sprint",
+      "fps": 60,
+      "quality": 1,
+      "paused": true,
+      "draws": 76,
+      "triangles": 522736,
+      "x": 82.67195104991688,
+      "z": 2477,
+      "a": 0.031002531190756508,
+      "v": 0,
+      "stage": 0,
+      "walk": false
+    }
+  ],
+  "errors": []
+}

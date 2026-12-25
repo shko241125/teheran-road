@@ -5,7 +5,8 @@ import { fileURLToPath } from 'node:url'
 import { createFileServer } from './http.mjs'
 import assert from 'node:assert/strict'
 
-const shots = [
+import { costumeViews } from './costume-study.mjs'
+const portraitViews = [
   ['front', 0, 0, 0.159],
   ['three', -0.734, 0.055, 0.158],
   ['profile', -Math.PI / 2, 0.012, 0.168],
@@ -20,8 +21,13 @@ const shots = [
   ['ties', -2.672, 0.01, 0.264],
 ]
 export async function headStudy({ open, checks }) {
+  const clothes = process.argv.includes('--outfit')
+  const climb = process.argv.includes('--climb')
+  const shots = clothes ? costumeViews : portraitViews
   const prior = process.argv.find((a) => /^--prior\d\d$/.test(a))?.slice(7)
-  const key = process.argv.find((a) => /^--tag=[a-z0-9-]+$/.test(a))?.slice(6) ?? 'head20'
+  const key =
+    process.argv.find((a) => /^--tag=[a-z0-9-]+$/.test(a))?.slice(6) ??
+    (clothes ? (climb ? 'rescue21' : 'suit21') : 'head20')
   let server
   try {
     const p = await open(1280, 1024)
@@ -43,7 +49,10 @@ export async function headStudy({ open, checks }) {
     })
     await p.locator('#menu').click()
     await p.locator('#operatorBtn').click()
-    await p.locator('#gearRack button').nth(1).click()
+    await p
+      .locator('#gearRack button')
+      .nth(climb ? 2 : 1)
+      .click()
     await p.locator('#frameRack button').nth(3).click()
     await p.waitForFunction(
       () => nightline.garage.inspecting?.head.getObjectByName('Haesol • face').material.map.image?.width > 0
@@ -51,7 +60,10 @@ export async function headStudy({ open, checks }) {
     const frames = []
     for (const spec of shots) {
       const image = await p.evaluate(
-        ([name, yaw, tilt, span, mood = 0, look = 0, jaw = 0, shut = 0, rise = -0.008]) => {
+        ({ spec, clothes }) => {
+          const [name, yaw, tilt, span] = spec
+          const [mood = 0, look = 0, jaw = 0, shut = 0, rise = -0.008] = clothes ? [] : spec.slice(4)
+          const [pivot, x, y, z, speed = 0, ticks = 36, handTime = 0] = clothes ? spec.slice(4) : []
           const { garage, renderer: r } = nightline
           const unit = garage.inspecting
           const head = unit.head
@@ -59,9 +71,9 @@ export async function headStudy({ open, checks }) {
           const render = r.render
           const update = unit.update
           let result
-          unit.update = () => update.call(unit, 1 / 60, 0, 0, false, mood, look, jaw, shut)
+          unit.update = () => update.call(unit, 1 / 60, speed, handTime, false, mood, look, jaw, shut)
           // Settle a fixed expression and hair response for identical frames.
-          const count = { day: 48, down: 48, closed: 42, mouth: 84 }[name] ?? 36
+          const count = clothes ? ticks : ({ day: 48, down: 48, closed: 42, mouth: 84 }[name] ?? 36)
           for (let i = 0; i < count; i++) unit.update()
           unit.update = () => {}
           r.render = function (scene, camera) {
@@ -69,11 +81,14 @@ export async function headStudy({ open, checks }) {
             const org = table.rotation.y
             table.rotation.y = Math.PI + yaw
             const q = head.rotation.clone()
-            head.rotation.set(0, 0, 0)
-            head.updateWorldMatrix(true, true)
+            if (!clothes) head.rotation.set(0, 0, 0)
+            unit.root.updateWorldMatrix(true, true)
             const target = cam.position.clone().set(0, rise, -(span < 0.09 ? 0.085 : 0.008))
-            head.localToWorld(target)
-            const d = 0.988
+            if (clothes) {
+              const anchor = unit[pivot] ?? unit.sides.find((s) => s.s === -1)[pivot]
+              anchor.localToWorld(target.set(x, y, z))
+            } else head.localToWorld(target)
+            const d = clothes ? 2.09 : 0.988
             cam.position.set(target.x, target.y + d * Math.sin(tilt), target.z + d * Math.cos(tilt))
             cam.lookAt(target)
             cam.aspect = r.domElement.width / r.domElement.height
@@ -93,7 +108,7 @@ export async function headStudy({ open, checks }) {
             const eye = head.getObjectByName('Haesol • corneas')
             const face = head.getObjectByName('Haesol • face')
             result = {
-              jpg: r.domElement.toDataURL('image/jpeg', 0.978),
+              jpg: r.domElement.toDataURL('image/jpeg', clothes ? 0.955 : 0.978),
               frame: {
                 name,
                 visible: eye.visible,
@@ -114,11 +129,11 @@ export async function headStudy({ open, checks }) {
           }
           return result
         },
-        spec
+        { spec, clothes }
       )
       const [name] = spec
       assert.ok(image.jpg.length > 30000, name + ' empty image')
-      assert.equal(image.frame.visible, name !== 'closed')
+      if (!clothes) assert.equal(image.frame.visible, name !== 'closed')
       frames.push(image.frame)
       fs.writeFileSync(
         'docs/screens/' + key + '-' + name + '.jpg',
@@ -128,7 +143,9 @@ export async function headStudy({ open, checks }) {
     fs.writeFileSync('docs/simulation/' + key + '.json', JSON.stringify(frames, null, 2) + '\n')
     console.log(key, frames.length, frames[0])
     checks.push(
-      'Twelve controlled close-ups of the game head from the front through the rear, four expressions and complete eye closure'
+      clothes
+        ? 'Nineteen locked views of the suit, bending joints and equipment'
+        : 'Twelve controlled close-ups of the game head from the front through the rear, four expressions and complete eye closure'
     )
     await p.close()
   } finally {

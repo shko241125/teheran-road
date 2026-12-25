@@ -85,6 +85,7 @@ export function poseLastCall(walker, g, dt) {
   near.lerp(pole.set(0.208, -0.138, -0.088), 1 - active)
   pole.set(0.824, -0.722, -0.985)
   reach(hand, target, pole)
+  hand.hand.userData.grip(0.236 - 0.083 * active, 0.22 - 0.115 * active)
   sides[0].elbow.rotation.x = 0.255 + 0.172 * active
 }
 export function callCamera(camera, g, motion) {

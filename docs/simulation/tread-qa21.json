@@ -1,0 +1,9 @@
+{
+  "version": "159.0.8154.113",
+  "timing": [],
+  "checks": [
+    "Samples world coordinates of the two complete boot meshes across three stair flights, up and down for both outfits."
+  ],
+  "result": [],
+  "errors": []
+}

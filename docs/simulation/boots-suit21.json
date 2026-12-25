@@ -1,0 +1,126 @@
+{
+  "about": "World-space web renderer under Chrome. Values in mm except speed (m/s) and counts. 180 steps/cycle on each side. Full mesh, visual IK and lateral twist included.",
+  "rows": [
+    {
+      "speed": 2.35,
+      "vertices": 16020,
+      "samples": 360,
+      "contacts": 184,
+      "minContact": 0,
+      "maxContact": 0,
+      "min": 0,
+      "max": 46.18,
+      "maxAnkleSlide": 0
+    },
+    {
+      "speed": 2.4,
+      "vertices": 16020,
+      "samples": 360,
+      "contacts": 176,
+      "minContact": 0,
+      "maxContact": 0,
+      "min": 0,
+      "max": 48.41,
+      "maxAnkleSlide": 0
+    },
+    {
+      "speed": 2.5,
+      "vertices": 16020,
+      "samples": 360,
+      "contacts": 144,
+      "minContact": 0,
+      "maxContact": 0,
+      "min": 0,
+      "max": 90.13,
+      "maxAnkleSlide": 0
+    },
+    {
+      "speed": 3,
+      "vertices": 16020,
+      "samples": 360,
+      "contacts": 136,
+      "minContact": 0,
+      "maxContact": 0,
+      "min": 0,
+      "max": 110.42,
+      "maxAnkleSlide": 0
+    },
+    {
+      "speed": 3.5,
+      "vertices": 16020,
+      "samples": 360,
+      "contacts": 130,
+      "minContact": 0,
+      "maxContact": 0,
+      "min": 0,
+      "max": 133.46,
+      "maxAnkleSlide": 0
+    },
+    {
+      "speed": 4,
+      "vertices": 16020,
+      "samples": 360,
+      "contacts": 124,
+      "minContact": 0,
+      "maxContact": 0,
+      "min": 0,
+      "max": 158.91,
+      "maxAnkleSlide": 0
+    },
+    {
+      "speed": 4.5,
+      "vertices": 16020,
+      "samples": 360,
+      "contacts": 120,
+      "minContact": 0,
+      "maxContact": 0,
+      "min": 0,
+      "max": 187.04,
+      "maxAnkleSlide": 0
+    },
+    {
+      "speed": 5,
+      "vertices": 16020,
+      "samples": 360,
+      "contacts": 110,
+      "minContact": 0,
+      "maxContact": 0,
+      "min": 0,
+      "max": 196.69,
+      "maxAnkleSlide": 0
+    },
+    {
+      "speed": 5.5,
+      "vertices": 16020,
+      "samples": 360,
+      "contacts": 102,
+      "minContact": 0,
+      "maxContact": 0,
+      "min": 0,
+      "max": 207.78,
+      "maxAnkleSlide": 0
+    },
+    {
+      "speed": 6,
+      "vertices": 16020,
+      "samples": 360,
+      "contacts": 92,
+      "minContact": 0,
+      "maxContact": 0,
+      "min": 0,
+      "max": 220.78,
+      "maxAnkleSlide": 0
+    },
+    {
+      "speed": 6.35,
+      "vertices": 16020,
+      "samples": 360,
+      "contacts": 86,
+      "minContact": 0,
+      "maxContact": 0,
+      "min": 0,
+      "max": 231.46,
+      "maxAnkleSlide": 0
+    }
+  ]
+}

@@ -48,6 +48,7 @@ export function operateRadio(rig, g, t) {
     choice ? -0.114 : 0.043
   )
   const active = sides[1]
+  active.hand.userData.grip(choice ? 0.195 : 0.64, choice ? 0.106 : 0.025 + 0.057 * tap)
   if (choice) {
     // Listen with a gloved hand on the earpiece, turning toward the approaching shuttle.
     target.set(g.helmet === false ? 0.104 : 0.133, -0.023, -0.018)

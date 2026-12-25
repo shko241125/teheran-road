@@ -1,5 +1,37 @@
 const builds = [
   {
+    id: '21',
+    label: '해솔의 현장 장비',
+    title: '219번을 찾아서',
+    description:
+      '선릉역 계단을 내려갈 때, 달리다 무릎을 접을 때, 길에서 만난 강아지에게 손을 내밀 때. 해솔의 장갑과 작업복이 손끝부터 무릎까지 동작을 따라갑니다.',
+    notes: [
+      '사진 위의 경계선을 움직여 같은 자세에서 옷과 장비가 어떻게 바뀌었는지 살펴보세요.',
+      '장비 보기에서 걷기와 전력 질주를 번갈아 눌러 보세요. 등강복의 보호대는 허벅지와 종아리 사이에서 무릎을 감쌉니다.',
+      '작업화에는 양옆으로 일곱 개씩 끈 구멍을 내고 앞꿈치와 뒤꿈치에 따로 바닥 홈을 넣었습니다.',
+    ],
+    verified:
+      '두 복장과 11가지 속도에서 발 위치 7,920회 검사\n걷기와 전력 질주 동작을 3D 파일로 저장해 확인',
+    shots: [
+      ['suit21-shoulders', '윤해솔 · 복구반의 야간 출동 장비', 'suit20-shoulders'],
+      ['suit21-pack', '219번 수신기 · 지퍼와 압축 끈', 'suit20-pack'],
+      ['suit21-neck', '무전 대기 · 턱과 목의 윤곽, 안감과 옷깃', 'suit20-neck'],
+      ['suit21-jacket', '가슴 버클에서 어깨로 이어지는 끈', 'suit20-jacket'],
+      ['suit21-elbow', '팔꿈치를 감싸는 소매 한 장', 'suit20-elbow'],
+      ['suit21-glove', '장갑의 손등과 천 주머니', 'suit20-glove'],
+      ['rescue21-glove', '등강복 · 장갑과 시계', 'rescue20-glove'],
+      ['suit21-boot', '작업화의 가죽 덧댐과 일곱 쌍의 끈 구멍', 'suit20-boot'],
+      ['suit21-knee', '작업복 · 무릎 굽힘과 옷 주름', 'suit20-knee'],
+      ['rescue21-knee', '등강복 · 달릴 때 관절을 따라가는 보호대', 'rescue20-knee'],
+      ['suit21-stride', '걷기 · 굽이 닿기 직전의 오른발', 'suit20-stride'],
+      ['rescue21-sprint', '전력 질주 · 팔과 무릎의 균형', 'rescue20-sprint'],
+      ['suit21-radio', '강아지에게 천천히 내미는 손', 'suit20-radio'],
+      ['suit21-away', '달리기 · 등에서 바라본 안테나와 장비', 'suit20-away'],
+      ['rescue21-stand', '고층 구조반 장비 전신', 'rescue20-stand'],
+      ['suit21-stand', '통신 복구반 장비 전신', 'suit20-stand'],
+    ],
+  },
+  {
     id: '20',
     label: '해솔의 표정',
     title: '무전 너머의 해솔',

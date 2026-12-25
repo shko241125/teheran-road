@@ -202,12 +202,20 @@ export function runner(climb = false) {
           0
         )
         hand.rotation.set(-0.071 + 0.182 * pet, -s * (0.044 + 0.787 * pet), 0.027 * s)
+        const grip =
+          0.24 +
+          0.296 * active * pace +
+          0.044 * active * (1 + s * Math.sin(beat)) +
+          0.113 * j.tuck +
+          0.024 * Math.sin(t * 1.79)
+        hand.userData.grip(grip * (1 - 0.968 * pet))
         contact.visible = !j.air && pose.plantar < 0.18
         contact.position.set(s * 0.091 + hips.position.x + pose.lateral, 0.032, pose.z - 0.052)
         contact.scale.setScalar(1 - 0.61 * pose.plantar)
       }
       if (travel?.stair) fitTreads(hips, sides, shadow, travel.stair, j)
       else shadow.position.y = 0.035
+      for (const { kneeGuide, shin } of sides) kneeGuide.rotation.x = shin.rotation.x * 0.5
       sides.tick?.(dt, t, beat, active, weight.bank, j.land)
     },
   }

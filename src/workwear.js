@@ -1,3 +1,9 @@
+import { radioBag, rigStraps } from './field-pack.js'
+import { pouch } from './pouch.js'
+import { bone, bendPanel } from './gear-bend.js'
+import { gloved } from './gloves.js'
+import { garmentUV } from './garment-uv.js'
+import { shoes } from './boots.js'
 import { neck } from './neck.js'
 import * as T from 'three'
 import suitMap from './haesol-gear.jpg'
@@ -47,7 +53,8 @@ function fabricMaterial() {
        float isShell=step(.42,patchTint.r)*step(patchTint.g,.24);
        float spill=smoothstep(.57,.98,diffuseColor.b/max(.002,diffuseColor.r));
        float mask=isShell*spill*smoothstep(.059,.22,diffuseColor.b);
-       diffuseColor.rgb=mix(patchTint.rgb,diffuseColor.rgb,patchTint.a*(1.-mask));
+       float grey=smoothstep(.04,.113,diffuseColor.b-diffuseColor.r)*smoothstep(.12,.27,diffuseColor.b);
+       diffuseColor.rgb=mix(patchTint.rgb,diffuseColor.rgb,patchTint.a*(1.-max(mask,grey)));
        diffuseColor.rgb*=1.+(.99-smoothstep(.29,1.19,mip))*twill*patchTint.a;
     `
         )
@@ -232,6 +239,25 @@ function pattern(
   } else geo.setAttribute('panel', new T.Float32BufferAttribute(tags, 4))
   geo.setIndex(index)
   geo.computeVertexNormals()
+  // The two UV islands share the same physical seam. Average their
+  // normals after closing both sides, keeping separate UV coordinates.
+  const normal = geo.attributes.normal,
+    avg = new T.Vector3(),
+    adjacent = new T.Vector3()
+  const offset = (nu + 1) * (nv + 1)
+  for (let j = 0; j <= nv; j++)
+    for (const k of [0, nu]) {
+      const a = j * (nu + 1) + k,
+        b = j * (nu + 1) + offset + nu - k
+      for (const attr of [normal, geo.attributes.color]) {
+        if (!attr) continue
+        avg.fromBufferAttribute(attr, a).add(adjacent.fromBufferAttribute(attr, b))
+        if (attr === normal) avg.normalize()
+        else avg.multiplyScalar(0.5)
+        attr.setXYZ(a, avg.x, avg.y, avg.z)
+        attr.setXYZ(b, avg.x, avg.y, avg.z)
+      }
+    }
   mesh(parent, geo, surface || fabricMaterial())
   // Return attachment points for recessed pockets and straps.
   return (h, x, dist = 0.0018, rear = false) => {
@@ -243,37 +269,6 @@ function pattern(
 function braid(parent, path, r, c, n = 18) {
   const line = new T.CatmullRomCurve3(path.map((p) => new T.Vector3(...p)))
   return mesh(parent, new T.TubeGeometry(line, n, r, 5), material(c))
-}
-function loop(parent, points, width, tint = webbing) {
-  const path = new T.CatmullRomCurve3(points.map((p) => new T.Vector3(...p)))
-  const pos = [],
-    idx = [],
-    n = 28
-  for (let i = 0; i <= n; i++) {
-    const p = path.getPoint(i / n)
-    for (let k = 0; k < 2; k++) {
-      pos.push(p.x + width * (k - 0.5), p.y, p.z)
-    }
-    if (i) {
-      const k = i * 2
-      idx.push(k - 2, k - 1, k, k, k - 1, k + 1)
-    }
-  }
-  const g = new T.BufferGeometry()
-  g.setAttribute('position', new T.Float32BufferAttribute(pos, 3))
-  g.setIndex(idx)
-  g.computeVertexNormals()
-  const m = material(tint).clone()
-  m.side = T.DoubleSide
-  mesh(parent, g, m)
-  for (const s of [-1, 1])
-    braid(
-      parent,
-      points.map(([x, y, z]) => [x + s * width * 0.49, y, z]),
-      0.00162,
-      midnight,
-      26
-    )
 }
 function tag(parent, x, y, z, w, h, atlas, facing = 1) {
   const [left, top, right, bottom] = atlas
@@ -326,7 +321,7 @@ function chest(body) {
     nv: 66,
     power: 0.89,
     panels: (h, a, frontFace, co) => {
-      const x = frontFace ? 357 - front(h) * a : 896 + front(h) * a
+      const x = frontFace ? 355 - front(h) * a : 888 + 0.927 * front(h) * a
       const edge = Math.abs(a)
       return { x, color: h < 324 ? orange : graphite, opacity: edge > 0.91 ? 0.58 : 0.986 }
     },
@@ -340,20 +335,32 @@ function chest(body) {
     body,
     565,
     [
-      [199, 37, 58, 61],
-      [203, 39, 61, 62],
+      [197, 34, 48, 53],
+      [198, 37, 54, 58],
+      [201, 38, 57, 59],
+      [204, 38, 58, 61],
       [215, 41, 65, 65],
       [233, 46, 68, 69],
       [284, 43, 106, 69],
     ],
     {
       color: midnight,
-      nu: 32,
-      nv: 10,
-      panels: (h, a) => ({ x: 355 - 21 * a, y: clamp(h, 212, 228), opacity: 0.74 }),
+      nu: 82,
+      nv: 38,
+      warp: (h, c, s) => ({
+        hem: ((5.41 * Math.max(0, c) ** 3 - 2.77 * s + 1.46 * Math.cos(4 * s)) * (281 - h)) / 84,
+        swell: 0.00086 * Math.cos(59 * Math.acos(c)) + 0.00162 * Math.cos(0.386 * h + 4 * s),
+      }),
+      panels: (h, a, c, co) => ({
+        x: 355 - 21 * a,
+        y: clamp(h, 212, 228),
+        opacity: 0.36,
+        color: h < 201 ? 0x46404a : 0x202230,
+        shade: 1 + 0.33 * Math.cos(59 * Math.acos(co)),
+      }),
     }
   )
-  pattern(
+  const storm = pattern(
     body,
     565,
     [
@@ -370,9 +377,11 @@ function chest(body) {
       lining: 0x392331,
       crease: 0.00285,
       nu: 48,
-      nv: 22,
+      nv: 30,
       warp: (h, co, s, a) => ({
-        hem: Math.max(0, co) ** 7 * Math.max(0, 1 - (h - 181) / 90) * 66,
+        hem:
+          (Math.max(0, co) ** 7 * 66 + 4.2 * s + 1.82 * Math.sin(7.1 * a)) *
+          Math.max(0, 1 - (h - 181) / 90),
         swell: -0.008 * Math.max(0, co) ** 4 + 0.001 * Math.sin(h * 0.7),
       }),
       panels: (h, a, front) => ({
@@ -382,6 +391,14 @@ function chest(body) {
       }),
     }
   )
+  for (const sign of [-1, 1]) {
+    const lip = Array.from({ length: 71 }, (_, k) =>
+      storm(185, sign * 62.02 * Math.sin((Math.PI * k) / 70), 0.00087, k > 35)
+    )
+    braid(body, lip, 0.00084, 0xa64a23, 76)
+    const tape = Array.from({ length: 27 }, (_, k) => storm(182 + 3.58 * k, sign * 4.4, 0.00332))
+    braid(body, tape, 0.0031, midnight, 31)
+  }
   // Contoured zip tape and narrow reflective piping on each side.
   const columns = Array.from({ length: 28 }, (_, i) => 280 + i * 9.4)
   const seam = (x, extra) => columns.map((h) => jacket(h, x, extra))
@@ -392,32 +409,14 @@ function chest(body) {
     braid(body, pocket, 0.0041, graphite, 12)
     const [a, b, c] = pocket[0]
     box(body, a, b - 0.012, c - 0.002, 0.008, 0.03, 0.007, midnight, 0.002)
-    const shoulder = s * 70
-    loop(
-      body,
-      [
-        jacket(492, s * 97, 0.005),
-        jacket(403, s * 97, 0.006),
-        jacket(327, s * 97, 0.007),
-        jacket(290, s * 84, 0.008),
-        jacket(252, s * 77, 0.013),
-        [0.111 * s, 0.477, 0.016],
-        [0.123 * s, 0.459, 0.077],
-        jacket(311, s * 87, 0.018, true),
-        jacket(401, s * 91, 0.012, true),
-        jacket(475, s * 92, 0.009, true),
-      ],
-      0.038
-    )
-    const [x, y, z] = jacket(326, 91 * s, 0.013)
+    const [x, y, z] = jacket(326, 89 * s, 0.017)
     const adjust = box(body, x, y, z, 0.044, 0.032, 0.013, midnight, 0.004)
     adjust.rotation.y = -0.473 * s
     adjust.rotation.z = 0.23 * s
     box(body, x, y, z - 0.007, 0.036, 0.007, 0.005, steel, 0.001).rotation.y = -0.473 * s
   }
-  const tape = Array.from({ length: 23 }, (_, i) => jacket(290, -85 + i * 7.73, 0.016))
-  braid(body, tape, 0.009, webbing, 28)
-  const v = tape[11]
+  rigStraps(body, jacket)
+  const v = jacket(290, 0, 0.026)
   box(body, 0, v[1], v[2] - 0.005, 0.046, 0.023, 0.016, midnight, 0.004)
   for (const s of [-1, 1]) box(body, s * 0.017, v[1], v[2] - 0.013, 0.005, 0.021, 0.003, steel)
   const zip = jacket(310, 0, 0.008)
@@ -445,23 +444,12 @@ function chest(body) {
 
 function radioPack(parent) {
   const pack = pivot(parent, 0, 0.275, 0.104)
-  box(pack, 0, 0, 0.035, 0.236, 0.302, 0.099, midnight, 0.028)
-  box(pack, 0, 0, 0.077, 0.216, 0.278, 0.066, webbing, 0.021)
-  box(pack, 0, 0.072, 0.11, 0.194, 0.106, 0.026, graphite, 0.012)
-  box(pack, 0, -0.053, 0.11, 0.191, 0.125, 0.027, graphite, 0.012)
+  radioBag(pack)
   tag(pack, 0, 0.064, 0.1235, 0.117, 0.051, [860, 308, 942, 344])
   box(pack, 0, 0.099, 0.125, 0.052, 0.004, 0.004, lime(), 0.001)
-  for (const side of [-1, 1]) {
-    box(pack, side * 0.106, 0.012, 0.048, 0.017, 0.218, 0.113, midnight, 0.008)
-    box(pack, side * 0.124, -0.018, 0.036, 0.02, 0.115, 0.043, steel, 0.006)
-    for (const y of [0.018, -0.098]) {
-      box(pack, side * 0.111, y, 0.101, 0.044, 0.032, 0.021, midnight, 0.003)
-      box(pack, side * 0.109, y, 0.113, 0.035, 0.023, 0.004, webbing, 0.001)
-      box(pack, side * 0.112, y, 0.116, 0.004, 0.022, 0.006, steel)
-    }
-    for (const y of [0.089, 0.039, -0.018, -0.092])
-      oval(pack, side * 0.079, y, 0.124, 0.0034, 0.0034, 0.0017, 0x151420)
-  }
+  for (const s of [-1, 1])
+    for (const y of [0.093, 0.041, -0.028, -0.08])
+      oval(pack, s * 0.059, y, 0.123, 0.00276, 0.00276, 0.0017, 0x555364)
   for (let j = 0; j < 6; j++)
     box(pack, -0.031, -0.065 + 0.009 * j, 0.124, 0.082, 0.004, 0.003, rubber, 0.001)
   box(pack, 0.043, -0.048, 0.126, 0.038, 0.033, 0.004, midnight, 0.002)
@@ -504,7 +492,7 @@ function belt(hips) {
       color: cloth,
       nu: 36,
       nv: 23,
-      panels: (h, a, f) => ({ x: f ? 355 - 108 * a : 894 + 110 * a, y: h, opacity: 0.95 }),
+      panels: (h, a, f) => ({ x: f ? 354 - 103 * a : 888 + 103 * a, y: h, opacity: 0.95 }),
     }
   )
   pattern(
@@ -534,108 +522,23 @@ function belt(hips) {
     box(hips, 0.172 * s, 0.04, 0.023, 0.008, 0.04, 0.063, webbing, 0.002)
   }
 }
-function gloved(hand, s) {
-  pattern(
-    hand,
-    603,
-    [
-      [567, 18, 26, 26],
-      [582, 21, 33, 31],
-      [592, 22, 33, 33],
-      [610, 21, 32, 32],
-      [630, 21, 32, 31],
-    ],
-    { side: s, color: midnight, nu: 18, nv: 5 }
-  )
-  const rows = [
-    [584, 14, 18, 21],
-    [598, 21, 24, 25],
-    [605, 23, 29, 29],
-    [623, 22, 29, 34],
-    [640, 19, 32, 33],
-    [657, 18, 35, 35],
-    [677, 17, 33, 36],
-    [686, 13, 28, 34],
-    [693, 7, 22, 20],
-  ]
-  pattern(hand, 603, rows, { side: s, power: 0.86, color: midnight, nu: 18, nv: 19, crease: 0.0018 })
-  box(hand, 0.029 * s, -0.012, 0, 0.016, 0.034, 0.055, webbing, 0.005)
-  box(hand, 0.038 * s, -0.011, 0, 0.003, 0.025, 0.043, rubber, 0.001)
-  for (let i = 0; i < 4; i++) {
-    const z = (i - 1.5) * 0.0179
-    const len = [0.058, 0.063, 0.056, 0.045][i]
-    const joint = [-0.002 * s, -0.103, z]
-    const knuckle = [-0.004 * s, -0.123, z]
-    const middle = [-0.018 * s, -0.121 - len * 0.44, z - 0.004]
-    const fingertip = [-0.035 * s, -0.109 - len * 0.76, z - 0.004]
-    oval(hand, 0.017 * s, -0.09, z, 0.011, 0.021, 0.01, webbing)
-    bar(hand, joint, knuckle, 0.0108, midnight)
-    bar(hand, knuckle, middle, 0.0096, 0x1e202b)
-    oval(hand, ...knuckle, 0.011, 0.011, 0.01, graphite)
-    oval(hand, ...middle, 0.0098, 0.01, 0.0095, 0x161826)
-    bar(hand, middle, fingertip, 0.0087, midnight)
-    oval(hand, ...fingertip, 0.009, 0.009, 0.0087, rubber)
-  }
-  braid(
-    hand,
-    [
-      [-0.009 * s, -0.052, -0.02],
-      [-0.027 * s, -0.078, -0.043],
-      [-0.039 * s, -0.109, -0.039],
-    ],
-    0.013,
-    midnight,
-    9
-  )
-  oval(hand, -0.039 * s, -0.109, -0.039, 0.012, 0.013, 0.013, midnight)
-}
-function sleeve(body, s) {
-  const shoulder = pivot(body, 0.171 * s, (565 - 276) * unit, 0.005),
-    elbow = pivot(shoulder, 0, -0.263, 0),
+function sleeve(body, s, seated = false) {
+  const shoulder = bone(body, 0.171 * s, (565 - 276) * unit, 0.005),
+    elbow = bone(shoulder, 0, -0.263, 0),
     hand = pivot(elbow, 0, -0.227, 0)
   const armPanels = (h, a, f, co) => {
-    const r = interpolate(
-      [
-        [242, 17],
-        [270, 20],
-        [293, 23],
-        [325, 24],
-        [362, 25],
-        [404, 22],
-        [443, 20],
-        [461, 20],
-        [489, 25],
-        [532, 22],
-        [577, 20],
-        [600, 16],
-      ],
-      h
-    )[0]
-    const center = interpolate(
-      [
-        [247, 109],
-        [280, 119],
-        [315, 131],
-        [365, 141],
-        [425, 148],
-        [461, 153],
-        [502, 164],
-        [545, 170],
-        [600, 174],
-      ],
-      h
-    )[0]
     const stripe = (h > 330 && h < 344) || (h > 352 && h < 366)
-    const x = f ? 354 - s * (center + r * a * 0.91) : 894 + s * (center + r * a * 0.91)
+    const x = garmentUV(false, h - 4 * a, a, f, s)
     return {
       x,
-      y: h - 6 * a,
+      y: h - 4 * a,
       color: stripe ? 0xddd5cb : !f && h > 433 && h < 517 ? webbing : orange,
-      opacity: h > 261 && h < 589 ? 0.927 : 0,
+      opacity: h > 244 && h < 577 ? (stripe ? 0.36 : 0.89) : 0.27,
     }
   }
-  const top = pattern(
-    shoulder,
+  const rest = new T.Group()
+  pattern(
+    rest,
     276,
     [
       [229, 2, 5, 6, -30],
@@ -647,10 +550,17 @@ function sleeve(body, s) {
       [355, 39, 59, 64],
       [385, 35, 58, 61],
       [414, 34, 54, 54],
-      [435, 31, 53, 55],
-      [453, 33, 51, 54],
-      [469, 29, 43, 46],
-      [483, 16, 19, 25],
+      [435, 32, 51, 54],
+      [450, 31, 51, 53],
+      [463, 32, 49, 54],
+      [476, 32, 48, 52],
+      [495, 35, 52, 56],
+      [523, 34, 52, 54],
+      [553, 29, 45, 44],
+      [577, 25, 38, 39],
+      [594, 22, 34, 34],
+      [606, 21, 31, 32],
+      [615, 18, 25, 26],
     ],
     {
       side: s,
@@ -658,11 +568,18 @@ function sleeve(body, s) {
       color: orange,
       crease: 0.0041,
       nu: 24,
-      nv: 45,
+      nv: 82,
       panels: armPanels,
-      warp: (h) => ({ wrinkle: h > 406 ? 1.57 : h > 329 && h < 366 ? 0.32 : 0.721 }),
+      warp: (h, c, a) => ({
+        wrinkle:
+          h > 597 ? 0.18 : h > 406 ? 0.87 + 0.46 * Math.cos(a * 2.74) : h > 329 && h < 366 ? 0.32 : 0.721,
+        swell:
+          -0.00382 * Math.exp(-(((h - 463) / 8) ** 2)) * Math.max(0, c) +
+          0.00123 * Math.sin(a * 8.7) * Math.max(0, c),
+      }),
     }
   )
+  bendPanel(body, rest.children[0], shoulder, elbow, s < 0 ? 'Left sleeve' : 'Right sleeve', 0.071)
   // Sewn silver safety bands follow the conic sleeve instead of floating cylinders.
   for (const h of [333, 352]) {
     pattern(
@@ -686,168 +603,57 @@ function sleeve(body, s) {
       }
     )
   }
-  const cuff = pattern(
-    elbow,
-    447,
-    [
-      [423, 13, 19, 22],
-      [435, 28, 43, 47],
-      [458, 33, 54, 54],
-      [485, 36, 55, 60],
-      [508, 34, 51, 54],
-      [544, 28, 44, 44],
-      [568, 27, 41, 42],
-      [582, 25, 38, 38],
-      [590, 21, 35, 35],
-      [599, 20, 33, 31],
-    ],
-    {
-      side: s,
-      power: 0.909,
-      color: orange,
-      crease: 0.0052,
-      nu: 22,
-      nv: 33,
-      panels: armPanels,
-      warp: (h) => ({ wrinkle: h < 479 ? 1.4 : 1 }),
-    }
-  )
-  braid(
-    shoulder,
-    [
-      top(259, 25, 0.001),
-      top(297, 39, 0.001),
-      top(346, 39, 0.001),
-      top(399, 33, 0.001),
-      top(444, 31, 0.001),
-    ],
-    0.0014,
-    0x934429
-  )
-  box(shoulder, 0.049 * s, -0.026, 0.004, 0.007, 0.045, 0.057, 0x973f29, 0.003)
-  box(shoulder, 0.053 * s, -0.025, 0.005, 0.004, 0.038, 0.051, orange, 0.002)
+  box(shoulder, 0.051 * s, -0.026, 0.004, 0.011, 0.045, 0.057, 0x973f29, 0.003)
+  box(shoulder, 0.056 * s, -0.025, 0.005, 0.004, 0.038, 0.051, orange, 0.002)
   for (let i = 0; i < 2; i++)
-    box(shoulder, 0.056 * s, -0.032 + i * 0.01, 0.004, 0.002, 0.004, 0.029, i ? graphite : 0xeee4cb)
+    box(shoulder, 0.059 * s, -0.032 + i * 0.01, 0.004, 0.002, 0.004, 0.029, i ? graphite : 0xeee4cb)
   pattern(
     elbow,
     447,
     [
-      [578, 25, 39, 39],
-      [589, 24, 36, 36],
-      [600, 23, 33, 34],
+      [573, 24, 36, 36],
+      [580, 28, 43, 43],
+      [584, 28, 43, 43],
+      [593, 24, 38, 38],
+      [604, 22, 37, 37],
+      [607, 22, 36, 36],
+      [609, 21, 34, 34],
     ],
-    { side: s, color: 0x974329, nu: 18, nv: 4 }
-  )
-  gloved(hand, s)
-  return { shoulder, elbow, hand }
-}
-
-function shoes(foot, s) {
-  // Moulded tread, raised leather toe, flexible boot collar and crossed laces.
-  const shoe = (rows, c, opts = {}) =>
-    pattern(foot, 1165, rows, { side: s, power: 0.836, color: c, nu: 19, nv: 13, ...opts })
-  shoe(
-    [
-      [1093, 28, 40, 57],
-      [1101, 32, 46, 61],
-      [1127, 34, 56, 61],
-      [1149, 34, 73, 66],
-      [1164, 35, 101, 68],
-      [1176, 39, 143, 69],
-      [1187, 42, 185, 69],
-      [1197, 43, 197, 71],
-      [1212, 44, 204, 72],
-      [1223, 43, 202, 71],
-    ],
-    0x1b1b24,
     {
-      crease: 0.0014,
-      panels: (h, a, f) => ({
-        x: f ? 353 - s * (95 + 27 * a) : 896 + s * (97 + 27 * a),
-        y: h,
-        opacity: 0.56,
+      side: s,
+      color: graphite,
+      nu: 25,
+      nv: 12,
+      panels: (h) => ({
+        color: h < 582 ? 0x9d482c : h > 605 ? midnight : graphite,
+        opacity: 0,
+        shade: 0.84 + 0.16 * Math.sin(h * 1.04),
       }),
     }
   )
-  shoe(
-    [
-      [1207, 43, 203, 71],
-      [1211, 45, 209, 75],
-      [1217, 46, 211, 76],
-      [1223, 46, 211, 76],
-      [1230, 44, 204, 74],
-    ],
-    rubber
-  )
-  shoe(
-    [
-      [1211, 45, 209, 75],
-      [1213, 46, 211, 77],
-      [1217, 46, 211, 77],
-    ],
-    webbing,
-    { nv: 3 }
-  )
-  shoe(
-    [
-      [1100, 32, 47, 63],
-      [1106, 34, 51, 65],
-      [1119, 34, 53, 65],
-      [1123, 33, 53, 62],
-    ],
-    webbing,
-    { nv: 4 }
-  )
-  for (let i = 0; i < 8; i++) {
-    const z = 0.052 - 0.033 * i
-    box(foot, 0, -0.09, z, 0.081 + (i > 3 && i < 7 ? 0.027 : 0), 0.018, 0.024, rubber, 0.003)
-  }
-  box(foot, 0, 0.073, 0.061, 0.014, 0.039, 0.01, orange, 0.002)
-  for (let j = 0; j < 5; j++) {
-    const y = 0.049 - j * 0.017,
-      z = -0.068 - 0.011 * j - 0.0031 * j * j
-    for (const k of [-1, 1]) {
-      oval(foot, k * 0.028, y, z, 0.0045, 0.0043, 0.006, 0x846e53)
-      braid(
-        foot,
-        [
-          [k * 0.029, y, z],
-          [0, y - 0.01, z - 0.02],
-          [-k * 0.025, y - 0.017, z - 0.013 - 0.006 * j],
-        ],
-        0.0028,
-        0x393443,
-        6
-      )
-    }
-  }
+  if (!seated) gloved(hand, s)
+  return { shoulder, elbow, hand }
 }
+
 function trousers(hips, s) {
-  const thigh = pivot(hips, s * 0.081, -0.031, 0)
-  const shin = pivot(thigh, 0, -0.416, 0),
+  const rest = new T.Group(),
+    thigh = bone(hips, s * 0.081, -0.031, 0)
+  const shin = bone(thigh, 0, -0.416, 0),
+    kneeGuide = bone(thigh, 0, -0.416, 0),
     foot = pivot(shin, 0, -0.395, 0)
   const paint = (h, a, f) => {
-    const [x, w] = interpolate(
-      [
-        [570, 56, 44],
-        [619, 60, 46],
-        [684, 64, 49],
-        [755, 67, 45],
-        [814, 70, 39],
-        [878, 73, 34],
-        [922, 74, 35],
-        [951, 77, 32],
-        [989, 82, 32],
-        [1037, 84, 29],
-        [1094, 87, 26],
-        [1112, 93, 21],
-      ],
-      h
-    )
-    return { x: f ? 354 - s * (x + a * w) : 895 + s * (x + a * w), y: h, opacity: 0.931 }
+    const seam = f
+      ? Math.abs(((Math.abs(h - 883) / 60) ** 3 + (Math.abs(a) / 0.821) ** 3) ** (1 / 3) - 1)
+      : 9
+    return {
+      x: garmentUV(true, h, a, f, s),
+      y: h,
+      opacity: 0.916 - 0.312 * Math.exp(-890 * seam * seam),
+      color: seam < 0.078 ? 0x775f51 : cloth,
+    }
   }
   const leg = pattern(
-    thigh,
+    rest,
     587,
     [
       [542, 30, 49, 62],
@@ -859,20 +665,9 @@ function trousers(hips, s) {
       [733, 58, 94, 93],
       [767, 54, 89, 91],
       [825, 47, 74, 78],
-      [865, 44, 72, 69],
-      [892, 42, 62, 59],
-      [915, 31, 46, 41],
-      [923, 18, 17, 19],
-    ],
-    { side: s, power: 0.932, color: cloth, crease: 0.0044, nu: 24, nv: 46, panels: paint }
-  )
-  const lower = pattern(
-    shin,
-    885,
-    [
-      [844, 26, 31, 38],
-      [852, 39, 57, 58],
-      [889, 43, 69, 67],
+      [856, 44, 69, 66],
+      [880, 43, 68, 63],
+      [891, 43, 67, 64],
       [911, 44, 65, 69],
       [942, 41, 61, 74, 0, 4],
       [984, 41, 58, 72, 0, 7],
@@ -883,27 +678,25 @@ function trousers(hips, s) {
       [1106, 26, 43, 47],
       [1113, 27, 41, 48],
     ],
-    { side: s, power: 0.914, color: cloth, crease: 0.0047, nu: 24, nv: 42, panels: paint }
+    {
+      side: s,
+      power: 0.924,
+      color: cloth,
+      crease: 0.0043,
+      nu: 30,
+      nv: 112,
+      panels: paint,
+      warp: (h, co, sn) => ({
+        wrinkle: 0.8 + 0.4 * Math.exp(-(((h - 844) / 54) ** 2)),
+        swell: 0.0038 * Math.max(0, co) * Math.exp(-(((h - 883) / 49) ** 4 + (sn / 0.85) ** 4)),
+      }),
+    }
   )
-  // Reinforced kneepad stitched into a flexible trouser panel.
-  const hem = []
-  for (let i = 0; i <= 32; i++) {
-    const k = (i * Math.PI) / 16
-    hem.push(lower(891 + 47 * signpow(Math.cos(k), 0.568), 32 * signpow(Math.sin(k), 0.597), 0.0023))
-  }
-  braid(shin, hem, 0.00114, 0x775c47, 37)
-  box(thigh, 0.081 * s, -0.21, -0.007, 0.025, 0.159, 0.135, graphite, 0.009)
-  box(thigh, 0.095 * s, -0.16, -0.009, 0.014, 0.047, 0.137, 0x323446, 0.006)
-  box(thigh, 0.101 * s, -0.163, -0.009, 0.009, 0.033, 0.126, 0x24283b, 0.003)
-  bar(thigh, [s * 0.104, -0.203, -0.061], [s * 0.104, -0.282, -0.052], 0.0024, steel)
-  braid(
-    thigh,
-    [leg(667, 61, 0.001), leg(763, 55, 0.002), leg(804, 49, 0.001), leg(846, 46, 0.001)],
-    0.0016,
-    0x665142
-  )
+  bendPanel(hips, rest.children[0], thigh, shin, 'Patrol • articulated trousers', 0.102, -1, kneeGuide)
+  pouch(thigh, s)
+  braid(thigh, [leg(667, 61, 0.001), leg(763, 55, 0.002), leg(804, 49, 0.001)], 0.0016, 0x665142)
   shoes(foot, s)
-  return { thigh, shin, foot }
+  return { thigh, shin, foot, kneeGuide }
 }
 export function suit(body, hips) {
   chest(body)
@@ -928,7 +721,7 @@ export function drivingSuit(parent) {
   chest(body)
   neck(body)
   const arms = [-1, 1].map((side) => {
-    const { shoulder, elbow, hand } = sleeve(body, side)
+    const { shoulder, elbow, hand } = sleeve(body, side, true)
     hand.removeFromParent()
     elbow.removeFromParent()
     body.add(elbow)
@@ -940,4 +733,4 @@ export function drivingSuit(parent) {
   return arms
 }
 
-export { pattern, braid, loop, gloved, shoes }
+export { pattern, braid, gloved, shoes }

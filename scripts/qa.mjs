@@ -36,7 +36,11 @@ import { gtQA } from './gt-qa.mjs'
 import { coachProfile } from './coach-profile.mjs'
 import { headStudy } from './head-study.mjs'
 import { hairQA } from './hair-qa.mjs'
+import { fabricQA } from './fabric-qa.mjs'
+import { gearQA } from './gear-qa.mjs'
 const suites = {
+  gear: gearQA,
+  fabric: fabricQA,
   hair: hairQA,
   headStudy,
   coach: coachProfile,

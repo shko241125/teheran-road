@@ -8,8 +8,8 @@ function build() {
   const p = [],
     tint = [],
     faces = [],
-    light = new T.Color(0xd79273),
-    shadow = new T.Color(0x50231d),
+    light = new T.Color(0xdca182),
+    shadow = new T.Color(0x6b3429),
     c = new T.Color()
   const steps = 76,
     rows = 44
@@ -22,23 +22,29 @@ function build() {
         front = cos(a)
       const s = abs(side),
         u = Math.max(0, front)
-      const chord = bell((s - 0.27 - 0.83 * t) / 0.13) * Math.min(1, u * 5) * bell((t - 0.46) / 0.52)
-      const throat = bell(s / 0.315) * bell((t - 0.38) / 0.16) * u
-      const hollow = bell((s - 0.54 - 0.71 * t) / 0.19) * u
-      const tendons = 3.65 * chord + 2.52 * throat - 1.36 * hollow
-      const width = 41.8 + 36.9 * (t - 0.47) ** 2 + 2.18 * bell((t - 0.74) / 0.11) + tendons
-      const depth = 43.2 + 27.1 * (t - 0.48) ** 2 + tendons
+      // Twin oblique tendons sweep back to the ear, with a subtle
+      // hollow behind each and a softer roll into the underside of the jaw.
+      const q = Math.acos(front)
+      const chord = bell((q - 0.256 - 1.81 * t) / 0.183) * bell((t - 0.435) / 0.496)
+      const hollow = bell((q - 0.544 - 1.856 * t) / 0.273)
+      const throat = bell(s / 0.285) * bell((t - 0.362) / 0.136) * u
+      const tendons = 3.51 * chord + 1.738 * throat - 1.513 * hollow
+      const flare = bell((t - 0.699) / 0.191)
+      const base = bell(t / 0.211)
+      const width = 40.25 + 15.3 * base + 7.29 * flare + 2.74 * t + tendons
+      const depth =
+        41.35 + 9.21 * base + 6.28 * flare + 6.18 * bell((t - 0.545) / 0.133) * u + 2.45 * t + tendons
       const x = side * width
-      const z = -front * depth + 1.7 - 8.9 * t + 2.7 * sin(t * PI)
+      const z = -front * depth + 2.25 - 12.1 * t + 3.61 * sin(t * PI)
       p.push(x * 0.001, y * 0.001, z * 0.001)
       // Ambient occlusion follows the mandible from the chin to the
       // mastoid. A second softer shadow falls from the turned-up collar.
-      const gap = 518 + 33 * (1 - u) + 9 * s - y
+      const gap = 528 + 33 * (1 - u) + 7 * s - y
       const dark = 1 / (1 + exp((gap - 6) / 6.8))
       const collar = 1 / (1 + exp((y - 489 + 10 * u) / 6))
       const grain = 0.016 * sin(3.17 * x + 2.35 * y) * cos(z * 1.07)
       const occlusion =
-        0.12 + 0.73 * dark + 0.39 * collar + 0.14 * hollow - 0.075 * chord + 0.05 * throat + grain
+        0.102 + 0.714 * dark + 0.37 * collar + 0.113 * hollow - 0.059 * chord + 0.033 * throat + grain
       c.copy(light).lerp(shadow, Math.min(1, occlusion))
       tint.push(c.r, c.g, c.b)
       if (j) {
