@@ -79,6 +79,7 @@ function coach(g, touch) {
   if (tip?.code !== lastTip) {
     if (lastTip) document.querySelector('[data-key=' + lastTip + ']')?.classList.remove('suggest')
     if (tip?.code) document.querySelector('[data-key=' + tip.code + ']')?.classList.add('suggest')
+    $('stick').dataset.cue = tip?.code || ''
     lastTip = tip?.code
   }
   const paper = g.stage === 8 && g.paper

@@ -1,3 +1,4 @@
+import { padPoint } from './touch-points.mjs'
 import { build } from 'esbuild'
 import assert from 'node:assert/strict'
 export async function sideQA({ open, snap, checks }) {
@@ -94,7 +95,8 @@ export async function sideQA({ open, snap, checks }) {
     for (let n = 0; n < 500 && g.rescue.u < 96; n++) g.update({ gas: 1 })
   })
   await snap(m, 'phone-turn')
-  await m.locator('[data-key=KeyD]').tap()
+  const q = await padPoint(m, 0.88, 0)
+  await m.touchscreen.tap(q.x, q.y)
   await m.waitForTimeout(100)
   assert.ok(await m.evaluate(() => nightline.game.rescue.locked))
   await m.setViewportSize({ width: 844, height: 390 })

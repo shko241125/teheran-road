@@ -39,8 +39,8 @@ export async function skyQA({ open, snap, checks }) {
       const a = pos('#use')
       const hit = []
       if (
-        a.right > innerWidth * 0.5 ||
-        a.left < 0 ||
+        a.left < innerWidth * 0.5 ||
+        a.right > innerWidth ||
         a.bottom > innerHeight ||
         a.width < 44 ||
         a.height < 44
@@ -51,7 +51,8 @@ export async function skyQA({ open, snap, checks }) {
         '.location',
         '#mapblock a',
         '#turbo',
-        '#touch .left',
+        '#stick',
+        '#touch [data-key=KeyR]',
         '#echoHUD',
         '#cluster',
         '#menu',

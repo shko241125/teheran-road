@@ -1,3 +1,4 @@
+import { throttle } from './thumb.js'
 import { stairFrame } from './square-plan.js'
 import { sidestep } from './sidestep.js'
 import { stepLeap } from './leap.js'
@@ -70,15 +71,25 @@ export function activateBoost(g) {
   g.mission.boosts++
   g.effect('surge')
 }
-function steer(g, gas, turn, brake, lateral) {
+function steer(g, gas, turn, brake, lateral, analog) {
   let s = g.s
   const direction = Math.cos(g.a) >= 0 ? 1 : -1
   const forward = bearing(g.z) + (direction < 0 ? Math.PI : 0)
   const delta = angleDelta(g.a, forward)
   const aligned = Math.abs(delta) < 0.42 && Math.abs(lateral) < 16.6 && s[3] > 4.1 && gas >= 0
-  if (turn !== g.lastTurn) {
+  // A deliberate flick on the outer rim can request one assisted lane.
+  // Varying pressure must not look like a stream of separate button taps.
+  const intent = analog ? (Math.abs(turn) > 0.677 ? Math.sign(turn) : 0) : turn
+  if (analog && turn && !intent) {
+    g.lane = null
+    g.lastTurn = 0
     g.turnTime = 0
-    g.lastTurn = turn
+    g.manual = 0.145
+    return turn
+  }
+  if (intent !== g.lastTurn) {
+    g.turnTime = 0
+    g.lastTurn = intent
   }
   if (turn) g.turnTime += dt
   // A short tap is a lane change. Held input, braking and off-road turns take full control.
@@ -90,10 +101,10 @@ function steer(g, gas, turn, brake, lateral) {
   if (g.manual > 0) return turn
   if (turn && g.turnTime <= dt) {
     const base = g.lane ?? laneAt(lateral)
-    g.lane = clamp(base + turn * direction * 3.84, -13.44, 13.44)
+    g.lane = clamp(base + intent * direction * 3.84, -13.44, 13.44)
     if (Math.abs(base - g.lane) > 1) {
       g.shiftAt = g.physicsTime
-      g.lastShift = turn
+      g.lastShift = intent
     }
   }
   if (g.lane === null) g.lane = laneAt(lateral)
@@ -126,7 +137,18 @@ export function drive(g, controls) {
   g.boostHeld = boost
   if (brake || g.walk || gas < 0) g.boostTime = 0
   const lateral = x - center(z)
-  const actualTurn = controls.guided ? 0 : g.walk ? turn : steer(g, gas, turn, brake, lateral)
+  if (g.walk && controls.face !== undefined && !g.dodge && !g.jump?.air && g.stun <= 0) {
+    const delta = angleDelta(g.a, controls.face)
+    s[2] += clamp(delta, -dt * 7.5, dt * 7.5)
+    gas *= clamp(Math.cos(delta) * 1.16, 0, 1)
+    turn = 0
+  }
+  const actualTurn = controls.guided
+    ? 0
+    : g.walk
+      ? turn
+      : steer(g, gas, turn, brake, lateral, controls.analog)
+  if (!g.walk && controls.analog && !controls.guided) gas = brake ? 0 : throttle(s[3], gas, g.vehicle)
   if (g.boostTime > 0) {
     g.boostTime = Math.max(0, g.boostTime - dt)
     gas = 1

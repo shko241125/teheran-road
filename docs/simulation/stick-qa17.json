@@ -1,0 +1,9 @@
+{
+  "version": "159.0.8154.113",
+  "timing": [],
+  "checks": [
+    "Four touch sizes, analog throttle, reverse, combined drive/brake, diagonal steering, screen-relative running, dodge, pause, rotation, mode saved across reload"
+  ],
+  "result": [],
+  "errors": []
+}

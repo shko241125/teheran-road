@@ -1,3 +1,5 @@
+import { stickQA } from './stick-qa.mjs'
+import { keyPoint, padPoint } from './touch-points.mjs'
 import { squareShots } from './square-shots.mjs'
 import { treadQA } from './tread-qa.mjs'
 import { plazaQA } from './plaza-qa.mjs'
@@ -28,6 +30,7 @@ import { stillQA } from './stills.mjs'
 import { showcaseQA, onlineQA } from './showcase-qa.mjs'
 import { startQA } from './start-qa.mjs'
 const suites = {
+  stick: stickQA,
   plazaShots: squareShots,
   tread: treadQA,
   plaza: plazaQA,
@@ -404,12 +407,7 @@ try {
         { timeout: 7000 }
       )
       const cdp = await m.context().newCDPSession(m)
-      const points = await m.evaluate(() =>
-        ['KeyW', 'KeyD'].map((key, id) => {
-          const rect = document.querySelector('[data-key=' + key + ']').getBoundingClientRect()
-          return { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2, id: id + 1 }
-        })
-      )
+      const points = [await padPoint(m, 0.51, 0.77), await keyPoint(m, '#turbo')]
       const initial = await m.evaluate(() => nightline.game.a)
       await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: points })
       await m.waitForTimeout(555)

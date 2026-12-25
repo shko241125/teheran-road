@@ -74,7 +74,7 @@ const snap = (page, name) => loadingShot(page, 'perimeter-' + name)
 async function controls(p) {
   return p.evaluate(() => {
     const d = {}
-    for (const b of document.querySelectorAll('#touch button,header nav button')) {
+    for (const b of document.querySelectorAll('#stick,#touch button,header nav button')) {
       const { x, y, width: w, height: h } = b.getBoundingClientRect()
       if (!w || !h) continue
       const key = b.id || b.dataset.key
@@ -116,7 +116,8 @@ export async function perimeterQA({ browser, checks }) {
     await snap(p, name + '-first')
     if (touch) {
       const cdp = await p.context().newCDPSession(p)
-      const [x, y] = a.KeyW
+      const [x, cy, , h] = a.stick
+      const y = cy - h * 0.45
       await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y, id: 0 }] })
       await p.waitForFunction(() => nightline.game.speed > 12)
       await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] })
@@ -128,21 +129,21 @@ export async function perimeterQA({ browser, checks }) {
     const dt = await p.evaluate(() => nightline.game.speed)
     fonts.release()
     await p.evaluate(() => document.fonts.ready)
-    // A held accelerator shrinks to 93%. Wait for its 180ms release
-    // transition before comparing the two resting hit areas.
+    // Check that releasing a captured finger restores the resting hit area.
     if (touch)
       await p.waitForFunction(
         () => {
-          const b = document.querySelector('[data-key=KeyW]')
-          return !b.matches(':active,.held') && !b.getAnimations().some((a) => a.playState === 'running')
+          const b = document.querySelector('#stick')
+          return (
+            !b.matches(':active,.held,.moving') && !b.getAnimations().some((a) => a.playState === 'running')
+          )
         },
         null,
         { timeout: 2000 }
       )
     const b = await controls(p)
     assert.ok(Object.keys(a).length > 3)
-    if (touch)
-      for (const key of ['KeyW', 'KeyA', 'KeyD', 'hand', 'turbo', 'use']) assert.deepEqual(a[key], b[key])
+    if (touch) for (const key of ['stick', 'hand', 'turbo', 'use']) assert.deepEqual(a[key], b[key])
     const drift = Object.fromEntries(
       Object.keys(a).map((k) => [k, Math.round(Math.hypot(a[k][0] - b[k][0], a[k][1] - b[k][1]))])
     )

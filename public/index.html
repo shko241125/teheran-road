@@ -158,6 +158,20 @@
         ><span><kbd>R</kbd> 복귀</span>
       </div>
       <div id="touch">
+        <div id="stick" role="group" aria-label="방향과 속도 조절" aria-describedby="stickGuide">
+          <svg viewBox="0 0 144 144" aria-hidden="true">
+            <circle cx="72" cy="72" r="68" class="rim" />
+            <circle cx="72" cy="72" r="57" class="marks" pathLength="80" stroke-dasharray="0.15 1.85" />
+            <circle cx="72" cy="72" r="68" class="power" pathLength="100" transform="rotate(-90 72 72)" />
+            <circle cx="72" cy="72" r="31" class="well" />
+            <path class="north" d="M63 26 72 17 81 26" />
+            <path class="south" d="M64 119 72 127 80 119" />
+            <path class="west" d="M26 64 18 72 26 80" />
+            <path class="east" d="M118 64 126 72 118 80" />
+          </svg>
+          <i><span></span></i>
+        </div>
+        <button data-key="KeyQ" id="dodge">회피</button>
         <div class="left">
           <button data-key="KeyA" aria-label="왼쪽으로">
             <svg style="transform: rotate(-90deg)"><use href="#arrow" /></svg></button
@@ -316,6 +330,10 @@
           <button id="garageBtn">차고</button><button id="operatorBtn">윤해솔</button
           ><button id="quality"></button><button id="cam">시점 변경</button
           ><button id="bigmap">전체 지도</button>
+        </div>
+        <div id="stickGuide">
+          <button id="inputMode" type="button" hidden></button>
+          <span>왼손으로 이동하고 오른손으로 기능키를 누르세요.</span>
         </div>
         <div id="guide">
           W / S 가속·후진　 A / D 조향　 Space 제동·달리기<br />E 승하차·복구　 Shift 부스트·도약　 R 도로

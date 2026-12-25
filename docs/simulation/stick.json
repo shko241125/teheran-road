@@ -1,0 +1,706 @@
+[
+  {
+    "w": 390,
+    "h": 844,
+    "offline": true,
+    "drive": [
+      {
+        "id": "stick",
+        "w": 142.34375,
+        "h": 142.34375,
+        "x": 16,
+        "y": 682.65625,
+        "blocked": false,
+        "overlap": false
+      },
+      {
+        "id": "hand",
+        "w": 74.09375,
+        "h": 63.203125,
+        "x": 299.90625,
+        "y": 761.796875,
+        "blocked": false,
+        "overlap": false
+      },
+      {
+        "id": "turbo",
+        "w": 52.453125,
+        "h": 63.203125,
+        "x": 240.640625,
+        "y": 761.796875,
+        "blocked": false,
+        "overlap": false
+      },
+      {
+        "id": "KeyR",
+        "w": 52.453125,
+        "h": 54.203125,
+        "x": 240.640625,
+        "y": 700.78125,
+        "blocked": false,
+        "overlap": false
+      },
+      {
+        "id": "use",
+        "w": 74.09375,
+        "h": 54.203125,
+        "x": 299.90625,
+        "y": 700.78125,
+        "blocked": false,
+        "overlap": false
+      }
+    ],
+    "partial": {
+      "analog": true,
+      "turn": 0,
+      "gas": 0.3306564163716704,
+      "brake": false,
+      "dodge": 0,
+      "boost": false,
+      "a": 0.03234166018115542,
+      "x": 82.67088610603946,
+      "z": 2476.9907930860527,
+      "speed": 0.9948575767961749,
+      "walk": false
+    },
+    "full": {
+      "analog": true,
+      "turn": 0,
+      "gas": 1,
+      "brake": false,
+      "dodge": 0,
+      "boost": false,
+      "a": 0.03234166018115542,
+      "x": 82.69418134665307,
+      "z": 2476.270758376178,
+      "speed": 13.524730103656204,
+      "walk": false
+    },
+    "braking": {
+      "analog": true,
+      "turn": 0,
+      "gas": 1,
+      "brake": true,
+      "dodge": 0,
+      "boost": false,
+      "a": 0.03260221018115504,
+      "x": 82.70083067454425,
+      "z": 2476.065807559685,
+      "speed": 15.383603893891006,
+      "walk": false
+    },
+    "diagonal": {
+      "analog": true,
+      "turn": 0.3516261354970986,
+      "gas": 0.8058786151137999,
+      "brake": false,
+      "dodge": 0,
+      "boost": false,
+      "a": 0.03260221018115504,
+      "x": 82.71217120668354,
+      "z": 2475.718085309399,
+      "speed": 0,
+      "walk": false
+    },
+    "flick": 9.6,
+    "reverse": {
+      "analog": true,
+      "turn": 0,
+      "gas": -0.8933331046469081,
+      "brake": false,
+      "dodge": 0,
+      "boost": false,
+      "a": 0.03234166018115542,
+      "x": 82.66691121314238,
+      "z": 2477.1136534119632,
+      "speed": 3.7781886333161543,
+      "walk": false
+    },
+    "foot": [
+      {
+        "id": "stick",
+        "w": 142.34375,
+        "h": 142.34375,
+        "x": 16,
+        "y": 682.65625,
+        "blocked": false,
+        "overlap": false
+      },
+      {
+        "id": "dodge",
+        "w": 52.453125,
+        "h": 54.203125,
+        "x": 181.375,
+        "y": 770.796875,
+        "blocked": false,
+        "overlap": false
+      },
+      {
+        "id": "hand",
+        "w": 74.09375,
+        "h": 63.203125,
+        "x": 299.90625,
+        "y": 761.796875,
+        "blocked": false,
+        "overlap": false
+      },
+      {
+        "id": "turbo",
+        "w": 52.453125,
+        "h": 63.203125,
+        "x": 240.640625,
+        "y": 761.796875,
+        "blocked": false,
+        "overlap": false
+      },
+      {
+        "id": "KeyR",
+        "w": 52.453125,
+        "h": 54.203125,
+        "x": 240.640625,
+        "y": 700.78125,
+        "blocked": false,
+        "overlap": false
+      },
+      {
+        "id": "use",
+        "w": 74.09375,
+        "h": 54.203125,
+        "x": 299.90625,
+        "y": 700.78125,
+        "blocked": false,
+        "overlap": false
+      }
+    ],
+    "along": 0.9296128061784532,
+    "across": 0.13535185606947364
+  },
+  {
+    "w": 844,
+    "h": 390,
+    "offline": false,
+    "drive": [
+      {
+        "id": "stick",
+        "w": 148.1875,
+        "h": 148.1875,
+        "x": 12,
+        "y": 231.8125,
+        "blocked": false,
+        "overlap": false
+      },
+      {
+        "id": "hand",
+        "w": 81.890625,
+        "h": 60.9375,
+        "x": 750.109375,
+        "y": 319.0625,
+        "blocked": false,
+        "overlap": false
+      },
+      {
+        "id": "turbo",
+        "w": 51.078125,
+        "h": 60.9375,
+        "x": 692.03125,
+        "y": 319.0625,
+        "blocked": false,
+        "overlap": false
+      },
+      {
+        "id": "KeyR",
+        "w": 51.078125,
+        "h": 51.9375,
+        "x": 692.03125,
+        "y": 260.125,
+        "blocked": false,
+        "overlap": false
+      },
+      {
+        "id": "use",
+        "w": 81.890625,
+        "h": 51.9375,
+        "x": 750.109375,
+        "y": 260.125,
+        "blocked": false,
+        "overlap": false
+      }
+    ],
+    "partial": {
+      "analog": true,
+      "turn": 0,
+      "gas": 0.3306556913943023,
+      "brake": false,
+      "dodge": 0,
+      "boost": false,
+      "a": 0.03234166018115542,
+      "x": 82.67063788119894,
+      "z": 2476.9984654902146,
+      "speed": 0.3316275369605025,
+      "walk": false
+    },
+    "full": {
+      "analog": true,
+      "turn": 0,
+      "gas": 1,
+      "brake": false,
+      "dodge": 0,
+      "boost": false,
+      "a": 0.03234166018115542,
+      "x": 82.69377232568748,
+      "z": 2476.2834008423874,
+      "speed": 13.485784938730777,
+      "walk": false
+    },
+    "braking": {
+      "analog": true,
+      "turn": 0,
+      "gas": 1,
+      "brake": true,
+      "dodge": 0,
+      "boost": false,
+      "a": 0.03260221018115504,
+      "x": 82.70279469722375,
+      "z": 2476.005123040845,
+      "speed": 15.963620563606398,
+      "walk": false
+    },
+    "diagonal": {
+      "analog": true,
+      "turn": 0.3516261913092975,
+      "gas": 0.8058791355608047,
+      "brake": false,
+      "dodge": 0,
+      "boost": false,
+      "a": 0.03260221018115504,
+      "x": 82.71504368612439,
+      "z": 2475.629545781158,
+      "speed": 0,
+      "walk": false
+    },
+    "flick": 9.6,
+    "reverse": {
+      "analog": true,
+      "turn": 0,
+      "gas": -0.8933332454660481,
+      "brake": false,
+      "dodge": 0,
+      "boost": false,
+      "a": 0.03234166018115542,
+      "x": 82.6669112127257,
+      "z": 2477.1136534248417,
+      "speed": 3.778189061391834,
+      "walk": false
+    },
+    "foot": [
+      {
+        "id": "stick",
+        "w": 148.1875,
+        "h": 148.1875,
+        "x": 12,
+        "y": 231.8125,
+        "blocked": false,
+        "overlap": false
+      },
+      {
+        "id": "dodge",
+        "w": 51.078125,
+        "h": 51.9375,
+        "x": 633.953125,
+        "y": 328.0625,
+        "blocked": false,
+        "overlap": false
+      },
+      {
+        "id": "hand",
+        "w": 81.890625,
+        "h": 60.9375,
+        "x": 750.109375,
+        "y": 319.0625,
+        "blocked": false,
+        "overlap": false
+      },
+      {
+        "id": "turbo",
+        "w": 51.078125,
+        "h": 60.9375,
+        "x": 692.03125,
+        "y": 319.0625,
+        "blocked": false,
+        "overlap": false
+      },
+      {
+        "id": "KeyR",
+        "w": 51.078125,
+        "h": 51.9375,
+        "x": 692.03125,
+        "y": 260.125,
+        "blocked": false,
+        "overlap": false
+      },
+      {
+        "id": "use",
+        "w": 81.890625,
+        "h": 51.9375,
+        "x": 750.109375,
+        "y": 260.125,
+        "blocked": false,
+        "overlap": false
+      }
+    ],
+    "along": 0.9296128061784532,
+    "across": 0.13535185606947364
+  },
+  {
+    "w": 320,
+    "h": 568,
+    "offline": false,
+    "drive": [
+      {
+        "id": "stick",
+        "w": 116,
+        "h": 116,
+        "x": 9,
+        "y": 433,
+        "blocked": false,
+        "overlap": false
+      },
+      {
+        "id": "hand",
+        "w": 69,
+        "h": 54,
+        "x": 242,
+        "y": 495,
+        "blocked": false,
+        "overlap": false
+      },
+      {
+        "id": "turbo",
+        "w": 44,
+        "h": 54,
+        "x": 193,
+        "y": 495,
+        "blocked": false,
+        "overlap": false
+      },
+      {
+        "id": "KeyR",
+        "w": 44,
+        "h": 45,
+        "x": 193,
+        "y": 445,
+        "blocked": false,
+        "overlap": false
+      },
+      {
+        "id": "use",
+        "w": 69,
+        "h": 45,
+        "x": 242,
+        "y": 445,
+        "blocked": false,
+        "overlap": false
+      }
+    ],
+    "partial": {
+      "analog": true,
+      "turn": 0,
+      "gas": 0.3306557585237001,
+      "brake": false,
+      "dodge": 0,
+      "boost": false,
+      "a": 0.03234166018115542,
+      "x": 82.67063788120333,
+      "z": 2476.9984654900786,
+      "speed": 0.3316275662821804,
+      "walk": false
+    },
+    "full": {
+      "analog": true,
+      "turn": 0,
+      "gas": 1,
+      "brake": false,
+      "dodge": 0,
+      "boost": false,
+      "a": 0.03234166018115542,
+      "x": 82.69377232616931,
+      "z": 2476.2834008274954,
+      "speed": 13.485785084441412,
+      "walk": false
+    },
+    "braking": {
+      "analog": true,
+      "turn": 0,
+      "gas": 1,
+      "brake": true,
+      "dodge": 0,
+      "boost": false,
+      "a": 0.0326022101811543,
+      "x": 82.7027946977929,
+      "z": 2476.00512302326,
+      "speed": 15.963620708967229,
+      "walk": false
+    },
+    "diagonal": {
+      "analog": true,
+      "turn": 0.35162605520210355,
+      "gas": 0.8058790038763021,
+      "brake": false,
+      "dodge": 0,
+      "boost": false,
+      "a": 0.0326022101811543,
+      "x": 82.71504368693421,
+      "z": 2475.6295457561946,
+      "speed": 0,
+      "walk": false
+    },
+    "flick": 9.6,
+    "reverse": {
+      "analog": true,
+      "turn": 0,
+      "gas": -0.8933335017061782,
+      "brake": false,
+      "dodge": 0,
+      "boost": false,
+      "a": 0.03234166018115542,
+      "x": 82.6669112119675,
+      "z": 2477.113653448277,
+      "speed": 3.778189840335437,
+      "walk": false
+    },
+    "foot": [
+      {
+        "id": "stick",
+        "w": 116,
+        "h": 116,
+        "x": 9,
+        "y": 433,
+        "blocked": false,
+        "overlap": false
+      },
+      {
+        "id": "dodge",
+        "w": 44,
+        "h": 45,
+        "x": 144,
+        "y": 504,
+        "blocked": false,
+        "overlap": false
+      },
+      {
+        "id": "hand",
+        "w": 69,
+        "h": 54,
+        "x": 242,
+        "y": 495,
+        "blocked": false,
+        "overlap": false
+      },
+      {
+        "id": "turbo",
+        "w": 44,
+        "h": 54,
+        "x": 193,
+        "y": 495,
+        "blocked": false,
+        "overlap": false
+      },
+      {
+        "id": "KeyR",
+        "w": 44,
+        "h": 45,
+        "x": 193,
+        "y": 445,
+        "blocked": false,
+        "overlap": false
+      },
+      {
+        "id": "use",
+        "w": 69,
+        "h": 45,
+        "x": 242,
+        "y": 445,
+        "blocked": false,
+        "overlap": false
+      }
+    ],
+    "along": 0.9296128061784532,
+    "across": 0.13535185606947364
+  },
+  {
+    "w": 1024,
+    "h": 768,
+    "offline": false,
+    "drive": [
+      {
+        "id": "stick",
+        "w": 172.796875,
+        "h": 172.796875,
+        "x": 16,
+        "y": 576.203125,
+        "blocked": false,
+        "overlap": false
+      },
+      {
+        "id": "hand",
+        "w": 92,
+        "h": 71,
+        "x": 916,
+        "y": 678,
+        "blocked": false,
+        "overlap": false
+      },
+      {
+        "id": "turbo",
+        "w": 66,
+        "h": 71,
+        "x": 839,
+        "y": 678,
+        "blocked": false,
+        "overlap": false
+      },
+      {
+        "id": "KeyR",
+        "w": 66,
+        "h": 62,
+        "x": 839,
+        "y": 605,
+        "blocked": false,
+        "overlap": false
+      },
+      {
+        "id": "use",
+        "w": 92,
+        "h": 62,
+        "x": 916,
+        "y": 605,
+        "blocked": false,
+        "overlap": false
+      }
+    ],
+    "partial": {
+      "analog": true,
+      "turn": 0,
+      "gas": 0.33065572924438774,
+      "brake": false,
+      "dodge": 0,
+      "boost": false,
+      "a": 0.03234166018115542,
+      "x": 82.67063788120143,
+      "z": 2476.9984654901377,
+      "speed": 0.3316275534931699,
+      "walk": false
+    },
+    "full": {
+      "analog": true,
+      "turn": 0,
+      "gas": 1,
+      "brake": false,
+      "dodge": 0,
+      "boost": false,
+      "a": 0.03234166018115542,
+      "x": 82.6937723259592,
+      "z": 2476.283400833989,
+      "speed": 13.485785020887928,
+      "walk": false
+    },
+    "braking": {
+      "analog": true,
+      "turn": 0,
+      "gas": 1,
+      "brake": true,
+      "dodge": 0,
+      "boost": false,
+      "a": 0.032602210181154674,
+      "x": 82.70279469754472,
+      "z": 2476.0051230309286,
+      "speed": 15.963620645566312,
+      "walk": false
+    },
+    "diagonal": {
+      "analog": true,
+      "turn": 0.35162618466229445,
+      "gas": 0.8058791291297912,
+      "brake": false,
+      "dodge": 0,
+      "boost": false,
+      "a": 0.032602210181154674,
+      "x": 82.71504368658108,
+      "z": 2475.6295457670813,
+      "speed": 0,
+      "walk": false
+    },
+    "flick": 9.6,
+    "reverse": {
+      "analog": true,
+      "turn": 0,
+      "gas": -0.8933332579799257,
+      "brake": false,
+      "dodge": 0,
+      "boost": false,
+      "a": 0.03234166018115542,
+      "x": 82.66691121268869,
+      "z": 2477.1136534259867,
+      "speed": 3.7781890994327325,
+      "walk": false
+    },
+    "foot": [
+      {
+        "id": "stick",
+        "w": 172.796875,
+        "h": 172.796875,
+        "x": 16,
+        "y": 576.203125,
+        "blocked": false,
+        "overlap": false
+      },
+      {
+        "id": "dodge",
+        "w": 66,
+        "h": 62,
+        "x": 762,
+        "y": 687,
+        "blocked": false,
+        "overlap": false
+      },
+      {
+        "id": "hand",
+        "w": 92,
+        "h": 71,
+        "x": 916,
+        "y": 678,
+        "blocked": false,
+        "overlap": false
+      },
+      {
+        "id": "turbo",
+        "w": 66,
+        "h": 71,
+        "x": 839,
+        "y": 678,
+        "blocked": false,
+        "overlap": false
+      },
+      {
+        "id": "KeyR",
+        "w": 66,
+        "h": 62,
+        "x": 839,
+        "y": 605,
+        "blocked": false,
+        "overlap": false
+      },
+      {
+        "id": "use",
+        "w": 92,
+        "h": 62,
+        "x": 916,
+        "y": 605,
+        "blocked": false,
+        "overlap": false
+      }
+    ],
+    "along": 0.9296128061784532,
+    "across": 0.13535185606947364
+  }
+]

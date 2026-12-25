@@ -10,6 +10,11 @@ export async function narrowQA({ open, checks }) {
     [375, 667],
     [390, 844],
     [412, 790],
+    [568, 320],
+    [667, 375],
+    [740, 360],
+    [844, 390],
+    [932, 430],
   ]) {
     await p.setViewportSize({ width: w, height: h })
     for (const action of ['start', 'radio', 'walk', 'side', 'echo', 'paper']) {
@@ -35,7 +40,7 @@ export async function narrowQA({ open, checks }) {
           const { left: x, top: y, width: w, height: h } = r
           rects[k] = [x, y, w, h].map(Math.round)
           if (
-            el.matches('button') &&
+            el.matches('button,#stick') &&
             (x < -0.2 || y < -0.2 || r.right > innerWidth + 0.2 || r.bottom > innerHeight + 0.2)
           )
             errors.push(k + ' outside')
@@ -44,7 +49,7 @@ export async function narrowQA({ open, checks }) {
           if (k === 'place' && el.scrollHeight > 25) errors.push(k + ' wrapped')
         }
         for (const el of document.querySelectorAll(
-          '#touch button,header nav button,#minibtn,#radio,#meters,#streak,#place,#roadName,#echoHUD,#turnPanel,#danger,#goal,#sub,#speedrow,#mapblock a'
+          '#stick,#paperHUD,#touch button,header nav button,#minibtn,#radio,#meters,#streak,#place,#roadName,#echoHUD,#turnPanel,#danger,#goal,#sub,#speedrow,#mapblock a'
         ))
           bind(el, el.id || el.dataset.key || el.localName)
         function check(a, b) {
@@ -54,10 +59,24 @@ export async function narrowQA({ open, checks }) {
           if (Math.min(x + w, l + r) - Math.max(x, l) > 2 && Math.min(y + h, t + d) - Math.max(y, t) > 2)
             errors.push([a, b].join('/'))
         }
-        const keys = ['KeyA', 'KeyD', 'KeyW', 'KeyS', 'hand', 'turbo', 'KeyR', 'use', 'minibtn']
+        const keys = [
+          'stick',
+          'dodge',
+          'KeyA',
+          'KeyD',
+          'KeyW',
+          'KeyS',
+          'hand',
+          'turbo',
+          'KeyR',
+          'use',
+          'minibtn',
+        ]
         keys.forEach((k, i) => {
           for (const j of [...keys.slice(0, i), 'streak', 'place', 'roadName', 'a', 'speedrow']) check(k, j)
         })
+        for (const k of ['goal', 'menu', 'viewBtn', 'sound', 'medals', 'fullscreen']) check(k, 'paperHUD')
+        for (const k of [...keys, 'a']) check(k, 'radio')
         for (const el of ['goal', 'sub', 'echoHUD', 'turnPanel', 'danger', 'meters', 'streak'])
           check('radio', el)
         for (const el of ['goal', 'sub']) for (const t of ['echoHUD', 'turnPanel', 'danger']) check(el, t)
@@ -65,7 +84,14 @@ export async function narrowQA({ open, checks }) {
       })
       const label = 'narrow-' + h + '-' + action
       if (sample.errors.length) console.log(label, sample.errors.join(', '))
-      if (sample.errors.length || h === 568 || h === 640 || (h === 740 && action === 'radio'))
+      if (
+        sample.errors.length ||
+        h === 320 ||
+        h === 390 ||
+        h === 568 ||
+        h === 640 ||
+        (h === 740 && action === 'radio')
+      )
         await p.screenshot({ path: 'docs/screens/' + label + '.jpg', type: 'jpeg', quality: 93 })
       rows.push({ w, h, action, ...sample })
     }
@@ -74,6 +100,6 @@ export async function narrowQA({ open, checks }) {
   await p.close()
   assert.equal(rows.filter((r) => r.errors.length).length, 0)
   checks.push(
-    'Six narrow phone sizes across six HUD modes, locations, touch targets, captions and mission panels'
+    'Eleven portrait and landscape sizes across six HUD modes, locations, touch targets, captions and mission panels'
   )
 }

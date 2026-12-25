@@ -106,10 +106,10 @@ export async function strideQA({ open, snap, checks }) {
   await m.locator('#use').tap()
   const cdp = await m.context().newCDPSession(m)
   const points = []
-  for (const [i, selector] of ['#touch [data-key=KeyW]', '#hand', '#turbo'].entries()) {
+  for (const [i, selector] of ['#stick', '#hand', '#turbo'].entries()) {
     const box = await m.locator(selector).boundingBox()
     assert.ok(box, selector)
-    points.push({ x: box.x + box.width / 2, y: box.y + box.height / 2, id: i + 1 })
+    points.push({ x: box.x + box.width / 2, y: box.y + box.height * (i ? 0.5 : 0.046), id: i + 1 })
     await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: points })
     if (i === 1) await m.waitForFunction(() => nightline.game.speed > 22)
   }

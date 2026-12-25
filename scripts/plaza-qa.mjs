@@ -1,3 +1,4 @@
+import { keyPoint, padPoint } from './touch-points.mjs'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
 export async function plazaQA({ open, checks }) {
@@ -13,16 +14,7 @@ export async function plazaQA({ open, checks }) {
     const keys = ['KeyW', 'Space']
     const run = async (down) => {
       if (mobile) {
-        const points = down
-          ? await p.evaluate(
-              (keys) =>
-                keys.map((k, id) => {
-                  const r = document.querySelector('#touch [data-key="' + k + '"]').getBoundingClientRect()
-                  return { x: r.x + r.width / 2, y: r.y + r.height / 2, id }
-                }),
-              keys
-            )
-          : []
+        const points = down ? [await padPoint(p, 0, 0.915), await keyPoint(p, '#hand')] : []
         await cdp.send('Input.dispatchTouchEvent', {
           type: down ? 'touchStart' : 'touchEnd',
           touchPoints: points,

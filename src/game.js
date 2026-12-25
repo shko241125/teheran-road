@@ -27,6 +27,7 @@ import uiCredit from '../public/licenses/Pretendard.txt'
 import speedCredit from '../public/licenses/Barlow.txt'
 import binary from './sim.wasm'
 import { stepTime, clamp } from './sim.js'
+import { thumbPad } from './thumb-pad.js'
 import { buildCity } from './city.js'
 import { area, center } from './world.js'
 import { Game, badges, gates, relay, distance, angleDelta } from './play.js'
@@ -342,12 +343,20 @@ $('fullscreen').onclick = async () => {
 }
 const tapTurn = doubleTurn()
 let evade = 0
+const stick = thumbPad({
+  game,
+  heading: () => heading + orbit,
+  ready: () => activeFrame && !paused && !game.interaction && !garage.open,
+  pulse: (k) => pressed.add(k),
+  reset: clearInput,
+})
 function clearInput() {
   tapTurn(0, 0)
   evade = 0
   keys.clear()
   pressed.clear()
   pointers.clear()
+  stick.cancel()
   drag = null
   document.querySelectorAll('.held').forEach((b) => b.classList.remove('held'))
 }
@@ -407,11 +416,7 @@ function panel(mode = 'pause') {
       renderer.info.render.calls +
       ' draws'
   )
-  if (touch)
-    text(
-      'guide',
-      '주행 중 왼쪽 화살표를 톡 누르면 한 차로 이동합니다. 길게 누르면 직접 회전합니다. 도보 중 ← 또는 →를 연달아 두 번 누르면 피합니다.'
-    )
+  stick.guide()
   text('lighting', '시간대 · ' + timeNames[game.lighting])
   text('precip', '비 · ' + rainNames[game.precip])
   text('assist', '조향 보조 ' + (game.steeringAssist ? '켜짐' : '꺼짐'))
@@ -478,7 +483,16 @@ $('panel').oncancel = (e) => {
   resume()
 }
 $('resume').onclick = $('close').onclick = resume
-$('menu').onclick = () => panel()
+$('menu').onclick = () => {
+  if (!paused) panel()
+}
+// Secondary fingers do not generate a compatibility click in mobile browsers.
+$('menu').onpointerdown = (e) => {
+  if (e.pointerType === 'touch' && !e.isPrimary && !paused) {
+    e.preventDefault()
+    panel()
+  }
+}
 $('medals').onclick = () => panel('badges')
 $('trial').onclick = () => {
   game.startTrial()
@@ -628,7 +642,11 @@ function command(k, when = performance.now()) {
     return
   }
   if (paused) return
-  if (k === 'KeyE') operate()
+  if (k === 'KeyE') {
+    const wasWalking = game.walk
+    operate()
+    if (game.walk !== wasWalking || game.interaction || game.guide) stick.cancel()
+  }
   if (game.walk) {
     const direction = k === 'KeyD' || k === 'ArrowRight' ? 1 : k === 'KeyA' || k === 'ArrowLeft' ? -1 : 0
     if (direction) evade = tapTurn(direction, when) || evade
@@ -638,7 +656,7 @@ function command(k, when = performance.now()) {
         parked && distance(game, parked) < 3.5
           ? Math.sign((game.x - parked.x) * Math.cos(game.a) + (game.z - parked.z) * Math.sin(game.a))
           : 0
-      evade = input().turn || away || 1
+      evade = Math.sign(input().turn) || away || 1
     }
   }
   if (
@@ -658,6 +676,7 @@ function command(k, when = performance.now()) {
   )
     pressed.add(k)
   if (k === 'KeyR') {
+    clearInput()
     game.recover()
     toast(game.stage === 8 ? '광장 출발선으로 돌아왔습니다' : '도로에 복귀했습니다')
   }
@@ -678,11 +697,16 @@ addEventListener('keydown', (e) => {
 })
 addEventListener('keyup', (e) => keys.delete(e.code))
 addEventListener('blur', clearInput)
+addEventListener('resize', () => {
+  if (stick.active) clearInput()
+})
+addEventListener('pagehide', clearInput)
 document.addEventListener('visibilitychange', () => {
   if (document.hidden && !paused && activeFrame) panel()
 })
 document.querySelectorAll('[data-key]').forEach((b) => {
   b.onpointerdown = (e) => {
+    if (e.button !== 0 || paused || !activeFrame) return
     e.preventDefault()
     b.setPointerCapture(e.pointerId)
     b.classList.add('held')
@@ -693,8 +717,8 @@ document.querySelectorAll('[data-key]').forEach((b) => {
     b.onpointercancel =
     b.onpointerup =
       (e) => {
-        b.classList.remove('held')
         pointers.delete(e.pointerId)
+        if (!Array.from(pointers.values()).includes(b.dataset.key)) b.classList.remove('held')
       }
 })
 canvas.onpointerdown = (e) => {
@@ -710,11 +734,17 @@ canvas.onpointermove = (e) => {
 canvas.onlostpointercapture = () => (drag = null)
 document.oncontextmenu = (e) => e.preventDefault()
 function input() {
+  const pad = stick.read()
   const current = new Set([...keys, ...pressed, ...pointers.values()])
   const held = (a, b) => +(current.has(a) || current.has(b))
+  const horizontal = held('KeyD', 'ArrowRight') - held('KeyA', 'ArrowLeft')
+  const vertical = held('KeyW', 'ArrowUp') - held('KeyS', 'ArrowDown')
+  const analog = !vertical && !horizontal && pad
   return {
-    turn: held('KeyD', 'ArrowRight') - held('KeyA', 'ArrowLeft'),
-    gas: held('KeyW', 'ArrowUp') - held('KeyS', 'ArrowDown'),
+    analog: !!analog?.analog,
+    face: analog?.face,
+    turn: horizontal || pad?.turn || 0,
+    gas: vertical || pad?.gas || 0,
     brake: current.has('Space'),
     dodge: evade,
     boost: current.has('ShiftLeft') || current.has('ShiftRight'),
@@ -848,7 +878,9 @@ function frame(now) {
     orbit *= Math.exp(-dt * 3.55)
     tilt *= Math.exp(-dt * 3.55)
   }
-  heading += angleDelta(heading, a) * (1 - Math.exp(-dt * (walk ? 12 : 7)))
+  const fixedView = walk ? stick.camera : null
+  if (fixedView !== null) heading = fixedView - orbit
+  else heading += angleDelta(heading, a) * (1 - Math.exp(-dt * (walk ? 12 : 7)))
   player.root.position.set(car.x, 0.028, car.z)
   player.root.rotation.y = -car.a
   const rescue = game.stage === 6 ? game.rescue : null

@@ -4,6 +4,10 @@ export async function dodgeQA({ open, checks }) {
   const report = []
   for (const mobile of [false, true]) {
     const page = await open(mobile ? 390 : 1440, mobile ? 844 : 940, mobile, mobile)
+    if (mobile) {
+      await page.goto(page.url() + '&controls=buttons')
+      await page.waitForFunction(() => window.nightline && document.querySelector('#loading').hidden)
+    }
     const shot = (name) => page.screenshot({ path: 'docs/screens/dodge-' + name + '.jpg', quality: 95 })
     if (mobile) await page.locator('#use').tap()
     else await page.keyboard.press('e')

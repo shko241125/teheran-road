@@ -1,0 +1,10 @@
+{
+  "version": "159.0.8154.113",
+  "timing": [],
+  "checks": [
+    "Withhold both fonts and distant buildings, accelerate and save the full map before and after restoration",
+    "Reject stale layer, trigger one retry despite repeated online events, and keep all offline buildings"
+  ],
+  "result": [],
+  "errors": []
+}

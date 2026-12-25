@@ -1,3 +1,4 @@
+import { padPoint } from './touch-points.mjs'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import { route } from '../src/paper.js'
@@ -22,7 +23,10 @@ export async function paperQA({ open, checks }) {
     const shot = (name) =>
       page.screenshot({ path: 'docs/screens/' + prefix + '-' + name + '.jpg', quality: 95 })
     const hit = async (code) => {
-      if (touch) await page.locator('#touch [data-key="' + code + '"]').tap({ timeout: 2500 })
+      if (touch && (code === 'KeyA' || code === 'KeyD')) {
+        const { x, y } = await padPoint(page, code === 'KeyA' ? -0.74 : 0.74, 0)
+        await page.touchscreen.tap(x, y)
+      } else if (touch) await page.locator('#touch [data-key="' + code + '"]').tap({ timeout: 2500 })
       else await page.keyboard.press(code)
     }
     const wait = (fn, arg) => page.waitForFunction(fn, arg, { timeout: 6000 })

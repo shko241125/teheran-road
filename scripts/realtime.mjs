@@ -48,16 +48,25 @@ async function run(profile) {
     if (touch) {
       if (pressed.length) await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] })
       if (want.length) {
-        const points = await p.evaluate(
-          (names) =>
-            names.map((k, i) => {
-              const elem = document.querySelector('[data-key=' + k + ']')
-              const box = elem.getBoundingClientRect()
-              if (!box.width || !box.height) throw Error('Missing touch area ' + k)
-              return { id: i + 1, x: box.left + box.width / 2, y: box.top + box.height / 2 }
-            }),
-          want
-        )
+        const points = await p.evaluate((names) => {
+          const stick = document.body.classList.contains('stickMode')
+          const direction = Number(names.includes('KeyD')) - Number(names.includes('KeyA'))
+          const forward = Number(names.includes('KeyW')) - Number(names.includes('KeyS'))
+          const point = (elem, x = 0, y = 0) => {
+            const b = elem.getBoundingClientRect()
+            if (!b.width || !b.height) throw Error('Missing touch area ' + elem.outerHTML.slice(0, 80))
+            return { x: b.left + (b.width * (1 + x)) / 2, y: b.top + (b.height * (1 - y)) / 2 }
+          }
+          const list = []
+          if (stick && (direction || forward))
+            list.push(
+              point(document.querySelector('#stick'), direction * 0.83, forward * (direction ? 0.47 : 0.92))
+            )
+          for (const key of names)
+            if (!stick || !['KeyA', 'KeyD', 'KeyW', 'KeyS'].includes(key))
+              list.push(point(document.querySelector('[data-key=' + key + ']')))
+          return list.map((q, i) => ({ ...q, id: i + 1 }))
+        }, want)
         await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: points })
       }
     } else {
