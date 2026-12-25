@@ -27,6 +27,30 @@ function stream() {
   return { uint, signed, coord, finish: () => codes.join('') }
 }
 
+// Keep only fields used by the renderer in the initial web payload. The
+// complete public file, including provenance, is served through the menu.
+export function elevations(rows, profile) {
+  const out = stream()
+  for (const row of rows) {
+    const item = profile(row)
+    if (!item) {
+      out.uint(0)
+      continue
+    }
+    const { height, estimated, year, levels, use } = item
+    if (year && !(year >= 1900 && year <= 2026)) throw Error('Unsupported survey year')
+    out.uint(1 + Math.round(height * 100) * 2 + Number(estimated))
+    out.uint(levels * 1024 + (year ? year - 1899 : 0) * 8 + use)
+  }
+  const code = out.finish()
+  const restored = unpack.attachRoofs(
+    rows.map(() => []),
+    code
+  )
+  for (let i = 0; i < rows.length; i++)
+    deepStrictEqual(unpack.streamedRoof.get(restored[i]), profile(rows[i]))
+  return code
+}
 function paths(shapes) {
   const tags = [],
     seen = new Map()

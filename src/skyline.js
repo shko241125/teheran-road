@@ -1,3 +1,4 @@
+import { roofHeight } from './roof-book.js'
 import { cellSize, keyAt, unpackSurroundings } from './perimeter.js'
 import { night, airShader } from './weather.js'
 import * as T from 'three'
@@ -55,7 +56,8 @@ export function skyline(scene) {
   function append(rows) {
     const touched = new Set()
     for (const b of rows) {
-      const [, x, z, w, d, h, rotation] = b
+      const [, x, z, w, d, , rotation] = b
+      const h = roofHeight(b)
       const key = keyAt(b)
       if (!cells.has(key)) {
         const mesh = new T.InstancedMesh(cube, mat, capacity[key])

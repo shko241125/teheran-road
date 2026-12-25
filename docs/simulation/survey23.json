@@ -1,0 +1,121 @@
+{
+  "inputs": {
+    "osm": "75e86bc709dd82fa6ee3e969a11d8d6920801fd9470c687f8ab40efbd2082eda",
+    "stores": "c83b30e7a1d1144864a91d0e1818abf360f565972878d6e3c88d75ceafe2286a",
+    "base": "ccc162dfe78ad1fa477c3cc5cbdd222fc91ff28136ba178d82d7ae34418dc580",
+    "context": "2a800fba3851497e4f6e9a984749e7c106737cc554ad61e0b255116d4a6b27da",
+    "seoul": "2e72577506bb989712280de4e11937255542d26d7a5702868df66c892c4af3b5"
+  },
+  "seoulRows": 24543,
+  "osmWays": 937,
+  "osmPoints": 12451,
+  "commercialPoints": 12516,
+  "near": {
+    "footprints": 3416,
+    "records": 1790,
+    "excluded": {
+      "severalAddresses": 32,
+      "differentFloors": 29,
+      "sharedOrSeveral": 57,
+      "noRegister": 62,
+      "differentYear": 5,
+      "unlocated": 1295,
+      "area": 133,
+      "heightOrFloors": 13
+    },
+    "sourceCounts": {
+      "existingHeight": 323,
+      "newHeight": 1259,
+      "newLevels": 179,
+      "existingLevels": 29
+    },
+    "addresses": {
+      "6": 546,
+      "7": 44,
+      "5": 94,
+      "1": 58,
+      "4": 1015,
+      "2": 33
+    },
+    "use": {
+      "office": 450,
+      "hotel": 43,
+      "apartments": 144,
+      "retail": 871,
+      "clinic": 6,
+      "civic": 27,
+      "house": 244,
+      "other": 5
+    },
+    "bothHeightsBeforeTagFilter": {
+      "count": 339,
+      "within2m": 333,
+      "medianAbsM": 0.2,
+      "meanAbsM": 0.45,
+      "p90AbsM": 0.46
+    },
+    "bothHeightsAfterTagFilter": {
+      "count": 322,
+      "within2m": 321,
+      "medianAbsM": 0.2,
+      "meanAbsM": 0.29,
+      "p90AbsM": 0.45
+    },
+    "reviewed": [
+      85032873
+    ]
+  },
+  "outer": {
+    "footprints": 5977,
+    "records": 2287,
+    "excluded": {
+      "differentHeight": 6,
+      "area": 257,
+      "unlocated": 2841,
+      "sharedOrSeveral": 251,
+      "noRegister": 238,
+      "severalAddresses": 68,
+      "differentFloors": 12,
+      "heightOrFloors": 17
+    },
+    "sourceCounts": {
+      "existingHeight": 320,
+      "newHeight": 1652,
+      "newLevels": 286,
+      "existingLevels": 29
+    },
+    "addresses": {
+      "5": 145,
+      "7": 73,
+      "6": 690,
+      "1": 148,
+      "4": 1186,
+      "2": 45
+    },
+    "use": {
+      "clinic": 12,
+      "retail": 1109,
+      "office": 400,
+      "apartments": 274,
+      "civic": 87,
+      "house": 374,
+      "hotel": 19,
+      "other": 12
+    },
+    "bothHeightsBeforeTagFilter": {
+      "count": 325,
+      "within2m": 319,
+      "medianAbsM": 0.25,
+      "meanAbsM": 0.52,
+      "p90AbsM": 0.47
+    },
+    "bothHeightsAfterTagFilter": {
+      "count": 319,
+      "within2m": 319,
+      "medianAbsM": 0.25,
+      "meanAbsM": 0.25,
+      "p90AbsM": 0.45
+    },
+    "reviewed": []
+  }
+}

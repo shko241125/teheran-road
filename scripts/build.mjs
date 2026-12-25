@@ -1,6 +1,7 @@
 import { startZone } from './start-zone.mjs'
 import { makeStudio } from './studio-build.mjs'
-import { packMap, encodeMap } from './pack-map.mjs'
+import { roofFor } from '../src/roof-book.js'
+import { packMap, encodeMap, elevations } from './pack-map.mjs'
 import { splitSurroundings, unpackSurroundings } from '../src/perimeter.js'
 import { deepStrictEqual } from 'node:assert'
 import { resolve } from 'node:path'
@@ -48,17 +49,33 @@ const zone = startZone(JSON.parse(readFileSync('data/corridor.json')))
 const district = JSON.parse(readFileSync('data/district.json'))
 const { seed, later, limits } = splitSurroundings(district)
 const [, [, num, stream]] = encodeMap({ context: later })
-const background = JSON.stringify([num, stream])
-const layer = { ...limits, bytes: stream.length, url: 'data/skyline.json?v=' + id(background) }
+const otherHeights = elevations(later, roofFor)
+const background = JSON.stringify([num, stream, otherHeights])
+const layer = {
+  ...limits,
+  elevations: otherHeights.length,
+  bytes: stream.length,
+  url: 'data/skyline.json?v=' + id(background),
+}
 deepStrictEqual(
   { ...seed, context: unpackSurroundings(seed.context, layer, JSON.parse(background)) },
   district
 )
+const webBook = {
+  name: 'public-register',
+  setup(builder) {
+    builder.onLoad({ filter: /[/\\]register\.json$/ }, ({ path }) => ({
+      loader: 'json',
+      contents: JSON.stringify({ url: 'data/register.json?v=' + id(readFileSync(path)) }),
+    }))
+  },
+}
 const splitPerimeter = {
   name: 'split-background',
   setup(builder) {
     builder.onLoad({ filter: /[/\\]district\.json$/ }, () => {
       const [, args] = encodeMap({ ...seed, layer })
+      args.push(elevations(seed.context, roofFor))
       const params = args.map((a) => JSON.stringify(a))
       return {
         loader: 'js',
@@ -76,7 +93,7 @@ const [embedded, web] = await Promise.all([
   build({
     ...shared,
     loader: { ...loaders, '.jpg': 'file' },
-    plugins: [zone.plugin, splitPerimeter, packMap, splitGrid],
+    plugins: [zone.plugin, splitPerimeter, packMap, splitGrid, webBook],
     outdir: 'dist',
     assetNames: 'media/[name]',
     entryNames: 'game',
@@ -153,7 +170,7 @@ for (const dir of ['dist', 'play']) {
   for (const name of ['licenses', 'audio']) cpSync('public/' + name, dir + '/' + name, { recursive: true })
   for (const font of ['speed', 'initial', 'extra'])
     copyFileSync('public/fonts/' + font + '.woff2', dir + '/fonts/' + font + '.woff2')
-  for (const name of ['corridor', 'district', 'footpaths', 'drive-grid', 'details'])
+  for (const name of ['corridor', 'district', 'footpaths', 'drive-grid', 'details', 'register'])
     copyFileSync('data/' + name + '.json', dir + '/data/' + name + '.json')
   writeFileSync(dir + '/data/skyline.json', background)
   writeFileSync(dir + '/data/west.json', zone.extra)

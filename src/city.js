@@ -39,14 +39,25 @@ const facade = new T.ShaderMaterial({
  float style=fract(id*38.);
  float phase=fract(id*63.);
  float side=D.y < -9. ? -5. : cos(D.y);
- float floors=D.z;
- vec2 window=U*vec2(1./(1.62+style),1./(3.35+phase));
+ // U.y used to duplicate P.y. Reuse it for the exact storey count
+ // and one of eight building uses without growing the vertex buffer.
+ float height=D.z;
+ float storeys=max(1.,floor(U.y*.125+.001));
+ float usage=floor(U.y+.01)-8.*storeys;
+ bool home=usage==3.||usage==4.;
+ bool glazed=usage==1.||usage==5.;
+ float lobby=storeys<1.5?height:min(height*.68,clamp(height/storeys*(home?1.04:1.26),3.29,5.63));
+ float floorY=h<lobby?h/lobby:1.+(h-lobby)*(storeys-1.)/max(.1,height-lobby);
+ float entryY=h*4.48/max(1.,lobby);
+ float bay=home?2.52+.63*phase:glazed?1.44+.24*style:1.62+style;
+ vec2 window=vec2(U.x/bay,floorY);
  vec2 b=fract(window);
  vec2 cell=floor(window);
- float wall=step(.63,style);
+ float wall=home?1.:glazed?.12:step(.63,style);
  float w=H(cell+floor(id*155.));
  float office=H(floor(cell*vec2(.205,.98))+id*73.);
  float lights=step(.79-.041*night,office+.18*w+.08*phase);
+ if(home)lights=step(.64-.13*night,w);
  float frame=step(.062+wall*.15,b.x)*step(.14+wall*.23,b.y)*step(b.y,.963);
  float reflectivity=(.5+.5*sin(side*47.+6.))*smoothstep(-.32,.1,dir.y);
  vec3 dark=mix(vec3(.055,.082,.15),vec3(.16,.17,.24),phase);
@@ -60,6 +71,15 @@ const facade = new T.ShaderMaterial({
  
  vec3 lamp=mix(vec3(.45,.73,.86),vec3(1.,.72,.48),step(.4,H(cell.yy+id*25.)));
  glass*=mix(vec3(1.),vec3(.357,.48,.722),night);
+ if(home){
+   // Pale spandrels, inward balcony shadows and warm rooms.
+   cladding=mix(cladding,vec3(.56,.517,.469),.49)*(.72+.25*step(.16,b.y));
+   lamp=mix(vec3(1.,.604,.37),vec3(1.,.84,.67),w);
+   glass*=.62+.27*step(.55,b.y);
+   glass=mix(glass,vec3(.73,.686,.64),.59*step(.56,b.y)*step(b.y,.78)*step(.68,office));
+ }else if(glazed){
+   glass+=vec3(.016,.049,.06)*(.5+.5*reflectivity);
+ }
  cladding*=mix(vec3(1.),vec3(.392,.47,.703),night);
  lamp*=mix(vec3(1.),vec3(1.18,1.09,1.18),night);
  glass=mix(glass,lamp*(.56+.35*w+.17*step(.81,b.y)),lights*.93);
@@ -75,8 +95,8 @@ const facade = new T.ShaderMaterial({
     vec2 slope=clamp(vec2(dot(dir.xz,axis),dir.y)/max(.31,facing),vec2(-3.),vec2(3.));
     float fade=1.-smoothstep(62.,158.,dist);
     float exteriorGlow=.4+.6*pow(1.-facing,2.);
-    if(h<4.48){
-       vec2 street=vec2(U.x,h);
+    if(h<lobby&&!home){
+       vec2 street=vec2(U.x,entryY);
        vec2 room=street+slope*1.91;
        vec2 counter=street+slope*.72;
        float day=step(.2,H(vec2(floor((U.x+.3)/8.6),floor(id*1101.))));
@@ -99,18 +119,18 @@ const facade = new T.ShaderMaterial({
        service+=bulb*.36*step(.753,counter.y)*day;
        interior=mix(interior,service,tables);
        float door=fract((U.x+.32)/5.52);
-       float vertical=step(.515,door)*step(door,.985)*step(h,3.09);
-       float band=step(1.32,h)*step(h,1.434)+step(1.49,h)*step(h,1.508);
-       float handle=step(.752,door)*step(door,.763)*step(.913,h)*step(h,1.698);
-       float ceiling=step(3.07,h)*step(h,3.14)+step(3.88,h);
+       float vertical=step(.515,door)*step(door,.985)*step(entryY,3.09);
+       float band=step(1.32,entryY)*step(entryY,1.434)+step(1.49,entryY)*step(entryY,1.508);
+       float handle=step(.752,door)*step(door,.763)*step(.913,entryY)*step(entryY,1.698);
+       float ceiling=step(3.07,entryY)*step(entryY,3.14)+step(3.88,entryY);
        vec3 shop=mix(interior,vec3(.152,.243,.358)+.12*sheen,exteriorGlow*.54);
-       shop+=vec3(.069,.046,.051)*step(.95,fract((U.x+h*.63)*.315));
+       shop+=vec3(.069,.046,.051)*step(.95,fract((U.x+entryY*.63)*.315));
        shop=mix(shop,vec3(.072,.073,.124),clamp(trim+ceiling,0.,1.));
        shop+=band*.21*vec3(.725,.811,.916)*vertical+handle*.41;
-       shop=mix(shop,vec3(.092,.098,.142)*(.63+step(.053,fract(U.x*.96))*.35),1.-step(.297,h));
-       shop+=bulb*step(3.778,h)*step(h,3.816)*.52*day;
-       float closed=step(phase,.142)*step(h,3.65);
-       vec3 shutter=vec3(.192,.219,.282)*(.62+.44*step(.22,fract(h*9.4)));
+       shop=mix(shop,vec3(.092,.098,.142)*(.63+step(.053,fract(U.x*.96))*.35),1.-step(.297,entryY));
+       shop+=bulb*step(3.778,entryY)*step(entryY,3.816)*.52*day;
+       float closed=step(phase,.142)*step(entryY,3.65);
+       vec3 shutter=vec3(.192,.219,.282)*(.62+.44*step(.22,fract(entryY*9.4)));
        shutter*=.88+.12*step(.029,fract(U.x/3.1));
        shop=mix(shop,shutter,closed);
        col=mix(col,shop,fade);
@@ -129,10 +149,17 @@ const facade = new T.ShaderMaterial({
        float seam=step(.967,fract(U.x/1.24))*step(style,.58);
        col*=1.-seam*fade*.42;
     }
- }else if(h<4.48){
-   col=mix(vec3(.079,.069,.105),mix(vec3(.28,.51,.65),vec3(.85,.62,.39),phase)*(.39+.51*office+.1*b.y),step(.084,b.x)*step(.31,h)*step(h,4.07));
+ }else if(h<lobby&&!home){
+   col=mix(vec3(.079,.069,.105),mix(vec3(.28,.51,.65),vec3(.85,.62,.39),phase)*(.39+.51*office+.1*b.y),step(.084,b.x)*step(.31,entryY)*step(entryY,4.07));
  }
- if(floors-h<.34)col=vec3(.61,.77,.91)*(.19+.81*step(.52,phase));
+ if(glazed){
+    // Thin metal spandrels and the shadow cast by the projecting sill.
+    float line=max(.01,fwidth(floorY));
+    float edge=abs(fract(floorY+.5)-.5);
+    float seam=(1.-smoothstep(.024-line,.024+line,edge))*min(1.,.029/line);
+    col=mix(col,vec3(.52,.617,.719)*(.3+.7*step(.50,b.y)),.89*seam*detail);
+ }
+ if(height-h<.34)col=vec3(.61,.77,.91)*(.19+.81*step(.52,phase));
  if(style<.26&&fract(window.x/5.)<.03)col=vec3(.13,.45,.61)*step(4.,h)+.12;
  if(side< -2.)col=dark;
  float power=max(smoothstep(1430.,1650.,P.z),1.-smoothstep(restored-30.,restored+32.,abs(P.z-1240.)));
@@ -316,16 +343,17 @@ export function buildCity(scene, seam = null) {
   }
   districts(buildings, chunk, facade.uniforms.restored, { item, bright, glow })
   function exteriors(low, high) {
-    for (const { x, z, w, d, h, p, id, top, bottom, left, right } of buildings) {
+    for (const { x, z, w, d, h, p, id, top, bottom, left, right, levels, use, year } of buildings) {
       // The south-facing sign extends 32 cm beyond a plot. Include
       // buildings whose last decal crosses the band boundary.
       if (bottom + 0.32 < low || bottom + 0.32 >= high) continue
       if (names.has(id)) continue
       let group = chunk(x, z),
         wall = group.wall,
-        seed = facadeSeed(id, hash(id))
+        seed = facadeSeed(id, hash(id), year)
+      const storeys = (levels || Math.max(1, Math.round(h / (3.35 + ((seed * 63) % 1))))) * 8 + use
       function vertex(a, y, u, side) {
-        wall.push(a[0], y, a[1], u, y, seed, side, h)
+        wall.push(a[0], y, a[1], u, storeys, seed, side, h)
       }
       for (let j = 1; j < p.length; j++) {
         let a = p[j - 1],
@@ -353,7 +381,7 @@ export function buildCity(scene, seam = null) {
           glow(x, h + 7.6, z, 3, 3, 0xff3232)
         }
       }
-      if (Math.abs(x - center(z)) < 95 && d > 10 && w > 9) {
+      if (use !== 3 && use !== 4 && h > 6.3 && Math.abs(x - center(z)) < 95 && d > 10 && w > 9) {
         let s = Math.sign(x - center(z)),
           base = s > 0 ? left : right
         let px = base - s * 0.22

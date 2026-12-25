@@ -1,7 +1,8 @@
 import { siteBlockers } from '../src/transit-layout.js'
 import { blocked, center, crossings } from '../src/world.js'
 import { names } from '../src/tower-plan.js'
-import { encodeMap } from './pack-map.mjs'
+import { roofFor } from '../src/roof-book.js'
+import { encodeMap, elevations } from './pack-map.mjs'
 import { unpackCorridor, restorePaths } from '../src/unpack-map.js'
 import { deepStrictEqual } from 'node:assert'
 import { resolve } from 'node:path'
@@ -25,6 +26,7 @@ export function startZone(data) {
     ;(early ? start : tail).push(row)
   }
   const pack = encodeMap({ ...data, buildings: tail })[1][2]
+  pack.push(elevations(tail, roofFor))
   const extra = JSON.stringify(pack)
   const version = createHash('sha256').update(extra).digest('hex')
   const west = {
@@ -36,6 +38,7 @@ export function startZone(data) {
     url: 'data/west.json?v=' + version.slice(0, 12),
   }
   const [, args] = encodeMap({ ...data, buildings: start, west })
+  args[2].push(elevations(start, roofFor))
   const parsed = unpackCorridor(...JSON.parse(JSON.stringify(args)))
   delete parsed.west
   parsed.buildings.push(...restorePaths(JSON.parse(extra)))

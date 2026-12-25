@@ -1,0 +1,453 @@
+{
+  "foldSizeM": 235,
+  "folds": [
+    {
+      "storeys": {
+        "prior": {
+          "count": 579,
+          "bias": 0.08,
+          "median": 2.3,
+          "mean": 3.08,
+          "p90": 6.4,
+          "under2m": 247,
+          "over15m": 11
+        },
+        "byUse": {
+          "count": 579,
+          "bias": -1.24,
+          "median": 1.57,
+          "mean": 2.79,
+          "p90": 6.75,
+          "under2m": 342,
+          "over15m": 15
+        },
+        "local": {
+          "count": 579,
+          "bias": -1.19,
+          "median": 1.54,
+          "mean": 2.63,
+          "p90": 6.26,
+          "under2m": 343,
+          "over15m": 8
+        }
+      },
+      "outline": {
+        "old": {
+          "count": 245,
+          "bias": -6.59,
+          "median": 5.6,
+          "mean": 9.84,
+          "p90": 21.45,
+          "under2m": 44,
+          "over15m": 47
+        },
+        "basic": {
+          "count": 245,
+          "bias": -8.57,
+          "median": 4.7,
+          "mean": 9.71,
+          "p90": 24.5,
+          "under2m": 49,
+          "over15m": 43
+        },
+        "local": {
+          "count": 245,
+          "bias": -2.17,
+          "median": 3.43,
+          "mean": 6.05,
+          "p90": 14.93,
+          "under2m": 74,
+          "over15m": 24
+        },
+        "roads": {
+          "count": 245,
+          "bias": -0.03,
+          "median": 3.6,
+          "mean": 5.76,
+          "p90": 13.57,
+          "under2m": 76,
+          "over15m": 20
+        }
+      }
+    },
+    {
+      "storeys": {
+        "prior": {
+          "count": 888,
+          "bias": 0.5,
+          "median": 2.45,
+          "mean": 3.3,
+          "p90": 6.6,
+          "under2m": 377,
+          "over15m": 21
+        },
+        "byUse": {
+          "count": 888,
+          "bias": -0.88,
+          "median": 1.5,
+          "mean": 2.79,
+          "p90": 7,
+          "under2m": 543,
+          "over15m": 22
+        },
+        "local": {
+          "count": 888,
+          "bias": -0.87,
+          "median": 1.26,
+          "mean": 2.54,
+          "p90": 6.37,
+          "under2m": 574,
+          "over15m": 17
+        }
+      },
+      "outline": {
+        "old": {
+          "count": 377,
+          "bias": -3.24,
+          "median": 4.3,
+          "mean": 6.55,
+          "p90": 14.2,
+          "under2m": 88,
+          "over15m": 32
+        },
+        "basic": {
+          "count": 377,
+          "bias": -5.28,
+          "median": 3.39,
+          "mean": 6.4,
+          "p90": 16.46,
+          "under2m": 109,
+          "over15m": 46
+        },
+        "local": {
+          "count": 377,
+          "bias": 1.29,
+          "median": 2.93,
+          "mean": 4.98,
+          "p90": 12.14,
+          "under2m": 140,
+          "over15m": 26
+        },
+        "roads": {
+          "count": 377,
+          "bias": 0.67,
+          "median": 2.72,
+          "mean": 4.58,
+          "p90": 10.69,
+          "under2m": 143,
+          "over15m": 26
+        }
+      }
+    },
+    {
+      "storeys": {
+        "prior": {
+          "count": 865,
+          "bias": 1.17,
+          "median": 2.55,
+          "mean": 3.19,
+          "p90": 6.35,
+          "under2m": 349,
+          "over15m": 8
+        },
+        "byUse": {
+          "count": 865,
+          "bias": -0.04,
+          "median": 1.63,
+          "mean": 2.52,
+          "p90": 5.97,
+          "under2m": 508,
+          "over15m": 7
+        },
+        "local": {
+          "count": 865,
+          "bias": -0.25,
+          "median": 1.4,
+          "mean": 2.4,
+          "p90": 5.75,
+          "under2m": 550,
+          "over15m": 10
+        }
+      },
+      "outline": {
+        "old": {
+          "count": 217,
+          "bias": -6.5,
+          "median": 5.6,
+          "mean": 9.56,
+          "p90": 26.9,
+          "under2m": 42,
+          "over15m": 34
+        },
+        "basic": {
+          "count": 217,
+          "bias": -8.59,
+          "median": 3.9,
+          "mean": 9.23,
+          "p90": 25.57,
+          "under2m": 55,
+          "over15m": 41
+        },
+        "local": {
+          "count": 217,
+          "bias": -3.56,
+          "median": 3.37,
+          "mean": 6.48,
+          "p90": 17.3,
+          "under2m": 79,
+          "over15m": 26
+        },
+        "roads": {
+          "count": 217,
+          "bias": -2.17,
+          "median": 2.68,
+          "mean": 5.57,
+          "p90": 14.66,
+          "under2m": 83,
+          "over15m": 21
+        }
+      }
+    },
+    {
+      "storeys": {
+        "prior": {
+          "count": 728,
+          "bias": 0.9,
+          "median": 2.14,
+          "mean": 2.94,
+          "p90": 6.05,
+          "under2m": 343,
+          "over15m": 12
+        },
+        "byUse": {
+          "count": 728,
+          "bias": -0.23,
+          "median": 1.51,
+          "mean": 2.5,
+          "p90": 5.89,
+          "under2m": 441,
+          "over15m": 9
+        },
+        "local": {
+          "count": 728,
+          "bias": -0.22,
+          "median": 1.23,
+          "mean": 2.29,
+          "p90": 5.75,
+          "under2m": 478,
+          "over15m": 8
+        }
+      },
+      "outline": {
+        "old": {
+          "count": 316,
+          "bias": -1.93,
+          "median": 5.03,
+          "mean": 7.16,
+          "p90": 14.85,
+          "under2m": 75,
+          "over15m": 31
+        },
+        "basic": {
+          "count": 316,
+          "bias": -4.8,
+          "median": 3.93,
+          "mean": 6.5,
+          "p90": 15.98,
+          "under2m": 84,
+          "over15m": 35
+        },
+        "local": {
+          "count": 316,
+          "bias": 0.95,
+          "median": 3.66,
+          "mean": 4.97,
+          "p90": 10.94,
+          "under2m": 95,
+          "over15m": 14
+        },
+        "roads": {
+          "count": 316,
+          "bias": 0.54,
+          "median": 3.15,
+          "mean": 4.63,
+          "p90": 10.51,
+          "under2m": 102,
+          "over15m": 13
+        }
+      }
+    },
+    {
+      "storeys": {
+        "prior": {
+          "count": 492,
+          "bias": 0.32,
+          "median": 2.5,
+          "mean": 3.51,
+          "p90": 7.3,
+          "under2m": 195,
+          "over15m": 14
+        },
+        "byUse": {
+          "count": 492,
+          "bias": -0.78,
+          "median": 1.6,
+          "mean": 2.96,
+          "p90": 7.2,
+          "under2m": 291,
+          "over15m": 14
+        },
+        "local": {
+          "count": 492,
+          "bias": -0.89,
+          "median": 1.31,
+          "mean": 2.73,
+          "p90": 6.88,
+          "under2m": 309,
+          "over15m": 12
+        }
+      },
+      "outline": {
+        "old": {
+          "count": 253,
+          "bias": -6.86,
+          "median": 6.57,
+          "mean": 11.52,
+          "p90": 25.95,
+          "under2m": 35,
+          "over15m": 51
+        },
+        "basic": {
+          "count": 253,
+          "bias": -10.04,
+          "median": 5.03,
+          "mean": 11.27,
+          "p90": 26.07,
+          "under2m": 51,
+          "over15m": 60
+        },
+        "local": {
+          "count": 253,
+          "bias": -2.27,
+          "median": 3.56,
+          "mean": 6.59,
+          "p90": 15.01,
+          "under2m": 73,
+          "over15m": 26
+        },
+        "roads": {
+          "count": 253,
+          "bias": -2.32,
+          "median": 3.69,
+          "mean": 6.66,
+          "p90": 15.27,
+          "under2m": 79,
+          "over15m": 27
+        }
+      }
+    }
+  ],
+  "totals": {
+    "storeys": {
+      "prior": {
+        "count": 3552,
+        "bias": 0.65,
+        "median": 2.4,
+        "mean": 3.19,
+        "p90": 6.5,
+        "under2m": 1511,
+        "over15m": 66
+      },
+      "byUse": {
+        "count": 3552,
+        "bias": -0.59,
+        "median": 1.57,
+        "mean": 2.69,
+        "p90": 6.4,
+        "under2m": 2125,
+        "over15m": 67
+      },
+      "local": {
+        "count": 3552,
+        "bias": -0.64,
+        "median": 1.34,
+        "mean": 2.49,
+        "p90": 6.01,
+        "under2m": 2254,
+        "over15m": 55
+      }
+    },
+    "outline": {
+      "old": {
+        "count": 1408,
+        "bias": -4.68,
+        "median": 5.2,
+        "mean": 8.62,
+        "p90": 19.45,
+        "under2m": 284,
+        "over15m": 195
+      },
+      "basic": {
+        "count": 1408,
+        "bias": -7.11,
+        "median": 4,
+        "mean": 8.31,
+        "p90": 20.72,
+        "under2m": 348,
+        "over15m": 225
+      },
+      "local": {
+        "count": 1408,
+        "bias": -0.78,
+        "median": 3.39,
+        "mean": 5.69,
+        "p90": 13.26,
+        "under2m": 461,
+        "over15m": 116
+      },
+      "roads": {
+        "count": 1408,
+        "bias": -0.46,
+        "median": 3.08,
+        "mean": 5.32,
+        "p90": 13.12,
+        "under2m": 483,
+        "over15m": 107
+      }
+    }
+  },
+  "external": {
+    "prior": {
+      "count": 66,
+      "bias": -27.53,
+      "median": 23.5,
+      "mean": 27.92,
+      "p90": 55,
+      "under2m": 0,
+      "over15m": 53
+    },
+    "roads": {
+      "count": 66,
+      "bias": -9.06,
+      "median": 11.38,
+      "mean": 12.53,
+      "p90": 25.41,
+      "under2m": 9,
+      "over15m": 21
+    }
+  },
+  "legacyError": {
+    "count": 1246,
+    "bias": -0.74,
+    "median": 4.4,
+    "mean": 5.57,
+    "p90": 11.03,
+    "under2m": 284,
+    "over15m": 53
+  },
+  "counts": {
+    "levels": 524,
+    "footprint": 1269
+  },
+  "considered": 1290
+}

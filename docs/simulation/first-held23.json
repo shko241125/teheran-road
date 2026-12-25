@@ -1,0 +1,314 @@
+[
+  {
+    "key": "22",
+    "rate": 8,
+    "cpu": 1,
+    "profile": false,
+    "ready": 1065,
+    "velocity": 35,
+    "frames": 313,
+    "p50": 16.599999964237213,
+    "p95": 18.30000001192093,
+    "max": 28.30000001192093,
+    "distance": 90.58525822129832,
+    "backsteps": 0,
+    "gaps": [],
+    "slices": [
+      [
+        "buildings",
+        3.8
+      ],
+      [
+        "buildings",
+        3.2
+      ],
+      [
+        "shops",
+        3.2
+      ],
+      [
+        "buildings",
+        3.1
+      ],
+      [
+        "shops",
+        3.4
+      ],
+      [
+        "shops",
+        3
+      ],
+      [
+        "shops",
+        3.1
+      ],
+      [
+        "instances",
+        3
+      ],
+      [
+        "instances",
+        3.1
+      ],
+      [
+        "map",
+        3.9
+      ],
+      [
+        "complete",
+        0.1
+      ]
+    ],
+    "marks": {
+      "nightline-2": 668,
+      "context": 679,
+      "nightline-3": 772,
+      "prime-begin": 772,
+      "prime-sent": 787,
+      "traffic": 823,
+      "vehicle": 904,
+      "paint-begin": 904,
+      "paint-sent": 916,
+      "nightline-4": 921,
+      "nightline-5": 1065,
+      "west-start": 1214,
+      "typefaces": 1219,
+      "west-ready": 1380,
+      "perimeter": 1446,
+      "asphalt": 2882,
+      "portraits": 2931
+    },
+    "long": [
+      [
+        590,
+        332
+      ],
+      [
+        923,
+        144
+      ]
+    ],
+    "gl": {},
+    "resources": [
+      [
+        "chunk-QVEVZCD7.js",
+        -997,
+        -487,
+        314924
+      ],
+      [
+        "game.js",
+        -997,
+        -680,
+        124158
+      ],
+      [
+        "crew-kit-QOAV6OE4.js",
+        12,
+        151,
+        43367
+      ],
+      [
+        "west.json",
+        13,
+        136,
+        29607
+      ],
+      [
+        "skyline.json",
+        154,
+        375,
+        32355
+      ],
+      [
+        "asphalt.jpg",
+        154,
+        1806,
+        732007
+      ],
+      [
+        "cast.jpg",
+        154,
+        1855,
+        779858
+      ],
+      [
+        "initial.woff2",
+        166,
+        478,
+        62672
+      ],
+      [
+        "speed.woff2",
+        169,
+        361,
+        24096
+      ],
+      [
+        "extra.woff2",
+        2467,
+        2650,
+        111964
+      ]
+    ],
+    "west": true,
+    "rig": "ready",
+    "issues": []
+  },
+  {
+    "key": "current",
+    "rate": 8,
+    "cpu": 1,
+    "profile": false,
+    "ready": 1088,
+    "velocity": 39,
+    "frames": 313,
+    "p50": 16.600000023841858,
+    "p95": 18.19999998807907,
+    "max": 29.099999964237213,
+    "distance": 90.28962085350531,
+    "backsteps": 0,
+    "gaps": [],
+    "slices": [
+      [
+        "buildings",
+        3.8
+      ],
+      [
+        "buildings",
+        4.3
+      ],
+      [
+        "shops",
+        3.3
+      ],
+      [
+        "shops",
+        3
+      ],
+      [
+        "buildings",
+        3
+      ],
+      [
+        "buildings",
+        3.2
+      ],
+      [
+        "buildings",
+        3.4
+      ],
+      [
+        "instances",
+        3
+      ],
+      [
+        "instances",
+        3.1
+      ],
+      [
+        "map",
+        3.8
+      ],
+      [
+        "complete",
+        0.1
+      ]
+    ],
+    "marks": {
+      "nightline-2": 681,
+      "context": 691,
+      "nightline-3": 778,
+      "prime-begin": 778,
+      "prime-sent": 795,
+      "traffic": 831,
+      "vehicle": 917,
+      "paint-begin": 917,
+      "paint-sent": 929,
+      "nightline-4": 959,
+      "nightline-5": 1088,
+      "west-start": 1245,
+      "typefaces": 1250,
+      "west-ready": 1409,
+      "perimeter": 1509,
+      "asphalt": 2920,
+      "portraits": 2969
+    },
+    "long": [
+      [
+        604,
+        358
+      ],
+      [
+        962,
+        129
+      ]
+    ],
+    "gl": {},
+    "resources": [
+      [
+        "chunk-PAIAJU4R.js",
+        -1019,
+        -498,
+        322321
+      ],
+      [
+        "game.js",
+        -1019,
+        -696,
+        124550
+      ],
+      [
+        "crew-kit-W4DAS5OC.js",
+        13,
+        156,
+        43369
+      ],
+      [
+        "west.json",
+        13,
+        148,
+        35617
+      ],
+      [
+        "skyline.json",
+        162,
+        414,
+        40515
+      ],
+      [
+        "asphalt.jpg",
+        162,
+        1820,
+        732007
+      ],
+      [
+        "cast.jpg",
+        162,
+        1869,
+        779858
+      ],
+      [
+        "initial.woff2",
+        173,
+        493,
+        62672
+      ],
+      [
+        "speed.woff2",
+        173,
+        369,
+        24096
+      ],
+      [
+        "extra.woff2",
+        2506,
+        2682,
+        112844
+      ]
+    ],
+    "west": true,
+    "rig": "ready",
+    "issues": []
+  }
+]

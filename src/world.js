@@ -1,3 +1,4 @@
+import { roofFor } from './roof-book.js'
 import raw from '../data/corridor.json' with { type: 'json' }
 import { clamp } from './sim.js'
 export const crossings = [46, 580, 1189, 1913, 2528]
@@ -61,7 +62,8 @@ const bins = new Map(),
   key = (x, z) => Math.floor(x / 40) * 1000 + Math.floor(z / 40)
 export const buildings = []
 function indexBuildings(data) {
-  for (const [id, t, points] of data) {
+  for (const row of data) {
+    const [id, t, points] = row
     const p = points.map(convert)
     // Preserve a continuous drivable lane past two small roadside kiosks.
     if (id === 838313294 || id === 838313295) for (const v of p) v[0] += Math.sign(v[0] - center(v[1])) * 4
@@ -77,11 +79,43 @@ function indexBuildings(data) {
     const w = right - left,
       d = bottom - top
     if (w < 1 || d < 1 || t.building === 'roof') continue
+    const home = roofFor(row)
+    const osmHeight = parseFloat(t.height) || 0
+    const levels = home?.levels || parseFloat(t['building:levels']) || 0
     const h =
-      parseFloat(t.height) ||
-      parseFloat(t['building:levels']) * 3.65 ||
+      (id === 85032873 && home?.height) ||
+      (osmHeight >= levels * 2 && osmHeight) ||
+      home?.height ||
+      levels * 3.65 ||
       Math.max(5, Math.round((Math.sqrt(w * d) * 0.68 + 4) * (hash(id) + 0.58)))
-    const b = { x, z, w, d, h, left, right, top, bottom, id, p, name: t.name }
+    const source =
+      osmHeight && h === osmHeight
+        ? 'osm'
+        : home?.height && !home.estimated
+          ? 'register'
+          : levels
+            ? 'levels'
+            : home
+              ? 'neighbors'
+              : 'area'
+    const b = {
+      x,
+      z,
+      w,
+      d,
+      h,
+      left,
+      right,
+      top,
+      bottom,
+      id,
+      p,
+      name: t.name,
+      levels,
+      use: home?.use || 0,
+      year: home?.year || 0,
+      source,
+    }
     buildings.push(b)
     for (let i = Math.floor((left - 4) / 40); i <= Math.floor((right + 4) / 40); i++)
       for (let j = Math.floor((top - 4) / 40); j <= Math.floor((bottom + 4) / 40); j++) {

@@ -1,6 +1,7 @@
 import { writeFileSync } from 'node:fs'
 import assert from 'node:assert/strict'
 import { resolve } from 'node:path'
+import { fileURLToPath } from 'node:url'
 import { pathToFileURL } from 'node:url'
 import { streetSites, avenueProps } from '../src/transit-layout.js'
 import { solid } from '../src/clearance.js'
@@ -11,6 +12,8 @@ import { loadingShot } from './loading-shot.mjs'
 export async function zoneQA({ browser, checks }) {
   const west = /\/data\/west\.json(?:\?|$)/
   const rows = []
+  const id = process.argv.find((k) => /^--tag=[a-z0-9-]+$/.test(k))?.slice(6) || 'zone22'
+  const prior = process.argv.find((k) => /^--versus\d\d$/.test(k))?.slice(8)
   let reference
   const probe = (east) => {
     const blocked = typeof window === 'undefined' ? solid : window.nightline.blocked
@@ -61,6 +64,16 @@ export async function zoneQA({ browser, checks }) {
       diffs,
     }
   }
+  if (prior) {
+    const p = await browser.newPage()
+    const source = fileURLToPath(new URL('../.tools/prior' + prior + '/Nightline.html', import.meta.url))
+    await p.goto(pathToFileURL(source).href + '?qa')
+    await p.waitForFunction(() => window.nightline && document.querySelector('#loading').hidden)
+    const full = await compare(p, false)
+    console.log('prior ' + prior, full)
+    rows.push({ mode: 'prior' + prior, full })
+    await p.close()
+  }
   for (const mode of ['offline', 'held', 'corrupt']) {
     const p = await browser.newPage({ viewport: { width: 1160, height: 738 } })
     const errors = [],
@@ -101,10 +114,10 @@ export async function zoneQA({ browser, checks }) {
       await p.keyboard.up('w')
       await p.waitForTimeout(240)
       if (mode === 'held') {
-        await loadingShot(p, 'zone22-road')
+        await loadingShot(p, id + '-road')
         await p.keyboard.press('Tab')
         await p.waitForSelector('#kitDialog:visible')
-        await loadingShot(p, 'zone22-held')
+        await loadingShot(p, id + '-held')
         release()
         await p.waitForSelector('#atlas:visible')
         await p.keyboard.press('Escape')
@@ -114,7 +127,7 @@ export async function zoneQA({ browser, checks }) {
         assert.ok(await p.evaluate(() => nightline.info().paused))
         release()
         await p.waitForSelector('#kitTry:visible')
-        await loadingShot(p, 'zone22-recover')
+        await loadingShot(p, id + '-recover')
         assert.deepEqual(initial, await p.evaluate(() => nightline.survey()))
         await p.locator('#kitTry').click()
       }
@@ -181,7 +194,7 @@ export async function zoneQA({ browser, checks }) {
           nightline.game.place(z)
         }, z)
         await p.waitForTimeout(580)
-        await loadingShot(p, 'zone22-' + view)
+        await loadingShot(p, id + '-' + view)
       }
     }
     assert.equal(hits.length, mode === 'held' ? 1 : mode === 'corrupt' ? 2 : 0)
@@ -202,7 +215,7 @@ export async function zoneQA({ browser, checks }) {
     })
     await p.close()
   }
-  writeFileSync('docs/simulation/zone22.json', JSON.stringify(rows, null, 2) + '\n')
+  writeFileSync('docs/simulation/' + id + '.json', JSON.stringify(rows, null, 2) + '\n')
   checks.push(
     'Held and damaged west map payloads. Compare collision, street fixture and per-cell mesh counts with a standalone scene.'
   )

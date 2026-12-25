@@ -141,11 +141,10 @@ export function stacks(b) {
   }
   return layers
 }
-export function facadeSeed(id, seed) {
+export function facadeSeed(id, seed, year = 0) {
   const tags = details.facades[id]
-  if (!tags) return seed
-  const age = parseInt(tags.start_date)
-  const glass = tags['building:material'] === 'glass'
+  const age = parseInt(tags?.start_date) || year || NaN
+  const glass = tags?.['building:material'] === 'glass'
   if (!Number.isFinite(age) && !glass) return seed
   const type = glass ? 0.21 : age <= 1992 ? 0.84 : age <= 2008 ? 0.58 : 0.25
   return (Math.floor(seed * 38) + type + 0.156 * (seed - 0.5)) / 38

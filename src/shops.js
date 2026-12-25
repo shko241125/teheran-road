@@ -166,7 +166,22 @@ export function furnishBlocks(
       const [X, Z] = offset(l, d)
       ;(isLit ? bright : item)(X, y, Z, w, h, depth, color, a)
     }
-    if (occupied) {
+    if (f.use === 3 || f.use === 4) {
+      // Shared entrance, mailboxes, small lamp and an entry keypad. No
+      // street-facing advertising on homes in the building register.
+      const w = f.use === 3 ? 2.86 : 1.79
+      fixture(0, 1.31, 0.077, w, 2.62, 0.21, 0x263141)
+      fixture(0, 1.35, 0.2, w - 0.25, 2.23, 0.064, 0x405565)
+      fixture(0, 1.29, 0.24, 0.056, 2.47, 0.085, 0x78929b)
+      fixture(0, 2.78, 0.59, w + 0.71, 0.21, 1.25, 0x323e45)
+      fixture(0, 2.65, 0.68, w * 0.74, 0.056, 0.11, 0xffdfad, true)
+      fixture(w * 0.5 + 0.21, 1.34, 0.1, 0.22, 0.39, 0.184, 0x1a2530)
+      fixture(w * 0.5 + 0.21, 1.42, 0.199, 0.136, 0.072, 0.022, 0x9eeadd, true)
+      if (f.use === 3 && f.width > 6) {
+        fixture(-2.17, 1.29, 0.175, 0.97, 0.7, 0.34, 0x616875)
+        for (const h of [1.1, 1.31, 1.52]) fixture(-2.17, h, 0.36, 0.91, 0.038, 0.04, 0x232935)
+      }
+    } else if (occupied) {
       let idx = (Math.floor(rand(88) * 40) + (Math.abs(Math.floor(z / 48)) % 3) * 4) % 40
       const height = Math.min(width * 0.225, wide ? 1.95 : 1.28)
       const y = Math.min(f.height - 0.71, 3.97 + height * 0.43)

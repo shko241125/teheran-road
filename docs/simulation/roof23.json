@@ -1,0 +1,229 @@
+[
+  {
+    "kind": "prior",
+    "frames": [
+      {
+        "path": "roof22-twins",
+        "draws": 246,
+        "triangles": 520393
+      },
+      {
+        "path": "roof22-twins-high",
+        "draws": 390,
+        "triangles": 1031775
+      },
+      {
+        "path": "roof22-twins-low",
+        "draws": 320,
+        "triangles": 991570
+      },
+      {
+        "path": "roof22-twins-road",
+        "draws": 381,
+        "triangles": 1042507
+      },
+      {
+        "path": "roof22-sun",
+        "draws": 206,
+        "triangles": 503010
+      },
+      {
+        "path": "roof22-sun-road",
+        "draws": 317,
+        "triangles": 991547
+      },
+      {
+        "path": "roof22-homes",
+        "draws": 467,
+        "triangles": 1107531
+      },
+      {
+        "path": "roof22-homes-east",
+        "draws": 439,
+        "triangles": 1031397
+      },
+      {
+        "path": "roof22-square",
+        "draws": 434,
+        "triangles": 1009079
+      },
+      {
+        "path": "roof22-alley",
+        "draws": 311,
+        "triangles": 1006963
+      },
+      {
+        "path": "roof22-rise",
+        "draws": 198,
+        "triangles": 477644
+      },
+      {
+        "path": "roof22-east",
+        "draws": 377,
+        "triangles": 1051050
+      },
+      {
+        "path": "roof22-center",
+        "draws": 452,
+        "triangles": 1065642
+      },
+      {
+        "path": "roof22-west",
+        "draws": 423,
+        "triangles": 1062658
+      },
+      {
+        "path": "roof22-glass",
+        "draws": 254,
+        "triangles": 546717
+      },
+      {
+        "path": "roof22-glass-day",
+        "draws": 410,
+        "triangles": 1094082
+      },
+      {
+        "path": "roof22-window",
+        "draws": 176,
+        "triangles": 448176
+      },
+      {
+        "path": "roof22-lane",
+        "draws": 323,
+        "triangles": 1010863
+      },
+      {
+        "path": "roof22-haze",
+        "draws": 373,
+        "triangles": 980679
+      },
+      {
+        "path": "roof22-lights",
+        "draws": 260,
+        "triangles": 598944
+      }
+    ],
+    "errors": []
+  },
+  {
+    "kind": "web",
+    "matched": 3415,
+    "distant": 5977,
+    "records": 1790,
+    "registered": 2287,
+    "estimated": 1793,
+    "frames": [
+      {
+        "path": "roof23-twins",
+        "draws": 248,
+        "triangles": 533737
+      },
+      {
+        "path": "roof23-twins-high",
+        "draws": 390,
+        "triangles": 1031631
+      },
+      {
+        "path": "roof23-twins-low",
+        "draws": 320,
+        "triangles": 988746
+      },
+      {
+        "path": "roof23-twins-road",
+        "draws": 379,
+        "triangles": 1039783
+      },
+      {
+        "path": "roof23-sun",
+        "draws": 206,
+        "triangles": 506774
+      },
+      {
+        "path": "roof23-sun-road",
+        "draws": 317,
+        "triangles": 989419
+      },
+      {
+        "path": "roof23-homes",
+        "draws": 467,
+        "triangles": 1111471
+      },
+      {
+        "path": "roof23-homes-east",
+        "draws": 440,
+        "triangles": 1042949
+      },
+      {
+        "path": "roof23-square",
+        "draws": 437,
+        "triangles": 1012615
+      },
+      {
+        "path": "roof23-alley",
+        "draws": 312,
+        "triangles": 1022491
+      },
+      {
+        "path": "roof23-rise",
+        "draws": 197,
+        "triangles": 482300
+      },
+      {
+        "path": "roof23-east",
+        "draws": 377,
+        "triangles": 1053026
+      },
+      {
+        "path": "roof23-center",
+        "draws": 449,
+        "triangles": 1064210
+      },
+      {
+        "path": "roof23-west",
+        "draws": 423,
+        "triangles": 1069224
+      },
+      {
+        "path": "roof23-glass",
+        "draws": 258,
+        "triangles": 548657
+      },
+      {
+        "path": "roof23-glass-day",
+        "draws": 412,
+        "triangles": 1096142
+      },
+      {
+        "path": "roof23-window",
+        "draws": 179,
+        "triangles": 457588
+      },
+      {
+        "path": "roof23-lane",
+        "draws": 321,
+        "triangles": 1012527
+      },
+      {
+        "path": "roof23-haze",
+        "draws": 375,
+        "triangles": 982467
+      },
+      {
+        "path": "roof23-lights",
+        "draws": 262,
+        "triangles": 595236
+      }
+    ],
+    "errors": []
+  },
+  {
+    "kind": "offline",
+    "matched": 3415,
+    "distant": 5977,
+    "records": 1790,
+    "registered": 2287,
+    "estimated": 1793,
+    "frames": [],
+    "errors": []
+  }
+]

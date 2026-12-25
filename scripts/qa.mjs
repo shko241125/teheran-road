@@ -29,6 +29,8 @@ import { operatorQA } from './operator-qa.mjs'
 import { portraitQA } from './portrait-qa.mjs'
 import { strideQA } from './stride-qa.mjs'
 import { chassisQA } from './chassis-qa.mjs'
+import { roofMapQA } from './roof-map-qa.mjs'
+import { roofsQA } from './roofs-qa.mjs'
 import { stillQA } from './stills.mjs'
 import { showcaseQA, onlineQA } from './showcase-qa.mjs'
 import { startQA } from './start-qa.mjs'
@@ -43,6 +45,8 @@ import { zoneQA } from './zone-qa.mjs'
 import { firstRoad } from './first-road.mjs'
 const suites = {
   firstRoad,
+  roofs: roofsQA,
+  roofMap: roofMapQA,
   zone: zoneQA,
   arrival: arrivalQA,
   gear: gearQA,
@@ -124,7 +128,7 @@ const errors = [],
   result = [],
   timing = [],
   checks = []
-async function open(w, h, mobile = false, standalone = false) {
+async function open(w, h, mobile = false, standalone = false, query = '') {
   const page = await browser.newPage({
     viewport: { width: w, height: h },
     deviceScaleFactor: 1,
@@ -142,7 +146,7 @@ async function open(w, h, mobile = false, standalone = false) {
     console.log(e.message, e.stack?.slice(0, 600))
   })
   await page.goto(
-    standalone ? pathToFileURL(resolve('Nightline.html')).href + '?qa' : 'http://127.0.0.1:4173/?qa'
+    (standalone ? pathToFileURL(resolve('Nightline.html')).href : 'http://127.0.0.1:4173/') + '?qa' + query
   )
   await page.waitForFunction(() => window.nightline && document.querySelector('#loading').hidden, null, {
     timeout: 20000,

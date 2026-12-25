@@ -78,6 +78,7 @@ export function streetFronts(low = -Infinity, high = Infinity) {
               road: s.w,
               gap: distance,
               height: b.h,
+              use: b.use,
               id: b.id + j * 13,
             }
           }

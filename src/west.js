@@ -13,7 +13,14 @@ export async function decodeWest(seed, bytes) {
       throw Error('Wrong district revision')
   }
   const pack = JSON.parse(new TextDecoder().decode(bytes))
-  if (!Array.isArray(pack) || pack[0] !== count || !Array.isArray(pack[1]) || typeof pack[2] !== 'string')
+  if (
+    !Array.isArray(pack) ||
+    pack.length !== 4 ||
+    typeof pack[3] !== 'string' ||
+    pack[0] !== count ||
+    !Array.isArray(pack[1]) ||
+    typeof pack[2] !== 'string'
+  )
     throw Error('Wrong district header')
   const rows = restorePaths(pack)
   const used = new Set(seed.buildings.map((b) => b[0]))

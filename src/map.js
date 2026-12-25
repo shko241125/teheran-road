@@ -1,3 +1,4 @@
+import { pickRoof, drawRoofs, roofTint, roofSummary, roofTitle } from './roof-map.js'
 import { atriumPit, stairLine, forecourt, dais } from './square-plan.js'
 import { anchor, gridReady, loadGrid } from './wayfinding.js'
 import { updateTrip } from './trip.js'
@@ -125,7 +126,28 @@ function mapLabels(c, w, h, x, z, k, g) {
     { x: 119, y: h - 52, w: 220, h: 110 },
     { x: w - 65, y: 81, w: 123, h: 150 }
   )
-  if (g.pin && g.stage === 4) {
+  if (view.roofs) {
+    occupied.push({ x: 210, y: 49, w: 460, h: 100 }, { x: w - 66, y: h - 103, w: 123, h: 224 })
+    if (view.selected) {
+      const b = view.selected
+      const [a, y] = project(b.x, b.z)
+      const title = roofTitle(b)
+      const caption =
+        (title.length > 14 ? title.slice(0, 13) + '…' : title) + '   ' + Number(b.h.toFixed(1)) + ' m'
+      c.font = '800 25px' + fonts
+      const width = c.measureText(caption).width + 30
+      const left = clamp(a, width * 0.5 + 7, w - width * 0.5 - 7)
+      if (a >= 0 && a <= w && y >= 0 && y <= h) {
+        const offset = b.w * k * 0.5 + 33
+        for (const top of [y - offset, y + offset, y - 47, y + 47]) {
+          if (!free(left, top, width, 53)) continue
+          label(c, caption, left, top, roofTint(b))
+          break
+        }
+      }
+    }
+  }
+  if (!view.roofs && g.pin && g.stage === 4) {
     const [a, b] = project(g.pin.x, g.pin.z)
     if (free(a, b + 47, 167, 58)) label(c, g.pin.label || g.pin.name || '목적지', a, b + 47, '#cbff55')
   }
@@ -179,7 +201,7 @@ function mapLabels(c, w, h, x, z, k, g) {
       if (free(l, b + 66, 131, 49)) label(c, names[i], l, b + 66, '#b3c2da', '#18243ada', 21)
     }
   }
-  if (view.zoom > 2.99)
+  if (!view.roofs && view.zoom > 2.99)
     for (const site of streetSites) {
       const { type, label: name } = site
       if (!['exit', 'bus', 'bike'].includes(type)) continue
@@ -244,7 +266,8 @@ export function drawMap(canvas, game, full = false) {
   c.transform(0, 1, -1, 0, 520, -360)
   c.drawImage(buffer, 0, 0, 3450, 1050)
   c.restore()
-  const o = game.objective
+  if (full && view.roofs) drawRoofs(c, buildings, x, z, k, view.selected)
+  const o = full && view.roofs ? null : game.objective
   if (o) {
     let vertices = [[game.x, game.z]]
     if ((game.stage < 4 || game.stage === 5 || game.stage === 7) && Math.abs(o.z - game.z) > 35) {
@@ -278,7 +301,7 @@ export function drawMap(canvas, game, full = false) {
     c.setLineDash([])
     diamond(c, o.x, o.z, 12 / k)
   }
-  if (full) {
+  if (full && !view.roofs) {
     const ahead =
       game.stage === 0
         ? trace.slice(game.mission.next + 1)
@@ -322,7 +345,27 @@ export function drawMap(canvas, game, full = false) {
   c.fillStyle = '#fff'
   c.fill()
   c.restore()
-  if (full) mapLabels(c, w, h, x, z, k, game)
+  if (full) {
+    mapLabels(c, w, h, x, z, k, game)
+    if (view.roofs && document.activeElement === canvas) {
+      c.save()
+      c.translate(w / 2, h / 2)
+      for (const [color, width] of [
+        ['#101c30', 6],
+        ['#fff', 3],
+      ]) {
+        c.lineWidth = width
+        c.strokeStyle = color
+        c.beginPath()
+        c.moveTo(-13, 0)
+        c.lineTo(13, 0)
+        c.moveTo(0, -13)
+        c.lineTo(0, 13)
+        c.stroke()
+      }
+      c.restore()
+    }
+  }
 }
 
 export function installAtlas(game, close, notify) {
@@ -334,6 +377,9 @@ export function installAtlas(game, close, notify) {
     previous,
     drag = false,
     tap
+  const maxZoom = () => (view.roofs ? 46 : 14)
+  let normalHint, normalView
+  const suggest = '건물을 눌러 높이와 출처를 확인하세요. 역 이름을 누르면 주변의 건물을 보여 줍니다.'
   const render = () => {
     if (!active()) return
     const rect = canvas.getBoundingClientRect()
@@ -341,16 +387,51 @@ export function installAtlas(game, close, notify) {
     canvas.width = Math.round(rect.width * 2)
     canvas.height = Math.round(rect.height * 2)
     drawMap(canvas, game, true)
-    $('zoomIn').disabled = view.zoom >= 13.98
+    $('zoomIn').disabled = view.zoom >= maxZoom() - 0.02
     $('zoomOut').disabled = view.zoom <= 1.003
-    $('mapClear').hidden = game.stage !== 4 || !game.pin
+    $('mapClear').hidden = view.roofs || game.stage !== 4 || !game.pin
   }
   const focus = (z, x, zoom) => {
     Object.assign(view, { x, z, zoom })
     render()
   }
-  const reset = () => focus(1305, 53, 1)
-  const here = () => focus(game.z, game.x, innerWidth < 580 ? 6.8 : 4.52)
+  function report(b) {
+    view.selected = b
+    $('maphint').textContent = b ? roofSummary(b) : suggest
+  }
+  function inspect(b, zoomIn) {
+    report(b)
+    if (!b) return render()
+    const scale = Math.min(canvas.width / 3328, canvas.height / 900)
+    const fit =
+      Math.min(canvas.width / Math.max(188, b.d * 2.9), canvas.height / Math.max(125, b.w * 3)) / scale
+    focus(b.z, b.x, Math.min(maxZoom(), zoomIn ? fit : Math.max(view.zoom, Math.min(fit, 7.2))))
+  }
+  const stopRoof = (index) =>
+    inspect(
+      buildings.find((b) => b.id === [562011059, 1078788207, 85032873][index]),
+      true
+    )
+  function roofs(on) {
+    selection++
+    view.roofs = on
+    view.selected = null
+    $('mapRoofs').setAttribute('aria-pressed', String(on))
+    $('roofLegend').hidden = !on
+    if (on) {
+      normalView = { x: view.x, z: view.z, zoom: view.zoom }
+      normalHint = $('maphint').textContent
+      $('maphint').textContent = suggest
+    }
+  }
+  const reset = () => {
+    if (view.roofs) report(null)
+    focus(1305, 53, 1)
+  }
+  const here = () => {
+    if (view.roofs) report(null)
+    focus(game.z, game.x, view.roofs ? 10 : innerWidth < 580 ? 6.8 : 4.52)
+  }
   const point = (e) => {
     const b = canvas.getBoundingClientRect()
     return [
@@ -360,7 +441,7 @@ export function installAtlas(game, close, notify) {
   }
   function zoom(f, x = 0, y = 0) {
     const before = view.zoom
-    view.zoom = clamp(before * f, 1, 14)
+    view.zoom = clamp(before * f, 1, maxZoom())
     const ratio = 1 - before / view.zoom
     view.z += (x * ratio) / view.k
     view.x -= (y * ratio) / view.k
@@ -368,10 +449,19 @@ export function installAtlas(game, close, notify) {
   }
   let selection = 0
   async function choose(a, b) {
-    if (game.stage !== 4) return
-    const request = ++selection
     const rawZ = view.z + a / view.k,
       rawX = view.x - b / view.k
+    if (view.roofs) {
+      const hit = pickRoof(buildings, rawX, rawZ, Math.min(12, 14 / view.k))
+      if (!hit && view.zoom < 4.5) {
+        focus(rawZ, rawX, 7.2)
+        report(null)
+        return
+      }
+      return inspect(hit, false)
+    }
+    if (game.stage !== 4) return
+    const request = ++selection
     if (rawX < -345 || rawX > 460 || rawZ < -293 || rawZ > 2907) {
       $('maphint').textContent = '건물과 도로가 표시된 구역 안을 선택하세요.'
       return
@@ -422,11 +512,22 @@ export function installAtlas(game, close, notify) {
   }
   for (const b of document.querySelectorAll('[data-stop]'))
     b.onclick = () => {
+      if (view.roofs) return stopRoof(Number(b.dataset.stop))
       const [name, z] = stations[Number(b.dataset.stop)]
       focus(z, center(z), innerWidth < 580 ? 8.3 : 5.2)
       if (game.stage === 4)
         $('maphint').textContent = name + ' 부근을 보고 있습니다. 길이나 역 이름을 누르면 안내합니다.'
     }
+  $('mapRoofs').onclick = () => {
+    roofs(!view.roofs)
+    if (view.roofs) {
+      if (view.zoom < 2) return stopRoof(0)
+      render()
+    } else {
+      $('maphint').textContent = normalHint
+      focus(normalView.z, normalView.x, normalView.zoom)
+    }
+  }
   $('mapFit').onclick = reset
   $('mapMe').onclick = here
   $('zoomIn').onclick = () => zoom(1.63)
@@ -478,6 +579,9 @@ export function installAtlas(game, close, notify) {
     previous = null
   }
   canvas.onpointerup = canvas.onpointercancel = canvas.onlostpointercapture = release
+  canvas.onfocus = canvas.onblur = () => {
+    if (view.roofs) requestAnimationFrame(render)
+  }
   addEventListener('resize', render)
   function key(e) {
     if (!active()) return
@@ -496,8 +600,8 @@ export function installAtlas(game, close, notify) {
     e.stopImmediatePropagation()
   }
   document.addEventListener('keydown', key, true)
-  return () => {
-    selection++
+  return (heightMode = false) => {
+    roofs(false)
     if (game.stage === 4 && !gridReady()) loadGrid().catch(() => {})
     pointers.clear()
     drag = false
@@ -506,6 +610,10 @@ export function installAtlas(game, close, notify) {
     else reset()
     if (game.stage === 4 && game.pin)
       $('maphint').textContent = '안내 중  ·  ' + game.pin.label + '　다른 길을 누르면 목적지를 바꿉니다.'
+    if (heightMode) {
+      roofs(true)
+      stopRoof(0)
+    }
   }
 }
 

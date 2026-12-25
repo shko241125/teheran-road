@@ -21,6 +21,7 @@ import { seolho } from './seolho.js'
 import { moa } from './moa.js'
 import { mixer } from './audio.js'
 import details from '../data/details.json' with { type: 'json' }
+import register from '../data/register.json' with { type: 'json' }
 import mapData from '../data/corridor.json' with { type: 'json' }
 import districtData from '../data/district.json' with { type: 'json' }
 import footpathData from '../data/footpaths.json' with { type: 'json' }
@@ -80,6 +81,9 @@ $('credits').ontoggle = () => {
     $('footpathFile').href = URL.createObjectURL(
       new Blob([JSON.stringify(footpathData)], { type: 'application/json' })
     )
+    $('registerFile').href =
+      register.url ||
+      URL.createObjectURL(new Blob([JSON.stringify(register)], { type: 'application/json' }))
     $('detailsFile').href = URL.createObjectURL(
       new Blob([JSON.stringify(details)], { type: 'application/json' })
     )
@@ -406,8 +410,8 @@ function clearTouch() {
   drag = null
   document.querySelectorAll('.held').forEach((b) => b.classList.remove('held'))
 }
-function panel(mode = 'pause') {
-  if (mode === 'map' && !west.current) return kit.run(() => panel(mode), undefined, true)
+function panel(mode = 'pause', heightMode = false) {
+  if (mode === 'map' && !west.current) return kit.run(() => panel(mode, heightMode), undefined, true)
   paused = true
   clearInput()
   audioState()
@@ -515,7 +519,7 @@ function panel(mode = 'pause') {
     )
   }
   if (!$('panel').open) $('panel').showModal()
-  if (map) showAtlas()
+  if (map) showAtlas(heightMode)
   $('panel').scrollTop = 0
 }
 function resume() {
@@ -1220,6 +1224,7 @@ function frame(now) {
       garage.previewCharacter(studio)
     } else if (studio === 'haetae') openGarage(false, 0)
     else if (studio === 'seolho' || studio === 'pair') openGarage(false, 2, studio === 'pair')
+    else if (new URLSearchParams(location.search).get('atlas') === 'heights') panel('map', true)
   }
   frameTime += elapsed
   frameCount++
@@ -1263,6 +1268,7 @@ if (location.search.includes('qa'))
     kit,
     west,
     blocked,
+    buildings,
     streetSites,
     avenueProps,
     survey: () => ({ raw: mapData.buildings.length, buildings: buildings.length, west: !!mapData.west }),

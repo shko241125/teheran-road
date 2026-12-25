@@ -370,6 +370,9 @@
           <a id="download" download="corridor.json" href="data/corridor.json">주행 구역 저장</a>
           <a id="district" download="district.json" href="data/district.json">주변 건물·시설 저장</a>
           <a id="footpathFile" download="footpaths.json" href="data/footpaths.json">보행 경로 저장</a>
+          <a id="registerFile" download="register.json" href="data/register.json"
+            >건물 높이·층수 자료 저장</a
+          >
           <a id="detailsFile" download="details.json" href="data/details.json">건물 부분·거리 시설 저장</a>
           <a id="gridFile" download="drive-grid.json" href="data/drive-grid.json">길찾기 데이터 저장</a>
           <pre id="licenses"></pre>
@@ -377,6 +380,9 @@
       </div>
       <div id="atlas" hidden>
         <div id="mapframe">
+          <div id="roofLegend" hidden aria-label="높이 출처">
+            <span>건축물대장</span><span>OSM</span><span>추정</span>
+          </div>
           <canvas
             id="map"
             width="1250"
@@ -393,9 +399,10 @@
           <button id="mapFit">전체</button><button id="mapMe">내 위치</button>
           <button data-stop="0">역삼역</button><button data-stop="1">선릉역</button
           ><button data-stop="2">삼성역</button>
+          <button id="mapRoofs" aria-pressed="false">건물 높이</button>
           <button id="mapClear">안내 종료</button>
         </div>
-        <p id="maphint"></p>
+        <p id="maphint" role="status"></p>
       </div>
       <button id="resume">계속하기</button>
     </dialog>

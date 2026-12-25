@@ -21,7 +21,41 @@ function reader(chars) {
 const signed = (n) => (n & 1 ? -(n >>> 1) : n >>> 1)
 // A negative-zero code is reserved for survey samples recorded as -0.0.
 const coord = (prev, code) => (code === 1 ? -0 : prev + signed(code))
-export function restorePaths([size, tags, stream]) {
+// Metadata stays separate from the public geometry and is discarded with
+// the rows if a transfer is rejected. Entries follow stable OSM order.
+export const streamedRoof = new WeakMap()
+export function attachRoofs(rows, encoded) {
+  if (encoded === undefined) return rows
+  if (typeof encoded !== 'string') throw Error('Malformed elevations')
+  const read = reader(encoded)
+  for (const row of rows) {
+    const token = read()
+    if (!token) continue
+    const detail = read(),
+      levels = detail >>> 10,
+      year = (detail >>> 3) & 127
+    const cm = Math.floor((token - 1) / 2)
+    const estimated = !!((token - 1) & 1)
+    if (
+      levels > 72 ||
+      cm > 35000 ||
+      (!levels && (!estimated || detail || !cm)) ||
+      (!estimated && !cm) ||
+      (levels && cm && (cm < levels * 230 || cm > levels * 650))
+    )
+      throw Error('Invalid elevation value')
+    streamedRoof.set(row, {
+      height: cm / 100,
+      estimated,
+      levels,
+      year: year ? 1899 + year : 0,
+      use: detail & 7,
+    })
+  }
+  if (read.left()) throw Error('Trailing elevation data')
+  return rows
+}
+export function restorePaths([size, tags, stream, elevations]) {
   if (
     !Number.isInteger(size) ||
     size < 0 ||
@@ -69,7 +103,7 @@ export function restorePaths([size, tags, stream]) {
     paths[i] = [id, tag, line]
   }
   if (read.left()) throw Error('Trailing survey data')
-  return paths
+  return attachRoofs(paths, elevations)
 }
 export function unpackCorridor(meta, roads, buildings, parks) {
   return {
@@ -79,7 +113,7 @@ export function unpackCorridor(meta, roads, buildings, parks) {
     parks: restorePaths(parks),
   }
 }
-export function unpackContext(meta, size, str) {
+export function unpackContext(meta, size, str, elevations) {
   const read = reader(str),
     context = new Array(size)
   let id = 0,
@@ -91,7 +125,8 @@ export function unpackContext(meta, size, str) {
     z += signed(read())
     context[i] = [id, x, z, read(), read(), read(), signed(read()), 'ehl'[read()]]
   }
-  return { ...meta, context }
+  if (read.left()) throw Error('Trailing context data')
+  return { ...meta, context: attachRoofs(context, elevations) }
 }
 export function unpackFootpaths(meta, size, str) {
   const read = reader(str),

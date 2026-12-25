@@ -6,11 +6,11 @@
 
 ## 작업 폴더 최신판
 
-[바로 운전하기](http://127.0.0.1:4173/) · [5개 환경에서 출발 시간 비교](http://127.0.0.1:4173/showcase/gallery/v22/start.html) · [출발 지연과 재시도](docs/STARTUP.md#22판--삼성역부터-출발)
+[바로 운전하기](http://127.0.0.1:4173/) · [건물 높이 지도](http://127.0.0.1:4173/?atlas=heights) · [건축물대장과 추정 근거](docs/ROOFS.md) · [5개 환경에서 출발 시간 비교](http://127.0.0.1:4173/showcase/gallery/v22/start.html) · [출발 지연과 재시도](docs/STARTUP.md#22판--삼성역부터-출발)
 
 [걷는 해솔과 장비](http://127.0.0.1:4173/?studio=gear) · [작업복과 장갑 제작 과정](docs/WORKWEAR.md) · [해솔 얼굴](http://127.0.0.1:4173/?studio=haesol) · [눈과 시선](http://127.0.0.1:4173/?studio=eyes) · [얼굴과 머리 제작 과정](docs/PORTRAIT.md) · [새 해태 GT](http://127.0.0.1:4173/?studio=haetae) · [모델과 실측](docs/HAETAE.md) · [주행 떨림과 조향 개선](docs/RIDE.md) · [왼손 원형 스틱](#모바일-조작) · [삼성역 두 광장](docs/SQUARE.md) · [해솔의 등강복](docs/ASCENT.md) · [설호 S](docs/SEOLHO.md) · [3D 전시실](docs/STUDIO.md) · [초기 로딩 개선](docs/STARTUP.md)
 
-`npm start` 실행 후 [광장 산책](http://127.0.0.1:4173/?visit=plaza)이나 [단계별 비교](http://127.0.0.1:4173/showcase/index.html#build-22)를 열어 보세요. 최신 개발판은 로컬에 있습니다. 아래 공개 웹 주소에서는 10판이 열립니다.
+`npm start` 실행 후 [광장 산책](http://127.0.0.1:4173/?visit=plaza)이나 [단계별 비교](http://127.0.0.1:4173/showcase/index.html#build-23)를 열어 보세요. 최신 개발판은 로컬에 있습니다. 아래 공개 웹 주소에서는 10판이 열립니다.
 
 ## 바로 플레이
 
@@ -99,6 +99,8 @@ npm run lan
 
 일시정지 메뉴나 G로 **차고**에 들어갑니다. [전면·휠·실내·후면](docs/VEHICLES.md) 버튼으로 가까이 볼 수 있습니다. 세 차량을 돌려 보며 각각 다섯 색 중 하나를 고를 수 있습니다. 해태 GT는 고속에서, 모아 R은 좁은 길의 가속과 회전에서 유리합니다. 설호 S는 제동과 재가속을 번갈아 하는 교차로에서 다루기 쉽습니다.
 
+**건물 높이**는 임무 도중이나 자유 주행 중 지도를 열어 확인할 수 있습니다. 버튼을 켜고 역 이름을 누르거나 건물 윤곽을 누릅니다. 지도를 키보드로 조작할 때는 지도 위에 포커스를 둔 다음 방향키로 이동하고 Enter로 가운데 건물을 고르세요. 건물 높이를 끄면 직전 지도와 안내가 돌아옵니다.
+
 **자유 주행**에서 Tab 또는 미니맵을 누릅니다. 역 이름을 눌러 해당 동네로 이동하거나 두 손가락과 마우스 휠로 확대하고 지도를 끌어 목적지를 찾으세요. 짧게 누르면 가까운 진입 지점을 골라 길을 안내합니다. 화면에 다음 회전 방향과 거리가 뜹니다. 다시 지도를 열어 안내를 끝낼 수 있습니다. 실제 도로를 우선하되 일부 구간에서는 보도와 공터도 통과하는 게임용 경로입니다.
 
 ![야간 길 안내](docs/screens/atlas-guide.jpg)
@@ -140,4 +142,4 @@ npm run lan
 - [차량과 보행자 검증](docs/TRAFFIC.md) · [지도와 길찾기 검증](docs/MAP.md)
 - [자료 조사와 데이터 가공](docs/RESEARCH.md) · [구현 계획](docs/PLAN.md) · [측정과 다음 작업](docs/PROGRESS.md)
 
-지도 데이터는 [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright)의 자료를 가공했습니다. [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/)으로 [주행 구역](data/corridor.json), [주변 건물·도로 시설](data/district.json), [게임용 보행 경로](data/footpaths.json), [길찾기 격자](data/drive-grid.json), [건물 세부와 거리 시설](data/details.json)을 제공합니다. 게임에서도 일시정지 메뉴의 ‘지도 출처와 라이선스’에서 내려받을 수 있습니다.
+지도 데이터는 [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright)의 자료를 가공했습니다. [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/)으로 [주행 구역](data/corridor.json), [주변 건물·도로 시설](data/district.json), [게임용 보행 경로](data/footpaths.json), [길찾기 격자](data/drive-grid.json), [건물 세부와 거리 시설](data/details.json), [건축물대장과 높이 추정](data/register.json)을 제공합니다. [서울시 건축물대장](https://data.seoul.go.kr/dataList/OA-22424/S/1/datasetView.do)과 [소상공인시장진흥공단의 상가 위치](https://www.data.go.kr/data/15083033/fileData.do)를 함께 사용했습니다. 게임에서도 일시정지 메뉴의 ‘지도 출처와 라이선스’에서 내려받을 수 있습니다.
