@@ -1,0 +1,248 @@
+[
+  {
+    "name": "straight",
+    "engine": "Rust / Wasm",
+    "sprint": true,
+    "trials": 220,
+    "failed": 57,
+    "missed": 0,
+    "collisions": 0,
+    "detours": 0,
+    "turns": 0,
+    "maxHeadingStepDegrees": 0,
+    "inputMs": {
+      "median": 0,
+      "p95": 0,
+      "worst": 0
+    },
+    "arrivalSeconds": {
+      "median": 2.6167,
+      "p95": 15.9833,
+      "worst": 25.95
+    },
+    "ratioP95": 0.8212,
+    "cpuMs": 525,
+    "fail": [
+      [
+        0,
+        12.06,
+        -12,
+        35.3,
+        32.1686,
+        2479.0835,
+        [],
+        []
+      ],
+      [
+        0,
+        12.536,
+        -12,
+        35.3,
+        32.0817,
+        2479.2156,
+        [],
+        []
+      ],
+      [
+        0,
+        19.2,
+        -12,
+        35.3,
+        43.2257,
+        2483.0065,
+        [],
+        []
+      ],
+      [
+        0,
+        19.676,
+        -12,
+        35.3,
+        43.1647,
+        2483.0716,
+        [],
+        []
+      ],
+      [
+        0,
+        20.152,
+        -12,
+        35.3,
+        43.1052,
+        2483.1355,
+        [],
+        []
+      ],
+      [
+        0,
+        20.628,
+        -12,
+        35.3,
+        43.0418,
+        2483.2035,
+        [],
+        []
+      ],
+      [
+        0,
+        21.104,
+        -12,
+        35.3,
+        42.9744,
+        2483.2758,
+        [],
+        []
+      ],
+      [
+        0,
+        21.58,
+        -12,
+        35.3,
+        42.8974,
+        2483.3583,
+        [],
+        []
+      ],
+      [
+        0,
+        22.056,
+        -12,
+        35.3,
+        42.822,
+        2483.4392,
+        [],
+        []
+      ],
+      [
+        0,
+        22.532,
+        -12,
+        35.3,
+        42.7581,
+        2483.5066,
+        [],
+        []
+      ],
+      [
+        0,
+        23.008,
+        -12,
+        35.3,
+        42.7967,
+        2483.466,
+        [],
+        []
+      ],
+      [
+        0,
+        23.484,
+        -12,
+        35.3,
+        42.8428,
+        2483.4154,
+        [],
+        []
+      ]
+    ]
+  },
+  {
+    "name": "guide",
+    "engine": "Rust / Wasm",
+    "sprint": true,
+    "trials": 220,
+    "failed": 0,
+    "missed": 0,
+    "collisions": 0,
+    "detours": 127,
+    "turns": 147,
+    "maxHeadingStepDegrees": 9.7403,
+    "inputMs": {
+      "median": 0.0948,
+      "p95": 0.476,
+      "worst": 0.7645
+    },
+    "arrivalSeconds": {
+      "median": 2.25,
+      "p95": 3.6833,
+      "worst": 4.0333
+    },
+    "ratioP95": 0.8223,
+    "cpuMs": 316,
+    "fail": []
+  },
+  {
+    "name": "corners",
+    "engine": "Rust / Wasm",
+    "sprint": true,
+    "trials": 701,
+    "failed": 0,
+    "missed": 0,
+    "collisions": 0,
+    "detours": 501,
+    "turns": 873,
+    "maxHeadingStepDegrees": 9.7403,
+    "inputMs": {
+      "median": 0.1711,
+      "p95": 1.675,
+      "worst": 2.8352
+    },
+    "arrivalSeconds": {
+      "median": 2.95,
+      "p95": 5.7833,
+      "worst": 8.4667
+    },
+    "ratioP95": 0.9118,
+    "cpuMs": 1376,
+    "fail": []
+  },
+  {
+    "name": "walk",
+    "engine": "JS",
+    "sprint": false,
+    "trials": 220,
+    "failed": 0,
+    "missed": 0,
+    "collisions": 0,
+    "detours": 127,
+    "turns": 147,
+    "maxHeadingStepDegrees": 9.7403,
+    "inputMs": {
+      "median": 0.0784,
+      "p95": 0.4095,
+      "worst": 0.6421
+    },
+    "arrivalSeconds": {
+      "median": 5.6,
+      "p95": 9.3,
+      "worst": 10.2333
+    },
+    "ratioP95": 0.8208,
+    "cpuMs": 703,
+    "fail": []
+  },
+  {
+    "name": "cornerWalk",
+    "engine": "JS",
+    "sprint": false,
+    "trials": 701,
+    "failed": 0,
+    "missed": 0,
+    "collisions": 0,
+    "detours": 501,
+    "turns": 873,
+    "maxHeadingStepDegrees": 9.7403,
+    "inputMs": {
+      "median": 0.1705,
+      "p95": 1.692,
+      "worst": 2.7162
+    },
+    "arrivalSeconds": {
+      "median": 7.35,
+      "p95": 14.7333,
+      "worst": 18.4667
+    },
+    "ratioP95": 0.9111,
+    "cpuMs": 2962,
+    "fail": []
+  }
+]

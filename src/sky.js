@@ -148,6 +148,27 @@ export function atmosphere(scene) {
    vec3 surface=mix(vec3(.34,.327,.34),vec3(.38,.136,.096),smoothstep(.53,.88,land.g));
    surface*=mix(vec3(1.),vec3(.45,.48,.62),night);
    stone=mix(stone,surface+grit*.55-pressure*.067+reflection*wet*.14,path);
+   // Local paving runs diagonally toward Glass Tower. Apply before the
+   // road mask so none of the tile seams can cross a marked carriageway.
+   if(P.z>2433.&&P.z<2515.&&P.x<67.&&P.x>-14.){
+      vec2 p=P.xz-vec2(13.95,2468.2);
+      vec2 plaza=mat2(-.682318,.731055,.731055,.682318)*p;
+      vec2 qp=plaza*vec2(.82,1.31);
+      vec2 joints=abs(fract(qp)-.5);
+      float jointsY=smoothstep(.467,.497,max(joints.x,joints.y));
+      float group=H(floor(qp));
+      float lateral=abs(plaza.x);
+      float inset=1.-smoothstep(.083,.114,min(abs(lateral-2.39),abs(lateral-6.08)));
+      float bands=1.-smoothstep(.063,.098,abs(fract(plaza.y/7.64)-.5)*7.64);
+      float aisle=1.-smoothstep(6.07,6.18,lateral);
+      vec3 rock=mix(vec3(.346,.341,.362),vec3(.468,.467,.462),aisle);
+      rock*=.89+group*.22-.21*jointsY-.338*inset-.215*bands;
+      rock=mix(rock,reflection,.13*reflections+.16*wet)+.635*grit;
+      rock*=mix(vec3(1.),vec3(.46,.526,.647),night);
+      rock+=vec3(.461,.259,.13)*exp(-.217*abs(plaza.y-11.43))*night;
+      float edge=max(max(lateral-26.,plaza.y+.43*lateral-45.),6.-plaza.y);
+      stone=mix(stone,rock,1.-smoothstep(-.12,.06,edge));
+   }
    // Paving and flush marker lights in front of the convention halls.
    // Keep the road coverage mask authoritative over these decorative slabs.
    if(P.x>111.&&P.x<337.&&P.z>2240.&&P.z<2491.){

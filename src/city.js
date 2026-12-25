@@ -1,3 +1,4 @@
+import { furnishCourt } from './glass-court.js'
 import { furnishSquare } from './square.js'
 import { avenueTrees } from './canopy.js'
 import { districts } from './landmarks.js'
@@ -511,6 +512,7 @@ export function buildCity(scene, seam = null) {
     } else tree(x, z)
   }
   furnishSquare({ item, bright, glow, tree, chunk, canvasTexture })
+  furnishCourt({ item, bright, glow, tree })
   furnishTransit({ item, bright, glow, chunk, chunks, canvasTexture })
   // Original street furniture and shop blades along the two main sidewalks.
   const blades = ['약국', '사진', '라멘', '카페', '의원', '서점'].map((word, i) =>

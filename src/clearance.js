@@ -1,3 +1,4 @@
+import { courtFixtures } from './glass-layout.js'
 import { plazaFixtures } from './square-plan.js'
 import { relay } from './episode.js'
 import { blocked as building, center } from './world.js'
@@ -30,6 +31,7 @@ for (let { type, x, z, yaw, w, d } of streetSites) {
   else feature(0, 0, 0.204, 0.204, 6.85)
 }
 plazaFixtures(add)
+courtFixtures(add)
 add(relay.x, relay.z, 0, 0.862, 0.875, 2.261)
 for (let p of avenueProps) add(p.x, p.z, 0, p.lamp ? 0.28 : 0.32, p.lamp ? 0.28 : 0.32, 6.5)
 export function hitsFixture(x, z, r = 0.36, y = 0) {

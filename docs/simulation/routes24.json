@@ -1,0 +1,28 @@
+{
+  "targets": 2126,
+  "projection_m": {
+    "median": 10.249,
+    "p95": 25.35,
+    "max": 120.636
+  },
+  "previousProjection_m": {
+    "median": 218.22,
+    "p95": 360.169,
+    "max": 413.976
+  },
+  "unreachable": 0,
+  "blocked": 0,
+  "blockedEdges": 0,
+  "previousBlockedOrNoPath": 613,
+  "waypoints": 91214,
+  "searchMs": {
+    "median": 8.064,
+    "p95": 22.751,
+    "max": 39.55
+  },
+  "previousMs": {
+    "median": 3.897,
+    "p95": 25.577,
+    "max": 30.379
+  }
+}

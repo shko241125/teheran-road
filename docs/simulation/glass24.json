@@ -1,0 +1,299 @@
+[
+  {
+    "kind": "prior",
+    "frames": [
+      {
+        "path": "glass23-front",
+        "draws": 257,
+        "triangles": 544877
+      },
+      {
+        "path": "glass23-avenue",
+        "draws": 374,
+        "triangles": 1060905
+      },
+      {
+        "path": "glass23-side",
+        "draws": 196,
+        "triangles": 468689
+      },
+      {
+        "path": "glass23-slope",
+        "draws": 211,
+        "triangles": 491330
+      },
+      {
+        "path": "glass23-reflection",
+        "draws": 177,
+        "triangles": 457717
+      },
+      {
+        "path": "glass23-curtain",
+        "draws": 149,
+        "triangles": 411304
+      },
+      {
+        "path": "glass23-arc",
+        "draws": 169,
+        "triangles": 416568
+      },
+      {
+        "path": "glass23-top",
+        "draws": 176,
+        "triangles": 432257
+      },
+      {
+        "path": "glass23-roof",
+        "draws": 203,
+        "triangles": 437225
+      },
+      {
+        "path": "glass23-high",
+        "draws": 418,
+        "triangles": 1117067
+      },
+      {
+        "path": "glass23-entry",
+        "draws": 176,
+        "triangles": 435903
+      },
+      {
+        "path": "glass23-porch",
+        "draws": 195,
+        "triangles": 438237
+      },
+      {
+        "path": "glass23-night",
+        "draws": 298,
+        "triangles": 844372
+      },
+      {
+        "path": "glass23-park",
+        "draws": 411,
+        "triangles": 1072578
+      },
+      {
+        "path": "glass23-night-entry",
+        "draws": 191,
+        "triangles": 450819
+      },
+      {
+        "path": "glass23-threshold",
+        "draws": 187,
+        "triangles": 433279
+      },
+      {
+        "path": "glass23-through",
+        "draws": 171,
+        "triangles": 419605
+      },
+      {
+        "path": "glass23-garden",
+        "draws": 171,
+        "triangles": 407273
+      },
+      {
+        "path": "glass23-road",
+        "draws": 206,
+        "triangles": 452934
+      },
+      {
+        "path": "glass23-walk",
+        "draws": 167,
+        "triangles": 439252
+      },
+      {
+        "path": "glass23-crossing",
+        "draws": 237,
+        "triangles": 768785
+      },
+      {
+        "path": "glass23-after",
+        "draws": 208,
+        "triangles": 408547
+      },
+      {
+        "path": "glass23-upper",
+        "draws": 193,
+        "triangles": 448932
+      },
+      {
+        "path": "glass23-east",
+        "draws": 365,
+        "triangles": 1012132
+      },
+      {
+        "path": "glass23-rides",
+        "draws": 317,
+        "triangles": 934906
+      },
+      {
+        "path": "glass23-rain",
+        "draws": 359,
+        "triangles": 989734
+      },
+      {
+        "path": "glass23-service",
+        "draws": 406,
+        "triangles": 1078343
+      }
+    ],
+    "errors": []
+  },
+  {
+    "kind": "web",
+    "matched": 3415,
+    "distant": 5977,
+    "records": 1790,
+    "registered": 2287,
+    "estimated": 1793,
+    "frames": [
+      {
+        "path": "glass24-front",
+        "draws": 261,
+        "triangles": 579471
+      },
+      {
+        "path": "glass24-avenue",
+        "draws": 376,
+        "triangles": 1092315
+      },
+      {
+        "path": "glass24-side",
+        "draws": 198,
+        "triangles": 500099
+      },
+      {
+        "path": "glass24-slope",
+        "draws": 213,
+        "triangles": 518736
+      },
+      {
+        "path": "glass24-reflection",
+        "draws": 179,
+        "triangles": 489451
+      },
+      {
+        "path": "glass24-curtain",
+        "draws": 155,
+        "triangles": 476407
+      },
+      {
+        "path": "glass24-arc",
+        "draws": 172,
+        "triangles": 471195
+      },
+      {
+        "path": "glass24-top",
+        "draws": 180,
+        "triangles": 496864
+      },
+      {
+        "path": "glass24-roof",
+        "draws": 207,
+        "triangles": 508363
+      },
+      {
+        "path": "glass24-high",
+        "draws": 420,
+        "triangles": 1145345
+      },
+      {
+        "path": "glass24-entry",
+        "draws": 182,
+        "triangles": 511137
+      },
+      {
+        "path": "glass24-porch",
+        "draws": 201,
+        "triangles": 513479
+      },
+      {
+        "path": "glass24-night",
+        "draws": 300,
+        "triangles": 884366
+      },
+      {
+        "path": "glass24-park",
+        "draws": 410,
+        "triangles": 1103608
+      },
+      {
+        "path": "glass24-night-entry",
+        "draws": 199,
+        "triangles": 533241
+      },
+      {
+        "path": "glass24-threshold",
+        "draws": 195,
+        "triangles": 511405
+      },
+      {
+        "path": "glass24-through",
+        "draws": 177,
+        "triangles": 495951
+      },
+      {
+        "path": "glass24-garden",
+        "draws": 179,
+        "triangles": 484603
+      },
+      {
+        "path": "glass24-road",
+        "draws": 208,
+        "triangles": 486872
+      },
+      {
+        "path": "glass24-walk",
+        "draws": 167,
+        "triangles": 467806
+      },
+      {
+        "path": "glass24-crossing",
+        "draws": 239,
+        "triangles": 801551
+      },
+      {
+        "path": "glass24-after",
+        "draws": 210,
+        "triangles": 435693
+      },
+      {
+        "path": "glass24-upper",
+        "draws": 195,
+        "triangles": 470018
+      },
+      {
+        "path": "glass24-east",
+        "draws": 365,
+        "triangles": 1044858
+      },
+      {
+        "path": "glass24-rides",
+        "draws": 318,
+        "triangles": 960128
+      },
+      {
+        "path": "glass24-rain",
+        "draws": 359,
+        "triangles": 1021140
+      },
+      {
+        "path": "glass24-service",
+        "draws": 404,
+        "triangles": 1109125
+      }
+    ],
+    "errors": []
+  },
+  {
+    "kind": "offline",
+    "matched": 3415,
+    "distant": 5977,
+    "records": 1790,
+    "registered": 2287,
+    "estimated": 1793,
+    "frames": [],
+    "errors": []
+  }
+]

@@ -1,3 +1,4 @@
+import { glassStack } from './glass-plan.js'
 import details from '../data/details.json' with { type: 'json' }
 // All locations below are metres in the same projected axes as the road.
 // The playable sidewalk uses the original building outlines. Tower stacks
@@ -85,10 +86,7 @@ export function stacks(b) {
       add(part(927603580), 180, 183.48, 6)
       break
     case 85032873:
-      base()
-      add(p, 7, h, 3, 3.85)
-      add(p, h, h + 1.27, 6)
-      break
+      return glassStack(b)
     case 840263996:
       base(11)
       add(p, 11, h - 3, 2, 4.2)

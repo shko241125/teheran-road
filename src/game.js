@@ -10,6 +10,7 @@ import { readEcho, endingShot } from './echo.js'
 import { echoScene } from './echo-scene.js'
 import { operateRadio, terminalShot } from './field.js'
 import { trafficLights } from './traffic-lights.js'
+import { walkCamera } from './foot-camera.js'
 import { solid as blocked } from './clearance.js'
 import * as T from 'three'
 import { alleyDecor } from './courtyard.js'
@@ -936,6 +937,7 @@ function warmDetails() {
     }
   }
 }
+const followWalker = walkCamera()
 function frame(now) {
   requestAnimationFrame(frame)
   const elapsed = (now - last) * 0.001,
@@ -1084,7 +1086,7 @@ function frame(now) {
   if (ring.visible) {
     ring.position.set(o.x, 0.23 + (o.stairs ? plazaY(o.x, o.z) : 0), o.z)
     ring.scale.setScalar(
-      (game.stage === 0 || game.stage === 3 ? 5 : o.stairs ? 0.68 : 1.98) + 0.12 * Math.sin(t * 3)
+      (game.stage === 0 || game.stage === 3 ? 5 : o.foot ? 0.68 : 1.98) + 0.12 * Math.sin(t * 3)
     )
   }
   const portrait = camera.aspect < 1,
@@ -1099,19 +1101,29 @@ function frame(now) {
   const sx = Math.sin(az),
     cz = Math.cos(az)
   const limit = range
-  for (let l = 1; l < limit + 0.34; l += 0.34) {
-    if (blocked(x - sx * l, z + cz * l, 0.158, 1.06 + ((height - 1.06) * l) / limit)) {
-      range = Math.max(1, l - 0.33)
-      break
+  let eyeView = false
+  if (walk) {
+    const sweep = followWalker(x, z, sx, cz, range, Math.max(1.09, height + tilt * range), dt, reframe)
+    range = sweep.range
+    eyeView = sweep.near && !game.interaction && rescue?.phase !== 'comfort' && game.stage !== 8
+    if (eyeView) {
+      height = 1.583 + curbY(x, z) + (game.jump?.height || 0)
+      walker.root.visible = false
     }
-  }
+  } else
+    for (let l = 1; l < limit + 0.34; l += 0.34) {
+      if (blocked(x - sx * l, z + cz * l, 0.158, 1.06 + ((height - 1.06) * l) / limit)) {
+        range = Math.max(1, l - 0.33)
+        break
+      }
+    }
   // Keep the camera up the slope when descending, and lower it on ascent.
   // On level ground across a rail the ordinary obstruction test still wins.
   const slope =
     walk && ground < 0 ? clamp((plazaY(x - sx * range, z + cz * range) - ground) / range, -0.24, 0.31) : 0
   const pitch =
     Math.atan(slope) +
-    (walk ? [0.192, 0.31, 0.138][viewIndex] : [0.17, 0.245, 0.098][viewIndex]) +
+    (eyeView ? 0.041 : walk ? [0.192, 0.31, 0.138][viewIndex] : [0.17, 0.245, 0.098][viewIndex]) +
     tilt * 0.55
   const camDX = car.x - x,
     camDZ = car.z - z
@@ -1130,7 +1142,7 @@ function frame(now) {
       (motion ? game.hit * 0.14 * Math.sin(t * 58) : 0),
     z + cz * range
   )
-  if (walk && cameraMode === 2) {
+  if (walk && !eyeView && cameraMode === 2) {
     const side = portrait ? 0.28 : 0.47
     const ax = camera.position.x + cz * side,
       az1 = camera.position.z + sx * side
@@ -1279,6 +1291,7 @@ if (location.search.includes('qa'))
   }
 if (new URLSearchParams(location.search).get('mission') === 'paper') game.startPaper()
 else if (new URLSearchParams(location.search).get('visit') === 'plaza') game.visitPlaza()
+else if (new URLSearchParams(location.search).get('visit') === 'glass') game.visitGlass()
 if (game.walk || new URLSearchParams(location.search).has('studio')) {
   boot(4, '해솔과 현장 장비를 준비하는 중')
   kit.request().then(

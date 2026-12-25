@@ -1,0 +1,34 @@
+[
+  {
+    "view": "top",
+    "w": 1440,
+    "h": 920,
+    "x": 272,
+    "y": 690,
+    "width": 894,
+    "height": 83,
+    "samples": 74202,
+    "red": 60459,
+    "green": 0,
+    "letters": 13743,
+    "coverage": 1,
+    "maxHole": 0,
+    "contrast": 15.461205472564632
+  },
+  {
+    "view": "threshold",
+    "w": 1440,
+    "h": 920,
+    "x": 238,
+    "y": 313,
+    "width": 965,
+    "height": 272,
+    "samples": 262480,
+    "red": 227713,
+    "green": 0,
+    "letters": 0,
+    "coverage": 0.8675441938433405,
+    "maxHole": 965,
+    "contrast": 37.03933231027006
+  }
+]

@@ -254,7 +254,7 @@ export function avenueTrees(item, canvasTexture) {
     }),
   })
   const palette = [0x7d9c54, 0x6e9653, 0x598361, 0x638752, 0x8d9f54, 0x86a368, 0xa8ad59, 0xdaaf3e]
-  return (x, z, size = 1, road = true) => {
+  const tree = (x, z, size = 1, road = true) => {
     const h = hash(x * 18.234 + z * 3.7565),
       r = hash(4.321 * z + x)
     const a = h * 6.28,
@@ -266,4 +266,45 @@ export function avenueTrees(item, canvasTexture) {
     if (!road) return
     item(x, 0.173, z, 1.586, 1.586, 1, 0xebeeee, 0, grate, iron, -PI / 2)
   }
+  // Small radial sprays share the tree atlas, wind and alpha filtering.
+  // Only create their geometry in a district containing low planting.
+  let shrub
+  tree.shrub = (x, y, z, w, h, d, color, yaw) => {
+    if (!shrub) {
+      const p = [],
+        uv = [],
+        tint = [],
+        tri = []
+      for (let i = 0; i < 16; i++) {
+        const a = i * 2.4,
+          f = Math.sqrt(i / 16),
+          r = 0.37 * f
+        const tone = 0.773 + 0.31 * hash(i + 774)
+        for (const v of [0, 1])
+          for (const u of [0, 1]) {
+            const l = (u - 0.5) * (0.58 + 0.26 * v)
+            p.push(
+              r * cos(a) * (0.53 + v) - l * sin(a),
+              v * (1.15 - f * 0.36 + cos(7 * i) * 0.075),
+              r * sin(a) * (0.53 + v) + l * cos(a)
+            )
+            uv.push(u, v)
+            const lum = tone * (v ? 0.99 : 0.31)
+            tint.push(lum, lum, lum * 0.825)
+          }
+        const n = 4 * i
+        tri.push(n, n + 1, n + 2, n + 2, n + 1, n + 3)
+      }
+      shrub = new T.BufferGeometry()
+      for (const [name, data, size] of [
+        ['position', p, 3],
+        ['color', tint, 3],
+        ['uv', uv, 2],
+      ])
+        shrub.setAttribute(name, new T.Float32BufferAttribute(data, size))
+      shrub.setIndex(tri)
+    }
+    item(x, y, z, w, h, d, color, yaw, shrub, leaf)
+  }
+  return tree
 }

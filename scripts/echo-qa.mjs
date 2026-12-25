@@ -51,6 +51,15 @@ export async function echoQA({ open, checks, snap }) {
     await inject()
     await use('menu')
     await use('echoMission')
+    const playing = () =>
+      p.waitForFunction(
+        () =>
+          nightline.game.stage === 7 &&
+          nightline.game.echo &&
+          !nightline.kit.busy &&
+          !nightline.info().paused
+      )
+    await playing()
     assert.equal((await shot('start')).stage, 7)
     await reach('ready')
     await shot('ready')
@@ -70,6 +79,7 @@ export async function echoQA({ open, checks, snap }) {
       await use('menu')
       await shot('saved')
       await use('continueEcho')
+      await playing()
       assert.equal(await p.evaluate(() => nightline.game.echo.index), 1)
     }
     await reach(2160)

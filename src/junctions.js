@@ -1,3 +1,4 @@
+import { solid } from './clearance.js'
 import { center, crossings, roads } from './world.js'
 import { clamp, N, stepTime as dt } from './sim.js'
 
@@ -150,6 +151,17 @@ function sideFlow(g, j, movement) {
       const headway = g.walk ? 4.66 : 5.54
       target = Math.min(target, Math.max(0, dx - headway) * 0.87)
     }
+    // Watch the pedestrian's projected path one braking interval ahead.
+    // A pedestrian approaching from the side can still be outside this lane.
+    if (g.walk && dx > 0 && dx < 28 && Math.abs(g.z - a.z) < 16) {
+      const drift = Math.sin(g.a) * g.s[3] * route.d
+      const t = clamp((dx - 2.81) / Math.max(1, a.v - drift), 0.08, 1.32)
+      const arrival = dx + drift * t
+      const lane = route.at(a.u + arrival)
+      const side = g.z - Math.cos(g.a) * g.s[3] * t
+      if (arrival > 0 && Math.abs(side - lane) < 2.45)
+        target = Math.min(target, 0.73 * Math.max(0, Math.min(dx, arrival) - 5.36))
+    }
     if (g.walk && g.car) {
       const forward = (g.car.x - a.x) * route.d
       if (forward > 0 && forward < 27 && Math.abs(g.car.z - route.at(a.u + forward)) < 2.48)
@@ -163,7 +175,8 @@ function sideFlow(g, j, movement) {
     const x = a.x,
       z = a.z
     route.locate(a)
-    a.travel = (a.travel || 0) + (a.u >= a.prev ? Math.hypot(a.x - x, a.z - z) : a.v * dt)
+    a.prevTravel = a.travel || 0
+    a.travel = a.prevTravel + (a.u >= a.prev ? Math.hypot(a.x - x, a.z - z) : a.v * dt)
   }
 }
 export function controlJunctions(g) {
@@ -209,12 +222,50 @@ export function controlJunctions(g) {
   }
 }
 
+// A round pedestrian body can move along a stopped car. Preserving the
+// tangential component prevents each actor from cancelling the other's move
+// forever. Resolve an existing overlap by walking out at normal walking speed.
+function passBumper(g, a, ox, oz) {
+  const x = ox - a.x,
+    z = oz - a.z,
+    c = Math.cos(a.a),
+    s = Math.sin(a.a)
+  const u = x * s - z * c,
+    v = x * c + z * s
+  let nx = u - clamp(u, -2.201, 2.201),
+    nz = v - clamp(v, -0.91, 0.91)
+  const gap = Math.hypot(nx, nz)
+  if (gap > 0.00001) {
+    nx /= gap
+    nz /= gap
+  } else if (2.201 - Math.abs(u) < 0.91 - Math.abs(v)) {
+    nx = u < 0 ? -1 : 1
+    nz = 0
+  } else {
+    nx = 0
+    nz = v < 0 ? -1 : 1
+  }
+  const px = nx * s + nz * c,
+    pz = -nx * c + nz * s
+  const dx = g.x - ox,
+    dz = g.z - oz,
+    l = Math.hypot(dx, dz)
+  const along = px * dx + pz * dz
+  let side = -pz * dx + px * dz
+  if (g.guide?.car && along < 0 && Math.abs(side) < 0.37 * l) side = (side < 0 ? -1 : 1) * 0.37 * l
+  const outward = Math.max(along, Math.min(0.361 - gap, l * 0.48))
+  const scale = Math.min(1, l / Math.max(0.0000001, Math.hypot(side, outward)))
+  const nextX = ox + (px * outward - pz * side) * scale
+  const nextZ = oz + (pz * outward + px * side) * scale
+  const ok = !solid(nextX, nextZ, 0.36, g.jump?.height || 0)
+  g.s[0] = ok ? nextX : ox
+  g.s[1] = ok ? nextZ : oz
+  g.s[3] = Math.sign(g.s[3]) * Math.min(Math.abs(g.s[3]), Math.hypot(g.x - ox, g.z - oz) / dt)
+}
 // The player and the cross-stream use oriented footprint projections. A vehicle
 // waiting its turn can be passed. Walking into traffic does not award a hit.
 export function crossContact(g, oldX, oldZ) {
-  const walk = g.walk,
-    playerWidth = walk ? 0.345 : g.vehicle.width * 0.478
-  const playerLen = walk ? 0.345 : g.vehicle.length * 0.481
+  const { walk, vehicle } = g
   for (const j of g.traffic.items) {
     if (Math.abs(g.z - j.k) > 68) continue
     for (const movement of j.movements)
@@ -224,23 +275,40 @@ export function crossContact(g, oldX, oldZ) {
           dz = g.z - a.z
         const c = Math.cos(a.a),
           s = Math.sin(a.a)
-        const sl = Math.abs(Math.sin(a.a - g.a)),
-          co = Math.abs(Math.cos(a.a - g.a))
         const longitudinal = dx * s - dz * c,
           transverse = dx * c + dz * s
+        if (walk) {
+          if (
+            Math.hypot(
+              Math.max(0, Math.abs(longitudinal) - 2.201),
+              Math.max(0, Math.abs(transverse) - 0.91)
+            ) >= 0.36
+          )
+            continue
+          a.u = a.prev ?? a.u
+          a.travel = a.prevTravel ?? a.travel
+          a.v = 0
+          a.stop = true
+          movement.route.locate(a)
+          passBumper(g, a, oldX, oldZ)
+          return 0
+        }
+        const sl = Math.abs(Math.sin(a.a - g.a)),
+          co = Math.abs(Math.cos(a.a - g.a))
+        const playerLen = vehicle.length * 0.481,
+          playerWidth = vehicle.width * 0.478
         if (
           Math.abs(longitudinal) > 2.201 + playerLen * co + playerWidth * sl ||
           Math.abs(transverse) > 0.91 + playerWidth * co + playerLen * sl
         )
           continue
         if (
-          !walk &&
-          (Math.abs(Math.sin(g.a) * dx - Math.cos(g.a) * dz) > playerLen + 2.201 * co + 0.91 * sl ||
-            Math.abs(Math.cos(g.a) * dx + Math.sin(g.a) * dz) > playerWidth + 0.91 * co + 2.201 * sl)
+          Math.abs(Math.sin(g.a) * dx - Math.cos(g.a) * dz) > playerLen + 2.201 * co + 0.91 * sl ||
+          Math.abs(Math.cos(g.a) * dx + Math.sin(g.a) * dz) > playerWidth + 0.91 * co + 2.201 * sl
         )
           continue
         const severity = Math.hypot(g.s[3] - a.v * Math.cos(a.a - g.a), a.v * sl)
-        a.travel -= a.v * dt
+        a.travel = a.prevTravel ?? a.travel
         a.u = a.prev ?? a.u
         a.v = 0
         a.stop = true
@@ -250,8 +318,8 @@ export function crossContact(g, oldX, oldZ) {
         // A broadside contact absorbs longitudinal motion. An automatic
         // reverse impulse traps both vehicles in a repeating crash.
         g.s[3] = 0
-        if (!walk) g.lane = null
-        return walk ? 0 : severity
+        g.lane = null
+        return severity
       }
   }
   return 0

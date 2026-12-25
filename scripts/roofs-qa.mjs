@@ -1,3 +1,4 @@
+import { towers } from './glass-views.mjs'
 import { lens, capture } from './stills.mjs'
 import { writeFileSync, readFileSync } from 'node:fs'
 import { fileURLToPath, pathToFileURL } from 'node:url'
@@ -74,7 +75,9 @@ async function audit(p, legacy) {
 }
 export async function roofsQA({ browser, checks }) {
   const version = process.argv.find((s) => /^--versus\d\d$/.test(s))?.slice(8)
-  const stem = process.argv.find((s) => /^--tag=[a-z0-9-]+$/.test(s))?.slice(6) || 'roof23'
+  const glass = process.argv.includes('--glass')
+  const stem =
+    process.argv.find((s) => /^--tag=[a-z0-9-]+$/.test(s))?.slice(6) || (glass ? 'glass24' : 'roof23')
   const filter = process.argv
     .find((s) => s.startsWith('--view='))
     ?.slice(7)
@@ -103,11 +106,11 @@ export async function roofsQA({ browser, checks }) {
     console.log(kind, ok)
     if (kind !== 'offline') {
       await lens(p)
-      for (const [name, z, eye, aim, fov, light] of views) {
+      for (const [name, z, eye, aim, fov, light, rain = 1] of glass ? towers : views) {
         if (filter && !filter.includes(name)) continue
-        await capture(p, { z, eye, aim, fov, light, rain: 1 })
+        await capture(p, { z, eye, aim, fov, light, rain })
         const info = await p.evaluate(() => nightline.info())
-        const path = (kind === 'prior' ? 'roof' + version : stem) + '-' + name
+        const path = (kind === 'prior' ? (glass ? 'glass' : 'roof') + version : stem) + '-' + name
         await p.screenshot({ path: 'docs/screens/' + path + '.jpg', type: 'jpeg', quality: 94 })
         report.frames.push({ path, draws: info.draws, triangles: info.triangles })
         assert.ok(info.draws > 75)

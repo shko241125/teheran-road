@@ -1,15 +1,18 @@
 import * as T from 'three'
 import { night, weather, feeder, airShader, letterLights } from './weather.js'
 import { finish, noise } from './glsl.js'
+import { glassLetters } from './glass-sign.js'
+import { glassViews, glassLight } from './glass-light.js'
+import { glassPoint, glassSpan } from './glass-plan.js'
 import { names, stacks } from './tower-plan.js'
 import { hash } from './world.js'
 
 // Each district is a single batch, including the animated atrium corner.
 // Packed data holds the facade tangent, glass type, slab spacing and span.
-function towerMaterial(restored) {
+function towerMaterial(restored, buildings) {
   return new T.ShaderMaterial({
     side: T.DoubleSide,
-    uniforms: { night, weather, feeder, restored, letterLights },
+    uniforms: { night, weather, feeder, restored, letterLights, ...glassViews(buildings) },
     vertexShader: `
    attribute vec4 layoutInfo;
    attribute vec2 extent;
@@ -37,6 +40,9 @@ function towerMaterial(restored) {
      float q=abs(fract(x+.5)-.5);
      return (1.-smoothstep(r-w,r+w,q))*min(1.,r*1.82/w);
    }
+   ` +
+      glassLight +
+      `
    // A custom night train of light threads the two faces of the curved
    // billboard. U.x is continuous arc length around the corner in metres.
    vec3 pulse(vec2 uv){
@@ -153,6 +159,11 @@ function towerMaterial(restored) {
      if(edge<.45)col=mix(col,rail,.53);
      if(roof)col=vec3(.242,.263,.328)*(.87+.129*noise2(P.xz*.28));
      if(kind==9.)col=pulse(U);
+     if(kind>=11.&&kind<=15.)col=curtain(ray,normal,tangent,kind,seed);
+     if(kind==-2.)col=vec3(.197,.23,.278);
+     if(kind==18.)col=entrance(ray,normal,tangent);
+     if(kind==16.)col=mix(vec3(.017,.112,.132),vec3(.348,.938,.958),night);
+     if(kind==17.)col=vec3(.058,.185,.192);
      float cut=feeder.x*smoothstep(1880.,2020.,P.z);
      float feed=mix(feeder.z,feeder.y,step(80.,P.x));
      float on=max(smoothstep(1430.,1650.,P.z),1.-smoothstep(restored-30.,restored+32.,abs(P.z-1240.)));
@@ -168,7 +179,7 @@ function towerMaterial(restored) {
 }
 
 export function districts(buildings, chunk, restored, tools) {
-  const mat = towerMaterial(restored)
+  const mat = towerMaterial(restored, buildings)
   const groups = new Map()
   const { item, bright, glow } = tools
   for (const b of buildings) {
@@ -205,11 +216,25 @@ export function districts(buildings, chunk, restored, tools) {
           dx = c[0] - a[0],
           dz = c[1] - a[1],
           len = Math.hypot(dx, dz)
-        quad(a, c, roof[i - 1], roof[i], low, high, kind, floor)
+        const panel = layer.runs && glassSpan(layer, i)
+        if (panel) {
+          const add = (p, y, u, theta) =>
+            vertex(p, y, u, y - low, panel.kind, theta, floor, panel.length, high)
+          add(a, low, panel.u, panel.a)
+          add(c, low, panel.v, panel.b)
+          add(c, high, panel.v, panel.b)
+          add(a, low, panel.u, panel.a)
+          add(c, high, panel.v, panel.b)
+          add(a, high, panel.u, panel.a)
+          continue
+        }
+        const material = layer.runs && kind === 11 ? (len > 10 ? 8 : 14) : kind
+        quad(a, c, roof[i - 1], roof[i], low, high, material, floor)
         if (len < 6) continue
         const angle = Math.atan2(-dz, dx)
         const point = (t) => [a[0] + dx * t, a[1] + dz * t]
-        if (kind === 7 && low === 0) {
+        if (kind === 15 && i === 20) continue
+        if ((kind === 7 || kind === 15) && low === 0) {
           const bays = Math.ceil(len / 7)
           for (let j = 0; j < bays; j++) {
             const [x, z] = point((j + 0.5) / bays)
@@ -249,13 +274,24 @@ export function districts(buildings, chunk, restored, tools) {
         roof.slice(0, -1).map((r) => new T.Vector2(...r)),
         []
       )
-      for (const tri of triangles) for (const i of tri) vertex(roof[i], high, 0, 0, -1, 0, 1, 1, high)
+      // Keep an entire triangle on one plane, including the projecting
+      // parapet. Alternating top and soffit vertices would make vertical fins.
+      for (const tri of triangles) {
+        if (!layer.runs || kind === 13) for (const i of tri) vertex(roof[i], high, 0, 0, -1, 0, 1, 1, high)
+        if (layer.runs) for (const i of tri) vertex(roof[i], low, 0, 0, -2, 0, 1, 1, low)
+      }
       if (kind === 6 || (high >= 110 && b.id === 74056379)) {
         for (const [x, z] of roof.slice(0, -1)) {
           bright(x, high + 0.31, z, 0.24, 0.64, 0.24, 0xff433e)
           glow(x, high + 0.43, z, 2.47, 2.47, 0xff3c26)
         }
       }
+    }
+    if (b.id === 85032873) {
+      glassLetters(b.h, vertex)
+      const l = glassPoint(-7.633, 11.518),
+        r = glassPoint(7.633, 11.518)
+      quad(l, r, l, r, 0.07, 3.58, 18, 3.51)
     }
     if (b.id === 74056387) {
       // Two straight runs and a tangent quarter circle. Preserve the

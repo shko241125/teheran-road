@@ -284,12 +284,14 @@ export function drawMap(canvas, game, full = false) {
       }
       vertices.push([course.end.x, course.end.z])
     }
-    if (game.stage === 4 && game.pin) {
+    if (game.guide?.car) {
+      for (let leg = game.guide; leg; leg = leg.next) vertices.push(leg.p)
+    } else if (game.stage === 4 && game.pin) {
       const directions = updateTrip(game)
       vertices = directions.vertices
       if (directions.missed) c.setLineDash([8 / k, 8 / k])
     }
-    if ((game.stage !== 6 || !onWheels(game.rescue)) && !(game.stage === 4 && game.pin))
+    if (!game.guide?.car && (game.stage !== 6 || !onWheels(game.rescue)) && !(game.stage === 4 && game.pin))
       vertices.push([o.x, o.z])
     path(c, vertices)
     c.strokeStyle = '#122e39'

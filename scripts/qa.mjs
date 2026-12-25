@@ -30,6 +30,8 @@ import { portraitQA } from './portrait-qa.mjs'
 import { strideQA } from './stride-qa.mjs'
 import { chassisQA } from './chassis-qa.mjs'
 import { roofMapQA } from './roof-map-qa.mjs'
+import { courtQA } from './court-qa.mjs'
+import { glassQA } from './glass-qa.mjs'
 import { roofsQA } from './roofs-qa.mjs'
 import { stillQA } from './stills.mjs'
 import { showcaseQA, onlineQA } from './showcase-qa.mjs'
@@ -46,6 +48,8 @@ import { firstRoad } from './first-road.mjs'
 const suites = {
   firstRoad,
   roofs: roofsQA,
+  glass: glassQA,
+  court: courtQA,
   roofMap: roofMapQA,
   zone: zoneQA,
   arrival: arrivalQA,

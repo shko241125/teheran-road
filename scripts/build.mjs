@@ -132,7 +132,7 @@ const instantCSS = webCSS.replace(/@font-face\s*\{[^{}]*\}/g, (face) => {
 })
 if (faces.length !== 3 || instantCSS.includes('woff2')) throw Error('Unexpected web font layout')
 const preloadKit =
-  '<script>if(new URLSearchParams(location.search).has("studio")||/[?&](?:mission=paper|visit=plaza)(?:&|$)/.test(location.search)){const link=document.createElement("link");link.rel="modulepreload";link.href="' +
+  '<script>if(new URLSearchParams(location.search).has("studio")||/[?&](?:mission=paper|visit=plaza|visit=glass)(?:&|$)/.test(location.search)){const link=document.createElement("link");link.rel="modulepreload";link.href="' +
   kitPath +
   '";document.head.append(link)}</script>'
 const webHTML = html

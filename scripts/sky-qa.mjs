@@ -3,6 +3,10 @@ export async function skyQA({ open, snap, checks }) {
   const p = await open(1440, 900)
   await p.locator('#menu').click()
   await p.locator('#sideMission').click()
+  await p.waitForFunction(
+    () =>
+      nightline.game.stage === 6 && nightline.game.rescue && !nightline.kit.busy && !nightline.info().paused
+  )
   await snap(p, 'sky-evening')
   await p.locator('#menu').click()
   await p.locator('#lighting').click({ clickCount: 3 })

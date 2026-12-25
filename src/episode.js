@@ -1,4 +1,5 @@
 // Authored positions are metres along the projected Teheran corridor.
+import { inCourt } from './glass-plan.js'
 import { center, bearing } from './world.js'
 
 export const spawn = 2477
@@ -191,9 +192,17 @@ export function narrative(g) {
       '삼성역 게이트 ' + (g.gate + 1) + ' / ' + gates.length,
       g.time.toFixed(1) + '초  ·  벌점 +' + g.penalties + '초',
     ]
+  if (g.guide?.car) return ['도보 안내', '주차한 차로', '전진을 누르세요  ·  방향 전환 시 해제']
   if (g.guide) return ['B1   ·   삼성역', '지상 광장으로', '전진을 누르세요  ·  방향 전환 시 해제']
   if (g.walk && g.prompt === '계단 안내')
     return ['B1   ·   삼성역', '밀레니엄광장', '계단 안내를 누르면 출구를 찾습니다']
+  if (g.stage === 4 && g.walk && !g.pin && inCourt(g.x, g.z)) {
+    return [
+      '삼성역   ·   3번 출구',
+      '글라스타워',
+      g.prompt === '탑승' ? '탑승을 눌러 주행을 시작하세요' : '차량 안내를 누르면 돌아갈 길이 보입니다',
+    ]
+  }
   return [
     'FREE DRIVE',
     g.signalHold && !g.walk

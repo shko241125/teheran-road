@@ -20,6 +20,15 @@ export async function sideQA({ open, snap, checks }) {
   await p.locator('#carChoose').click()
   await p.locator('#menu').click()
   await p.locator('#sideMission').click()
+  const inRescue = (page) =>
+    page.waitForFunction(
+      () =>
+        nightline.game.stage === 6 &&
+        nightline.game.rescue &&
+        !nightline.kit.busy &&
+        !nightline.info().paused
+    )
+  await inRescue(p)
   const until = async (goal) => {
     const detail = await p.evaluate((goal) => {
       const g = nightline.game,
@@ -72,11 +81,35 @@ export async function sideQA({ open, snap, checks }) {
   await snap(p, 'follow')
   await until('ready')
   await snap(p, 'alley-home')
+  // A menu may be ready while the west district is still arriving.
+  // Force that timing instead of assuming the click restores synchronously.
+  let finish
+  const barrier = new Promise((done) => (finish = done))
+  const delayed = /\/data\/west\.json(?:\?|$)/
+  let count = 0
+  await p.route(delayed, async (route) => {
+    count++
+    await barrier
+    return route.continue()
+  })
   await p.reload()
   await p.waitForFunction(() => window.nightline && document.querySelector('#loading').hidden)
   await inject()
   await p.locator('#menu').click()
   await p.locator('#continueSide').click()
+  await p.waitForSelector('#kitDialog[open]', { timeout: 6500 })
+  assert.match(await p.locator('#kitName').innerText(), /역삼역/)
+  assert.equal(await p.evaluate(() => nightline.game.rescue), null)
+  assert.equal(count, 1)
+  await p.locator('#kitBack').click()
+  assert.ok(
+    await p.evaluate(() => !nightline.kit.busy && nightline.info().paused && !!nightline.game.rescueSave)
+  )
+  await p.locator('#continueSide').click()
+  await p.waitForSelector('#kitDialog[open]', { timeout: 6500 })
+  finish()
+  await inRescue(p)
+  assert.equal(count, 1)
   assert.equal(await p.evaluate(() => nightline.game.rescue.leg), 1)
   await until('reunion')
   await snap(p, 'run-home')
@@ -85,11 +118,14 @@ export async function sideQA({ open, snap, checks }) {
   await p.waitForFunction(() => document.querySelector('#panel').open)
   await snap(p, 'epilogue')
   assert.ok(await p.evaluate(() => (nightline.game.earned & 768) === 768 && nightline.game.rescueBest > 0))
-  checks.push('Second chapter, real turn tap, parking, following, trust, return from save and reunion')
+  checks.push(
+    'Second chapter, real turn tap, parking, following, trust, cancel and resume under delayed west map, return from save and reunion'
+  )
   await p.close()
   const m = await open(390, 844, true, true)
   await m.locator('#menu').tap()
   await m.locator('#sideMission').tap()
+  await inRescue(m)
   await m.evaluate(() => {
     let g = nightline.game
     for (let n = 0; n < 500 && g.rescue.u < 96; n++) g.update({ gas: 1 })
