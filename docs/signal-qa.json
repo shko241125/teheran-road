@@ -1,0 +1,9 @@
+{
+  "version": "159.0.8154.113",
+  "timing": [],
+  "checks": [
+    "Run the same throttle in the two standalone builds. Compare the bend and the amber, red and restart through Eonju-ro."
+  ],
+  "result": [],
+  "errors": []
+}

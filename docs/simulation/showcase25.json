@@ -1,0 +1,21 @@
+{
+  "version": "159.0.8154.113",
+  "timing": [],
+  "checks": [
+    "Signal and bend playback from journal, then return to build 25 at 1450 px",
+    "Launch from the gallery at Glass Tower and return at 1450 px",
+    "Compare journal to height atlas and back at 1450 px",
+    "Five profiles, three readings, replay controls and chart navigation at 1450 px",
+    "Signal and bend playback from journal, then return to build 25 at 390 px",
+    "Launch from the gallery at Glass Tower and return at 390 px",
+    "Compare journal to height atlas and back at 390 px",
+    "Five profiles, three readings, replay controls and chart navigation at 390 px",
+    "Signal and bend playback from journal, then return to build 25 at 320 px",
+    "Launch from the gallery at Glass Tower and return at 320 px",
+    "Compare journal to height atlas and back at 320 px",
+    "Five profiles, three readings, replay controls and chart navigation at 320 px",
+    "Local and hosted build journals, gallery, full screen, play link and all images"
+  ],
+  "result": [],
+  "errors": []
+}

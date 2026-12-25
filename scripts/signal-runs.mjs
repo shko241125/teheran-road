@@ -159,3 +159,5 @@ if (process.argv[2])
     process.argv[2],
     JSON.stringify({ summary, fails, all }, (k, v) => (typeof v === 'number' ? +v.toFixed(6) : v)) + '\n'
   )
+if (summary.failed || summary.held || all.some((r) => r.passed !== 1))
+  throw Error('A car failed to cross cleanly')

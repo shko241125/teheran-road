@@ -1,0 +1,138 @@
+[
+  {
+    "w": 1450,
+    "h": 1020,
+    "gap": 0,
+    "old": 5014,
+    "current": 3631,
+    "title": "노란불이 켜진 뒤",
+    "position": "154",
+    "values": [
+      "1회 충돌\n0.0 km/h",
+      "신호 대기\n0.0 km/h"
+    ],
+    "shots": [
+      "pace24-wait.jpg",
+      "pace25-wait.jpg"
+    ]
+  },
+  {
+    "w": 1450,
+    "h": 1020,
+    "gap": 0,
+    "old": 1794,
+    "current": 4410,
+    "title": "천천히 굽이를 돌 때",
+    "position": "522",
+    "values": [
+      "멈춤\n2.646 m",
+      "굽이 통과 중\n0.000 m"
+    ],
+    "shots": [
+      "pace24-kerb.jpg",
+      "pace25-kerb.jpg"
+    ]
+  },
+  {
+    "w": 390,
+    "h": 844,
+    "gap": 0,
+    "old": 1889,
+    "current": 1231,
+    "title": "노란불이 켜진 뒤",
+    "position": "154",
+    "values": [
+      "1회 충돌\n0.0 km/h",
+      "신호 대기\n0.0 km/h"
+    ],
+    "shots": [
+      "pace24-wait.jpg",
+      "pace25-wait.jpg"
+    ]
+  },
+  {
+    "w": 390,
+    "h": 844,
+    "gap": 0,
+    "old": 579,
+    "current": 1267,
+    "title": "천천히 굽이를 돌 때",
+    "position": "522",
+    "values": [
+      "멈춤\n2.646 m",
+      "굽이 통과 중\n0.000 m"
+    ],
+    "shots": [
+      "pace24-kerb.jpg",
+      "pace25-kerb.jpg"
+    ]
+  },
+  {
+    "w": 844,
+    "h": 390,
+    "gap": 0,
+    "old": 3756,
+    "current": 2535,
+    "title": "노란불이 켜진 뒤",
+    "position": "154",
+    "values": [
+      "1회 충돌\n0.0 km/h",
+      "신호 대기\n0.0 km/h"
+    ],
+    "shots": [
+      "pace24-wait.jpg",
+      "pace25-wait.jpg"
+    ]
+  },
+  {
+    "w": 844,
+    "h": 390,
+    "gap": 0,
+    "old": 1219,
+    "current": 2932,
+    "title": "천천히 굽이를 돌 때",
+    "position": "522",
+    "values": [
+      "멈춤\n2.646 m",
+      "굽이 통과 중\n0.000 m"
+    ],
+    "shots": [
+      "pace24-kerb.jpg",
+      "pace25-kerb.jpg"
+    ]
+  },
+  {
+    "w": 320,
+    "h": 640,
+    "gap": 0,
+    "old": 1636,
+    "current": 1056,
+    "title": "노란불이 켜진 뒤",
+    "position": "154",
+    "values": [
+      "1회 충돌\n0.0 km/h",
+      "신호 대기\n0.0 km/h"
+    ],
+    "shots": [
+      "pace24-wait.jpg",
+      "pace25-wait.jpg"
+    ]
+  },
+  {
+    "w": 320,
+    "h": 640,
+    "gap": 0,
+    "old": 479,
+    "current": 1005,
+    "title": "천천히 굽이를 돌 때",
+    "position": "522",
+    "values": [
+      "멈춤\n2.646 m",
+      "굽이 통과 중\n0.000 m"
+    ],
+    "shots": [
+      "pace24-kerb.jpg",
+      "pace25-kerb.jpg"
+    ]
+  }
+]

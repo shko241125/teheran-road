@@ -172,3 +172,5 @@ if (process.argv[3])
     JSON.stringify(report, (k, v) => (typeof v === 'number' ? +v.toFixed(7) : v), 2) + '\n'
   )
 console.log(report.totals)
+if (['back', 'negative', 'surges', 'hard', 'collisions'].some((key) => report.totals[key] !== 0))
+  throw Error('A held throttle failed the regression check')

@@ -1,0 +1,54 @@
+{
+  "originalSeed": 20261225,
+  "changes": 450,
+  "compares": 160218,
+  "fields": 1024,
+  "files": [
+    {
+      "bytes": 33436,
+      "compressedAsWeb": 18736
+    },
+    {
+      "bytes": 1907,
+      "compressedAsWeb": 1298
+    }
+  ],
+  "times": [
+    {
+      "id": 0,
+      "mode": "drive",
+      "ticks": 26703,
+      "ms": 48
+    },
+    {
+      "id": 0,
+      "mode": "walk",
+      "ticks": 26703,
+      "ms": 48
+    },
+    {
+      "id": 1,
+      "mode": "drive",
+      "ticks": 26703,
+      "ms": 48
+    },
+    {
+      "id": 1,
+      "mode": "walk",
+      "ticks": 26703,
+      "ms": 46
+    },
+    {
+      "id": 2,
+      "mode": "drive",
+      "ticks": 26703,
+      "ms": 45
+    },
+    {
+      "id": 2,
+      "mode": "walk",
+      "ticks": 26703,
+      "ms": 47
+    }
+  ]
+}

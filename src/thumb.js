@@ -9,8 +9,12 @@ export function thumbVector(x, y) {
   x *= scale
   y *= scale
   const power = zone(radius, 0.14, 0.89)
-  const gas = zone(y, 0.12 + 0.06 * Math.abs(x), 0.87)
-  const turn = zone(x, 0.117 + 0.083 * Math.abs(y), 0.83)
+  // Power, steering and throttle share the same neutral disc. Ramp
+  // smoothly into the existing axis response at 16 percent travel.
+  const edge = clamp((radius - 0.14) / 0.02, 0, 1)
+  const gain = edge * edge * (3 - 2 * edge)
+  const gas = gain * zone(y, 0.12 + 0.06 * Math.abs(x), 0.87)
+  const turn = gain * zone(x, 0.117 + 0.083 * Math.abs(y), 0.83)
   const axis = Math.abs(turn)
   // A progressive wheel gives the thumb a wider straight-ahead sector.
   return { x, y, power, gas, turn: turn * (0.55 + 0.45 * axis) }

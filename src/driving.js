@@ -12,6 +12,7 @@ export const distance = (a, b) => Math.hypot(a.x - b.x, a.z - b.z)
 export const laneAt = (x) => clamp(Math.round((x - 1.92) / 3.84) * 3.84 + 1.92, -13.44, 13.44)
 export function resetDrive(g) {
   g.signalHold = null
+  g.stopPlan = null
   g.assistRate = 0
   g.wheelTurn = 0
   g.followBrake = false
@@ -84,7 +85,17 @@ function steer(g, gas, turn, brake, lateral, analog) {
   const direction = Math.cos(g.a) >= 0 ? 1 : -1
   const forward = bearing(g.z) + (direction < 0 ? Math.PI : 0)
   const delta = angleDelta(g.a, forward)
-  const aligned = Math.abs(delta) < 0.42 && Math.abs(lateral) < 16.6 && s[3] > 4.1 && gas >= 0
+  // A thumb can hold the car below the usual lane-change threshold
+  // indefinitely. Track a nearby lane at walking pace only in neutral steer.
+  const crawl =
+    !turn &&
+    gas > 0 &&
+    s[3] > 0.074 &&
+    s[3] <= 4.1 &&
+    Math.abs(delta) < 0.19 &&
+    direction * lateral > 0.35 &&
+    Math.abs(lateral - laneAt(lateral)) < 0.73
+  const aligned = Math.abs(delta) < 0.42 && Math.abs(lateral) < 16.6 && (s[3] > 4.1 || crawl) && gas >= 0
   // A deliberate flick on the outer rim can request one assisted lane.
   // Varying pressure must not look like a stream of separate button taps.
   const intent = analog ? (Math.abs(turn) > 0.677 ? Math.sign(turn) : 0) : turn
@@ -117,9 +128,10 @@ function steer(g, gas, turn, brake, lateral, analog) {
   }
   if (g.lane === null) g.lane = laneAt(lateral)
   const aim = clamp(((g.lane - lateral) * 1.93) / Math.max(s[3], 10), -0.278, 0.278) * direction
-  const maxRate = Math.min(0.89, 14.5 / s[3])
+  const maxRate = Math.min(0.89, 14.5 / s[3], crawl ? 0.115 * s[3] : Infinity)
   const desired = clamp((delta + aim) * 7.15, -maxRate, maxRate)
   g.assistRate += clamp(desired - g.assistRate, -dt * 6.8, dt * 6.8)
+  if (crawl) g.assistRate = clamp(g.assistRate, -maxRate, maxRate)
   s[2] += g.assistRate * dt
   g.autoSteer = true
   s[4] *= 0.6

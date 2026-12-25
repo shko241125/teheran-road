@@ -1,0 +1,393 @@
+@font-face {
+  font-family: ui;
+  src: url(../../public/fonts/lean.woff2);
+  font-display: swap;
+}
+@font-face {
+  font-family: digits;
+  src: url(../../public/fonts/speed.woff2);
+  font-display: swap;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  font:
+    500 15px/1.5 ui,
+    system-ui,
+    sans-serif;
+  color: #f5f7fa;
+  background: radial-gradient(ellipse at 70% 0, #1c2741, transparent 58%), #0b101b;
+  margin: 0;
+  color-scheme: dark;
+  word-break: keep-all;
+}
+:root {
+  --lime: #d7fc53;
+  --orange: #ff9577;
+  --sub: #a7b6c8;
+  --edge: #354157;
+}
+main {
+  width: min(1160px, 93vw);
+  margin: auto;
+  padding: 24px 0 25px;
+}
+header,
+.intro,
+.brand,
+.readout,
+.labels,
+.legend,
+.scrub,
+nav {
+  display: flex;
+  align-items: center;
+}
+header {
+  gap: 20px;
+  border-bottom: 1px solid var(--edge);
+  padding-bottom: 18px;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+.brand {
+  gap: 6px;
+  font-size: 18px;
+  letter-spacing: -0.8px;
+  font-weight: 780;
+}
+.brand svg {
+  height: 25px;
+  fill: var(--lime);
+}
+.crumb {
+  font-size: 13px;
+  color: var(--sub);
+}
+.brand strong,
+.spec,
+#drive {
+  color: var(--lime);
+}
+#drive {
+  margin-left: auto;
+  font-weight: 700;
+}
+.intro,
+.labels {
+  justify-content: space-between;
+}
+.intro {
+  margin: 22px 0 6px;
+  gap: 10px;
+}
+h1 {
+  font-size: clamp(26px, 3vw, 40px);
+  line-height: 1.1;
+  letter-spacing: -1.5px;
+  margin: 4px 0;
+}
+.spec {
+  letter-spacing: 0.9px;
+  font-size: 13px;
+  font-weight: 700;
+}
+#copy {
+  color: #d0daeb;
+  margin: 10px 0 18px;
+  line-height: 1.55;
+}
+nav,
+#chapters {
+  gap: 7px;
+}
+button,
+select {
+  cursor: pointer;
+  border: 1px solid var(--edge);
+  background: #161f32;
+  border-radius: 9px;
+  padding: 9px 16px;
+  font:
+    650 14px ui,
+    sans-serif;
+  color: inherit;
+  min-height: 42px;
+}
+button:hover,
+select:hover {
+  border-color: #94a6bd;
+}
+button[aria-pressed='true'],
+#play {
+  color: #18200a;
+  background: var(--lime);
+  border-color: transparent;
+  font-weight: 800;
+}
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 3px solid #67ddff;
+  outline-offset: 2px;
+}
+.cinema {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 13px;
+}
+article {
+  min-width: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #151d30;
+  border: 1px solid var(--edge);
+  --tint: var(--orange);
+}
+article + article {
+  --tint: var(--lime);
+}
+.shot {
+  position: relative;
+  aspect-ratio: 1472/864;
+  background: #141c2d;
+}
+.shot img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+.shot span {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  border-radius: 6px;
+  background: #060b17e6;
+  font-weight: 800;
+  color: var(--tint);
+  padding: 4px 11px;
+}
+.readout {
+  gap: 10px;
+  min-height: 49px;
+  padding: 6px 16px;
+}
+.readout i {
+  width: 11px;
+  height: 11px;
+  background: var(--light, var(--tint));
+  border-radius: 50%;
+  box-shadow: 0 0 11px color-mix(in srgb, var(--light, var(--tint)) 45%, transparent);
+}
+.readout b {
+  font-size: 15px;
+  letter-spacing: -0.5px;
+}
+.readout output {
+  color: var(--tint);
+  margin-left: auto;
+  font:
+    700 21px digits,
+    ui,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+.labels {
+  margin: 13px 0 10px;
+  gap: 9px;
+  font-size: 14px;
+  flex-wrap: wrap;
+}
+.labels span + span {
+  color: var(--sub);
+  font-size: 13px;
+}
+#chapters {
+  display: flex;
+  flex-wrap: wrap;
+}
+#chapters button {
+  font-size: 13px;
+  min-height: 35px;
+  padding: 6px 12px;
+}
+.legend {
+  gap: 14px;
+  margin: 18px 0 4px;
+  font-size: 13px;
+  font-weight: 700;
+}
+#unit {
+  margin-right: auto;
+}
+.old,
+.new {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+}
+.old::before,
+.new::before {
+  content: '';
+  width: 19px;
+  border-top: 2px dashed var(--orange);
+}
+.new::before {
+  border-top: 2px solid var(--lime);
+}
+#plot {
+  display: block;
+  width: 100%;
+  height: 124px;
+  cursor: crosshair;
+  touch-action: pan-y;
+}
+.scrub {
+  gap: 13px;
+}
+#cursor {
+  width: 100%;
+  margin: 0;
+  min-width: 34px;
+  accent-color: var(--lime);
+  height: 42px;
+  cursor: ew-resize;
+}
+#play {
+  min-width: 79px;
+}
+#rate {
+  padding: 6px 7px;
+}
+#elapsed {
+  white-space: nowrap;
+  color: #dde6fa;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  min-width: 60px;
+  text-align: right;
+}
+footer {
+  font-size: 13px;
+  color: var(--sub);
+  margin: 12px 0 0;
+}
+@media (max-width: 750px) {
+  main {
+    padding-top: 14px;
+  }
+  .crumb {
+    display: none;
+  }
+  header {
+    padding-bottom: 11px;
+  }
+  .brand {
+    font-size: 16px;
+  }
+  #drive {
+    font-size: 13px;
+  }
+  .intro {
+    align-items: start;
+    flex-flow: column;
+    margin: 15px 0 0;
+    gap: 8px;
+  }
+  .spec,
+  .labels span + span {
+    font-size: 11px;
+  }
+  #copy,
+  footer {
+    font-size: 13px;
+  }
+  #copy {
+    margin: 9px 0 12px;
+  }
+  button,
+  select {
+    font-size: 13px;
+    min-height: 38px;
+    padding: 8px 12px;
+  }
+  .cinema {
+    gap: 7px;
+  }
+  .shot span {
+    font-size: 12px;
+    top: 5px;
+    left: 5px;
+    padding: 2px 7px;
+  }
+  .readout {
+    gap: 6px;
+    flex-wrap: wrap;
+    padding: 8px 9px;
+    min-height: 64px;
+  }
+  .readout i {
+    width: 8px;
+    height: 8px;
+  }
+  .readout b {
+    font-size: 12px;
+  }
+  .readout output {
+    width: 100%;
+    font-size: 18px;
+    line-height: 1;
+  }
+  .labels {
+    font-size: 13px;
+    gap: 3px;
+    margin: 10px 0 7px;
+  }
+  #chapters {
+    gap: 5px;
+  }
+  #chapters button {
+    font-size: 12px;
+    min-height: 34px;
+    padding: 6px 10px;
+  }
+  #plot {
+    height: 106px;
+  }
+  .scrub {
+    gap: 8px;
+  }
+  #elapsed {
+    min-width: 45px;
+    font-size: 12px;
+  }
+  #play {
+    min-width: 60px;
+    padding: 7px 8px;
+  }
+  #rate {
+    padding: 5px;
+  }
+  footer {
+    font-size: 12px;
+  }
+}
+@media (max-width: 510px) {
+  .shot {
+    aspect-ratio: 1.25;
+  }
+  .shot img {
+    object-fit: cover;
+  }
+  .readout {
+    align-content: center;
+  }
+  .legend {
+    margin-top: 11px;
+  }
+}

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>언주로에서 멈춘 이유 · 테헤란로 심야선</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="signal.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <a href="../../index.html#build-25" class="brand"
+          ><svg viewBox="0 0 24 24"><path d="M3 3h19l-7 7h5L6 23l4-10H5l4-6H1z" /></svg>테헤란로
+          <strong>심야선</strong></a
+        >
+        <span class="crumb">/ &nbsp; 주행 기록 &nbsp; 25</span>
+        <a id="drive" href="../../Nightline.html">직접 운전하기 ↗</a>
+      </header>
+      <section class="intro">
+        <div>
+          <div id="model" class="spec"></div>
+          <h1 id="title"></h1>
+        </div>
+        <nav aria-label="재생할 상황">
+          <button id="lights">언주로 신호</button><button id="slow">저속 굽잇길</button>
+        </nav>
+      </section>
+      <p id="copy"></p>
+      <section class="cinema" aria-label="같은 곳에서 바라본 두 차량의 주행 기록">
+        <article>
+          <div class="shot"><img alt="" /><span>24판</span></div>
+          <div class="readout"><i></i><b></b><output></output></div>
+        </article>
+        <article>
+          <div class="shot"><img alt="" /><span>25판</span></div>
+          <div class="readout"><i></i><b></b><output></output></div>
+        </article>
+      </section>
+      <div class="labels">
+        <span id="scene"></span><span>같은 시점 사진 · <time></time></span>
+      </div>
+      <div id="chapters" role="group" aria-label="주요 시점"></div>
+      <div class="legend">
+        <span id="unit"></span><span class="old">24판</span><span class="new">25판</span>
+      </div>
+      <canvas id="plot" aria-label="시간에 따른 두 판의 주행 지표 비교"></canvas>
+      <section class="scrub" aria-label="기록 탐색">
+        <button id="play">재생</button>
+        <input type="range" id="cursor" aria-label="경과 시간" min="0" step="1" />
+        <output id="elapsed"></output>
+        <select id="rate" aria-label="재생 속도">
+          <option value=".5">½배속</option>
+          <option value="1" selected>1배속</option>
+          <option value="2">2배속</option>
+          <option value="4">4배속</option>
+        </select>
+      </section>
+      <footer>
+        조향 보조를 켜고 스틱을 한 자리에 유지했습니다. 60Hz로 계산한 게임의 위치와 속도를 그래프로
+        재생합니다. 사진은 기록 시간에 가장 가까운 촬영 지점에서 전환됩니다.
+      </footer>
+    </main>
+    <script src="runs.js"></script>
+    <script src="signal.js"></script>
+  </body>
+</html>

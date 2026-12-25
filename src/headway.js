@@ -23,8 +23,11 @@ export function headway(g, west, lateral, gas) {
     for (const j of g.traffic.items) {
       if (!j.main) continue
       const distance = (g.z - j.k) * west - line(j.k) - 0.65
-      if (distance < -0.2 || distance > horizon || (j.main === 1 && distance < (v * v) / 24 + 0.85))
-        continue
+      if (distance < -0.2 || distance > horizon) continue
+      // Once committed to braking on amber, don't reinterpret the last
+      // 85 cm as permission to accelerate with the car nearly stationary.
+      if (g.stopPlan !== j && j.main === 1 && distance < (v * v) / 24 + 0.85) continue
+      g.stopPlan = j
       const room = Math.max(0, distance - 0.12)
       const speed = Math.min(room * 1.29, Math.sqrt(21.4 * room + 4) - 2)
       if (speed < limit) limit = speed

@@ -1,3 +1,5 @@
+import { paceGalleryQA } from './pace-gallery-qa.mjs'
+import { signalQA } from './signal-qa.mjs'
 import { turnsQA } from './turns-qa.mjs'
 import { replayQA } from './replay-qa.mjs'
 import { rideQA } from './ride-qa.mjs'
@@ -46,6 +48,8 @@ import { arrivalQA } from './arrival-qa.mjs'
 import { zoneQA } from './zone-qa.mjs'
 import { firstRoad } from './first-road.mjs'
 const suites = {
+  signal: signalQA,
+  paceGallery: paceGalleryQA,
   firstRoad,
   roofs: roofsQA,
   glass: glassQA,

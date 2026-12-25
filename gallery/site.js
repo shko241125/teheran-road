@@ -66,6 +66,7 @@ function select(i) {
   const launch = by('sceneLink')
   const studio = chapter.id === '14' && document.documentElement.dataset.studio
   const extra = {
+    25: ['두 주행 비교', ''],
     24: ['글라스타워 걷기', '?visit=glass'],
     23: ['건물 지도 열기', '?atlas=heights'],
     22: ['출발 시간 비교', ''],
@@ -86,15 +87,17 @@ function select(i) {
   launch.hidden = !extra
   if (extra) {
     launch.firstChild.textContent = extra[0] + ' '
+    const replay = {
+      25: 'gallery/v25/signal.html',
+      22: 'gallery/v22/start.html',
+      18: 'gallery/v18/replay.html',
+    }
     launch.href =
-      chapter.id === '22'
-        ? 'gallery/v22/start.html'
-        : chapter.id === '18'
-          ? 'gallery/v18/replay.html'
-          : studio ||
-            (location.protocol === 'file:'
-              ? 'Nightline.html'
-              : document.querySelector('.play').getAttribute('href')) + extra[1]
+      replay[chapter.id] ||
+      studio ||
+      (location.protocol === 'file:'
+        ? 'Nightline.html'
+        : document.querySelector('.play').getAttribute('href')) + extra[1]
   }
   by('items').replaceChildren(
     ...chapter.notes.map((note) => {

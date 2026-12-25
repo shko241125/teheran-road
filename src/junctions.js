@@ -194,7 +194,13 @@ export function controlJunctions(g) {
     }
     if (j.phase >= cycle.side && previous < cycle.side) {
       // Hold a short all-red if through traffic is still leaving the box.
-      let busy = false
+      // A slow driver can still be crossing after the lead convoy leaves.
+      const driver = g.walk ? g.car : g
+      let busy =
+        !!driver &&
+        Math.abs(driver.z - j.k) < line(j.k) - 0.24 &&
+        Math.abs(driver.x - center(driver.z)) < 17.4 &&
+        Math.abs(Math.cos(driver.a)) > 0.58
       for (let h = 8; h < 8 + 4 * N; h += 4)
         if (Math.abs(s[h] - j.k) < line(j.k) - 3.2) {
           busy = true
@@ -216,6 +222,7 @@ export function controlJunctions(g) {
       } else j.blocked = 0
     }
     j.main = j.phase < cycle.amber ? 0 : j.phase < cycle.red ? 1 : 2
+    if (g.stopPlan === j && j.main === 0) g.stopPlan = null
     j.side = j.phase < cycle.side || j.phase >= cycle.sideRed ? 2 : j.phase < cycle.sideAmber ? 0 : 1
     s[520 + i] = j.main
     for (const movement of j.movements) sideFlow(g, j, movement)

@@ -6,11 +6,13 @@
 
 ## 작업 폴더 최신판
 
-[바로 운전하기](http://127.0.0.1:4173/) · [글라스타워 걷기](http://127.0.0.1:4173/?visit=glass) · [곡면 모델과 차량 복귀 시험](docs/GLASS.md) · [건물 높이 지도](http://127.0.0.1:4173/?atlas=heights) · [건축물대장과 추정 근거](docs/ROOFS.md) · [5개 환경에서 출발 시간 비교](http://127.0.0.1:4173/showcase/gallery/v22/start.html) · [출발 지연과 재시도](docs/STARTUP.md#22판--삼성역부터-출발)
+[바로 운전하기](http://127.0.0.1:4173/) · [정지선과 저속 주행 전후 비교](http://127.0.0.1:4173/showcase/gallery/v25/signal.html) · [시험 방법과 수치](docs/SIGNALS.md)
+
+[글라스타워 걷기](http://127.0.0.1:4173/?visit=glass) · [곡면 모델과 차량 복귀 시험](docs/GLASS.md) · [건물 높이 지도](http://127.0.0.1:4173/?atlas=heights) · [건축물대장과 추정 근거](docs/ROOFS.md) · [5개 환경에서 출발 시간 비교](http://127.0.0.1:4173/showcase/gallery/v22/start.html) · [출발 지연과 재시도](docs/STARTUP.md#22판--삼성역부터-출발)
 
 [걷는 해솔과 장비](http://127.0.0.1:4173/?studio=gear) · [작업복과 장갑 제작 과정](docs/WORKWEAR.md) · [해솔 얼굴](http://127.0.0.1:4173/?studio=haesol) · [눈과 시선](http://127.0.0.1:4173/?studio=eyes) · [얼굴과 머리 제작 과정](docs/PORTRAIT.md) · [새 해태 GT](http://127.0.0.1:4173/?studio=haetae) · [모델과 실측](docs/HAETAE.md) · [주행 떨림과 조향 개선](docs/RIDE.md) · [왼손 원형 스틱](#모바일-조작) · [삼성역 두 광장](docs/SQUARE.md) · [해솔의 등강복](docs/ASCENT.md) · [설호 S](docs/SEOLHO.md) · [3D 전시실](docs/STUDIO.md) · [초기 로딩 개선](docs/STARTUP.md)
 
-`npm start` 실행 후 [광장 산책](http://127.0.0.1:4173/?visit=plaza)이나 [단계별 비교](http://127.0.0.1:4173/showcase/index.html#build-24)를 열어 보세요. 최신 개발판은 로컬에 있습니다. 아래 공개 웹 주소에서는 10판이 열립니다.
+`npm start` 실행 후 [광장 산책](http://127.0.0.1:4173/?visit=plaza)이나 [단계별 비교](http://127.0.0.1:4173/showcase/index.html#build-25)를 열어 보세요. 최신 개발판은 로컬에 있습니다. 아래 공개 웹 주소에서는 10판이 열립니다.
 
 ## 바로 플레이
 
