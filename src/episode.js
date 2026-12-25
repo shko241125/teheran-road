@@ -1,0 +1,189 @@
+// Authored positions are metres along the projected Teheran corridor.
+import { center, bearing } from './world.js'
+
+export const spawn = 2477
+export const stationBay = { x: center(1254) + 13.52, z: 1254 }
+export const relay = { x: center(1240) + 18.86, z: 1240 }
+export const finishLine = { x: center(56) + 6, z: 56 }
+export const gates = [259, 508, 765, 1010, 1334, 1600, 1810, 2070, 2270, 2500].map((z, i) => ({
+  z,
+  x: center(z) - [6, 12, 4, 10, 4, 11, 4, 12, 4, 10][i],
+}))
+
+export const routeNames = { escort: '셔틀 호송', decoy: '회수차 유인' }
+export const cast = {
+  control: { name: '강도윤', role: '관제실', tile: 0 },
+  byeol: { name: '윤별', role: '219번 승객', tile: 1 },
+  haesol: { name: '윤해솔', role: '복구 기사', tile: 2 },
+  driver: { name: '박기수', role: '219번 기사', tile: 3 },
+}
+export const badges = [
+  '주파수 추적',
+  '선릉 복구',
+  '역삼 도착',
+  '길잡이',
+  '미끼 작전',
+  '완벽한 수신',
+  '무사고',
+  '게이트 마스터',
+  '먼저 내민 손',
+  '마지막 승객',
+  '골목의 달인',
+  '발맞추기',
+  '유령 주파수',
+  '한 층의 불빛',
+  '막차는 간다',
+  '두 갈래 빛',
+  '주파수 장인',
+]
+export const badgeDetails = [
+  '선릉역 도착',
+  '주파수 조율 성공',
+  '첫 임무 완수',
+  '셔틀 호송 성공',
+  '회수차 유인 성공',
+  '신호 5개 모두 수집',
+  '충돌·재시도 없이 완주',
+  '기록 도전 10개 모두 통과',
+  '보리와 인사하기',
+  '보리와 귀환',
+  '모퉁이 7곳 모두 정밀 통과',
+  '놀라게 하거나 부르지 않고 복귀',
+  '이동 기록 3개 복구',
+  '삼성역 승강기에 먼저 전력 공급',
+  '막차에 먼저 전력 공급',
+  '한 번의 운행으로 두 회선 복구',
+  '세 번 모두 정밀 복사 · 무사고 무재시도',
+]
+const beacon = (z, lane, r = 3.05) => ({ x: center(z) + lane, z, lane, r, a: bearing(z) })
+export const trace = [
+  beacon(2304, 5.76, 3.25),
+  beacon(2070, 13.44),
+  beacon(1810, 1.92),
+  beacon(1584, 9.6),
+  beacon(1390, 5.76),
+]
+// An open gap spans two lanes. These are power-company scanner curtains, not hard walls.
+export const screens = [beacon(981, 3.84, 3.94), beacon(688, 11.52, 3.94), beacon(350, 3.84, 3.94)]
+export const lamps = [
+  beacon(1020, 9.6, 3.2),
+  beacon(722, 1.92, 3.2),
+  beacon(440, 9.6, 3.2),
+  beacon(205, 5.76, 3.2),
+]
+export const signalLines = [
+  ['control', '해솔아, 별이가 탄 219번이 사라졌어. 파란 신호를 따라가.'],
+  ['byeol', '언니, 들려? 버스 안에 불이 다 꺼졌어.'],
+  ['haesol', '별아, 창문 밖에 뭐가 보여?'],
+  ['byeol', '선릉역 9번 출구야. 사람들이 손전등을 켜고 있어.'],
+  ['control', '정전으로 자동 회수차가 출동했어. 셔틀 배터리를 가져갈 거야.'],
+  ['driver', '배터리가 없으면 여기 갇힙니다. 9번 출구 중계기부터 살려 주세요.'],
+]
+export const endings = {
+  escort: [
+    ['driver', '역삼역 도착했습니다. 다들 한 분씩, 천천히 내리세요.'],
+    ['byeol', '언니, 오늘은 내가 데리러 오기로 했는데 또 반대네.'],
+    ['haesol', '그럼 집까지는 네가 운전해.'],
+  ],
+  decoy: [
+    ['control', '회수차가 빈 신호를 따라갔어. 219번은 역삼역에 무사히 도착했어.'],
+    ['byeol', '언니, 지금 여기 불 켜지는 거 보여?'],
+    ['haesol', '보여. 거기 꼼짝 말고 있어. 이번엔 같이 가자.'],
+  ],
+}
+export const calibrationTargets = [0.36, 0.71, 0.49, 0.28]
+export const gaugePosition = (p) => 1 - Math.abs(1 - (p % 2))
+export function newSession() {
+  return {
+    scans: 0,
+    next: 0,
+    locks: 0,
+    required: 0,
+    misses: 0,
+    fault: 0,
+    impactCount: 0,
+    cleanPasses: 0,
+    collisions: 0,
+    boosts: 0,
+    restarts: 0,
+    route: null,
+    branchTime: 0,
+    mark: 0,
+    cleared: 0,
+    ignored: 0,
+    checkpoint: null,
+    wait: 0,
+    gap: 0,
+    escortTime: 0,
+    goodTime: 0,
+    maxHeat: 0,
+    pressureTime: 0,
+    nearTime: 0,
+    minDistance: 1e4,
+    evasions: 0,
+    parkBonus: false,
+    braking: false,
+    coast: false,
+    recoveryCount: 0,
+  }
+}
+export function stepCalibration(state, dt) {
+  const assist = Math.min(state.misses, 5)
+  state.phase += (dt * (0.78 + 0.115 * state.index)) / (1 + assist * 0.16)
+  state.cooldown = Math.max(0, state.cooldown - dt)
+}
+export function calibrationStats(state) {
+  const target = calibrationTargets[state.index]
+  const tolerance = 0.16 + Math.min(state.misses, 5) * 0.035
+  const value = gaugePosition(state.phase)
+  return { value, target, tolerance, valid: Math.abs(value - target) <= tolerance }
+}
+export function narrative(g) {
+  const m = g.mission
+  if (g.stage === 0) {
+    if (m.next < trace.length)
+      return ['01 / 03   ·   삼성역', '219번 신호 추적', '파란 고리 통과  ·  ' + m.scans + ' / 5']
+    return ['01 / 03   ·   선릉역', '9번 출구에 정차', '오른쪽 차로로 이동 후 제동']
+  }
+  if (g.stage === 1) {
+    if (!g.walk) return ['02 / 03   ·   선릉역', '차에서 내리기', '보도에 있는 중계기로 이동']
+    return [
+      '02 / 03   ·   선릉역',
+      g.prompt === '조율 시작' ? '중계기 주파수 복구' : '중계기로 이동',
+      '수신 ' + m.scans + ' / 5  ·  조율 ' + m.locks + ' / ' + m.required,
+    ]
+  }
+  if (g.stage === 2)
+    return [
+      '02 / 03   ·   ' + routeNames[m.route],
+      g.vehicle.name + '에 탑승',
+      m.route === 'decoy' ? '회수차를 역삼역까지 유인하세요' : '버스보다 조금 앞서 달리세요',
+    ]
+  if (g.stage === 3) {
+    if (g.walk) return ['03 / 03   ·   역삼역', '차량에 탑승', '차량으로 돌아가세요']
+    if (m.route === 'escort') {
+      if (g.z < 74) return ['03 / 03   ·   역삼역', '셔틀 도착 대기', '호송 차량이 도착할 때까지 정차']
+      return [
+        '03 / 03   ·   셔틀 호송',
+        m.gap > 85 ? '감속해 신호 유지' : m.gap < 10 ? '셔틀 앞으로 이동' : '219번을 역삼역으로',
+        '앞서기 10~85m  ·  유도등 ' + m.cleared + ' / 4',
+      ]
+    }
+    return [
+      '03 / 03   ·   회수차 유인',
+      m.mark < screens.length ? '차단선 틈으로 통과' : '역삼역까지 따돌리기',
+      m.mark < screens.length ? '연두색 통로  ·  ' + m.cleared + ' / 3' : '포착 게이지가 차기 전에 도착',
+    ]
+  }
+  if (g.stage === 5)
+    return [
+      'TIME ATTACK',
+      '삼성역 게이트 ' + (g.gate + 1) + ' / ' + gates.length,
+      g.time.toFixed(1) + '초  ·  벌점 +' + g.penalties + '초',
+    ]
+  return [
+    'FREE DRIVE',
+    g.pin ? g.directions?.tip || '경로 계산 중' : '자유 주행',
+    g.pin ? (g.pin.label || '목적지') + ' 방향' : '지도에서 목적지 설정',
+  ]
+}

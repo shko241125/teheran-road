@@ -1,0 +1,490 @@
+import * as T from 'three'
+import { flightFrame, totalJump } from './leap.js'
+import { axles } from './running-gear.js'
+import { runner } from './haesol.js'
+import { mesh, box, material, unlit, bake } from './models.js'
+import { canvasTexture } from './city.js'
+import { fleet, selectPaint, installVehicle } from './vehicles.js'
+import { clamp } from './sim.js'
+const $ = (id) => document.getElementById(id)
+const hex = (n) => '#' + n.toString(16).padStart(6, '0')
+function depot() {
+  const scene = new T.Scene(),
+    camera = new T.PerspectiveCamera(35, 1, 0.05, 48)
+  const cool = unlit(0x97eef9),
+    white = unlit(0xe0ecff),
+    hazard = unlit(0xf9ae50)
+  const shell = new T.Group()
+  scene.userData.depot = true
+  scene.add(shell)
+  scene.background = new T.Color(0x101724)
+  scene.fog = new T.Fog(0x141d35, 9, 27)
+  scene.add(new T.HemisphereLight(0xe3eeff, 0x9d84a0, 1.46))
+  const lamps = []
+  for (const [color, strength, x, y, z] of [
+    [0xffedd6, 2.43, 6, 12, 3],
+    [0x79dfff, 2.03, -8, 6, -4],
+    [0xffb6ae, 1.24, 2, 3, -7],
+  ]) {
+    const lamp = new T.DirectionalLight(color, strength)
+    lamp.position.set(x, y, z)
+    scene.add(lamp)
+    lamps.push(lamp)
+  }
+  const deck = canvasTexture(1024, 1024, (c, w, h) => {
+    c.fillStyle = '#444e61'
+    c.fillRect(0, 0, w, h)
+    c.strokeStyle = '#222c41'
+    c.lineWidth = 2
+    for (let i = 0; i <= w; i += 128) {
+      c.strokeRect(i, 0, 128, h)
+      c.strokeRect(0, i, w, 128)
+    }
+    c.translate(512, 512)
+    for (const [r, col, size] of [
+      [410, '#192339', 4],
+      [400, '#7888a1', 1.5],
+      [374, '#d6f6f8', 2],
+      [348, '#243244', 1],
+    ]) {
+      c.strokeStyle = col
+      c.lineWidth = size
+      c.beginPath()
+      c.arc(0, 0, r, 0, Math.PI * 2)
+      c.stroke()
+    }
+    for (let i = 0; i < 96; i++) {
+      c.fillStyle = i % 4 ? '#acbdd3' : '#d1ff66'
+      c.fillRect(-1, 380, 2, i % 4 ? 6 : 14)
+      c.rotate(Math.PI / 48)
+    }
+    for (const sign of [-1, 1]) {
+      c.fillStyle = '#dbe6f6'
+      c.fillRect(-264, sign * 180, 528, 3)
+      c.fillRect(-264, sign * 187, 528, 1)
+      c.fillStyle = '#182238'
+      c.fillRect(-259, sign * 225, 89, 13)
+      c.fillStyle = '#b6efdd'
+      c.font = 'bold 10px Arial'
+      c.fillText('T H R    /    2 1 9', -252, sign * 225 + 10)
+    }
+    let shade = c.createRadialGradient(0, 0, 80, 0, 0, 545)
+    shade.addColorStop(0, '#a4bfd137')
+    shade.addColorStop(1, '#040c20b0')
+    c.fillStyle = shade
+    c.fillRect(-512, -512, 1024, 1024)
+  })
+  box(shell, 0, -0.15, 0, 60, 0.2, 60, 0x171c2b)
+  mesh(
+    shell,
+    new T.PlaneGeometry(10, 10),
+    new T.MeshPhongMaterial({ map: deck, shininess: 5 }),
+    0,
+    0.001
+  ).rotation.x = -Math.PI / 2
+  const occlusion = canvasTexture(256, 256, (c) => {
+    const grad = c.createRadialGradient(128, 128, 34, 128, 128, 128)
+    grad.addColorStop(0, '#00000aff')
+    grad.addColorStop(0.53, '#00000ae6')
+    grad.addColorStop(1, '#00000a00')
+    c.fillStyle = grad
+    c.fillRect(0, 0, 256, 256)
+  })
+  const shadow = mesh(
+    scene,
+    new T.PlaneGeometry(1, 1),
+    new T.MeshBasicMaterial({ map: occlusion, transparent: true, depthWrite: false }),
+    0,
+    0.012,
+    0
+  )
+  shadow.rotation.x = -Math.PI / 2
+  const lettering = canvasTexture(2048, 512, (c, w, h) => {
+    c.fillStyle = '#283549'
+    c.fillRect(0, 0, w, h)
+    c.fillStyle = '#b6e8f1'
+    c.font = 'italic 950 215px Arial'
+    c.fillText('NIGHTLINE', 82, 293, 1480)
+    c.fillStyle = '#a9b8d0'
+    c.font = 'bold 58px Arial'
+    c.fillText('T E H E R A N     /     S E O U L      •      M O B I L I T Y', 108, 398, 1270)
+    c.fillStyle = '#caff55'
+    c.font = 'italic 900 292px Arial'
+    c.fillText('02', 1590, 354, 377)
+    c.fillStyle = '#0e18252e'
+    for (let v = 0; v < 512; v += 24) c.fillRect(0, v, w, 4)
+  })
+  const letteringMat = new T.MeshBasicMaterial({ map: lettering })
+  for (let side = 0; side < 4; side++) {
+    const wall = new T.Group()
+    wall.rotation.y = (side * Math.PI) / 2
+    scene.add(wall)
+    box(wall, 0, 4, -8.4, 16.8, 9, 0.25, 0x202e42)
+    mesh(wall, new T.PlaneGeometry(10.6, 2.65), letteringMat, 0, 2.86, -8.21)
+    for (let i = -8; i <= 8; i++) {
+      if (Math.abs(i) >= 6) {
+        box(wall, i, 3, -8, 0.27, 6, 0.42, 0x132134)
+        box(wall, i, 2, -7.77, 0.046, 3.63, 0.027, i % 2 ? cool : white)
+      }
+      box(wall, i, 0.4, -8, 0.981, 0.8, 0.48, 0x101725)
+      box(wall, i, 0.397, -7.74, 0.55, 0.041, 0.023, hazard)
+    }
+    for (let z = -7; z < 0; z += 2.1) {
+      box(wall, 0, 5.5, z, 14, 0.142, 0.366, 0x171f32)
+      box(wall, 0, 5.414, z, 12, 0.037, 0.189, white)
+    }
+    box(wall, 0, 1.146, -8.11, 16, 0.045, 0.11, cool)
+    box(wall, 0, 4.441, -8.025, 16, 0.102, 0.14, white)
+    bake(wall)
+  }
+  bake(shell)
+  const turntable = new T.Group()
+  scene.add(turntable)
+  // A seamless portrait sweep keeps the depot lettering out of the close lens.
+  const softbox = canvasTexture(1024, 1024, (c, w, h) => {
+    const g = c.createRadialGradient(w * 0.62, h * 0.46, 15, w * 0.55, h * 0.5, w * 0.56)
+    g.addColorStop(0, '#516375')
+    g.addColorStop(0.45, '#2a3c50')
+    g.addColorStop(1, '#0c1224')
+    c.fillStyle = g
+    c.fillRect(0, 0, w, h)
+    const wash = c.createLinearGradient(0, 0, w, h)
+    wash.addColorStop(0, 'rgba(89,170,183,.32)')
+    wash.addColorStop(0.54, 'rgba(120,190,219,0)')
+    wash.addColorStop(1, 'rgba(242,156,114,.19)')
+    c.fillStyle = wash
+    c.fillRect(0, 0, w, h)
+  })
+  const sweep = mesh(
+    scene,
+    new T.PlaneGeometry(2, 2),
+    new T.MeshBasicMaterial({ map: softbox, depthTest: true, depthWrite: true })
+  )
+  sweep.renderOrder = -100
+  return { scene, camera, turntable, shadow, shell, lamps, sweep }
+}
+export function createGarage(renderer, game, getVehicle, onFinish) {
+  let room = null,
+    selected = 0,
+    colors,
+    spin = 0,
+    height = 0,
+    drag = null,
+    start = 0
+  const area = $('turntable')
+  let carView = 0
+  const carCams = [...$('carView').children]
+  const wheelPoint = new T.Vector3(),
+    upAxis = new T.Vector3(0, 1, 0)
+  function carFraming(i) {
+    carView = i
+    spin = [0.82, Math.PI - 0.288, 1.934, -0.054, 0.329][i]
+    height = [0.245, 0.157, 0.134, 0.286, 0.213][i]
+    for (const [k, b] of carCams.entries()) b.setAttribute('aria-pressed', k === i ? 'true' : 'false')
+    $('dragText').textContent = i === 3 ? '드래그해서 실내 둘러보기' : '드래그해서 차량 둘러보기'
+    start = performance.now()
+  }
+  for (const [i, b] of carCams.entries()) b.onclick = () => carFraming(i)
+  let crew = false,
+    inspect,
+    helmet = true,
+    pace = 0,
+    expression = 0,
+    previewT = 0,
+    frameIndex = 1
+  const racks = ['frameRack', 'paceRack', 'gearRack', 'moodRack']
+  function mark() {
+    for (const [i, rack] of racks.entries())
+      for (const [j, button] of [...$(rack).children].entries()) {
+        button.setAttribute(
+          'aria-pressed',
+          j === [frameIndex, pace, helmet ? 0 : 1, expression][i] ? 'true' : 'false'
+        )
+      }
+  }
+  for (const [i, rack] of racks.entries())
+    for (const [j, button] of [...$(rack).children].entries()) {
+      button.onclick = () => {
+        if (i === 0) frameIndex = j
+        if (i === 1) {
+          pace = j
+          previewT = 0
+          if (j) frameIndex = 0
+        }
+        if (i === 2) helmet = j === 0
+        if (i === 3) {
+          expression = j
+          frameIndex = Math.max(2, frameIndex)
+          pace = 0
+        }
+        start = performance.now() + 3400
+        mark()
+      }
+    }
+  function inspectCrew(active) {
+    crew = active
+    $('gearPage').hidden = !crew
+    $('carPage').hidden = crew
+    $('inspectMode').textContent = crew ? '차량 보기　↗' : '윤해솔 보기　↗'
+    $('inspectMode').ariaLabel = crew ? '차량 보기' : '윤해솔 인물 보기'
+    $('dragText').textContent = crew ? '드래그해서 둘러보기' : '드래그해서 차량 둘러보기'
+    start = performance.now()
+    if (crew) {
+      if (!inspect) inspect = runner()
+      spin = Math.PI + 0.281
+      height = 0.016
+      room.turntable.clear()
+      room.turntable.add(inspect.root)
+      room.shadow.scale.set(0.88, 1.11, 1)
+      mark()
+    } else {
+      carFraming(0)
+      showVehicle()
+    }
+  }
+  $('inspectMode').onclick = () => inspectCrew(!crew)
+  $('gearApply').onclick = () => finish(true)
+  function showVehicle() {
+    const id = selected,
+      cfg = fleet[id],
+      v = getVehicle(id)
+    room.turntable.clear()
+    const preview = v.root.clone(true)
+    preview.visible = true
+    preview.traverse((m) => {
+      if (m.name === 'grip' || m.name === 'driver arms' || m.name === 'exhaust') m.visible = false
+      if (['steering', 'knuckle', 'rolling', 'coach'].includes(m.name)) m.rotation.set(0, 0, 0)
+      if (m.name === 'wiper') m.rotation.z = 0.051
+      if (m.name === 'active spoiler') {
+        m.rotation.x = 0
+        m.position.y = 0.945
+      }
+      if (m.name === 'side view') m.material = material(0x5d7589)
+    })
+    preview.position.set(0, 0.012, 0)
+    preview.rotation.set(0, 0, 0)
+    room.turntable.add(preview)
+    room.shadow.scale.set(cfg.width * 1.7, cfg.length * 1.37, 1)
+    $('carName').textContent = cfg.name
+    $('carCode').textContent = cfg.code
+    $('carInfo').textContent = cfg.summary
+    $('carIndex').textContent = '0' + (id + 1) + '   /   0' + fleet.length
+    $('vehicleSpecs').innerHTML = [
+      ['길이', cfg.length.toFixed(2) + ' m'],
+      ['주행 상한', Math.round(cfg.top * 3.6) + ' km/h'],
+      ['부스트 상한', Math.round(cfg.boost * 3.6) + ' km/h'],
+    ]
+      .map(([k, value]) => '<div><span>' + k + '</span><b>' + value + '</b></div>')
+      .join('')
+    const colorsEl = $('swatches')
+    colorsEl.replaceChildren()
+    for (const [i, [label, color]] of cfg.colors.entries()) {
+      const swatch = document.createElement('button')
+      swatch.style.setProperty('--paint', hex(color))
+      swatch.title = label
+      swatch.setAttribute('aria-label', label)
+      swatch.onclick = () => {
+        colors[selected] = i
+        paint()
+      }
+      colorsEl.appendChild(swatch)
+    }
+    paint()
+  }
+  function paint() {
+    const id = selected,
+      c = colors[id]
+    getVehicle(id).paint.color.setHex(selectPaint(id, c))
+    $('colorName').textContent = fleet[id].colors[c][0]
+    for (const [i, b] of [...$('swatches').children].entries())
+      b.setAttribute('aria-pressed', i === c ? 'true' : 'false')
+  }
+  function enter(seeCrew = false) {
+    if (!room) room = depot()
+    selected = game.vehicleId
+    colors = [...game.paint]
+    spin = 0.82
+    height = 0.245
+    start = performance.now()
+    $('showroom').hidden = false
+    document.body.classList.add('inGarage')
+    $('hud').inert = true
+    helmet = game.helmet !== false
+    pace = 0
+    expression = 0
+    frameIndex = 1
+    inspectCrew(seeCrew)
+  }
+  function finish(commit) {
+    if ($('showroom').hidden) return
+    if (commit) {
+      if (crew) game.helmet = helmet
+      else {
+        installVehicle(game, selected)
+        game.paint = colors
+      }
+      game.save(game)
+    }
+    for (let i = 0; i < fleet.length; i++) getVehicle(i).paint.color.setHex(selectPaint(i, game.paint[i]))
+    $('showroom').hidden = true
+    document.body.classList.remove('inGarage')
+    $('hud').inert = false
+    room.turntable.clear()
+    renderer.setViewport(0, 0, innerWidth, innerHeight)
+    drag = null
+    onFinish(commit, crew)
+  }
+  function step(d) {
+    if (crew) {
+      frameIndex = (frameIndex + d + 4) % 4
+      mark()
+      return
+    }
+    selected = (selected + d + fleet.length) % fleet.length
+    showVehicle()
+  }
+  $('carPrev').onclick = () => step(-1)
+  $('carNext').onclick = () => step(1)
+  $('carChoose').onclick = () => finish(true)
+  $('carBack').onclick = () => finish(false)
+  area.onpointerdown = (e) => {
+    if (e.target.closest('button')) return
+    area.setPointerCapture(e.pointerId)
+    drag = { id: e.pointerId, x: e.clientX, y: e.clientY }
+  }
+  area.onpointermove = (e) => {
+    if (!drag || e.pointerId !== drag.id) return
+    spin += (e.clientX - drag.x) * 0.009
+    const interior = !crew && carView === 3
+    height = clamp(
+      height + (e.clientY - drag.y) * 0.0045,
+      crew || interior ? -0.375 : 0.045,
+      crew ? 0.565 : 1.07
+    )
+    if (interior) spin = clamp(spin, -1.33, 1.33)
+    drag.x = e.clientX
+    drag.y = e.clientY
+    start = performance.now() + 3100
+  }
+  area.onlostpointercapture =
+    area.onpointercancel =
+    area.onpointerup =
+      () => {
+        drag = null
+      }
+  function command(k) {
+    if (k === 'ArrowLeft' || k === 'KeyA') step(-1)
+    if (k === 'ArrowRight' || k === 'KeyD') step(1)
+    if (k === 'Escape' || k === 'KeyG') finish(false)
+    if (k === 'KeyH') inspectCrew(!crew)
+    if (k === 'Enter') finish(true)
+  }
+  function draw(now, dt, motion) {
+    if (!room || $('showroom').hidden) return
+    if (!drag && motion && now - start > 2000 && !crew && !carView) spin += dt * 0.118
+    const rect = area.getBoundingClientRect()
+    const aspect = rect.width / rect.height
+    const { camera, turntable, shadow } = room
+    camera.aspect = aspect
+    if (crew) {
+      const d = [3.67, 1.589, 0.884, 1.143][frameIndex],
+        up = [pace === 3 ? 1.052 : 0.877, 1.322, 1.566, 1.566][frameIndex]
+      const span = [pace === 3 ? 1.35 : 1.19, 0.48, 0.208, 0.147][frameIndex],
+        width = [0.5, 0.405, 0.184, 0.152][frameIndex]
+      camera.fov = (2 * Math.atan(Math.max(span, width / aspect) / d) * 180) / Math.PI
+      camera.position.set(0, up + Math.sin(height) * d, Math.cos(height) * d)
+      camera.lookAt(0, up, 0)
+      previewT += dt
+      let travel = null
+      if (pace === 3) {
+        const time = previewT * 0.67
+        const tick = ((time % 2.12) - 0.618) * 60
+        const lead = Math.floor(time / 2.12) % 2 ? 1 : -1
+        travel = { jump: tick < 0 || tick > totalJump ? null : { ...flightFrame(tick), lead } }
+      }
+      inspect.update(
+        dt * (pace === 3 ? 0.67 : 1),
+        [0, 2.35, 6.35, 5.33][pace],
+        0,
+        helmet,
+        [0, -1, 1][expression],
+        [0, 0.45, -0.36][expression],
+        0,
+        0,
+        travel
+      )
+    } else if (carView === 3) {
+      camera.fov = clamp((Math.atan(1.228 / aspect) * 360) / Math.PI, 62, 94)
+      camera.position.set(-0.071, selected ? 1.368 : 1.17, 0.303)
+      camera.rotation.set(-height, -spin, 0, 'YXZ')
+    } else if (carView) {
+      const spec = axles[selected],
+        wheel = carView === 2,
+        front = carView === 1
+      const span = wheel ? 0.636 : 1.19
+      const width = wheel ? 0.798 : 1.768
+      const d = wheel ? 1.86 : 5.491
+      wheelPoint
+        .set(
+          wheel ? -spec.frontTrack : 0,
+          wheel ? spec.radius + 0.056 : selected ? 0.834 : 0.646,
+          wheel ? spec.front : front ? -1.131 : 1.212
+        )
+        .applyAxisAngle(upAxis, spin)
+      camera.position.copy(wheelPoint)
+      camera.position.z += d * Math.cos(height)
+      camera.position.y += d * Math.sin(height)
+      camera.fov = (Math.atan(Math.max(span, width / aspect) / d) * 360) / Math.PI
+      camera.lookAt(wheelPoint)
+    } else {
+      // The wall is 8.2 m away. Widen the lens on portrait screens, keeping the
+      // camera inside the room and below the ceiling at maximum orbit height.
+      const d = Math.min(7.15, 4.42 / Math.max(0.001, Math.sin(height)))
+      camera.fov = Math.max(
+        31,
+        (2 * Math.atan((fleet[selected].length * 0.5 + 0.84) / (aspect * d)) * 180) / Math.PI,
+        (2 * Math.atan((1.57 + Math.sin(height) * 1.36) / d) * 180) / Math.PI
+      )
+      camera.position.set(0, 0.78 + Math.sin(height) * d, Math.cos(height) * d)
+      camera.lookAt(0, selected ? 0.88 : 0.74, 0)
+    }
+    const close = crew && frameIndex >= 2
+    room.shell.visible = !close
+    room.sweep.visible = close
+    room.shadow.visible = !close
+    if (close) {
+      const edge = Math.tan((Math.PI * camera.fov) / 360) * 4
+      room.sweep.quaternion.copy(camera.quaternion)
+      room.sweep.position
+        .copy(camera.position)
+        .addScaledVector(camera.getWorldDirection(new T.Vector3()), 4)
+      room.sweep.scale.set(edge * Math.max(1, aspect) * 1.001, edge * 1.001, 1)
+    }
+    const [key, rim, fill] = room.lamps
+    key.position.set(...(crew ? [4.6, 6.7, 6.92] : [6, 12, 3]))
+    key.intensity = crew ? 2.06 : 2.43
+    rim.position.set(...(crew ? [-5, 3, -3] : [-8, 6, -4]))
+    rim.intensity = crew ? 2.55 : 2.03
+    fill.intensity = crew ? 2.07 : 1.24
+    camera.updateProjectionMatrix()
+    turntable.rotation.y = !crew && carView === 3 ? 0 : spin
+    shadow.rotation.set(-Math.PI / 2, 0, spin, 'YXZ')
+    renderer.setViewport(0, innerHeight - rect.bottom, rect.width, rect.height)
+    renderer.info.reset()
+    renderer.render(room.scene, camera)
+  }
+  return {
+    enter,
+    command,
+    draw,
+    get display() {
+      return room?.turntable.children[0]
+    },
+    get inspecting() {
+      return crew ? inspect : null
+    },
+    get open() {
+      return !$('showroom').hidden
+    },
+  }
+}

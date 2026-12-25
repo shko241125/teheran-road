@@ -1,0 +1,6 @@
+{
+ "test":"100 traffic offsets, casual driver, 210-second limit, decoy",
+ "metric":"repeats count hits attributed to the closest same vehicle within 180 ticks. pileups count any successive hits within 140 ticks.",
+ "before":{"count":100,"hits":551,"repeats":141,"pileups":161,"side":114,"wall":6,"near":516,"nearDouble":32,"afterGate":55,"front":431,"wrongway":0},
+ "after":{"count":100,"hits":387,"repeats":6,"pileups":11,"side":99,"wall":9,"near":511,"nearDouble":23,"afterGate":52,"front":277,"wrongway":2}
+}

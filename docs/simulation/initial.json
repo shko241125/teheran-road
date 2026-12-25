@@ -1,0 +1,104 @@
+{
+  "runs": 100,
+  "scenario": "W held, E interactions, no steering or braking",
+  "campaign": {
+    "success": {
+      "mean": 1,
+      "median": 1,
+      "min": 1,
+      "max": 1
+    },
+    "seconds": {
+      "mean": 71.342,
+      "median": 69.867,
+      "min": 66.567,
+      "max": 84.6
+    },
+    "bumps": {
+      "mean": 11.96,
+      "median": 11,
+      "min": 7,
+      "max": 28
+    },
+    "heat": {
+      "mean": 0.033,
+      "median": 0,
+      "min": 0,
+      "max": 0.85
+    },
+    "nearSec": {
+      "mean": 0.689,
+      "median": 0,
+      "min": 0,
+      "max": 4.867
+    },
+    "chaseSec": {
+      "mean": 40.624,
+      "median": 40.95,
+      "min": 37.8,
+      "max": 42.933
+    },
+    "maxGap": {
+      "mean": 57.318,
+      "median": 53.285,
+      "min": 51.818,
+      "max": 83.851
+    },
+    "gates": {
+      "mean": 0,
+      "median": 0,
+      "min": 0,
+      "max": 0
+    }
+  },
+  "trial": {
+    "success": {
+      "mean": 1,
+      "median": 1,
+      "min": 1,
+      "max": 1
+    },
+    "seconds": {
+      "mean": 59.929,
+      "median": 52.817,
+      "min": 52.817,
+      "max": 83.55
+    },
+    "bumps": {
+      "mean": 5.51,
+      "median": 0,
+      "min": 0,
+      "max": 51
+    },
+    "heat": {
+      "mean": 0,
+      "median": 0,
+      "min": 0,
+      "max": 0
+    },
+    "nearSec": {
+      "mean": 0,
+      "median": 0,
+      "min": 0,
+      "max": 0
+    },
+    "chaseSec": {
+      "mean": 0,
+      "median": 0,
+      "min": 0,
+      "max": 0
+    },
+    "maxGap": {
+      "mean": 0,
+      "median": 0,
+      "min": 0,
+      "max": 0
+    },
+    "gates": {
+      "mean": 5.17,
+      "median": 5,
+      "min": 4,
+      "max": 7
+    }
+  }
+}

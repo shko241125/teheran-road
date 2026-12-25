@@ -1,0 +1,946 @@
+import { updateEnvironment, timeNames, rainNames } from './weather.js'
+import { callHUD, callCamera, poseLastCall } from './last-call.js'
+import { readEcho, endingShot } from './echo.js'
+import { echoScene } from './echo-scene.js'
+import { operateRadio, terminalShot } from './field.js'
+import { trafficLights } from './traffic-lights.js'
+import { solid as blocked } from './clearance.js'
+import * as T from 'three'
+import { alleyDecor } from './courtyard.js'
+import { loadSide, shelter, onWheels, owner } from './rescue.js'
+import { eyePoint } from './cockpit.js'
+import { createGarage } from './garage.js'
+import { fleet, installVehicle, selectPaint } from './vehicles.js'
+import { moa } from './moa.js'
+import { mixer } from './audio.js'
+import mapData from '../data/corridor.json' with { type: 'json' }
+import districtData from '../data/district.json' with { type: 'json' }
+import footpathData from '../data/footpaths.json' with { type: 'json' }
+import { skyline } from './skyline.js'
+import dataCredit from '../public/licenses/Data.txt'
+import threeCredit from '../public/licenses/Three.txt'
+import uiCredit from '../public/licenses/Pretendard.txt'
+import speedCredit from '../public/licenses/Barlow.txt'
+import binary from './sim.wasm'
+import { stepTime, clamp } from './sim.js'
+import { buildCity } from './city.js'
+import { area, center } from './world.js'
+import { Game, badges, gates, relay, distance, angleDelta } from './play.js'
+import { atmosphere } from './sky.js'
+import { runner } from './haesol.js'
+import { traffic } from './motorpool.js'
+import { pedestrians } from './crowd.js'
+import { curbY } from './footpaths.js'
+import { coupe, shuttle } from './models.js'
+import { missionScenery } from './signals.js'
+import { readCheckpoint, restore, whereSaved } from './progress.js'
+import { episodeHUD, updatePanel } from './comms.js'
+import { stationBay, trace, lamps, screens } from './episode.js'
+import { drawMap, installAtlas } from './map.js'
+import { currentStreet } from './road-index.js'
+import { updateTrip } from './trip.js'
+import driveGrid from '../data/drive-grid.json' with { type: 'json' }
+const $ = (id) => document.getElementById(id)
+const text = (id, value) => {
+  if ($(id).textContent !== value) $(id).textContent = value
+}
+$('licenses').textContent = [dataCredit, threeCredit, uiCredit, speedCredit].join('\n\n')
+$('credits').ontoggle = () => {
+  if ($('credits').open && !$('download').href.startsWith('blob:')) {
+    $('download').href = URL.createObjectURL(
+      new Blob([JSON.stringify(mapData)], { type: 'application/json' })
+    )
+    $('gridFile').href = URL.createObjectURL(
+      new Blob([JSON.stringify(driveGrid)], { type: 'application/json' })
+    )
+    $('footpathFile').href = URL.createObjectURL(
+      new Blob([JSON.stringify(footpathData)], { type: 'application/json' })
+    )
+    $('district').href = URL.createObjectURL(
+      new Blob([JSON.stringify(districtData)], { type: 'application/json' })
+    )
+  }
+}
+const touch = matchMedia('(pointer:coarse)').matches
+let motion = !matchMedia('(prefers-reduced-motion: reduce)').matches
+const pressed = new Set()
+let paused = false,
+  audioOn = false,
+  quality = touch ? 1 : 2,
+  auto = true,
+  fps = 60,
+  frameTime = 0,
+  frameCount = 0,
+  low = 0,
+  notice,
+  cameraMode = 0
+let keys = new Set(),
+  pointers = new Map(),
+  orbit = 0,
+  drag = null,
+  tilt = 0,
+  mapTimer = 0
+const toast = (msg) => {
+  text('toast', msg)
+  $('toast').classList.add('show')
+  clearTimeout(notice)
+  notice = setTimeout(() => $('toast').classList.remove('show'), 2300)
+}
+function save(g) {
+  try {
+    localStorage.setItem(
+      'nightline-echo',
+      JSON.stringify({ best: g.echoBest, score: g.echoScore, point: g.echoSave })
+    )
+    localStorage.setItem('blackout-1', JSON.stringify([g.earned, g.best, g.record, g.bests]))
+    localStorage.setItem('blackout-bori', JSON.stringify([g.rescueBest, g.rescueSave]))
+    localStorage.setItem('blackout-journey', JSON.stringify(g.resumeData))
+    localStorage.setItem('blackout-ratings', JSON.stringify(g.ratings))
+    localStorage.setItem(
+      'blackout-prefs',
+      JSON.stringify({
+        motion,
+        steer: g.steeringAssist,
+        lighting: g.lighting,
+        precip: g.precip,
+        helmet: g.helmet !== false,
+        car: g.vehicleId,
+        paint: g.paint,
+      })
+    )
+  } catch {}
+}
+const mix = mixer(toast)
+const game = new Game(binary, save, toast, mix.event)
+game.lighting = 0
+game.precip = 0
+try {
+  const echoData = JSON.parse(localStorage.getItem('nightline-echo') || '{}')
+  if (Number.isFinite(echoData.best) && echoData.best > 0) game.echoBest = echoData.best
+  if (Number.isInteger(echoData.score) && echoData.score <= 100 && echoData.score > 0)
+    game.echoScore = echoData.score
+  game.echoSave = readEcho(echoData.point)
+} catch {}
+try {
+  const [earned, best, record, bests] = JSON.parse(localStorage.getItem('blackout-1') || '[]')
+  game.earned = earned | 0
+  game.best = Number(best) || 0
+  game.record = Number(record) || 0
+  const ratings = JSON.parse(localStorage.getItem('blackout-ratings') || '{}')
+  for (let name of ['escort', 'decoy']) {
+    if (Number.isFinite(bests?.[name]) && bests[name] > 0) game.bests[name] = bests[name]
+    if (Number.isFinite(ratings?.[name])) game.ratings[name] = ratings[name]
+  }
+  const [bestSide, savedSide] = JSON.parse(localStorage.getItem('blackout-bori') || '[]')
+  if (Number.isFinite(bestSide) && bestSide > 0) game.rescueBest = bestSide
+  if (savedSide?.version === 1) game.rescueSave = savedSide
+  game.resumeData = readCheckpoint(JSON.parse(localStorage.getItem('blackout-journey') || 'null'))
+  const prefs = JSON.parse(localStorage.getItem('blackout-prefs') || '{}')
+  if (Number.isInteger(prefs.lighting) && timeNames[prefs.lighting]) game.lighting = prefs.lighting
+  if (Number.isInteger(prefs.precip) && rainNames[prefs.precip]) game.precip = prefs.precip
+  installVehicle(game, prefs.car)
+  game.helmet = prefs.helmet !== false
+  for (let i = 0; i < fleet.length; i++) {
+    const color = prefs.paint?.[i]
+    if (Number.isInteger(color) && fleet[i].colors[color]) game.paint[i] = color
+  }
+  if (typeof prefs.motion === 'boolean') motion = prefs.motion
+  if (typeof prefs.steer === 'boolean') game.steeringAssist = prefs.steer
+} catch {}
+const canvas = $('game')
+let renderer
+try {
+  renderer = new T.WebGLRenderer({ canvas, antialias: !touch, powerPreference: 'high-performance' })
+} catch (e) {
+  $('loading').querySelector('span').textContent = 'WebGL 2를 지원하는 브라우저에서 열어 주세요.'
+  throw e
+}
+renderer.info.autoReset = false
+const scene = new T.Scene(),
+  camera = new T.PerspectiveCamera(61, 1, 0.075, 1800)
+const render = atmosphere(scene),
+  drawSkyline = skyline(scene),
+  updateCity = buildCity(scene),
+  vehicles = [],
+  walker = runner(),
+  updateLights = trafficLights(scene),
+  updateTraffic = traffic(scene),
+  updatePeds = pedestrians(scene),
+  updateBus = shuttle(scene),
+  updateBeacons = missionScenery(scene)
+scene.add(walker.root)
+function getVehicle(id) {
+  if (!vehicles[id]) {
+    const v = (vehicles[id] = id === 1 ? moa() : coupe())
+    v.root.visible = false
+    v.paint.color.setHex(selectPaint(id, game.paint[id]))
+    scene.add(v.root)
+  }
+  return vehicles[id]
+}
+let player = getVehicle(game.vehicleId)
+let drawCourtyard, drawEcho
+const garage = createGarage(renderer, game, getVehicle, (commit, crew) => {
+  player.root.visible = false
+  player = getVehicle(game.vehicleId)
+  resume()
+  if (commit && crew) toast('윤해솔  ·  ' + (game.helmet ? '현장 헬멧' : '무전 이어셋'))
+  else if (commit) toast(game.vehicle.name + '  ·  ' + game.vehicle.colors[game.paint[game.vehicleId]][0])
+})
+function openGarage(crew = false) {
+  clearInput()
+  if ($('panel').open) $('panel').close()
+  paused = true
+  audioState()
+  garage.enter(crew)
+}
+$('garageBtn').onclick = () => openGarage()
+$('operatorBtn').onclick = () => openGarage(true)
+const ring = new T.Mesh(
+  new T.RingGeometry(0.9, 1, 64),
+  new T.MeshBasicMaterial({ color: 0xcdff51, side: T.DoubleSide, transparent: true, opacity: 0.86 })
+)
+ring.rotation.x = -Math.PI / 2
+scene.add(ring)
+const arch = new T.Group()
+for (const s of [-1, 1]) {
+  const pillar = new T.Mesh(
+    new T.CylinderGeometry(0.105, 0.175, 5, 9),
+    new T.MeshBasicMaterial({ color: 0xcdff50 })
+  )
+  pillar.position.set(s * 3.6, 2.5, 0)
+  arch.add(pillar)
+  for (let k = 0; k < 4; k++) {
+    let m = new T.Mesh(new T.BoxGeometry(0.58, 0.19, 0.24), new T.MeshBasicMaterial({ color: 0xdfff66 }))
+    m.position.set(s * (3.6 - 0.23), 1.1 + k * 0.86, 0)
+    arch.add(m)
+  }
+}
+const topBar = new T.Mesh(new T.BoxGeometry(7.46, 0.15, 0.22), new T.MeshBasicMaterial({ color: 0xcaff50 }))
+topBar.position.y = 5
+arch.add(topBar)
+scene.add(arch)
+const target = new T.Vector3()
+function measureMap() {
+  const r = $('mapblock').getBoundingClientRect()
+  if (r.width > 0 && r.height > 0)
+    document.documentElement.style.setProperty('--mini-space', Math.ceil(innerHeight - r.top) + 'px')
+}
+if (typeof ResizeObserver !== 'undefined') new ResizeObserver(measureMap).observe($('mapblock'))
+function resize() {
+  measureMap()
+  const dpr = Math.min(devicePixelRatio, quality === 2 ? 1.7 : 1.25)
+  const cap = [860000, 1440000, 2800000][quality]
+  renderer.setPixelRatio(Math.min(dpr, Math.sqrt(cap / (innerWidth * innerHeight))))
+  renderer.setSize(innerWidth, innerHeight, false)
+  camera.aspect = innerWidth / innerHeight
+  camera.updateProjectionMatrix()
+}
+resize()
+addEventListener('resize', resize)
+function audioState() {
+  $('speaker').setAttribute('href', audioOn ? '#volume' : '#mute')
+  $('sound').setAttribute('aria-label', audioOn ? '소리 끄기' : '소리 켜기')
+  mix.state(audioOn, paused)
+}
+$('sound').onclick = () => {
+  audioOn = !audioOn
+  audioState()
+}
+$('fullscreen').onclick = async () => {
+  try {
+    if (document.fullscreenElement) await document.exitFullscreen()
+    else await document.documentElement.requestFullscreen()
+  } catch {
+    toast('이 브라우저에서는 전체 화면을 지원하지 않습니다')
+  }
+}
+function clearInput() {
+  keys.clear()
+  pressed.clear()
+  pointers.clear()
+  drag = null
+  document.querySelectorAll('.held').forEach((b) => b.classList.remove('held'))
+}
+function panel(mode = 'pause') {
+  paused = true
+  clearInput()
+  audioState()
+  const map = mode === 'map'
+  $('settings').hidden = map
+  $('atlas').hidden = !map
+  $('panel').classList.toggle('wide', map)
+  $('panel').querySelector('h2').textContent = map
+    ? '테헤란로 지도'
+    : mode === 'end'
+      ? '임무 완료'
+      : mode === 'badges'
+        ? '획득 배지'
+        : '일시정지'
+  text(
+    'story',
+    mode === 'end'
+      ? '통신망이 다시 연결됐습니다. 기록 ' +
+          game.time.toFixed(1) +
+          '초  ·  최고 기록 ' +
+          game.best.toFixed(1) +
+          '초. 이제 자유롭게 달릴 수 있습니다.'
+      : '퇴근길 정전으로 219번과 연락이 끊겼습니다. 복구 기사 윤해솔이 되어 동생 별이 탄 셔틀을 찾으세요.'
+  )
+  if (mode === 'end' && game.trialResult) {
+    $('panel').querySelector('h2').textContent = '기록 도전 완료'
+    text(
+      'story',
+      '게이트 ' +
+        game.hits +
+        ' / 10 통과  ·  주행 ' +
+        game.time.toFixed(1) +
+        '초 + 벌점 ' +
+        game.penalties +
+        '초 = ' +
+        game.score.toFixed(1) +
+        '초. 최고 기록 ' +
+        game.record.toFixed(1) +
+        '초'
+    )
+  }
+  text('quality', '화질 ' + (auto ? '자동' : ['낮음', '보통', '높음'][quality]))
+  text(
+    'stats',
+    Math.round(fps) +
+      ' FPS  ·  ' +
+      game.sim.mode +
+      '  ·  ' +
+      canvas.width +
+      ' × ' +
+      canvas.height +
+      '  ·  ' +
+      renderer.info.render.calls +
+      ' draws'
+  )
+  if (touch)
+    text(
+      'guide',
+      '주행 중 왼쪽 화살표를 톡 누르면 한 차로 이동합니다. 길게 누르면 직접 회전합니다. 번개 버튼은 부스트입니다.'
+    )
+  text('lighting', '시간대 · ' + timeNames[game.lighting])
+  text('precip', '비 · ' + rainNames[game.precip])
+  text('assist', '조향 보조 ' + (game.steeringAssist ? '켜짐' : '꺼짐'))
+  text('lowmotion', motion ? '화면 효과 켜짐' : '화면 효과 줄임')
+  $('echoMission').hidden = mode === 'badges' || mode === 'map'
+  $('echoMission').querySelector('small').textContent =
+    game.echo?.phase === 'done' ? '다시 도전' : '발신차 추적'
+  $('continueEcho').hidden = mode !== 'pause' || !game.echoSave
+  if (game.echoSave) text('continueEcho', '유령 주파수 이어하기　·　기록 ' + game.echoSave.index + '/3')
+  if (mode === 'pause' && game.stage === 7)
+    text(
+      'story',
+      '보라색 발신차 뒤 12~51m에서 접속하세요. 옆 차로로 추월해 기록 3개를 복구합니다. 접속 직후 바로 방향을 바꿔 정밀 복사에 두 번 성공하면 두 곳에 전력을 보낼 수 있습니다.'
+    )
+  if (mode === 'pause' && game.stage === 6)
+    text(
+      'story',
+      '모퉁이에서 안내 방향을 짧게 누르세요. 사진관에서 내린 뒤 발자국을 따라가 보리에게 손을 내밀어 주세요.'
+    )
+  $('continueSide').hidden = mode !== 'pause' || !game.rescueSave
+  $('sideMission').hidden = mode === 'badges' || mode === 'map'
+  $('sideMission').querySelector('small').textContent =
+    game.rescue?.phase === 'done' ? '다시 도전' : '보리 찾기'
+  $('continueRun').hidden = mode !== 'pause' || !game.resumeData
+  if (game.resumeData) text('continueRun', '저장 지점에서 시작　' + whereSaved(game.resumeData))
+  updatePanel(game, mode)
+  if (map) {
+    text(
+      'maphint',
+      game.stage === 4
+        ? '길이나 역 이름을 누르면 안내합니다. 두 손가락이나 휠로 확대하고 드래그해 둘러보세요.'
+        : game.stage === 7
+          ? '역삼역에서 삼성역으로 이동 중입니다. 보라색 발신차를 추월해 기록 3개를 복구하세요.'
+          : game.stage === 6
+            ? '역삼역에서 출발해 사진관 골목을 찾은 뒤 언주로를 돌아 정류장에 도착합니다.'
+            : game.stage === 5
+              ? '역삼역에서 삼성역까지 연두색 게이트 10개를 통과하세요.'
+              : '삼성역에서 선릉역을 거쳐 역삼역까지 이동합니다. 아래 역 이름으로 지도를 확대하세요.'
+    )
+  }
+  if (!$('panel').open) $('panel').showModal()
+  if (map) showAtlas()
+  $('panel').scrollTop = 0
+}
+function resume() {
+  $('panel').close()
+  paused = false
+  last = performance.now()
+  audioState()
+  clearInput()
+}
+$('panel').oncancel = (e) => {
+  e.preventDefault()
+  resume()
+}
+$('resume').onclick = $('close').onclick = resume
+$('menu').onclick = () => panel()
+$('medals').onclick = () => panel('badges')
+$('trial').onclick = () => {
+  game.startTrial()
+  resume()
+}
+$('echoMission').onclick = () => {
+  game.startEcho()
+  resume()
+}
+$('continueEcho').onclick = () => {
+  game.startEcho(game.echoSave)
+  resume()
+}
+$('sideMission').onclick = () => {
+  game.startSide()
+  resume()
+}
+$('continueSide').onclick = () => {
+  if (loadSide(game, game.rescueSave)) resume()
+  else toast('이 저장 위치를 불러올 수 없습니다')
+}
+$('continueRun').onclick = () => {
+  if (restore(game, game.resumeData)) {
+    resume()
+    toast('저장 지점에서 다시 시작합니다')
+  }
+}
+$('restart').onclick = () => {
+  game.newRun()
+  resume()
+}
+$('free').onclick = () => {
+  game.newRun(true)
+  resume()
+  toast('자유 주행  ·  지도를 눌러 목적지를 지정하세요')
+}
+const showAtlas = installAtlas(game, resume, toast)
+$('minibtn').onclick = $('bigmap').onclick = () => panel('map')
+function changeView(driver = false) {
+  cameraMode = driver && !game.walk ? (cameraMode === 3 ? 0 : 3) : (cameraMode + 1) % (game.walk ? 3 : 4)
+  orbit = tilt = 0
+  toast(['기본 시점', '넓게 보기', game.walk ? '어깨 너머' : '낮은 추적 시점', '운전석 시점'][cameraMode])
+}
+$('viewBtn').onclick = () => changeView()
+$('cam').onclick = () => {
+  changeView()
+  resume()
+}
+$('quality').onclick = () => {
+  if (auto) {
+    auto = false
+    quality = 2
+  } else if (quality === 0) {
+    auto = true
+    quality = touch ? 1 : 2
+  } else quality--
+  low = 0
+  resize()
+  panel()
+}
+for (const [k, name, opts] of [
+  ['lighting', '시간대', timeNames],
+  ['precip', '비', rainNames],
+]) {
+  $(k).onclick = () => {
+    game[k] = (game[k] + 1) % opts.length
+    text(k, name + ' · ' + opts[game[k]])
+    save(game)
+  }
+}
+$('assist').onclick = () => {
+  game.steeringAssist = !game.steeringAssist
+  save(game)
+  panel()
+}
+$('lowmotion').onclick = () => {
+  motion = !motion
+  save(game)
+  panel()
+}
+function operate() {
+  const before = game.interaction
+  game.action()
+  if (before !== game.interaction) clearInput()
+}
+function selectRoute(route) {
+  game.choose(route)
+  clearInput()
+}
+$('skipCall').onclick = () => {
+  if (endingShot(game.echo) && !paused) operate()
+}
+$('escort').onclick = () => selectRoute('escort')
+$('decoy').onclick = () => selectRoute('decoy')
+$('lock').onclick = operate
+function disengage() {
+  game.interaction = null
+  clearInput()
+}
+$('leave').onclick = disengage
+function replay(opposite) {
+  const route = game.mission.route
+  game.startReplay(opposite ? (route === 'decoy' ? 'escort' : 'decoy') : route)
+  resume()
+}
+$('other').onclick = () => replay(true)
+$('replay').onclick = () => replay(false)
+function command(k) {
+  if (garage.open) {
+    garage.command(k)
+    return
+  }
+  if (!paused && game.interaction) {
+    if (k === 'Escape') disengage()
+    else if (k === 'KeyE' || k === 'Space' || k === 'Enter') operate()
+    else if (k === 'Digit1' || k === 'Numpad1') selectRoute('escort')
+    else if (k === 'Digit2' || k === 'Numpad2') selectRoute('decoy')
+    return
+  }
+  if (k === 'KeyG' && !game.interaction) {
+    openGarage()
+    return
+  }
+  if (k === 'Escape' || k === 'KeyP') {
+    paused ? resume() : panel()
+    return
+  }
+  if (k === 'Tab') {
+    paused ? resume() : panel('map')
+    return
+  }
+  if (paused) return
+  if (k === 'KeyE') operate()
+  if (
+    [
+      'KeyA',
+      'KeyD',
+      'ArrowLeft',
+      'ArrowRight',
+      'KeyW',
+      'KeyS',
+      'ArrowUp',
+      'ArrowDown',
+      'Space',
+      'ShiftLeft',
+      'ShiftRight',
+    ].includes(k)
+  )
+    pressed.add(k)
+  if (k === 'KeyR') {
+    game.recover()
+    toast('도로에 복귀했습니다')
+  }
+  if (k === 'KeyC') changeView()
+  if (k === 'KeyV' && !game.walk) changeView(true)
+  if (k === 'KeyM') $('sound').click()
+}
+addEventListener('keydown', (e) => {
+  if (
+    (garage.open && ['Enter', 'ArrowLeft', 'ArrowRight'].includes(e.code)) ||
+    e.code === 'Tab' ||
+    e.code === 'Escape' ||
+    (!paused && ['Space', 'ArrowUp', 'ArrowDown', 'ArrowRight', 'ArrowLeft'].includes(e.code))
+  )
+    e.preventDefault()
+  if (!e.repeat) command(e.code)
+  if (!paused && !game.interaction) keys.add(e.code)
+})
+addEventListener('keyup', (e) => keys.delete(e.code))
+addEventListener('blur', clearInput)
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden && !paused) panel()
+})
+document.querySelectorAll('[data-key]').forEach((b) => {
+  b.onpointerdown = (e) => {
+    e.preventDefault()
+    b.setPointerCapture(e.pointerId)
+    b.classList.add('held')
+    pointers.set(e.pointerId, b.dataset.key)
+    command(b.dataset.key)
+  }
+  b.onlostpointercapture =
+    b.onpointercancel =
+    b.onpointerup =
+      (e) => {
+        b.classList.remove('held')
+        pointers.delete(e.pointerId)
+      }
+})
+canvas.onpointerdown = (e) => {
+  drag = e.pointerId
+  canvas.setPointerCapture(drag)
+}
+canvas.onpointermove = (e) => {
+  if (drag === e.pointerId) {
+    orbit -= e.movementX * 0.006
+    tilt = clamp(tilt + e.movementY * 0.005, -0.24, 0.5)
+  }
+}
+canvas.onlostpointercapture = () => (drag = null)
+document.oncontextmenu = (e) => e.preventDefault()
+function input() {
+  const current = new Set([...keys, ...pressed, ...pointers.values()])
+  const held = (a, b) => +(current.has(a) || current.has(b))
+  return {
+    turn: held('KeyD', 'ArrowRight') - held('KeyA', 'ArrowLeft'),
+    gas: held('KeyW', 'ArrowUp') - held('KeyS', 'ArrowDown'),
+    brake: current.has('Space'),
+    boost: current.has('ShiftLeft') || current.has('ShiftRight'),
+  }
+}
+const tach = Array.from({ length: 25 }, () => $('tach').appendChild(document.createElement('i')))
+const format = (d) => (d >= 1000 ? (d / 1000).toFixed(2) + ' km' : Math.round(d) + ' m')
+let oldSpeed = -1,
+  heading = game.a
+function hud(dt) {
+  const v = Math.round(game.speed),
+    walk = game.walk,
+    goal = game.objective
+  if (game.stage === 4 && game.pin && (mapTimer <= dt || game.directions?.pin !== game.pin))
+    updateTrip(game)
+  episodeHUD(game, motion, touch)
+  document.body.classList.toggle('onFoot', walk)
+  text(
+    'pace',
+    game.jump?.air
+      ? '도약'
+      : game.jump?.land
+        ? '착지'
+        : game.rescue?.phase === 'comfort'
+          ? '인사 중'
+          : v > 17
+            ? '달리기'
+            : v > 0
+              ? '걷기'
+              : '멈춤'
+  )
+  text('place', area(game.z))
+  const r = game.stage === 6 ? game.rescue : null
+  text('roadName', r?.next?.from || currentStreet(game.x, game.z))
+  text('count', badges.filter((_, i) => game.earned & (1 << i)).length + ' / ' + badges.length)
+  text('action', game.prompt)
+  text('use', game.prompt)
+  text('hand', walk ? '달리기' : '제동')
+  text('move', walk ? '이동' : '운전')
+  text('brake', walk ? '달리기' : '브레이크')
+  if (v !== oldSpeed) {
+    const str = String(v)
+    $('speed').innerHTML = '<span class="dim">' + '0'.repeat(Math.max(0, 3 - str.length)) + '</span>' + str
+    oldSpeed = v
+    tach.forEach((el, i) => (el.className = i <= v / (walk ? 1 : 7.25) ? (i > 20 ? 'hot' : 'on') : ''))
+  }
+  text('gear', walk ? 'P' : game.s[3] < -0.05 ? 'R' : 'D')
+  text(
+    'model',
+    walk
+      ? r?.phase === 'heel'
+        ? '보리와 ' + distance(game, r.dog).toFixed(1) + ' m'
+        : '윤해솔   /   도보'
+      : game.vehicle.name + '   /   ' + game.vehicle.className
+  )
+  $('target').hidden = !goal || r?.phase === 'comfort'
+  if (goal) {
+    const trip = game.stage === 4 && game.pin ? game.directions : null
+    const point = trip?.arrow || goal
+    const dist = trip?.total || distance(game, goal)
+    text('meters', format(dist))
+    target.set(point.x, 1.44, point.z).project(camera)
+    const a = angleDelta(heading + orbit, Math.atan2(point.x - game.x, game.z - point.z))
+    const behind = Math.abs(a) > 1.45
+    const tx = behind ? (a > 0 ? 0.89 : 0.11) : clamp(target.x * 0.5 + 0.5, 0.1, 0.9)
+    const ty = behind ? 0.5 : clamp(0.5 - target.y * 0.5, r ? 0.408 : 0.35, 0.61)
+    $('target').classList.toggle('flip', tx > 0.55)
+    $('target').style.left = tx * 100 + '%'
+    $('target').style.top = ty * 100 + '%'
+    $('target').querySelector('svg').style.transform = 'rotate(' + (a - Math.PI / 4) + 'rad)'
+  }
+  if ((mapTimer -= dt) <= 0) {
+    drawMap($('mini'), game)
+    mapTimer = 0.066
+    const n = -game.a + Math.PI / 2 - 0.334
+    const el = $('north')
+    el.style.top = 50 - 38 * Math.cos(n) + '%'
+    el.style.left = 50 + 40 * Math.sin(n) + '%'
+  }
+}
+let last = performance.now(),
+  acc = 0,
+  t = 0
+function frame(now) {
+  requestAnimationFrame(frame)
+  const elapsed = (now - last) * 0.001,
+    dt = clamp(elapsed, 0.0001, 0.12)
+  last = now
+  if (garage.open) {
+    garage.draw(now, dt, motion)
+    return
+  }
+  if (paused) return
+  const controls = input()
+  t += dt
+  acc += dt
+  while (acc >= stepTime) {
+    game.update(controls)
+    pressed.clear()
+    acc -= stepTime
+  }
+  callHUD(game)
+  if (game.completed) {
+    game.completed = false
+    panel('end')
+    return
+  }
+  const { x, z, a } = game,
+    car = game.activeCar,
+    walk = game.walk
+  const reframe = game.resetCamera
+  if (game.resetCamera) {
+    heading = a
+    orbit = tilt = 0
+    game.resetCamera = false
+  }
+  if (drag === null && Math.abs(game.s[3]) > 0.5) {
+    orbit *= Math.exp(-dt * 3.55)
+    tilt *= Math.exp(-dt * 3.55)
+  }
+  heading += angleDelta(heading, a) * (1 - Math.exp(-dt * (walk ? 12 : 7)))
+  player.root.position.set(car.x, 0.028, car.z)
+  player.root.rotation.y = -car.a
+  const rescue = game.stage === 6 ? game.rescue : null
+  if (walk && cameraMode === 3) cameraMode = 0
+  const inside = !walk && cameraMode === 3 && !endingShot(game.echo) && rescue?.phase !== 'reunion'
+  document.body.classList.toggle('inCabin', inside)
+  const viewIndex = cameraMode === 3 ? 0 : cameraMode
+  player.update(
+    walk ? 0 : game.s[3],
+    rescue && !rescue.manual ? rescue.visualTurn : game.s[4],
+    (controls.brake && !walk) || game.echo?.phase === 'parking',
+    dt,
+    game.boostTime,
+    t,
+    inside,
+    game.charge,
+    game,
+    motion
+  )
+  walker.root.visible = walk
+  if (walk) {
+    walker.root.position.set(x, Math.max(rescue?.phase ? 0.048 : 0, curbY(x, z)), z)
+    walker.root.rotation.y = -a
+    walker.update(
+      dt,
+      game.s[3],
+      rescue?.phase === 'comfort' ? rescue.hand : 0,
+      game.helmet !== false,
+      game.interaction?.kind === 'tuning'
+        ? -0.97
+        : game.interaction?.kind === 'choice'
+          ? -0.37
+          : rescue?.phase === 'comfort'
+            ? 0.89
+            : rescue?.phase === 'heel'
+              ? 0.6
+              : 0,
+      game.interaction?.kind === 'choice' ? 0.68 : game.interaction?.kind === 'tuning' ? -0.22 : 0,
+      0,
+      0,
+      { heading: a, jump: game.jump, reset: reframe }
+    )
+  }
+  if (game.echo?.phase === 'call') poseLastCall(walker, game, dt)
+  if (game.interaction && walk) operateRadio(walker, game, t)
+  const bus = game.bus || (rescue && Math.hypot(x - shelter.x, z - shelter.z) < 220 ? shelter : null)
+  updateTraffic(
+    game.s,
+    game.chaser,
+    t,
+    rescue || game.bus,
+    quality,
+    motion,
+    game.traffic.cars,
+    game.stage === 7
+  )
+  if (game.stage === 7 && !drawEcho) drawEcho = echoScene(scene)
+  if (drawEcho) drawEcho(game, t, motion)
+  updateLights(x, z, game.traffic, quality)
+  updateBus(bus)
+  if (rescue && !drawCourtyard) drawCourtyard = alleyDecor(scene)
+  if (drawCourtyard) drawCourtyard(game, t, dt)
+  updateBeacons(game, t)
+  updatePeds(game, t, quality)
+  updateCity(x, z, quality, game.stage, dt)
+  drawSkyline(x, z, quality)
+  const o = game.objective
+  arch.visible = game.stage === 5
+  if (arch.visible) {
+    arch.position.set(o.x, 0, o.z)
+    arch.rotation.y = 0
+  }
+  ring.visible =
+    game.stage !== 7 &&
+    (!rescue || (onWheels(rescue) && !rescue.next)) &&
+    !arch.visible &&
+    !!o &&
+    !trace.includes(o) &&
+    !lamps.includes(o) &&
+    !screens.includes(o) &&
+    !o?.gate &&
+    distance(game, o) < 155
+  if (ring.visible) {
+    ring.position.set(o.x, 0.23, o.z)
+    ring.scale.setScalar((game.stage === 0 || game.stage === 3 ? 5 : 1.98) + 0.12 * Math.sin(t * 3))
+  }
+  const portrait = camera.aspect < 1,
+    az = heading + orbit
+  let range = walk ? [3.46, 5.22, 1.88][viewIndex] : [7.25, 10.45, 4.7][viewIndex],
+    height = walk ? [1.88, 2.97, 1.716][viewIndex] : [2.92, 4.87, 1.62][viewIndex]
+  if (walk && motion && game.jump) {
+    height += game.jump.height * 0.58 - 0.077 * game.jump.land
+    range += 0.057 * game.jump.tuck
+  }
+  range *= portrait ? 1.22 : 1
+  const sx = Math.sin(az),
+    cz = Math.cos(az)
+  const limit = range
+  for (let l = 1; l < limit + 0.34; l += 0.34) {
+    if (blocked(x - sx * l, z + cz * l, 0.158, 1.06 + ((height - 1.06) * l) / limit)) {
+      range = Math.max(1, l - 0.33)
+      break
+    }
+  }
+  const pitch = (walk ? [0.192, 0.31, 0.138][viewIndex] : [0.17, 0.245, 0.098][viewIndex]) + tilt * 0.55
+  const camDX = car.x - x,
+    camDZ = car.z - z
+  player.root.visible =
+    !walk ||
+    !(
+      camDZ * cz - camDX * sx > 0 &&
+      camDZ * cz - camDX * sx < range + 2 &&
+      Math.abs(camDX * cz + camDZ * sx) < 1.42
+    )
+  camera.position.set(
+    x - sx * range,
+    Math.max(1.09, height + tilt * range) + (motion ? game.hit * 0.14 * Math.sin(t * 58) : 0),
+    z + cz * range
+  )
+  if (walk && cameraMode === 2) {
+    const side = portrait ? 0.28 : 0.47
+    const ax = camera.position.x + cz * side,
+      az1 = camera.position.z + sx * side
+    if (!blocked(ax, az1, 0.24, height)) {
+      camera.position.x = ax
+      camera.position.z = az1
+    }
+  }
+  camera.rotation.order = 'YXZ'
+  camera.rotation.set(-pitch, -az, 0, 'YXZ')
+  if (rescue?.phase === 'trail' && walk && distance(game, rescue.dog) < 13 && drag === null) {
+    const side = clamp((13 - distance(game, rescue.dog)) / 6, 0, 1)
+    const dx = 1.16 * side
+    if (!blocked(camera.position.x + dx, camera.position.z, 0.2)) {
+      camera.position.x += dx
+      camera.position.y += 0.48 * side
+      camera.lookAt(x + Math.sin(az) * 3.2, 0.91, z - Math.cos(az) * 3.2)
+    }
+  }
+  if (rescue?.phase === 'heel' && walk && drag === null) {
+    const bias = clamp((10 - distance(game, rescue.dog)) / 4, 0, 1)
+    const px = camera.position.x + Math.cos(az) * 1.24 * bias
+    const pz = camera.position.z + Math.sin(az) * 1.24 * bias
+    if (!blocked(px, pz, 0.14)) {
+      camera.position.set(px, camera.position.y + 0.54 * bias, pz)
+      camera.lookAt(x + Math.sin(az) * 2.8, 1.08, z - Math.cos(az) * 2.8)
+    }
+  }
+  if (rescue?.phase === 'comfort') {
+    const d = rescue.dog
+    const side = blocked(x + 1.66, z + 0.52, 0.2) ? -1 : 1
+    camera.position.set(x + side * (portrait ? 3.36 : 2.34), 1.02, z + 0.803)
+    camera.lookAt((d.x + x) / 2, 0.714, (d.z + z) / 2)
+  }
+  if (rescue?.phase === 'reunion') {
+    const d = rescue.dog,
+      u = clamp(rescue.reunion / 4.2, 0, 1)
+    camera.position.set(owner.x - 3.56 + u * 0.36, 1.35 + u * 0.26, owner.z + 4.17 - u * 2.27)
+    camera.lookAt(d.x, 0.624 + u * 0.28, d.z - 0.12)
+  }
+  camera.fov =
+    (portrait ? 76 : 59) + (motion ? Math.min(8, game.speed * 0.046) + Math.min(5, game.boostTime * 8) : 0)
+  if (game.interaction && walk) terminalShot(camera, game, t, motion)
+  else if (camera.view?.enabled) camera.clearViewOffset()
+  if (endingShot(game.echo)) callCamera(camera, game, motion)
+  else if (inside) {
+    camera.position.fromArray(eyePoint(game.vehicleId))
+    player.cabin.localToWorld(camera.position)
+    camera.rotation.set(
+      -0.173 - tilt * 0.44,
+      -car.a - clamp(orbit, -1.48, 1.48),
+      motion ? player.cabin.rotation.z * 0.2 : 0,
+      'YXZ'
+    )
+    camera.fov = portrait ? 78 : clamp((Math.atan(1.074 / camera.aspect) * 360) / Math.PI, 61, 77)
+  }
+  camera.updateProjectionMatrix()
+  camera.updateMatrixWorld()
+  mix.update(game, dt, walk ? walker.stride : null, controls)
+  updateEnvironment(game, t, dt, motion)
+  renderer.info.reset()
+  const rear = (game.chaser || game.bus) && !walk && quality > 0 && innerWidth >= 740 && innerHeight > 485
+  $('rear').hidden = !rear
+  render(
+    renderer,
+    camera,
+    car.x,
+    car.z,
+    car.a,
+    quality,
+    rear ? $('rear').getBoundingClientRect() : null,
+    player,
+    inside,
+    t
+  )
+  hud(dt)
+  $('loading').hidden = true
+  frameTime += elapsed
+  frameCount++
+  if (frameTime >= 1) {
+    fps = frameCount / frameTime
+    if (auto && quality > 0 && fps < 31) {
+      if (++low >= 3) {
+        quality--
+        resize()
+        low = 0
+      }
+    } else low = 0
+    frameTime = 0
+    frameCount = 0
+  }
+}
+if (location.search.includes('qa'))
+  window.nightline = {
+    game,
+    renderer,
+    camera,
+    info: () => ({
+      fps,
+      quality,
+      paused,
+      draws: renderer.info.render.calls,
+      triangles: renderer.info.render.triangles,
+    }),
+    get perspective() {
+      return cameraMode
+    },
+    get vehicle() {
+      return player
+    },
+    controls: input,
+    center,
+    audio: mix.status,
+    walker,
+    garage,
+  }
+requestAnimationFrame(frame)

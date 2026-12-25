@@ -1,0 +1,33 @@
+{
+  "about": "Sagittal IK in millimetres. Full stride at fixed speed. Phase samples, both legs. Physical reference plane through the sole, excludes the mesh detail and lateral foot roll.",
+  "rows": [
+    {
+      "speed": 2.35,
+      "samples": 4800,
+      "stance": 2472,
+      "stride": 1.427,
+      "minToe": 0,
+      "maxToe": 37.73,
+      "maxSupportHeight": 0,
+      "meanSlide": 0,
+      "maxSlide": 0,
+      "anklePeak": 201,
+      "unreachable": 0,
+      "maxKnee": 62
+    },
+    {
+      "speed": 6.35,
+      "samples": 4800,
+      "stance": 1168,
+      "stride": 3.12,
+      "minToe": 0,
+      "maxToe": 247.19,
+      "maxSupportHeight": 0,
+      "meanSlide": 0,
+      "maxSlide": 0,
+      "anklePeak": 478.15,
+      "unreachable": 0,
+      "maxKnee": 138
+    }
+  ]
+}

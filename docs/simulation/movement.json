@@ -1,0 +1,1956 @@
+{
+  "inside": 0.3800581008214402,
+  "outside": 0.7669029534432631,
+  "pose": {
+    "vx": 6.349999999998887,
+    "jump": {
+      "tick": 15,
+      "lead": 1,
+      "height": 0.30519999999999997,
+      "air": true,
+      "launch": 0,
+      "land": 0,
+      "s": 0.2222222222222222,
+      "tuck": 0.6427876096865393
+    }
+  },
+  "footsteps": 5,
+  "min": {
+    "frame": 239,
+    "speed": -1.84,
+    "bank": -1,
+    "tick": 0,
+    "min": 0,
+    "height": 0
+  },
+  "peak": {
+    "frame": 97,
+    "speed": 6.35,
+    "bank": 0,
+    "tick": 25,
+    "min": 556.54,
+    "height": 441.45
+  },
+  "trace": [
+    {
+      "frame": 0,
+      "speed": 0,
+      "bank": 0,
+      "tick": 0,
+      "min": 1.83,
+      "height": 0
+    },
+    {
+      "frame": 1,
+      "speed": 0,
+      "bank": -0.144,
+      "tick": 0,
+      "min": 1.32,
+      "height": 0
+    },
+    {
+      "frame": 2,
+      "speed": 0,
+      "bank": -0.267,
+      "tick": 0,
+      "min": 0.95,
+      "height": 0
+    },
+    {
+      "frame": 3,
+      "speed": 0,
+      "bank": -0.372,
+      "tick": 0,
+      "min": 0.69,
+      "height": 0
+    },
+    {
+      "frame": 4,
+      "speed": 0,
+      "bank": -0.463,
+      "tick": 0,
+      "min": 0.5,
+      "height": 0
+    },
+    {
+      "frame": 5,
+      "speed": 0,
+      "bank": -0.54,
+      "tick": 0,
+      "min": 0.36,
+      "height": 0
+    },
+    {
+      "frame": 6,
+      "speed": 0,
+      "bank": -0.606,
+      "tick": 0,
+      "min": 0.27,
+      "height": 0
+    },
+    {
+      "frame": 7,
+      "speed": 0,
+      "bank": -0.663,
+      "tick": 0,
+      "min": 0.19,
+      "height": 0
+    },
+    {
+      "frame": 8,
+      "speed": 0,
+      "bank": -0.711,
+      "tick": 0,
+      "min": 0.14,
+      "height": 0
+    },
+    {
+      "frame": 9,
+      "speed": 0,
+      "bank": -0.753,
+      "tick": 0,
+      "min": 0.1,
+      "height": 0
+    },
+    {
+      "frame": 10,
+      "speed": 0,
+      "bank": -0.788,
+      "tick": 0,
+      "min": 0.07,
+      "height": 0
+    },
+    {
+      "frame": 11,
+      "speed": 0,
+      "bank": -0.819,
+      "tick": 0,
+      "min": 0.05,
+      "height": 0
+    },
+    {
+      "frame": 12,
+      "speed": 0,
+      "bank": -0.845,
+      "tick": 0,
+      "min": 0.04,
+      "height": 0
+    },
+    {
+      "frame": 13,
+      "speed": 0,
+      "bank": -0.867,
+      "tick": 0,
+      "min": 0.03,
+      "height": 0
+    },
+    {
+      "frame": 14,
+      "speed": 0,
+      "bank": -0.886,
+      "tick": 0,
+      "min": 0.02,
+      "height": 0
+    },
+    {
+      "frame": 15,
+      "speed": 0,
+      "bank": -0.903,
+      "tick": 0,
+      "min": 0.02,
+      "height": 0
+    },
+    {
+      "frame": 16,
+      "speed": 0,
+      "bank": -0.917,
+      "tick": 0,
+      "min": 0.01,
+      "height": 0
+    },
+    {
+      "frame": 17,
+      "speed": 0,
+      "bank": -0.641,
+      "tick": 0,
+      "min": 0.01,
+      "height": 0
+    },
+    {
+      "frame": 18,
+      "speed": 0,
+      "bank": -0.405,
+      "tick": 0,
+      "min": 0.01,
+      "height": 0
+    },
+    {
+      "frame": 19,
+      "speed": 0,
+      "bank": -0.203,
+      "tick": 0,
+      "min": 0,
+      "height": 0
+    },
+    {
+      "frame": 20,
+      "speed": 0,
+      "bank": -0.03,
+      "tick": 0,
+      "min": 0.04,
+      "height": 0
+    },
+    {
+      "frame": 21,
+      "speed": 0,
+      "bank": 0.118,
+      "tick": 0,
+      "min": 0.09,
+      "height": 0
+    },
+    {
+      "frame": 22,
+      "speed": 0,
+      "bank": 0.245,
+      "tick": 0,
+      "min": 0.06,
+      "height": 0
+    },
+    {
+      "frame": 23,
+      "speed": 0,
+      "bank": 0.354,
+      "tick": 0,
+      "min": 0.05,
+      "height": 0
+    },
+    {
+      "frame": 24,
+      "speed": 0,
+      "bank": 0.447,
+      "tick": 0,
+      "min": 0.03,
+      "height": 0
+    },
+    {
+      "frame": 25,
+      "speed": 0,
+      "bank": 0.526,
+      "tick": 0,
+      "min": 0.02,
+      "height": 0
+    },
+    {
+      "frame": 26,
+      "speed": 0,
+      "bank": 0.595,
+      "tick": 0,
+      "min": 0.02,
+      "height": 0
+    },
+    {
+      "frame": 27,
+      "speed": 0,
+      "bank": 0.653,
+      "tick": 0,
+      "min": 0.01,
+      "height": 0
+    },
+    {
+      "frame": 28,
+      "speed": 0,
+      "bank": 0.703,
+      "tick": 0,
+      "min": 0.01,
+      "height": 0
+    },
+    {
+      "frame": 29,
+      "speed": 0,
+      "bank": 0.746,
+      "tick": 0,
+      "min": 0.01,
+      "height": 0
+    },
+    {
+      "frame": 30,
+      "speed": 0,
+      "bank": 0.782,
+      "tick": 0,
+      "min": 0.01,
+      "height": 0
+    },
+    {
+      "frame": 31,
+      "speed": 0,
+      "bank": 0.814,
+      "tick": 0,
+      "min": 0,
+      "height": 0
+    },
+    {
+      "frame": 32,
+      "speed": 0,
+      "bank": 0.84,
+      "tick": 0,
+      "min": 0,
+      "height": 0
+    },
+    {
+      "frame": 33,
+      "speed": 0,
+      "bank": 0.863,
+      "tick": 0,
+      "min": 0,
+      "height": 0
+    },
+    {
+      "frame": 34,
+      "speed": 0.28,
+      "bank": 0.739,
+      "tick": 0,
+      "min": 3.94,
+      "height": 0
+    },
+    {
+      "frame": 35,
+      "speed": 0.56,
+      "bank": 0.633,
+      "tick": 0,
+      "min": 8.68,
+      "height": 0
+    },
+    {
+      "frame": 36,
+      "speed": 0.84,
+      "bank": 0.542,
+      "tick": 0,
+      "min": 12.01,
+      "height": 0
+    },
+    {
+      "frame": 37,
+      "speed": 1.12,
+      "bank": 0.464,
+      "tick": 0,
+      "min": 7.48,
+      "height": 0
+    },
+    {
+      "frame": 38,
+      "speed": 1.4,
+      "bank": 0.397,
+      "tick": 0,
+      "min": 4.29,
+      "height": 0
+    },
+    {
+      "frame": 39,
+      "speed": 1.68,
+      "bank": 0.34,
+      "tick": 0,
+      "min": 2.11,
+      "height": 0
+    },
+    {
+      "frame": 40,
+      "speed": 1.96,
+      "bank": 0.291,
+      "tick": 0,
+      "min": 0.68,
+      "height": 0
+    },
+    {
+      "frame": 41,
+      "speed": 2.24,
+      "bank": 0.249,
+      "tick": 0,
+      "min": 0,
+      "height": 0
+    },
+    {
+      "frame": 42,
+      "speed": 2.52,
+      "bank": 0.213,
+      "tick": 0,
+      "min": 0,
+      "height": 0
+    },
+    {
+      "frame": 43,
+      "speed": 2.8,
+      "bank": 0.183,
+      "tick": 0,
+      "min": 0,
+      "height": 0
+    },
+    {
+      "frame": 44,
+      "speed": 3.08,
+      "bank": 0.156,
+      "tick": 0,
+      "min": 0,
+      "height": 0
+    },
+    {
+      "frame": 45,
+      "speed": 3.36,
+      "bank": 0.134,
+      "tick": 0,
+      "min": 0,
+      "height": 0
+    },
+    {
+      "frame": 46,
+      "speed": 3.64,
+      "bank": 0.115,
+      "tick": 0,
+      "min": 0,
+      "height": 0
+    },
+    {
+      "frame": 47,
+      "speed": 3.92,
+      "bank": 0.098,
+      "tick": 0,
+      "min": 0,
+      "height": 0
+    },
+    {
+      "frame": 48,
+      "speed": 4.2,
+      "bank": 0.084,
+      "tick": 0,
+      "min": 0,
+      "height": 0
+    },
+    {
+      "frame": 49,
+      "speed": 4.48,
+      "bank": 0.072,
+      "tick": 0,
+      "min": 0,
+      "height": 0
+    },
+    {
+      "frame": 50,
+      "speed": 4.76,
+      "bank": 0.062,
+      "tick": 0,
+      "min": 0,
+      "height": 0
+    },
+    {
+      "frame": 51,
+      "speed": 5.04,
+      "bank": 0.053,
+      "tick": 0,
+      "min": 0,
+      "height": 0
+    },
+    {
+      "frame": 52,
+      "speed": 5.32,
+      "bank": 0.045,
+      "tick": 0,
+      "min": 0.48,
+      "height": 0
+    },
+    {
+      "frame": 53,
+      "speed": 5.6,
+      "bank": 0.039,
+      "tick": 0,
+      "min": 50.62,
+      "height": 0
+    },
+    {
+      "frame": 54,
+      "speed": 5.88,
+      "bank": 0.033,
+      "tick": 0,
+      "min": 53.64,
+      "height": 0
+    },
+    {
+      "frame": 55,
+      "speed": 6.16,
+      "bank": 0.028,
+      "tick": 0,
+      "min": 58.65,
+      "height": 0
+    },
+    {
+      "frame": 56,
+      "speed": 6.35,
+      "bank": 0.024,
+      "tick": 0,
+      "min": 11.96,
+      "height": 0
+    },
+    {
+      "frame": 57,
+      "speed": 6.35,
+      "bank": 0.021,
+      "tick": 0,
+      "min": 0,
+      "height": 0
+    },
+    {
+      "frame": 58,
+      "speed": 6.35,
+      "bank": 0.018,
+      "tick": 0,
+      "min": 0,
+      "height": 0
+    },
+    {
+      "frame": 59,
+      "speed": 6.35,
+      "bank": 0.015,
+      "tick": 0,
+      "min": 0,
+      "height": 0
+    },
+    {
+      "frame": 60,
+      "speed": 6.35,
+      "bank": 0.013,
+      "tick": 0,
+      "min": 0,
+      "height": 0
+    },
+    {
+      "frame": 61,
+      "speed": 6.35,
+      "bank": 0.011,
+      "tick": 0,
+      "min": 0,
+      "height": 0
+    },
+    {
+      "frame": 62,
+      "speed": 6.35,
+      "bank": 0.01,
+      "tick": 0,
+      "min": 0,
+      "height": 0
+    },
+    {
+      "frame": 63,
+      "speed": 6.35,
+      "bank": 0.008,
+      "tick": 0,
+      "min": 0,
+      "height": 0
+    },
+    {
+      "frame": 64,
+      "speed": 6.35,
+      "bank": 0.007,
+      "tick": 0,
+      "min": 14.21,
+      "height": 0
+    },
+    {
+      "frame": 65,
+      "speed": 6.35,
+      "bank": 0.006,
+      "tick": 0,
+      "min": 55.98,
+      "height": 0
+    },
+    {
+      "frame": 66,
+      "speed": 6.35,
+      "bank": 0.005,
+      "tick": 0,
+      "min": 97.99,
+      "height": 0
+    },
+    {
+      "frame": 67,
+      "speed": 6.35,
+      "bank": 0.004,
+      "tick": 0,
+      "min": 70.33,
+      "height": 0
+    },
+    {
+      "frame": 68,
+      "speed": 6.35,
+      "bank": 0.004,
+      "tick": 0,
+      "min": 71.54,
+      "height": 0
+    },
+    {
+      "frame": 69,
+      "speed": 6.35,
+      "bank": 0.003,
+      "tick": 0,
+      "min": 56.28,
+      "height": 0
+    },
+    {
+      "frame": 70,
+      "speed": 6.35,
+      "bank": 0.003,
+      "tick": 0,
+      "min": 21.09,
+      "height": 0
+    },
+    {
+      "frame": 71,
+      "speed": 6.35,
+      "bank": 0.002,
+      "tick": 0,
+      "min": 0,
+      "height": 0
+    },
+    {
+      "frame": 72,
+      "speed": 6.35,
+      "bank": 0.002,
+      "tick": 0,
+      "min": 0,
+      "height": 0
+    },
+    {
+      "frame": 73,
+      "speed": 6.35,
+      "bank": 0.002,
+      "tick": 1,
+      "min": 0,
+      "height": 0
+    },
+    {
+      "frame": 74,
+      "speed": 6.35,
+      "bank": 0.001,
+      "tick": 2,
+      "min": 0,
+      "height": 0
+    },
+    {
+      "frame": 75,
+      "speed": 6.35,
+      "bank": 0.001,
+      "tick": 3,
+      "min": 0,
+      "height": 0
+    },
+    {
+      "frame": 76,
+      "speed": 6.35,
+      "bank": 0.001,
+      "tick": 4,
+      "min": 0,
+      "height": 0
+    },
+    {
+      "frame": 77,
+      "speed": 6.35,
+      "bank": 0.001,
+      "tick": 5,
+      "min": 0,
+      "height": 0
+    },
+    {
+      "frame": 78,
+      "speed": 6.35,
+      "bank": 0.001,
+      "tick": 6,
+      "min": 1.03,
+      "height": 0
+    },
+    {
+      "frame": 79,
+      "speed": 6.35,
+      "bank": 0.001,
+      "tick": 7,
+      "min": 35.88,
+      "height": 0
+    },
+    {
+      "frame": 80,
+      "speed": 6.35,
+      "bank": 0.001,
+      "tick": 8,
+      "min": 130.43,
+      "height": 47.69
+    },
+    {
+      "frame": 81,
+      "speed": 6.35,
+      "bank": 0,
+      "tick": 9,
+      "min": 176.92,
+      "height": 92.65
+    },
+    {
+      "frame": 82,
+      "speed": 6.35,
+      "bank": 0,
+      "tick": 10,
+      "min": 201.33,
+      "height": 134.89
+    },
+    {
+      "frame": 83,
+      "speed": 6.35,
+      "bank": 0,
+      "tick": 11,
+      "min": 230.41,
+      "height": 174.4
+    },
+    {
+      "frame": 84,
+      "speed": 6.35,
+      "bank": 0,
+      "tick": 12,
+      "min": 262.83,
+      "height": 211.19
+    },
+    {
+      "frame": 85,
+      "speed": 6.35,
+      "bank": 0,
+      "tick": 13,
+      "min": 297.19,
+      "height": 245.25
+    },
+    {
+      "frame": 86,
+      "speed": 6.35,
+      "bank": 0,
+      "tick": 14,
+      "min": 332.22,
+      "height": 276.59
+    },
+    {
+      "frame": 87,
+      "speed": 6.35,
+      "bank": 0,
+      "tick": 15,
+      "min": 366.81,
+      "height": 305.2
+    },
+    {
+      "frame": 88,
+      "speed": 6.35,
+      "bank": 0,
+      "tick": 16,
+      "min": 399.43,
+      "height": 331.09
+    },
+    {
+      "frame": 89,
+      "speed": 6.35,
+      "bank": 0,
+      "tick": 17,
+      "min": 430.53,
+      "height": 354.25
+    },
+    {
+      "frame": 90,
+      "speed": 6.35,
+      "bank": 0,
+      "tick": 18,
+      "min": 458.87,
+      "height": 374.69
+    },
+    {
+      "frame": 91,
+      "speed": 6.35,
+      "bank": 0,
+      "tick": 19,
+      "min": 483.99,
+      "height": 392.4
+    },
+    {
+      "frame": 92,
+      "speed": 6.35,
+      "bank": 0,
+      "tick": 20,
+      "min": 505.67,
+      "height": 407.39
+    },
+    {
+      "frame": 93,
+      "speed": 6.35,
+      "bank": 0,
+      "tick": 21,
+      "min": 523.72,
+      "height": 419.65
+    },
+    {
+      "frame": 94,
+      "speed": 6.35,
+      "bank": 0,
+      "tick": 22,
+      "min": 537.96,
+      "height": 429.19
+    },
+    {
+      "frame": 95,
+      "speed": 6.35,
+      "bank": 0,
+      "tick": 23,
+      "min": 548.24,
+      "height": 436
+    },
+    {
+      "frame": 96,
+      "speed": 6.35,
+      "bank": 0,
+      "tick": 24,
+      "min": 554.46,
+      "height": 440.09
+    },
+    {
+      "frame": 97,
+      "speed": 6.35,
+      "bank": 0,
+      "tick": 25,
+      "min": 556.54,
+      "height": 441.45
+    },
+    {
+      "frame": 98,
+      "speed": 6.35,
+      "bank": 0,
+      "tick": 26,
+      "min": 554.46,
+      "height": 440.09
+    },
+    {
+      "frame": 99,
+      "speed": 6.35,
+      "bank": 0,
+      "tick": 27,
+      "min": 548.24,
+      "height": 436
+    },
+    {
+      "frame": 100,
+      "speed": 6.35,
+      "bank": 0,
+      "tick": 28,
+      "min": 537.96,
+      "height": 429.19
+    },
+    {
+      "frame": 101,
+      "speed": 6.35,
+      "bank": 0,
+      "tick": 29,
+      "min": 523.72,
+      "height": 419.65
+    },
+    {
+      "frame": 102,
+      "speed": 6.35,
+      "bank": 0,
+      "tick": 30,
+      "min": 505.67,
+      "height": 407.39
+    },
+    {
+      "frame": 103,
+      "speed": 6.35,
+      "bank": 0,
+      "tick": 31,
+      "min": 483.99,
+      "height": 392.4
+    },
+    {
+      "frame": 104,
+      "speed": 6.35,
+      "bank": 0,
+      "tick": 32,
+      "min": 458.87,
+      "height": 374.69
+    },
+    {
+      "frame": 105,
+      "speed": 6.35,
+      "bank": 0,
+      "tick": 33,
+      "min": 430.53,
+      "height": 354.25
+    },
+    {
+      "frame": 106,
+      "speed": 6.35,
+      "bank": 0,
+      "tick": 34,
+      "min": 399.17,
+      "height": 331.09
+    },
+    {
+      "frame": 107,
+      "speed": 6.35,
+      "bank": 0,
+      "tick": 35,
+      "min": 364.72,
+      "height": 305.2
+    },
+    {
+      "frame": 108,
+      "speed": 6.35,
+      "bank": 0,
+      "tick": 36,
+      "min": 326.97,
+      "height": 276.59
+    },
+    {
+      "frame": 109,
+      "speed": 6.35,
+      "bank": 0,
+      "tick": 37,
+      "min": 286.74,
+      "height": 245.25
+    },
+    {
+      "frame": 110,
+      "speed": 6.35,
+      "bank": 0,
+      "tick": 38,
+      "min": 244.16,
+      "height": 211.19
+    },
+    {
+      "frame": 111,
+      "speed": 6.35,
+      "bank": 0,
+      "tick": 39,
+      "min": 199.36,
+      "height": 174.4
+    },
+    {
+      "frame": 112,
+      "speed": 6.35,
+      "bank": 0,
+      "tick": 40,
+      "min": 152.36,
+      "height": 134.89
+    },
+    {
+      "frame": 113,
+      "speed": 6.35,
+      "bank": 0,
+      "tick": 41,
+      "min": 103.33,
+      "height": 92.65
+    },
+    {
+      "frame": 114,
+      "speed": 6.35,
+      "bank": 0,
+      "tick": 42,
+      "min": 52.39,
+      "height": 47.69
+    },
+    {
+      "frame": 115,
+      "speed": 6.35,
+      "bank": 0,
+      "tick": 43,
+      "min": 0,
+      "height": 0
+    },
+    {
+      "frame": 116,
+      "speed": 6.35,
+      "bank": 0,
+      "tick": 44,
+      "min": 2.93,
+      "height": 0
+    },
+    {
+      "frame": 117,
+      "speed": 6.35,
+      "bank": 0,
+      "tick": 45,
+      "min": 3.92,
+      "height": 0
+    },
+    {
+      "frame": 118,
+      "speed": 6.35,
+      "bank": 0,
+      "tick": 46,
+      "min": 1.06,
+      "height": 0
+    },
+    {
+      "frame": 119,
+      "speed": 6.35,
+      "bank": 0,
+      "tick": 47,
+      "min": 0.12,
+      "height": 0
+    },
+    {
+      "frame": 120,
+      "speed": 6.35,
+      "bank": 0,
+      "tick": 48,
+      "min": 1.43,
+      "height": 0
+    },
+    {
+      "frame": 121,
+      "speed": 6.35,
+      "bank": 0,
+      "tick": 49,
+      "min": 2.28,
+      "height": 0
+    },
+    {
+      "frame": 122,
+      "speed": 6.35,
+      "bank": 0,
+      "tick": 50,
+      "min": 1.48,
+      "height": 0
+    },
+    {
+      "frame": 123,
+      "speed": 6.35,
+      "bank": 0,
+      "tick": 51,
+      "min": 0.11,
+      "height": 0
+    },
+    {
+      "frame": 124,
+      "speed": 6.35,
+      "bank": 0,
+      "tick": 52,
+      "min": 0,
+      "height": 0
+    },
+    {
+      "frame": 125,
+      "speed": 6.35,
+      "bank": 0,
+      "tick": 53,
+      "min": 0,
+      "height": 0
+    },
+    {
+      "frame": 126,
+      "speed": 6.35,
+      "bank": 0,
+      "tick": 54,
+      "min": 0,
+      "height": 0
+    },
+    {
+      "frame": 127,
+      "speed": 6.35,
+      "bank": 0,
+      "tick": 55,
+      "min": 0,
+      "height": 0
+    },
+    {
+      "frame": 128,
+      "speed": 6.35,
+      "bank": 0,
+      "tick": 56,
+      "min": 0,
+      "height": 0
+    },
+    {
+      "frame": 129,
+      "speed": 6.35,
+      "bank": 0,
+      "tick": 57,
+      "min": 0,
+      "height": 0
+    },
+    {
+      "frame": 130,
+      "speed": 6.35,
+      "bank": 0,
+      "tick": 0,
+      "min": 0,
+      "height": 0
+    },
+    {
+      "frame": 131,
+      "speed": 6.35,
+      "bank": 0,
+      "tick": 0,
+      "min": 21.03,
+      "height": 0
+    },
+    {
+      "frame": 132,
+      "speed": 5.91,
+      "bank": 0,
+      "tick": 0,
+      "min": 50.22,
+      "height": 0
+    },
+    {
+      "frame": 133,
+      "speed": 5.47,
+      "bank": 0,
+      "tick": 0,
+      "min": 70.26,
+      "height": 0
+    },
+    {
+      "frame": 134,
+      "speed": 5.03,
+      "bank": 0,
+      "tick": 0,
+      "min": 79.94,
+      "height": 0
+    },
+    {
+      "frame": 135,
+      "speed": 4.59,
+      "bank": 0,
+      "tick": 0,
+      "min": 58.46,
+      "height": 0
+    },
+    {
+      "frame": 136,
+      "speed": 4.15,
+      "bank": 0,
+      "tick": 0,
+      "min": 41.97,
+      "height": 0
+    },
+    {
+      "frame": 137,
+      "speed": 3.71,
+      "bank": 0,
+      "tick": 0,
+      "min": 28.59,
+      "height": 0
+    },
+    {
+      "frame": 138,
+      "speed": 3.27,
+      "bank": 0,
+      "tick": 0,
+      "min": 12.08,
+      "height": 0
+    },
+    {
+      "frame": 139,
+      "speed": 2.83,
+      "bank": 0,
+      "tick": 0,
+      "min": 3.84,
+      "height": 0
+    },
+    {
+      "frame": 140,
+      "speed": 2.39,
+      "bank": 0,
+      "tick": 0,
+      "min": 0,
+      "height": 0
+    },
+    {
+      "frame": 141,
+      "speed": 1.95,
+      "bank": 0,
+      "tick": 0,
+      "min": 0,
+      "height": 0
+    },
+    {
+      "frame": 142,
+      "speed": 1.51,
+      "bank": 0,
+      "tick": 0,
+      "min": 0,
+      "height": 0
+    },
+    {
+      "frame": 143,
+      "speed": 1.07,
+      "bank": 0,
+      "tick": 0,
+      "min": 0,
+      "height": 0
+    },
+    {
+      "frame": 144,
+      "speed": 0.63,
+      "bank": 0,
+      "tick": 0,
+      "min": 0,
+      "height": 0
+    },
+    {
+      "frame": 145,
+      "speed": 0.19,
+      "bank": 0,
+      "tick": 0,
+      "min": 0,
+      "height": 0
+    },
+    {
+      "frame": 146,
+      "speed": 0,
+      "bank": 0,
+      "tick": 0,
+      "min": 0,
+      "height": 0
+    },
+    {
+      "frame": 147,
+      "speed": 0,
+      "bank": 0,
+      "tick": 0,
+      "min": 0,
+      "height": 0
+    },
+    {
+      "frame": 148,
+      "speed": 0,
+      "bank": 0,
+      "tick": 0,
+      "min": 0,
+      "height": 0
+    },
+    {
+      "frame": 149,
+      "speed": 0,
+      "bank": 0,
+      "tick": 0,
+      "min": 0,
+      "height": 0
+    },
+    {
+      "frame": 150,
+      "speed": 0,
+      "bank": 0,
+      "tick": 0,
+      "min": 0,
+      "height": 0
+    },
+    {
+      "frame": 151,
+      "speed": 0,
+      "bank": 0,
+      "tick": 0,
+      "min": 0,
+      "height": 0
+    },
+    {
+      "frame": 152,
+      "speed": 0,
+      "bank": 0,
+      "tick": 0,
+      "min": 0,
+      "height": 0
+    },
+    {
+      "frame": 153,
+      "speed": 0,
+      "bank": 0,
+      "tick": 0,
+      "min": 0,
+      "height": 0
+    },
+    {
+      "frame": 154,
+      "speed": 0,
+      "bank": 0,
+      "tick": 0,
+      "min": 0,
+      "height": 0
+    },
+    {
+      "frame": 155,
+      "speed": 0,
+      "bank": 0,
+      "tick": 0,
+      "min": 0,
+      "height": 0
+    },
+    {
+      "frame": 156,
+      "speed": 0,
+      "bank": 0,
+      "tick": 0,
+      "min": 0,
+      "height": 0
+    },
+    {
+      "frame": 157,
+      "speed": 0,
+      "bank": 0,
+      "tick": 0,
+      "min": 0,
+      "height": 0
+    },
+    {
+      "frame": 158,
+      "speed": 0,
+      "bank": 0,
+      "tick": 0,
+      "min": 0,
+      "height": 0
+    },
+    {
+      "frame": 159,
+      "speed": 0,
+      "bank": 0,
+      "tick": 0,
+      "min": 0,
+      "height": 0
+    },
+    {
+      "frame": 160,
+      "speed": 0,
+      "bank": 0,
+      "tick": 0,
+      "min": 0,
+      "height": 0
+    },
+    {
+      "frame": 161,
+      "speed": 0,
+      "bank": 0,
+      "tick": 0,
+      "min": 0,
+      "height": 0
+    },
+    {
+      "frame": 162,
+      "speed": 0,
+      "bank": 0,
+      "tick": 0,
+      "min": 0,
+      "height": 0
+    },
+    {
+      "frame": 163,
+      "speed": 0,
+      "bank": 0,
+      "tick": 0,
+      "min": 0,
+      "height": 0
+    },
+    {
+      "frame": 164,
+      "speed": 0,
+      "bank": 0,
+      "tick": 0,
+      "min": 0,
+      "height": 0
+    },
+    {
+      "frame": 165,
+      "speed": 0,
+      "bank": 0,
+      "tick": 0,
+      "min": 0,
+      "height": 0
+    },
+    {
+      "frame": 166,
+      "speed": 0,
+      "bank": 0,
+      "tick": 0,
+      "min": 0,
+      "height": 0
+    },
+    {
+      "frame": 167,
+      "speed": 0,
+      "bank": 0,
+      "tick": 0,
+      "min": 0,
+      "height": 0
+    },
+    {
+      "frame": 168,
+      "speed": 0,
+      "bank": 0,
+      "tick": 0,
+      "min": 0,
+      "height": 0
+    },
+    {
+      "frame": 169,
+      "speed": 0,
+      "bank": 0,
+      "tick": 0,
+      "min": 0,
+      "height": 0
+    },
+    {
+      "frame": 170,
+      "speed": 0,
+      "bank": 0,
+      "tick": 0,
+      "min": 0,
+      "height": 0
+    },
+    {
+      "frame": 171,
+      "speed": 0,
+      "bank": 0,
+      "tick": 0,
+      "min": 0,
+      "height": 0
+    },
+    {
+      "frame": 172,
+      "speed": 0,
+      "bank": 0,
+      "tick": 0,
+      "min": 0,
+      "height": 0
+    },
+    {
+      "frame": 173,
+      "speed": 0,
+      "bank": 0,
+      "tick": 0,
+      "min": 0,
+      "height": 0
+    },
+    {
+      "frame": 174,
+      "speed": 0,
+      "bank": 0,
+      "tick": 0,
+      "min": 0,
+      "height": 0
+    },
+    {
+      "frame": 175,
+      "speed": 0,
+      "bank": 0,
+      "tick": 0,
+      "min": 0,
+      "height": 0
+    },
+    {
+      "frame": 176,
+      "speed": 0,
+      "bank": 0,
+      "tick": 0,
+      "min": 0,
+      "height": 0
+    },
+    {
+      "frame": 177,
+      "speed": -0.28,
+      "bank": -0.144,
+      "tick": 0,
+      "min": 0.25,
+      "height": 0
+    },
+    {
+      "frame": 178,
+      "speed": -0.56,
+      "bank": -0.267,
+      "tick": 0,
+      "min": 0.54,
+      "height": 0
+    },
+    {
+      "frame": 179,
+      "speed": -0.84,
+      "bank": -0.372,
+      "tick": 0,
+      "min": 0.73,
+      "height": 0
+    },
+    {
+      "frame": 180,
+      "speed": -1.12,
+      "bank": -0.463,
+      "tick": 0,
+      "min": 0.16,
+      "height": 0
+    },
+    {
+      "frame": 181,
+      "speed": -1.4,
+      "bank": -0.54,
+      "tick": 0,
+      "min": 0,
+      "height": 0
+    },
+    {
+      "frame": 182,
+      "speed": -1.68,
+      "bank": -0.606,
+      "tick": 0,
+      "min": 0,
+      "height": 0
+    },
+    {
+      "frame": 183,
+      "speed": -1.84,
+      "bank": -0.663,
+      "tick": 0,
+      "min": 0.01,
+      "height": 0
+    },
+    {
+      "frame": 184,
+      "speed": -1.84,
+      "bank": -0.711,
+      "tick": 0,
+      "min": 0.48,
+      "height": 0
+    },
+    {
+      "frame": 185,
+      "speed": -1.84,
+      "bank": -0.753,
+      "tick": 0,
+      "min": 1.4,
+      "height": 0
+    },
+    {
+      "frame": 186,
+      "speed": -1.84,
+      "bank": -0.788,
+      "tick": 0,
+      "min": 2.64,
+      "height": 0
+    },
+    {
+      "frame": 187,
+      "speed": -1.84,
+      "bank": -0.819,
+      "tick": 0,
+      "min": 4.08,
+      "height": 0
+    },
+    {
+      "frame": 188,
+      "speed": -1.84,
+      "bank": -0.845,
+      "tick": 0,
+      "min": 5.58,
+      "height": 0
+    },
+    {
+      "frame": 189,
+      "speed": -1.84,
+      "bank": -0.867,
+      "tick": 0,
+      "min": 6.99,
+      "height": 0
+    },
+    {
+      "frame": 190,
+      "speed": -1.84,
+      "bank": -0.886,
+      "tick": 0,
+      "min": 8.17,
+      "height": 0
+    },
+    {
+      "frame": 191,
+      "speed": -1.84,
+      "bank": -0.903,
+      "tick": 0,
+      "min": 9.02,
+      "height": 0
+    },
+    {
+      "frame": 192,
+      "speed": -1.84,
+      "bank": -0.917,
+      "tick": 0,
+      "min": 9.46,
+      "height": 0
+    },
+    {
+      "frame": 193,
+      "speed": -1.84,
+      "bank": -0.929,
+      "tick": 0,
+      "min": 9.44,
+      "height": 0
+    },
+    {
+      "frame": 194,
+      "speed": -1.84,
+      "bank": -0.939,
+      "tick": 0,
+      "min": 8.96,
+      "height": 0
+    },
+    {
+      "frame": 195,
+      "speed": -1.84,
+      "bank": -0.948,
+      "tick": 0,
+      "min": 8.06,
+      "height": 0
+    },
+    {
+      "frame": 196,
+      "speed": -1.84,
+      "bank": -0.955,
+      "tick": 0,
+      "min": 6.82,
+      "height": 0
+    },
+    {
+      "frame": 197,
+      "speed": -1.84,
+      "bank": -0.962,
+      "tick": 0,
+      "min": 5.35,
+      "height": 0
+    },
+    {
+      "frame": 198,
+      "speed": -1.84,
+      "bank": -0.967,
+      "tick": 0,
+      "min": 3.79,
+      "height": 0
+    },
+    {
+      "frame": 199,
+      "speed": -1.84,
+      "bank": -0.972,
+      "tick": 0,
+      "min": 2.29,
+      "height": 0
+    },
+    {
+      "frame": 200,
+      "speed": -1.84,
+      "bank": -0.976,
+      "tick": 0,
+      "min": 1.02,
+      "height": 0
+    },
+    {
+      "frame": 201,
+      "speed": -1.84,
+      "bank": -0.979,
+      "tick": 0,
+      "min": 0.16,
+      "height": 0
+    },
+    {
+      "frame": 202,
+      "speed": -1.84,
+      "bank": -0.982,
+      "tick": 0,
+      "min": 0,
+      "height": 0
+    },
+    {
+      "frame": 203,
+      "speed": -1.84,
+      "bank": -0.985,
+      "tick": 0,
+      "min": 0,
+      "height": 0
+    },
+    {
+      "frame": 204,
+      "speed": -1.84,
+      "bank": -0.987,
+      "tick": 0,
+      "min": 0,
+      "height": 0
+    },
+    {
+      "frame": 205,
+      "speed": -1.84,
+      "bank": -0.989,
+      "tick": 0,
+      "min": 3.94,
+      "height": 0
+    },
+    {
+      "frame": 206,
+      "speed": -1.84,
+      "bank": -0.991,
+      "tick": 0,
+      "min": 5.58,
+      "height": 0
+    },
+    {
+      "frame": 207,
+      "speed": -1.84,
+      "bank": -0.992,
+      "tick": 0,
+      "min": 7.14,
+      "height": 0
+    },
+    {
+      "frame": 208,
+      "speed": -1.84,
+      "bank": -0.993,
+      "tick": 0,
+      "min": 8.49,
+      "height": 0
+    },
+    {
+      "frame": 209,
+      "speed": -1.84,
+      "bank": -0.994,
+      "tick": 0,
+      "min": 9.52,
+      "height": 0
+    },
+    {
+      "frame": 210,
+      "speed": -1.84,
+      "bank": -0.995,
+      "tick": 0,
+      "min": 10.13,
+      "height": 0
+    },
+    {
+      "frame": 211,
+      "speed": -1.84,
+      "bank": -0.996,
+      "tick": 0,
+      "min": 10.27,
+      "height": 0
+    },
+    {
+      "frame": 212,
+      "speed": -1.84,
+      "bank": -0.996,
+      "tick": 0,
+      "min": 9.94,
+      "height": 0
+    },
+    {
+      "frame": 213,
+      "speed": -1.84,
+      "bank": -0.997,
+      "tick": 0,
+      "min": 9.15,
+      "height": 0
+    },
+    {
+      "frame": 214,
+      "speed": -1.84,
+      "bank": -0.997,
+      "tick": 0,
+      "min": 7.98,
+      "height": 0
+    },
+    {
+      "frame": 215,
+      "speed": -1.84,
+      "bank": -0.998,
+      "tick": 0,
+      "min": 6.53,
+      "height": 0
+    },
+    {
+      "frame": 216,
+      "speed": -1.84,
+      "bank": -0.998,
+      "tick": 0,
+      "min": 4.91,
+      "height": 0
+    },
+    {
+      "frame": 217,
+      "speed": -1.84,
+      "bank": -0.998,
+      "tick": 0,
+      "min": 3.28,
+      "height": 0
+    },
+    {
+      "frame": 218,
+      "speed": -1.84,
+      "bank": -0.999,
+      "tick": 0,
+      "min": 1.8,
+      "height": 0
+    },
+    {
+      "frame": 219,
+      "speed": -1.84,
+      "bank": -0.999,
+      "tick": 0,
+      "min": 0.63,
+      "height": 0
+    },
+    {
+      "frame": 220,
+      "speed": -1.84,
+      "bank": -0.999,
+      "tick": 0,
+      "min": 0.01,
+      "height": 0
+    },
+    {
+      "frame": 221,
+      "speed": -1.84,
+      "bank": -0.999,
+      "tick": 0,
+      "min": 0,
+      "height": 0
+    },
+    {
+      "frame": 222,
+      "speed": -1.84,
+      "bank": -0.999,
+      "tick": 0,
+      "min": 0,
+      "height": 0
+    },
+    {
+      "frame": 223,
+      "speed": -1.84,
+      "bank": -0.999,
+      "tick": 0,
+      "min": 0,
+      "height": 0
+    },
+    {
+      "frame": 224,
+      "speed": -1.84,
+      "bank": -0.999,
+      "tick": 0,
+      "min": 0,
+      "height": 0
+    },
+    {
+      "frame": 225,
+      "speed": -1.84,
+      "bank": -1,
+      "tick": 0,
+      "min": 0,
+      "height": 0
+    },
+    {
+      "frame": 226,
+      "speed": -1.84,
+      "bank": -1,
+      "tick": 0,
+      "min": 0,
+      "height": 0
+    },
+    {
+      "frame": 227,
+      "speed": -1.84,
+      "bank": -1,
+      "tick": 0,
+      "min": 0,
+      "height": 0
+    },
+    {
+      "frame": 228,
+      "speed": -1.84,
+      "bank": -1,
+      "tick": 0,
+      "min": 3.99,
+      "height": 0
+    },
+    {
+      "frame": 229,
+      "speed": -1.84,
+      "bank": -1,
+      "tick": 0,
+      "min": 10.29,
+      "height": 0
+    },
+    {
+      "frame": 230,
+      "speed": -1.84,
+      "bank": -1,
+      "tick": 0,
+      "min": 10.24,
+      "height": 0
+    },
+    {
+      "frame": 231,
+      "speed": -1.84,
+      "bank": -1,
+      "tick": 0,
+      "min": 9.71,
+      "height": 0
+    },
+    {
+      "frame": 232,
+      "speed": -1.84,
+      "bank": -1,
+      "tick": 0,
+      "min": 8.76,
+      "height": 0
+    },
+    {
+      "frame": 233,
+      "speed": -1.84,
+      "bank": -1,
+      "tick": 0,
+      "min": 7.46,
+      "height": 0
+    },
+    {
+      "frame": 234,
+      "speed": -1.84,
+      "bank": -1,
+      "tick": 0,
+      "min": 5.92,
+      "height": 0
+    },
+    {
+      "frame": 235,
+      "speed": -1.84,
+      "bank": -1,
+      "tick": 0,
+      "min": 4.27,
+      "height": 0
+    },
+    {
+      "frame": 236,
+      "speed": -1.84,
+      "bank": -1,
+      "tick": 0,
+      "min": 2.68,
+      "height": 0
+    },
+    {
+      "frame": 237,
+      "speed": -1.84,
+      "bank": -1,
+      "tick": 0,
+      "min": 1.3,
+      "height": 0
+    },
+    {
+      "frame": 238,
+      "speed": -1.84,
+      "bank": -1,
+      "tick": 0,
+      "min": 0.31,
+      "height": 0
+    },
+    {
+      "frame": 239,
+      "speed": -1.84,
+      "bank": -1,
+      "tick": 0,
+      "min": 0,
+      "height": 0
+    }
+  ]
+}

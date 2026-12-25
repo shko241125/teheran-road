@@ -1,0 +1,154 @@
+import * as T from 'three'
+import surfaceMap from './haesol-face.jpg'
+let albedo
+// Surface coordinates in millimetres on Haesol's rest pose. Lighting depends
+// on the view and on the actual lamps in the scene. Surface detail stays put
+// under all three morphs, including the mobile shader path.
+const signature = `
+ uniform float cover;
+ uniform vec2 expression;
+ varying vec3 outline;
+ varying vec3 mm;
+ float cellhash(vec2 p) {
+   vec3 q=fract(p.xyx*vec3(.1073,.1031,.0973));
+   q+=dot(q,q.yzx+37.49);
+   return fract((q.x+q.y)*q.z);
+ }
+ float pore(vec2 uv){
+   vec2 p=floor(uv);
+   vec2 f=fract(uv);
+   f=f*f*(3.-2.*f);
+   return mix(mix(cellhash(p),cellhash(p+vec2(1.,0.)),f.x),
+     mix(cellhash(p+vec2(0.,1.)),cellhash(p+vec2(1.)),f.x),f.y);
+ }
+ float patchAt(vec2 v){
+    return exp(-dot(v,v));
+ }
+`
+const tint = `
+ #include <map_fragment>
+ float h=outline.y;
+ float ax=abs(mm.x);
+ float cheek=smoothstep(786.,1040.,h);
+ float side=1.-smoothstep(.25+.14*cheek,.48+.19*cheek,outline.x);
+ float hairline=mix(516.,272.,smoothstep(.09,.788,outline.x));
+ hairline+=9.*sin(mm.y*.24+mm.x*.21);
+ float hair=1.-smoothstep(hairline-89.,hairline+41.,h);
+ // The temporal hairline runs behind the ear. Pigment and occlusion
+ // change gradually so the skin can be lit from the back or side.
+ float edge=smoothstep(-.05,.25,outline.x);
+ vec3 sideSkin=mix(vec3(.337,.138,.089),vec3(.503,.246,.161),edge);
+ float warmth=patchAt(vec2((ax-45.)/27.,(h-727.)/143.));
+ sideSkin*=1.-.24*smoothstep(906.,1160.,h);
+ vec3 mid=mix(sideSkin,vec3(.022,.012,.014),hair);
+ diffuseColor.rgb=mix(diffuseColor.rgb,mid,side);
+ float brow=smoothstep(345.,726.,h);
+ diffuseColor.rgb*=1.-cover*(.29-.29*brow);
+ float skinOnly=(1.-hair)*smoothstep(-.64,.12,outline.x);
+ float inner=outline.z;
+ float nose=patchAt(vec2(ax/14.,(h-735.)/128.));
+ float cheekHigh=patchAt(vec2((ax-39.)/22.,(h-672.)/83.));
+ float mouth=(1.-smoothstep(14.,24.,ax))*(1.-smoothstep(36.-ax*.86,61.-ax*1.2,abs(h-945.)))*skinOnly;
+ float eye=patchAt(vec2((ax-31.)/18.,(h-566.)/41.));
+ float browOcclusion=patchAt(vec2((ax-24.)/19.,(h-522.)/25.));
+ float nostrils=patchAt(vec2((ax-8.77)/3.12,(h-803.)/10.23));
+ float socket=smoothstep(.45,.79,outline.x);
+ float dimple=patchAt(vec2((ax-23.9)/3.1,(h-934.)/22.));
+ float forehead=patchAt(vec2(ax/32.,(h-345.)/132.));
+ float lower=(1.-smoothstep(13.,23.,ax))*patchAt(vec2(ax/20.,(h-971.)/22.))*skinOnly;
+ vec2 uvDetail=mm.xy+mm.zz*vec2(.248,.152);
+ float footprint=max(length(dFdx(uvDetail)),length(dFdy(uvDetail)));
+ float fine=1.-smoothstep(.31,.97,footprint);
+ vec2 lineUV=vec2(uvDetail.x+sin(uvDetail.y*.23+uvDetail.x)*.165,uvDetail.y*.37);
+ vec2 detail=mix(uvDetail*2.94,lineUV*3.4,mouth);
+ float cells=pore(detail)-.5;
+ float grain=pore(uvDetail*1.084+.47)-.5;
+ float height=(cells*.0185+grain*.0235)*(1.-eye)*(.62+.56*mouth+.28*nose);
+ diffuseColor.rgb*=1.+(.079*cells+.046*grain)*fine*skinOnly;
+ diffuseColor.rgb*=vec3(1.021,.988,.961)+vec3(.096,-.013,-.016)*warmth*skinOnly;
+ float smile=max(expression.x,0.);
+ float focus=max(-expression.x,0.);
+ diffuseColor.rgb*=1.-socket*(browOcclusion*(.075+.185*focus)+nostrils*.67+dimple*(.18+.38*smile));
+ diffuseColor.rgb*=1.+vec3(.084,-.05,-.058)*mouth;
+ // Mouth cavity is a narrow strip between the two actual lip ridges.
+ // A crescent of the upper teeth appears only on an open syllable.
+ float gap=smoothstep(.12,.74,inner);
+ vec3 oral=mix(vec3(.059,.011,.014),vec3(.018,.003,.006),smoothstep(.16,.87,inner));
+ float tooth=smoothstep(.52,.87,expression.y)*(1.-smoothstep(9.8,15.2,ax))
+   *(1.-smoothstep(940.,940.67,h))*smoothstep(938.9,939.6,h);
+ oral=mix(oral,vec3(.272,.201,.179)*(.92+.08*cos(mm.x*1.26)),tooth);
+ diffuseColor.rgb=mix(diffuseColor.rgb,oral,gap);
+`
+const surface = `
+ #include <normal_fragment_maps>
+ // Reconstruct a perturbation along the smooth surface using the tangent
+ // plane of this fragment. Height and tangent vectors have the same unit.
+ vec3 du=dFdx(-vViewPosition)*1000.;
+ vec3 dv=dFdy(-vViewPosition)*1000.;
+ vec3 ta=cross(dv,normal);
+ vec3 tb=cross(normal,du);
+ float det=dot(du,ta);
+ vec3 slope=(ta*dFdx(height)+tb*dFdy(height))*sign(det);
+ normal=normalize(normal-slope/max(.0001,abs(det))*skinOnly*fine);
+`
+const shine = `
+ #include <lights_phong_fragment>
+ float oil=clamp(.51*nose+.34*cheekHigh+.12*forehead+.24*mouth+.67*lower,0.,1.);
+ material.specularColor=vec3(.021,.017,.015)*(.64+oil*.87);
+ material.specularStrength=(1.-gap)*(1.-.81*eye)*(.8+.26*grain*fine)*skinOnly;
+ material.specularShininess=22.+oil*36.;
+`
+const scatter = `
+ vec3 al=diffuseColor.rgb;
+ vec3 viewDir=normalize(vViewPosition);
+ float facing=clamp(abs(dot(normal,viewDir)),0.,1.);
+ float rim=pow(1.-facing,3.);
+ // A second, tighter reflection from the same scene lights. Soften
+ // terminators in the red wavelengths, particularly on the nose.
+ vec3 spark=vec3(0.);
+ vec3 warm=vec3(0.);
+ #if NUM_DIR_LIGHTS > 0
+ for(int i=0;i<NUM_DIR_LIGHTS;i++){
+    vec3 L=directionalLights[i].direction;
+    float d=dot(normal,L);
+    float nh=max(0.,dot(normalize(L+viewDir),normal));
+    warm+=directionalLights[i].color*max(0.,1.-abs(d)*1.88);
+    spark+=directionalLights[i].color*pow(nh,104.+76.*lower)*max(0.,d);
+ }
+ #endif
+ outgoingLight+=al*vec3(.205,.205,.192)
+      +skinOnly*(1.-gap)*(
+      warm*al*vec3(.047,.019,.011)*(.77+.35*nose)
+      +vec3(.139,.073,.046)*rim
+      +spark*vec3(.033,.032,.032)*(.28+.72*oil+.6*lower)*(1.+cells*1.03*fine));
+ #include <opaque_fragment>
+`
+export function skinSurface() {
+  if (!albedo) {
+    albedo = new T.TextureLoader().load(surfaceMap)
+    albedo.colorSpace = T.SRGBColorSpace
+    albedo.anisotropy = 4
+  }
+  const m = new T.MeshPhongMaterial({ map: albedo })
+  const helmet = { value: 0 },
+    expression = { value: new T.Vector2() }
+  m.userData = { helmet, expression }
+  m.onBeforeCompile = (s) => {
+    s.uniforms.cover = helmet
+    s.uniforms.expression = expression
+    s.vertexShader =
+      'attribute vec3 land; varying vec3 outline; varying vec3 mm;\n' +
+      s.vertexShader.replace(
+        '#include <begin_vertex>',
+        '#include <begin_vertex>\noutline=land;mm=position*1000.;'
+      )
+    s.fragmentShader =
+      signature +
+      s.fragmentShader
+        .replace('#include <map_fragment>', tint)
+        .replace('#include <normal_fragment_maps>', surface)
+        .replace('#include <lights_phong_fragment>', shine)
+        .replace('#include <opaque_fragment>', scatter)
+  }
+  return m
+}

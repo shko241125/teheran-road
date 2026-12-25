@@ -1,0 +1,120 @@
+const by = (id) => document.getElementById(id)
+const full = document.querySelector('dialog')
+const controls = [...document.querySelectorAll('#list button')]
+let chapter,
+  frame = 0
+const number = (i) => String(i).padStart(2, '0')
+const path = (shot) => 'gallery/' + (shot.includes('/') ? '' : 'v' + chapter.id + '/') + shot + '.jpg'
+function button(label, func) {
+  const b = document.createElement('button')
+  b.setAttribute('aria-label', label)
+  b.onclick = func
+  return b
+}
+function mark(buttons, id) {
+  buttons.forEach((b, i) => b.setAttribute('aria-pressed', String(i === id)))
+  const selected = buttons[id],
+    parent = selected.parentNode
+  if (
+    selected.offsetLeft - parent.offsetLeft < parent.scrollLeft ||
+    selected.offsetLeft - parent.offsetLeft + selected.offsetWidth > parent.scrollLeft + parent.clientWidth
+  )
+    parent.scrollLeft =
+      selected.offsetLeft - parent.offsetLeft - parent.clientWidth * 0.5 + selected.offsetWidth * 0.5
+}
+function swappable(element) {
+  const input = element.querySelector('input')
+  if (!input) return
+  const set = () => {
+    element.style.setProperty('--split', input.value + '%')
+  }
+  input.oninput = set
+  set()
+}
+function showFull() {
+  const image = by('mainImage').parentNode.cloneNode(true)
+  image.querySelectorAll('[id]').forEach((x) => x.removeAttribute('id'))
+  by('big').replaceChildren(image)
+  swappable(image)
+  by('fullLabel').textContent = by('caption').textContent
+}
+function show(i) {
+  frame = (i + chapter.shots.length) % chapter.shots.length
+  const [file, title, before] = chapter.shots[frame]
+  mark([...by('strip').children], frame)
+  by('mainImage').src = path(file)
+  by('mainImage').alt = title
+  by('caption').textContent = title + (before ? ' · 선을 끌어 비교' : '')
+  by('counter').textContent = number(frame + 1) + ' / ' + number(chapter.shots.length)
+  const layer = document.querySelector('.frame .compare')
+  layer.hidden = !before
+  if (before) {
+    by('old').src = path(before)
+    by('old').alt = '이전 단계의 ' + title
+    layer.querySelector('input').value = 50
+    swappable(layer)
+  } else by('old').removeAttribute('src')
+  if (full.open) showFull()
+}
+function select(i) {
+  chapter = builds[i]
+  mark(controls, i)
+  by('version').textContent = 'BUILD   ' + chapter.id
+  by('stageTitle').textContent = chapter.title
+  by('blurb').textContent = chapter.description
+  by('test').textContent = chapter.verified
+  by('items').replaceChildren(
+    ...chapter.notes.map((note) => {
+      const node = document.createElement('li')
+      node.textContent = note
+      return node
+    })
+  )
+  by('strip').replaceChildren(
+    ...chapter.shots.map(([file, title], i) => {
+      const b = button(title, () => show(i))
+      const img = document.createElement('img')
+      img.alt = ''
+      img.loading = 'lazy'
+      img.src = path(file)
+      b.append(img)
+      return b
+    })
+  )
+  show(0)
+}
+for (const [i, v] of builds.entries()) {
+  const b = button(v.label, () => {
+    select(i)
+    history.replaceState(null, '', '#build-' + v.id)
+  })
+  const s = document.createElement('span')
+  s.textContent = v.id
+  b.append(s, v.label)
+  by('list').append(b)
+  controls.push(b)
+}
+for (const b of document.querySelectorAll('.prev,.next'))
+  b.onclick = () => show(frame + (b.classList.contains('prev') ? -1 : 1))
+by('zoom').onclick = () => {
+  showFull()
+  full.showModal()
+}
+full.querySelector('.close').onclick = () => full.close()
+full.onkeydown = (e) => {
+  if (e.target.matches('input')) return
+  if (e.key === 'ArrowLeft') show(frame - 1)
+  if (e.key === 'ArrowRight') show(frame + 1)
+}
+full.onclick = (e) => {
+  if (e.target === full) full.close()
+}
+function locationBuild() {
+  const i = builds.findIndex((v) => '#build-' + v.id === location.hash)
+  select(Math.max(0, i))
+  if (i !== -1) requestAnimationFrame(() => by('builds').scrollIntoView())
+}
+locationBuild()
+addEventListener('hashchange', () => {
+  if (location.hash.startsWith('#build-')) locationBuild()
+})

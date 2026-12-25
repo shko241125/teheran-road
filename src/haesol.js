@@ -1,0 +1,182 @@
+import * as T from 'three'
+import { createHead } from './headgear.js'
+import { mesh } from './models.js'
+import { canvasTexture } from './city.js'
+import { pivot, suit } from './workwear.js'
+import { gait, hipHeight, footPose } from './stride.js'
+import { weightShift } from './balance.js'
+import { clamp } from './sim.js'
+
+export function runner() {
+  const root = new T.Group(),
+    hips = pivot(root, 0, 0.935),
+    body = pivot(hips)
+  const head = pivot(body, 0, 0.644, -0.014)
+  const portrait = createHead(head),
+    sides = suit(body, hips)
+  const shadeMap = canvasTexture(96, 96, (c) => {
+    const gradient = c.createRadialGradient(48, 48, 6, 48, 48, 48)
+    gradient.addColorStop(0, '#030511c0')
+    gradient.addColorStop(1, '#03041100')
+    c.fillStyle = gradient
+    c.fillRect(0, 0, 96, 96)
+  })
+  const shade = new T.MeshBasicMaterial({ map: shadeMap, depthWrite: false, transparent: true })
+  const footOrient = new T.Quaternion(),
+    setFoot = new T.Euler(0, 0, 0, 'YXZ')
+  const shadow = mesh(root, new T.PlaneGeometry(1.04, 1.05), shade, 0, 0.035, 0)
+  shadow.rotation.x = -Math.PI / 2
+  for (const s of sides) {
+    s.contact = mesh(root, new T.PlaneGeometry(0.285, 0.456), shade, 0, 0.034, 0)
+    s.contact.rotation.x = -Math.PI / 2
+  }
+  const balance = weightShift()
+  let shifting
+  let cycle = 0,
+    t = 0,
+    motion = 0,
+    crouch = 0,
+    speed = 0,
+    emotion = 0,
+    look = 0,
+    exertion = 0
+  return {
+    root,
+    head,
+    body,
+    hips,
+    sides,
+    get stride() {
+      return {
+        cycle,
+        speed,
+        motion,
+        air: !!shifting?.jump.air,
+        bank: shifting?.bank,
+        pivot: shifting?.pivot,
+        land: shifting?.jump.land,
+      }
+    },
+    update(
+      dt,
+      v,
+      handTime = 0,
+      helmet = true,
+      expression = 0,
+      gaze = 0,
+      articulation = 0,
+      shut = 0,
+      travel = null
+    ) {
+      emotion += (clamp(expression, -1, 1) - emotion) * (1 - Math.exp(-dt * 7.84))
+      look += (clamp(gaze, -1, 1) - look) * (1 - Math.exp(-dt * 14))
+      t += dt
+      const target = clamp(Math.abs(v) / 1.52, 0, 1)
+      motion += (target - motion) * (1 - Math.exp(-dt * 19))
+      if (Math.abs(v) > 0.1) speed += (Math.abs(v) - speed) * (1 - Math.exp(-dt * 15))
+      const ease = clamp(handTime / 0.83, 0, 1)
+      crouch = handTime ? ease * ease * (3 - 2 * ease) : crouch * Math.exp(-dt * 9)
+      const weight = (shifting = balance(dt, v, travel, crouch))
+      const j = weight.jump
+      const walk = gait(speed),
+        pace = walk.sprint
+      cycle = (cycle + 1 + ((dt * v) / walk.stride) * (1 - j.tuck)) % 1
+      const beat = cycle * 2 * Math.PI,
+        step = motion * Math.sin(beat),
+        reach = motion * Math.cos(beat)
+      const active = motion * (1 - crouch) * (1 - 0.5 * j.tuck)
+      const height = hipHeight(cycle, pace, active) - 0.346 * crouch - weight.sink
+      hips.position.set(
+        0.016 * step + 0.024 * weight.bank,
+        height + j.height,
+        0.076 * crouch + 0.048 * j.land + 0.034 * j.launch
+      )
+      shadow.scale.setScalar(1 + 0.41 * j.height)
+      hips.rotation.y = (0.104 + 0.083 * pace) * reach
+      body.rotation.set(
+        -0.094 * active -
+          0.145 * pace * active -
+          0.566 * crouch +
+          0.009 * Math.sin(t * 2.96) +
+          weight.pitch,
+        -(0.221 + pace * 0.164) * reach - 0.117 * crouch + weight.twist,
+        0.04 * step - 0.027 * crouch + weight.roll
+      )
+      head.rotation.set(
+        0.079 * active +
+          0.097 * pace * active +
+          0.149 * crouch +
+          0.014 * Math.cos(t * 3.03) -
+          weight.pitch * 0.61,
+        0.111 * reach + 0.058 * Math.sin(t * 1.334) + weight.headTurn,
+        -0.019 * step - weight.roll * 0.55
+      )
+      const hard = Math.max(0, (Math.abs(v) - 2.35) * 0.25)
+      exertion += (hard - exertion) * (1 - Math.exp(-dt * (hard > exertion ? 1.88 : 0.49)))
+      const breath = (0.11 + 0.38 * exertion) * Math.max(0, 0.34 + 0.66 * Math.sin(2.96 * t + 0.16))
+      portrait.update(
+        t,
+        dt,
+        beat,
+        active,
+        head.rotation.y,
+        crouch,
+        helmet,
+        emotion,
+        clamp(look + 0.84 * weight.look, -1, 1),
+        Math.max(breath, articulation),
+        shut
+      )
+      for (const limb of sides) {
+        const { s, thigh, shin, foot, shoulder, elbow, hand, contact } = limb
+        const pose = footPose(walk, cycle, s, active, height, hips.rotation.y, crouch, weight)
+        limb.pose = pose
+        thigh.rotation.set(pose.thigh, 0, s * (0.094 * active * pose.lift + 0.161 * crouch))
+        shin.rotation.x = pose.knee
+        setFoot.set(pose.pitch, 0.053 * s + pose.turning, -0.038 * s * crouch, 'YXZ')
+        footOrient.setFromEuler(setFoot)
+        foot.quaternion
+          .copy(hips.quaternion)
+          .multiply(thigh.quaternion)
+          .multiply(shin.quaternion)
+          .invert()
+          .multiply(footOrient)
+        const pet = s === -1 ? crouch : 0
+        const reverse = Math.cos(pose.phase * 2 * Math.PI - Math.PI * walk.contact + 0.531) * active
+        const swing = Math.sin(pose.phase * 2 * Math.PI - Math.PI * walk.contact) * active
+        shoulder.rotation.set(
+          (0.463 + 0.427 * pace) * swing -
+            0.086 -
+            0.226 * active -
+            0.131 * pace * active +
+            crouch * 0.362 +
+            pet * 0.67 -
+            s * j.lead * j.tuck * 0.673 -
+            0.481 * j.launch +
+            0.119 * j.land,
+          -0.076 * s * active,
+          s *
+            (0.137 +
+              0.05 * active +
+              0.095 * pace * active -
+              0.319 * pet +
+              weight.spring * 0.62 +
+              0.125 * Math.abs(weight.bank))
+        )
+        elbow.rotation.set(
+          0.198 +
+            active * (0.356 + 0.799 * pace + 0.107 * reverse) +
+            pet * 0.653 +
+            0.295 * j.launch -
+            0.22 * j.tuck * active,
+          s * 0.122 * active,
+          0
+        )
+        hand.rotation.set(-0.071 + 0.182 * pet, -s * (0.044 + 0.787 * pet), 0.027 * s)
+        contact.visible = !j.air && pose.plantar < 0.18
+        contact.position.set(s * 0.091 + hips.position.x, 0.032, pose.z - 0.052)
+        contact.scale.setScalar(1 - 0.61 * pose.plantar)
+      }
+    },
+  }
+}

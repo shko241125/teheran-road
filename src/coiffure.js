@@ -1,0 +1,208 @@
+import * as T from 'three'
+import { skinPoint } from './face.js'
+import { hash } from './world.js'
+import { clamp } from './sim.js'
+const { sin, cos, PI, abs } = Math
+
+// Circumferential landmarks on the *same* surface as the skin. A straight
+// trimmed ellipsoid left a triangular opening at the temples.
+const arc = [
+  [0, 124],
+  [0.19, 136],
+  [0.43, 141],
+  [0.65, 165],
+  [0.8, 196],
+  [0.97, 249],
+  [1.093, 314],
+  [1.184, 377],
+  [1.226, 442],
+  [1.267, 547],
+  [1.308, 599],
+  [1.34, 558],
+  [1.409, 514],
+  [1.55, 482],
+  [1.677, 503],
+  [1.765, 551],
+  [1.792, 658],
+  [1.875, 740],
+  [2.038, 823],
+  [2.37, 901],
+  [2.66, 944],
+  [Math.PI, 955],
+]
+function rootDepth(angle) {
+  const a = abs(angle)
+  let i = 1
+  while (i < arc.length - 1 && a > arc[i][0]) i++
+  const [x, y] = arc[i - 1],
+    [x1, y1] = arc[i]
+  return y + ((a - x) / (x1 - x)) * (y1 - y) + 3.6 * sin(angle * 23) + 2.7 * cos(angle * 31.6)
+}
+// A continuous family of swept curves from forehead, temples and nape
+// to one common tie. Use ellipsoid angles so no chord cuts into the skull.
+function lock(angle, h) {
+  const origin = skinPoint(angle, h, -1.2)
+  const x0 = origin[0] / 0.079,
+    y0 = (origin[1] - 0.004) / 0.128,
+    z0 = (origin[2] - 0.006) / 0.112
+  const r0 = Math.hypot(x0, y0, z0)
+  const az = Math.atan2(x0, y0)
+  const th = Math.acos(-z0 / r0)
+  const swell = 0.013 * sin(angle * 21.7) + 0.008 * sin(angle * 47.2) + 0.005 * cos(angle * 84)
+  return (t, extra = 0) => {
+    const f = Math.min(1, t * 5.72),
+      ease = f * f * (3 - 2 * f)
+    const bend = th + (PI - 0.146 - th) * t
+    const phase = az + (angle - az) * t + 0.04 * sin(PI * t) + 0.011 * sin(6 * t + angle * 5)
+    const amp = (1.026 + swell * (1 - t)) * ease + r0 * (1 - ease) + extra
+    const stand = amp * sin(bend)
+    const rise = 0.009 * sin(PI * t) * Math.max(0, cos(angle))
+    return [
+      0.079 * stand * sin(phase),
+      0.004 +
+        0.126 * stand * cos(phase) +
+        rise * 0.47 -
+        0.037 * t ** 3 +
+        0.017 * Math.max(0, -Math.cos(phase)) * Math.sin(Math.PI * t),
+      0.006 - 0.112 * amp * cos(bend),
+    ]
+  }
+}
+let scalp
+function crown() {
+  const pos = [],
+    uv = [],
+    indices = []
+  const rings = 234,
+    steps = 34
+  for (let i = 0; i <= rings; i++) {
+    const az = ((2 * i) / rings - 1) * PI
+    const sweep = lock(az, rootDepth(az))
+    for (let j = 0; j <= steps; j++) {
+      const v = j / steps
+      pos.push(...sweep(v))
+      uv.push(i / rings, v)
+      const a = pos.length / 3 - 1
+      if (i && j) indices.push(a - steps - 2, a - 1, a, a - steps - 2, a, a - steps - 1)
+    }
+  }
+  const g = new T.BufferGeometry()
+  g.setIndex(indices)
+  g.setAttribute('position', new T.Float32BufferAttribute(pos, 3))
+  g.setAttribute('uv', new T.Float32BufferAttribute(uv, 2))
+  g.computeVertexNormals()
+  g.computeTangents()
+  const m = new T.MeshPhongMaterial({
+    color: 0x21141c,
+    specular: 0x312730,
+    shininess: 29,
+    side: T.DoubleSide,
+  })
+  m.onBeforeCompile = (s) => {
+    s.vertexShader =
+      '#ifndef USE_TANGENT\nattribute vec4 tangent;\n#endif\nvarying vec2 strand;varying vec3 flow;\n' +
+      s.vertexShader.replace(
+        '#include <begin_vertex>',
+        `
+     #include <begin_vertex>
+     strand=uv;flow=normalMatrix * cross(normal,tangent.xyz)*tangent.w;
+   `
+      )
+    s.fragmentShader =
+      'varying vec2 strand;varying vec3 flow;\n' +
+      s.fragmentShader
+        .replace(
+          '#include <color_fragment>',
+          `
+     #include <color_fragment>
+     float w=strand.x*6.283185;
+     float comb=w-.0015*cos(w*39.+strand.y*10.);
+     float coarse=sin(comb*174.)*.24+cos(342.*comb+1.)*.265;
+     float thin=sin(comb*631.+sin(w*331.))*.196+sin(comb*899.+strand.y*8.)*.155;
+     float fiber=clamp(.855+coarse+thin*(1.-smoothstep(.002,.014,fwidth(w))),.2,1.59);
+     diffuseColor.rgb*=fiber;
+   `
+        )
+        .replace(
+          '#include <opaque_fragment>',
+          `
+     vec3 dir=normalize(flow);
+     float band=dot(dir,normalize(vViewPosition));
+     float hue=exp(-17.*(band-.132)*(band-.132));
+     outgoingLight+=vec3(.018,.012,.011)*hue*fiber
+       +vec3(.008,.013,.026)*(1.-abs(dot(normal,normalize(vViewPosition))))*fiber;
+     #include <opaque_fragment>
+   `
+        )
+  }
+  return { g, m }
+}
+export function coiffure(hair, roots) {
+  const { g, m } = (scalp ??= crown())
+  hair.add(new T.Mesh(g, m))
+  // Sweep a group of tapered filaments over the scalp. Temple wisps start
+  // slightly below the main edge and enter along the tangent, not radially.
+  for (let i = 0; i < 348; i++) {
+    const a = (((i + hash(i + 191) * 0.97) / 348) * 2 - 1) * PI
+    const r = hash(121 + i * 17.3),
+      b = hash(34 + i * 91),
+      w = hash(915 + i)
+    const wispy = i % 3 === 0
+    const line = lock(a, rootDepth(a) + (wispy ? 1 : 0) * (3 + 26 * r) + 8 * b)
+    const n = wispy ? 7 : 11
+    const length = wispy ? 0.27 + 0.39 * r : 0.96
+    const points = []
+    for (let j = 0; j <= n; j++) {
+      const t = (length * j) / n
+      const f = sin((PI * j) / n)
+      const offset = (0.002 + 0.012 * b) * f + 0.002 * b + 0.002 * cos(t * 13 + r)
+      const p = line(t, offset)
+      if (wispy) {
+        p[0] += 0.0019 * sin(t * 16 + 0.4 * i) * f
+        p[1] += 0.0022 * sin(t * 22 + i) * f
+      }
+      points.push(p)
+    }
+    roots.line(
+      points,
+      wispy ? 0.00011 + 0.00011 * b : 0.00028 + 0.00054 * w,
+      0.18,
+      0.028,
+      null,
+      wispy ? 1 : 1.55,
+      n + 3,
+      4
+    )
+  }
+  for (const s of [-1, 1]) {
+    // Each bundle is built of unequal curved fibres. Keep a gap at the ear
+    // so the radio and the physical ear remain visible from the side.
+    for (let i = 0; i < 36; i++) {
+      const u = hash(561 + i * 9.1 + s * 17),
+        v = hash(654 + i * 11.1 + s * 16),
+        f = hash(i + 316 + s * 131)
+      const long = i < 13
+      const angle = s * (long ? 0.95 + 0.095 * u : 1.096 + 0.05 * u)
+      const h = rootDepth(angle) - 26 + f * 14
+      const a = skinPoint(angle, h, 0.6)
+      const start = a[1]
+      const reach = long ? 0.062 + 0.012 * u : 0.034 + 0.013 * u
+      roots.line(
+        [
+          a,
+          [s * (long ? 0.064 + 0.004 * v : 0.072 + 0.002 * u), start - 0.016, -reach + 0.001 * f],
+          [s * (long ? 0.065 + 0.003 * u : 0.073 + 0.002 * u), 0.004 + 0.005 * v, -reach + 0.009 * f],
+          [s * (long ? 0.063 + 0.005 * v : 0.072 + 0.004 * v), -0.018 - 0.008 * u, -reach + 0.016 * v],
+          [s * (0.056 + 0.008 * v + 0.004 * u), -0.038 - (long ? 0.039 : 0.024) * v, -reach + 0.009 * f],
+        ],
+        0.000087 + 0.000218 * f,
+        0.24,
+        0.008,
+        null,
+        1.19,
+        13,
+        4
+      )
+    }
+  }
+}

@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#0a101a" />
+    <title>테헤란로 심야선 · 플레이와 제작 기록</title>
+    <meta
+      name="description"
+      content="삼성역에서 역삼역까지, 사라진 219번 셔틀을 추적하는 오리지널 3D 액션 드라이빙 게임. 웹에서 바로 플레이하고 실제 게임 장면을 비교하세요."
+    />
+    <meta
+      property="og:image"
+      content="https://shko241125.github.io/teheran-road/gallery/v01/street-lens-0.jpg"
+    />
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="gallery/site.css" />
+    <link rel="preload" as="image" href="gallery/v01/street-lens-0.jpg" fetchpriority="high" />
+  </head>
+  <body>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <symbol id="mark" viewBox="0 0 40 40">
+        <path d="M13 2h25L21 17h12L7 39l9-17H2z" fill="currentColor" />
+        <path d="M4 8h4M1 14h4" stroke="currentColor" stroke-width="3" />
+      </symbol>
+      <symbol id="forward" viewBox="0 0 24 24">
+        <path fill="none" stroke="currentColor" stroke-width="2.1" d="M3 12h17M13 5l7 7-7 7" />
+      </symbol>
+      <symbol id="fullscreen" viewBox="0 0 24 24">
+        <path fill="none" stroke="currentColor" stroke-width="2" d="M3 9V3h6m6 0h6v6m0 6v6h-6M9 21H3v-6" />
+      </symbol>
+    </svg>
+    <header class="bound">
+      <a class="brand" href="#top"
+        ><svg><use href="#mark" /></svg> NIGHTLINE</a
+      >
+      <nav>
+        <a href="#builds">개발 기록</a><a href="#controls">조작법</a
+        ><a href="https://github.com/shko241125/teheran-road" rel="noopener" target="_blank">GitHub ↗</a>
+      </nav>
+    </header>
+    <main id="top">
+      <section class="intro">
+        <img
+          src="gallery/v01/street-lens-0.jpg"
+          alt="노을빛 테헤란로 위에 정차한 해태 GT"
+          fetchpriority="high"
+        />
+        <div class="bound">
+          <div class="route" aria-label="삼성에서 선릉을 지나 역삼까지">
+            <i></i>삼성<b></b><i></i>선릉<b></b><i></i>역삼
+          </div>
+          <h1>테헤란로<br /><em>심야선</em></h1>
+          <p>정전과 함께 사라진 219번 셔틀.<br />복구 기사 윤해솔이 되어 마지막 신호를 쫓으세요.</p>
+          <div class="enter">
+            <a class="play" href="Nightline.html"
+              ><span>게임 시작</span><svg><use href="#forward" /></svg></a
+            ><a href="Nightline.html" download class="down">오프라인 저장 ↓</a>
+          </div>
+          <small>키보드 · 터치 &nbsp; / &nbsp; WebGL 2 지원 브라우저</small>
+        </div>
+      </section>
+      <section class="bound gallery" id="builds" aria-labelledby="record">
+        <div class="heading">
+          <div>
+            <div class="eyebrow">IN-GAME &nbsp; / &nbsp; LOG</div>
+            <h2 id="record">개발 기록</h2>
+          </div>
+          <a
+            class="textlink"
+            href="https://github.com/shko241125/teheran-road/commits/main/"
+            target="_blank"
+            rel="noopener"
+            >커밋 보기 ↗</a
+          >
+        </div>
+        <div id="list" role="group" aria-label="구현 단계"></div>
+        <article>
+          <div class="copy">
+            <div class="eyebrow" id="version"></div>
+            <h3 id="stageTitle"></h3>
+            <p id="blurb"></p>
+            <ul id="items"></ul>
+            <p class="note" id="test"></p>
+          </div>
+          <div class="reel">
+            <div class="frame">
+              <div class="picture">
+                <img id="mainImage" alt="" />
+                <div class="compare" hidden>
+                  <img alt="" id="old" /><span>이전</span><span>현재</span><i></i
+                  ><input type="range" min="0" max="100" value="50" aria-label="이전 화면이 보이는 비율" />
+                </div>
+              </div>
+              <button id="zoom" title="크게 보기" aria-label="큰 화면으로 열기">
+                <svg><use href="#fullscreen" /></svg>
+              </button>
+            </div>
+            <div class="caption">
+              <span id="caption" aria-live="polite"></span
+              ><span
+                ><button class="prev" aria-label="이전 장면">←</button><b id="counter"></b
+                ><button class="next" aria-label="다음 장면">→</button></span
+              >
+            </div>
+            <div id="strip" role="group" aria-label="장면 고르기"></div>
+          </div>
+        </article>
+      </section>
+      <section class="bound controls" id="controls">
+        <div>
+          <div class="eyebrow">FIELD GUIDE</div>
+          <h2>조작법</h2>
+          <p>
+            첫 주행에서는 차선을 따라 파란 신호 다섯 개를 모으세요. 선릉역 9번 출구에서 내려 중계기를 찾으면
+            다음 임무가 열립니다.
+          </p>
+          <a href="Nightline.html" class="textlink"
+            >지금 출발하기 <svg><use href="#forward" /></svg
+          ></a>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>행동</th>
+              <th>키보드</th>
+              <th>터치</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>운전 · 걷기</td>
+              <td>W A S D</td>
+              <td>방향 버튼</td>
+            </tr>
+            <tr>
+              <td>제동 · 달리기</td>
+              <td>Space</td>
+              <td>제동 · 달리기</td>
+            </tr>
+            <tr>
+              <td>부스트 · 도약</td>
+              <td>Shift</td>
+              <td>번개 · 도약</td>
+            </tr>
+            <tr>
+              <td>승하차 · 조작</td>
+              <td>E</td>
+              <td>상황별 버튼</td>
+            </tr>
+            <tr>
+              <td>시점 · 운전석</td>
+              <td>C · V</td>
+              <td>카메라 아이콘</td>
+            </tr>
+            <tr>
+              <td>차고 · 인물</td>
+              <td>G · H</td>
+              <td>일시정지 메뉴</td>
+            </tr>
+            <tr>
+              <td>지도 · 소리</td>
+              <td>Tab · M</td>
+              <td>지도 · 스피커</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+    </main>
+    <footer class="bound">
+      <span>테헤란로 심야선 &nbsp; / &nbsp; TEHERAN NIGHTLINE</span
+      ><a href="https://www.openstreetmap.org/copyright">지도 데이터 © OpenStreetMap contributors</a>
+    </footer>
+    <dialog aria-label="전체 장면">
+      <button class="close" aria-label="닫기">×</button>
+      <div id="big"></div>
+      <div class="caption">
+        <span id="fullLabel"></span
+        ><span
+          ><button class="prev" aria-label="이전 장면">←</button
+          ><button class="next" aria-label="다음 장면">→</button></span
+        >
+      </div>
+    </dialog>
+    <script src="gallery/versions.js"></script>
+    <script src="gallery/site.js"></script>
+  </body>
+</html>

@@ -1,0 +1,122 @@
+[
+  {
+    "seconds": 420,
+    "variant": "clear",
+    "stats": [
+      {
+        "name": "논현로",
+        "changes": 30,
+        "redPass": 0,
+        "sidePass": 0,
+        "through": 181,
+        "crossing": 80,
+        "hold": 40,
+        "overlap": 0
+      },
+      {
+        "name": "언주로",
+        "changes": 30,
+        "redPass": 0,
+        "sidePass": 0,
+        "through": 188,
+        "crossing": 76,
+        "hold": 0,
+        "overlap": 0
+      },
+      {
+        "name": "선릉로",
+        "changes": 30,
+        "redPass": 0,
+        "sidePass": 0,
+        "through": 184,
+        "crossing": 78,
+        "hold": 17,
+        "overlap": 0
+      },
+      {
+        "name": "삼성로",
+        "changes": 30,
+        "redPass": 0,
+        "sidePass": 0,
+        "through": 193,
+        "crossing": 79,
+        "hold": 0,
+        "overlap": 0
+      },
+      {
+        "name": "영동대로",
+        "changes": 30,
+        "redPass": 0,
+        "sidePass": 0,
+        "through": 188,
+        "crossing": 70,
+        "hold": 673,
+        "overlap": 0
+      }
+    ],
+    "total": 0,
+    "minFollowing": 5,
+    "minSide": 6.18,
+    "sample": []
+  },
+  {
+    "seconds": 420,
+    "variant": "busy",
+    "stats": [
+      {
+        "name": "논현로",
+        "changes": 30,
+        "redPass": 0,
+        "sidePass": 0,
+        "through": 185,
+        "crossing": 80,
+        "hold": 0,
+        "overlap": 0
+      },
+      {
+        "name": "언주로",
+        "changes": 30,
+        "redPass": 0,
+        "sidePass": 0,
+        "through": 186,
+        "crossing": 76,
+        "hold": 0,
+        "overlap": 0
+      },
+      {
+        "name": "선릉로",
+        "changes": 42,
+        "redPass": 0,
+        "sidePass": 0,
+        "through": 181,
+        "crossing": 0,
+        "hold": 2534,
+        "overlap": 0
+      },
+      {
+        "name": "삼성로",
+        "changes": 30,
+        "redPass": 0,
+        "sidePass": 0,
+        "through": 193,
+        "crossing": 79,
+        "hold": 40,
+        "overlap": 0
+      },
+      {
+        "name": "영동대로",
+        "changes": 30,
+        "redPass": 0,
+        "sidePass": 0,
+        "through": 186,
+        "crossing": 70,
+        "hold": 286,
+        "overlap": 0
+      }
+    ],
+    "total": 0,
+    "minFollowing": 5,
+    "minSide": 6.18,
+    "sample": []
+  }
+]

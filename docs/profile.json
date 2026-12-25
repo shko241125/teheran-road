@@ -1,0 +1,9 @@
+{
+  "version": "159.0.8154.113",
+  "timing": [],
+  "checks": [
+    "Measured draw costs in three sizes and eight views, separate from input validation"
+  ],
+  "result": [],
+  "errors": []
+}

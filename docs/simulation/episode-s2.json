@@ -1,0 +1,833 @@
+{
+  "runs": 100,
+  "profiles": {
+    "decoy straight": {
+      "success": {
+        "avg": 0,
+        "min": 0,
+        "median": 0,
+        "max": 0
+      },
+      "seconds": {
+        "avg": 209.5,
+        "min": 209.5,
+        "median": 209.5,
+        "max": 209.5
+      },
+      "first": {
+        "avg": 36.55,
+        "min": 29.05,
+        "median": 29.05,
+        "max": 86.43
+      },
+      "scans": {
+        "avg": 2,
+        "min": 2,
+        "median": 2,
+        "max": 2
+      },
+      "bumps": {
+        "avg": 11.94,
+        "min": 10,
+        "median": 12,
+        "max": 13
+      },
+      "closePass": {
+        "avg": 0,
+        "min": 0,
+        "median": 0,
+        "max": 0
+      },
+      "boost": {
+        "avg": 0,
+        "min": 0,
+        "median": 0,
+        "max": 0
+      },
+      "peak": {
+        "avg": 175.76,
+        "min": 167.85,
+        "median": 176.37,
+        "max": 176.37
+      },
+      "nearSec": {
+        "avg": 94.26,
+        "min": 62.13,
+        "median": 97.07,
+        "max": 106.4
+      },
+      "chaseSec": {
+        "avg": 168.43,
+        "min": 118.55,
+        "median": 175.93,
+        "max": 175.93
+      },
+      "maxHeat": {
+        "avg": 99.96,
+        "min": 99.82,
+        "median": 99.98,
+        "max": 100
+      },
+      "cleared": {
+        "avg": 0,
+        "min": 0,
+        "median": 0,
+        "max": 0
+      },
+      "retries": {
+        "avg": 10.72,
+        "min": 8,
+        "median": 11,
+        "max": 12
+      },
+      "gates": {
+        "avg": 0,
+        "min": 0,
+        "median": 0,
+        "max": 0
+      },
+      "score": {
+        "avg": 0,
+        "min": 0,
+        "median": 0,
+        "max": 0
+      }
+    },
+    "decoy casual": {
+      "success": {
+        "avg": 1,
+        "min": 1,
+        "median": 1,
+        "max": 1
+      },
+      "seconds": {
+        "avg": 96.15,
+        "min": 66.97,
+        "median": 93.03,
+        "max": 202.15
+      },
+      "first": {
+        "avg": 36.9,
+        "min": 29.75,
+        "median": 36.95,
+        "max": 48.7
+      },
+      "scans": {
+        "avg": 5,
+        "min": 5,
+        "median": 5,
+        "max": 5
+      },
+      "bumps": {
+        "avg": 5.53,
+        "min": 0,
+        "median": 5,
+        "max": 22
+      },
+      "closePass": {
+        "avg": 3.99,
+        "min": 1,
+        "median": 4,
+        "max": 9
+      },
+      "boost": {
+        "avg": 0,
+        "min": 0,
+        "median": 0,
+        "max": 0
+      },
+      "peak": {
+        "avg": 176.22,
+        "min": 175.2,
+        "median": 176.34,
+        "max": 176.37
+      },
+      "nearSec": {
+        "avg": 8.66,
+        "min": 0,
+        "median": 7.67,
+        "max": 53.98
+      },
+      "chaseSec": {
+        "avg": 49.53,
+        "min": 27.5,
+        "median": 45.57,
+        "max": 152.13
+      },
+      "maxHeat": {
+        "avg": 87.79,
+        "min": 19.32,
+        "median": 99.88,
+        "max": 100
+      },
+      "cleared": {
+        "avg": 3,
+        "min": 3,
+        "median": 3,
+        "max": 3
+      },
+      "retries": {
+        "avg": 1.27,
+        "min": 0,
+        "median": 1,
+        "max": 7
+      },
+      "gates": {
+        "avg": 0,
+        "min": 0,
+        "median": 0,
+        "max": 0
+      },
+      "score": {
+        "avg": 0,
+        "min": 0,
+        "median": 0,
+        "max": 0
+      }
+    },
+    "decoy skilled": {
+      "success": {
+        "avg": 1,
+        "min": 1,
+        "median": 1,
+        "max": 1
+      },
+      "seconds": {
+        "avg": 65.42,
+        "min": 60.15,
+        "median": 62.75,
+        "max": 100.67
+      },
+      "first": {
+        "avg": 30.95,
+        "min": 29.27,
+        "median": 29.7,
+        "max": 39.5
+      },
+      "scans": {
+        "avg": 4.49,
+        "min": 2,
+        "median": 5,
+        "max": 5
+      },
+      "bumps": {
+        "avg": 1.88,
+        "min": 0,
+        "median": 2,
+        "max": 6
+      },
+      "closePass": {
+        "avg": 1.5,
+        "min": 0,
+        "median": 1,
+        "max": 5
+      },
+      "boost": {
+        "avg": 4.41,
+        "min": 3,
+        "median": 4,
+        "max": 9
+      },
+      "peak": {
+        "avg": 226.8,
+        "min": 226.8,
+        "median": 226.8,
+        "max": 226.8
+      },
+      "nearSec": {
+        "avg": 1.52,
+        "min": 0,
+        "median": 0,
+        "max": 11.8
+      },
+      "chaseSec": {
+        "avg": 30.24,
+        "min": 26.62,
+        "median": 27.23,
+        "max": 67.2
+      },
+      "maxHeat": {
+        "avg": 32.84,
+        "min": 0,
+        "median": 16.59,
+        "max": 99.99
+      },
+      "cleared": {
+        "avg": 2.95,
+        "min": 2,
+        "median": 3,
+        "max": 3
+      },
+      "retries": {
+        "avg": 0.2,
+        "min": 0,
+        "median": 0,
+        "max": 2
+      },
+      "gates": {
+        "avg": 0,
+        "min": 0,
+        "median": 0,
+        "max": 0
+      },
+      "score": {
+        "avg": 0,
+        "min": 0,
+        "median": 0,
+        "max": 0
+      }
+    },
+    "escort straight": {
+      "success": {
+        "avg": 1,
+        "min": 1,
+        "median": 1,
+        "max": 1
+      },
+      "seconds": {
+        "avg": 148.59,
+        "min": 133.55,
+        "median": 142.97,
+        "max": 196.53
+      },
+      "first": {
+        "avg": 36.55,
+        "min": 29.05,
+        "median": 29.05,
+        "max": 86.43
+      },
+      "scans": {
+        "avg": 2,
+        "min": 2,
+        "median": 2,
+        "max": 2
+      },
+      "bumps": {
+        "avg": 1.48,
+        "min": 1,
+        "median": 1,
+        "max": 2
+      },
+      "closePass": {
+        "avg": 0,
+        "min": 0,
+        "median": 0,
+        "max": 0
+      },
+      "boost": {
+        "avg": 0,
+        "min": 0,
+        "median": 0,
+        "max": 0
+      },
+      "peak": {
+        "avg": 175.82,
+        "min": 169.2,
+        "median": 176.37,
+        "max": 176.37
+      },
+      "nearSec": {
+        "avg": 0,
+        "min": 0,
+        "median": 0,
+        "max": 0
+      },
+      "chaseSec": {
+        "avg": 107.51,
+        "min": 99.97,
+        "median": 105.57,
+        "max": 119.32
+      },
+      "maxHeat": {
+        "avg": 99.9,
+        "min": 99.9,
+        "median": 99.9,
+        "max": 100
+      },
+      "cleared": {
+        "avg": 2,
+        "min": 2,
+        "median": 2,
+        "max": 2
+      },
+      "retries": {
+        "avg": 1.22,
+        "min": 1,
+        "median": 1,
+        "max": 2
+      },
+      "gates": {
+        "avg": 0,
+        "min": 0,
+        "median": 0,
+        "max": 0
+      },
+      "score": {
+        "avg": 0,
+        "min": 0,
+        "median": 0,
+        "max": 0
+      }
+    },
+    "escort casual": {
+      "success": {
+        "avg": 1,
+        "min": 1,
+        "median": 1,
+        "max": 1
+      },
+      "seconds": {
+        "avg": 118.07,
+        "min": 110.9,
+        "median": 118.1,
+        "max": 129.85
+      },
+      "first": {
+        "avg": 36.9,
+        "min": 29.75,
+        "median": 36.95,
+        "max": 48.7
+      },
+      "scans": {
+        "avg": 5,
+        "min": 5,
+        "median": 5,
+        "max": 5
+      },
+      "bumps": {
+        "avg": 2.02,
+        "min": 0,
+        "median": 2,
+        "max": 5
+      },
+      "closePass": {
+        "avg": 1.43,
+        "min": 0,
+        "median": 1,
+        "max": 4
+      },
+      "boost": {
+        "avg": 0,
+        "min": 0,
+        "median": 0,
+        "max": 0
+      },
+      "peak": {
+        "avg": 175.71,
+        "min": 172.99,
+        "median": 176.05,
+        "max": 176.37
+      },
+      "nearSec": {
+        "avg": 0,
+        "min": 0,
+        "median": 0,
+        "max": 0
+      },
+      "chaseSec": {
+        "avg": 71.46,
+        "min": 71.43,
+        "median": 71.43,
+        "max": 73.12
+      },
+      "maxHeat": {
+        "avg": 0,
+        "min": 0,
+        "median": 0,
+        "max": 0
+      },
+      "cleared": {
+        "avg": 4,
+        "min": 4,
+        "median": 4,
+        "max": 4
+      },
+      "retries": {
+        "avg": 0,
+        "min": 0,
+        "median": 0,
+        "max": 0
+      },
+      "gates": {
+        "avg": 0,
+        "min": 0,
+        "median": 0,
+        "max": 0
+      },
+      "score": {
+        "avg": 0,
+        "min": 0,
+        "median": 0,
+        "max": 0
+      }
+    },
+    "escort skilled": {
+      "success": {
+        "avg": 1,
+        "min": 1,
+        "median": 1,
+        "max": 1
+      },
+      "seconds": {
+        "avg": 106.63,
+        "min": 104.93,
+        "median": 105.67,
+        "max": 115.13
+      },
+      "first": {
+        "avg": 30.95,
+        "min": 29.27,
+        "median": 29.7,
+        "max": 39.5
+      },
+      "scans": {
+        "avg": 4.49,
+        "min": 2,
+        "median": 5,
+        "max": 5
+      },
+      "bumps": {
+        "avg": 0.86,
+        "min": 0,
+        "median": 1,
+        "max": 3
+      },
+      "closePass": {
+        "avg": 0.69,
+        "min": 0,
+        "median": 0,
+        "max": 3
+      },
+      "boost": {
+        "avg": 1.79,
+        "min": 1,
+        "median": 2,
+        "max": 3
+      },
+      "peak": {
+        "avg": 225.56,
+        "min": 177.47,
+        "median": 226.8,
+        "max": 226.8
+      },
+      "nearSec": {
+        "avg": 0,
+        "min": 0,
+        "median": 0,
+        "max": 0
+      },
+      "chaseSec": {
+        "avg": 71.45,
+        "min": 71.43,
+        "median": 71.43,
+        "max": 71.67
+      },
+      "maxHeat": {
+        "avg": 1.26,
+        "min": 0,
+        "median": 0,
+        "max": 11.5
+      },
+      "cleared": {
+        "avg": 3.87,
+        "min": 2,
+        "median": 4,
+        "max": 4
+      },
+      "retries": {
+        "avg": 0,
+        "min": 0,
+        "median": 0,
+        "max": 0
+      },
+      "gates": {
+        "avg": 0,
+        "min": 0,
+        "median": 0,
+        "max": 0
+      },
+      "score": {
+        "avg": 0,
+        "min": 0,
+        "median": 0,
+        "max": 0
+      }
+    },
+    "trial straight": {
+      "success": {
+        "avg": 1,
+        "min": 1,
+        "median": 1,
+        "max": 1
+      },
+      "seconds": {
+        "avg": 167.69,
+        "min": 160.03,
+        "median": 167.87,
+        "max": 174.72
+      },
+      "first": {
+        "avg": 0,
+        "min": 0,
+        "median": 0,
+        "max": 0
+      },
+      "scans": {
+        "avg": 0,
+        "min": 0,
+        "median": 0,
+        "max": 0
+      },
+      "bumps": {
+        "avg": 1,
+        "min": 1,
+        "median": 1,
+        "max": 1
+      },
+      "closePass": {
+        "avg": 0,
+        "min": 0,
+        "median": 0,
+        "max": 0
+      },
+      "boost": {
+        "avg": 0,
+        "min": 0,
+        "median": 0,
+        "max": 0
+      },
+      "peak": {
+        "avg": 153.97,
+        "min": 105.41,
+        "median": 160.71,
+        "max": 172.21
+      },
+      "nearSec": {
+        "avg": 0,
+        "min": 0,
+        "median": 0,
+        "max": 0
+      },
+      "chaseSec": {
+        "avg": 0,
+        "min": 0,
+        "median": 0,
+        "max": 0
+      },
+      "maxHeat": {
+        "avg": 0,
+        "min": 0,
+        "median": 0,
+        "max": 0
+      },
+      "cleared": {
+        "avg": 0,
+        "min": 0,
+        "median": 0,
+        "max": 0
+      },
+      "retries": {
+        "avg": 0,
+        "min": 0,
+        "median": 0,
+        "max": 0
+      },
+      "gates": {
+        "avg": 5,
+        "min": 5,
+        "median": 5,
+        "max": 5
+      },
+      "score": {
+        "avg": 192.69,
+        "min": 185.03,
+        "median": 192.87,
+        "max": 199.72
+      }
+    },
+    "trial casual": {
+      "success": {
+        "avg": 1,
+        "min": 1,
+        "median": 1,
+        "max": 1
+      },
+      "seconds": {
+        "avg": 78.38,
+        "min": 58.28,
+        "median": 78.9,
+        "max": 97.17
+      },
+      "first": {
+        "avg": 0,
+        "min": 0,
+        "median": 0,
+        "max": 0
+      },
+      "scans": {
+        "avg": 0,
+        "min": 0,
+        "median": 0,
+        "max": 0
+      },
+      "bumps": {
+        "avg": 6.24,
+        "min": 2,
+        "median": 6,
+        "max": 10
+      },
+      "closePass": {
+        "avg": 4.71,
+        "min": 1,
+        "median": 5,
+        "max": 10
+      },
+      "boost": {
+        "avg": 0,
+        "min": 0,
+        "median": 0,
+        "max": 0
+      },
+      "peak": {
+        "avg": 176.08,
+        "min": 174.56,
+        "median": 176.18,
+        "max": 176.37
+      },
+      "nearSec": {
+        "avg": 0,
+        "min": 0,
+        "median": 0,
+        "max": 0
+      },
+      "chaseSec": {
+        "avg": 0,
+        "min": 0,
+        "median": 0,
+        "max": 0
+      },
+      "maxHeat": {
+        "avg": 0,
+        "min": 0,
+        "median": 0,
+        "max": 0
+      },
+      "cleared": {
+        "avg": 0,
+        "min": 0,
+        "median": 0,
+        "max": 0
+      },
+      "retries": {
+        "avg": 0,
+        "min": 0,
+        "median": 0,
+        "max": 0
+      },
+      "gates": {
+        "avg": 10,
+        "min": 10,
+        "median": 10,
+        "max": 10
+      },
+      "score": {
+        "avg": 78.38,
+        "min": 58.28,
+        "median": 78.9,
+        "max": 97.17
+      }
+    },
+    "trial skilled": {
+      "success": {
+        "avg": 1,
+        "min": 1,
+        "median": 1,
+        "max": 1
+      },
+      "seconds": {
+        "avg": 57.86,
+        "min": 49.77,
+        "median": 56.48,
+        "max": 76.73
+      },
+      "first": {
+        "avg": 0,
+        "min": 0,
+        "median": 0,
+        "max": 0
+      },
+      "scans": {
+        "avg": 0,
+        "min": 0,
+        "median": 0,
+        "max": 0
+      },
+      "bumps": {
+        "avg": 2.98,
+        "min": 0,
+        "median": 3,
+        "max": 6
+      },
+      "closePass": {
+        "avg": 2.23,
+        "min": 0,
+        "median": 2,
+        "max": 6
+      },
+      "boost": {
+        "avg": 4.35,
+        "min": 3,
+        "median": 4,
+        "max": 6
+      },
+      "peak": {
+        "avg": 226.8,
+        "min": 226.8,
+        "median": 226.8,
+        "max": 226.8
+      },
+      "nearSec": {
+        "avg": 0,
+        "min": 0,
+        "median": 0,
+        "max": 0
+      },
+      "chaseSec": {
+        "avg": 0,
+        "min": 0,
+        "median": 0,
+        "max": 0
+      },
+      "maxHeat": {
+        "avg": 0,
+        "min": 0,
+        "median": 0,
+        "max": 0
+      },
+      "cleared": {
+        "avg": 0,
+        "min": 0,
+        "median": 0,
+        "max": 0
+      },
+      "retries": {
+        "avg": 0,
+        "min": 0,
+        "median": 0,
+        "max": 0
+      },
+      "gates": {
+        "avg": 9.18,
+        "min": 7,
+        "median": 9,
+        "max": 10
+      },
+      "score": {
+        "avg": 61.96,
+        "min": 49.78,
+        "median": 60.92,
+        "max": 84.9
+      }
+    }
+  }
+}

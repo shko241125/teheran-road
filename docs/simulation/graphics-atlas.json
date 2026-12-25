@@ -1,0 +1,353 @@
+[
+  {
+    "name": "avenue",
+    "quality": 2,
+    "viewport": [
+      1440,
+      900
+    ],
+    "buffer": [
+      1440,
+      900
+    ],
+    "calls": 253,
+    "passes": [
+      {
+        "view": "reflection",
+        "calls": 128,
+        "triangles": 135324
+      },
+      {
+        "view": "camera",
+        "calls": 125,
+        "triangles": 126658
+      }
+    ],
+    "draws": {
+      "mesh/Shader": 49,
+      "batch/Basic": 34,
+      "batch/Lambert": 34,
+      "mesh/colored": 12,
+      "batch/Shader": 14,
+      "mesh/map": 28,
+      "batch/Phong": 22,
+      "mesh/Basic": 20,
+      "mesh/Phong": 4,
+      "batch/map": 22,
+      "sprite/map": 14
+    },
+    "geometry": 77,
+    "textures": 12,
+    "submittedMs": {
+      "n": 110,
+      "median": 3.2,
+      "p95": 4,
+      "max": 4.1
+    },
+    "frameMs": {
+      "n": 110,
+      "median": 16.7,
+      "p95": 16.7,
+      "max": 16.8
+    },
+    "gpuMs": {
+      "n": 28,
+      "median": 2.188,
+      "p95": 2.562,
+      "max": 2.691
+    }
+  },
+  {
+    "name": "on-foot",
+    "quality": 2,
+    "viewport": [
+      1440,
+      900
+    ],
+    "buffer": [
+      1440,
+      900
+    ],
+    "calls": 275,
+    "passes": [
+      {
+        "view": "reflection",
+        "calls": 137,
+        "triangles": 161842
+      },
+      {
+        "view": "camera",
+        "calls": 138,
+        "triangles": 153400
+      }
+    ],
+    "draws": {
+      "mesh/Shader": 47,
+      "batch/Basic": 34,
+      "batch/Lambert": 34,
+      "mesh/colored": 54,
+      "batch/Shader": 14,
+      "mesh/map": 30,
+      "mesh/Phong": 8,
+      "batch/Phong": 22,
+      "batch/map": 20,
+      "sprite/map": 8,
+      "mesh/Basic": 4
+    },
+    "geometry": 103,
+    "textures": 14,
+    "submittedMs": {
+      "n": 110,
+      "median": 3.6,
+      "p95": 3.9,
+      "max": 4.1
+    },
+    "frameMs": {
+      "n": 110,
+      "median": 16.7,
+      "p95": 16.7,
+      "max": 16.8
+    },
+    "gpuMs": {
+      "n": 28,
+      "median": 2.385,
+      "p95": 2.549,
+      "max": 2.632
+    }
+  },
+  {
+    "name": "pursuit",
+    "quality": 2,
+    "viewport": [
+      1440,
+      900
+    ],
+    "buffer": [
+      1440,
+      900
+    ],
+    "calls": 352,
+    "passes": [
+      {
+        "view": "reflection",
+        "calls": 123,
+        "triangles": 125154
+      },
+      {
+        "view": "camera",
+        "calls": 122,
+        "triangles": 124850
+      },
+      {
+        "view": "mirror",
+        "calls": 107,
+        "triangles": 114096
+      }
+    ],
+    "draws": {
+      "mesh/Shader": 62,
+      "batch/Basic": 49,
+      "batch/Lambert": 42,
+      "mesh/colored": 13,
+      "batch/Shader": 19,
+      "mesh/map": 51,
+      "batch/Phong": 33,
+      "mesh/Basic": 33,
+      "mesh/Phong": 4,
+      "batch/map": 31,
+      "sprite/map": 15
+    },
+    "geometry": 166,
+    "textures": 16,
+    "submittedMs": {
+      "n": 110,
+      "median": 3.3,
+      "p95": 3.6,
+      "max": 4.7
+    },
+    "frameMs": {
+      "n": 110,
+      "median": 16.7,
+      "p95": 16.7,
+      "max": 16.8
+    },
+    "gpuMs": {
+      "n": 28,
+      "median": 2.576,
+      "p95": 2.991,
+      "max": 3.082
+    }
+  },
+  {
+    "name": "shelter",
+    "quality": 2,
+    "viewport": [
+      1440,
+      900
+    ],
+    "buffer": [
+      1440,
+      900
+    ],
+    "calls": 197,
+    "passes": [
+      {
+        "view": "reflection",
+        "calls": 98,
+        "triangles": 129156
+      },
+      {
+        "view": "camera",
+        "calls": 99,
+        "triangles": 129158
+      }
+    ],
+    "draws": {
+      "mesh/Shader": 33,
+      "batch/Basic": 34,
+      "batch/Lambert": 24,
+      "mesh/colored": 12,
+      "batch/Shader": 16,
+      "mesh/map": 28,
+      "batch/Phong": 22,
+      "mesh/Phong": 4,
+      "batch/map": 16,
+      "sprite/map": 8
+    },
+    "geometry": 169,
+    "textures": 16,
+    "submittedMs": {
+      "n": 110,
+      "median": 3.2,
+      "p95": 3.6,
+      "max": 3.9
+    },
+    "frameMs": {
+      "n": 110,
+      "median": 16.7,
+      "p95": 16.8,
+      "max": 16.8
+    },
+    "gpuMs": {
+      "n": 28,
+      "median": 2.105,
+      "p95": 2.259,
+      "max": 2.3
+    }
+  },
+  {
+    "name": "touch-portrait",
+    "quality": 1,
+    "viewport": [
+      390,
+      844
+    ],
+    "buffer": [
+      390,
+      844
+    ],
+    "calls": 199,
+    "passes": [
+      {
+        "view": "reflection",
+        "calls": 99,
+        "triangles": 104410
+      },
+      {
+        "view": "camera",
+        "calls": 100,
+        "triangles": 104412
+      }
+    ],
+    "draws": {
+      "mesh/Shader": 27,
+      "batch/Basic": 32,
+      "batch/Lambert": 26,
+      "mesh/colored": 12,
+      "mesh/map": 24,
+      "batch/Phong": 22,
+      "mesh/Basic": 20,
+      "mesh/Phong": 4,
+      "batch/map": 18,
+      "sprite/map": 14
+    },
+    "geometry": 62,
+    "textures": 12,
+    "submittedMs": {
+      "n": 110,
+      "median": 2.7,
+      "p95": 3.1,
+      "max": 3.2
+    },
+    "frameMs": {
+      "n": 110,
+      "median": 16.7,
+      "p95": 16.7,
+      "max": 16.8
+    },
+    "gpuMs": {
+      "n": 28,
+      "median": 1.026,
+      "p95": 1.266,
+      "max": 1.451
+    }
+  },
+  {
+    "name": "touch-landscape",
+    "quality": 1,
+    "viewport": [
+      890,
+      402
+    ],
+    "buffer": [
+      890,
+      402
+    ],
+    "calls": 260,
+    "passes": [
+      {
+        "view": "reflection",
+        "calls": 131,
+        "triangles": 130793
+      },
+      {
+        "view": "camera",
+        "calls": 129,
+        "triangles": 124051
+      }
+    ],
+    "draws": {
+      "mesh/Shader": 53,
+      "batch/Basic": 34,
+      "batch/Lambert": 35,
+      "mesh/colored": 12,
+      "batch/Shader": 12,
+      "mesh/map": 30,
+      "batch/Phong": 22,
+      "mesh/Basic": 20,
+      "mesh/Phong": 4,
+      "batch/map": 24,
+      "sprite/map": 14
+    },
+    "geometry": 79,
+    "textures": 12,
+    "submittedMs": {
+      "n": 110,
+      "median": 3.6,
+      "p95": 3.9,
+      "max": 4.6
+    },
+    "frameMs": {
+      "n": 110,
+      "median": 16.7,
+      "p95": 16.8,
+      "max": 16.8
+    },
+    "gpuMs": {
+      "n": 28,
+      "median": 1.356,
+      "p95": 1.571,
+      "max": 1.659
+    }
+  }
+]

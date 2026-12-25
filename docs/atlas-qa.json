@@ -1,0 +1,122 @@
+{
+  "version": "159.0.8154.113",
+  "timing": [],
+  "checks": [
+    "Street lookup, map drag, wheel, station zoom, two-finger zoom, phone tap and clearing directions"
+  ],
+  "result": [
+    {
+      "name": "atlas-avenue",
+      "fps": 60,
+      "quality": 2,
+      "paused": true,
+      "draws": 231,
+      "triangles": 389302,
+      "x": 82.67058823529412,
+      "z": 2477,
+      "a": 0.03234166018115542,
+      "v": 0,
+      "stage": 4,
+      "walk": false
+    },
+    {
+      "name": "atlas-seolleung",
+      "fps": 60,
+      "quality": 2,
+      "paused": true,
+      "draws": 231,
+      "triangles": 389302,
+      "x": 82.67058823529412,
+      "z": 2477,
+      "a": 0.03234166018115542,
+      "v": 0,
+      "stage": 4,
+      "walk": false
+    },
+    {
+      "name": "atlas-guide",
+      "fps": 60,
+      "quality": 2,
+      "paused": false,
+      "draws": 231,
+      "triangles": 389302,
+      "x": 82.67058823529412,
+      "z": 2477,
+      "a": 0.03234166018115542,
+      "v": 0,
+      "stage": 4,
+      "walk": false
+    },
+    {
+      "name": "atlas-trip",
+      "fps": 60,
+      "quality": 2,
+      "paused": true,
+      "draws": 231,
+      "triangles": 389302,
+      "x": 82.67058823529412,
+      "z": 2477,
+      "a": 0.03234166018115542,
+      "v": 0,
+      "stage": 4,
+      "walk": false
+    },
+    {
+      "name": "atlas-phone",
+      "fps": 60,
+      "quality": 1,
+      "paused": true,
+      "draws": 171,
+      "triangles": 268070,
+      "x": 82.67058823529412,
+      "z": 2477,
+      "a": 0.03234166018115542,
+      "v": 0,
+      "stage": 4,
+      "walk": false
+    },
+    {
+      "name": "atlas-pinch",
+      "fps": 60,
+      "quality": 1,
+      "paused": true,
+      "draws": 171,
+      "triangles": 268070,
+      "x": 82.67058823529412,
+      "z": 2477,
+      "a": 0.03234166018115542,
+      "v": 0,
+      "stage": 4,
+      "walk": false
+    },
+    {
+      "name": "atlas-phone-guide",
+      "fps": 60,
+      "quality": 1,
+      "paused": false,
+      "draws": 171,
+      "triangles": 268070,
+      "x": 82.67058823529412,
+      "z": 2477,
+      "a": 0.03234166018115542,
+      "v": 0,
+      "stage": 4,
+      "walk": false
+    },
+    {
+      "name": "atlas-wide",
+      "fps": 60,
+      "quality": 1,
+      "paused": true,
+      "draws": 171,
+      "triangles": 268070,
+      "x": 82.67058823529412,
+      "z": 2477,
+      "a": 0.03234166018115542,
+      "v": 0,
+      "stage": 4,
+      "walk": false
+    }
+  ],
+  "errors": []
+}

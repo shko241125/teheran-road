@@ -1,0 +1,125 @@
+{
+  "casual": {
+    "count": 50,
+    "ticks": 138189,
+    "overlaps": 59,
+    "spawnOverlaps": 5,
+    "worst": 1.128,
+    "playerOverlap": 2,
+    "minGap": 2.976,
+    "sideStep": 0.243,
+    "jump": 0.817,
+    "peakSpeed": 49,
+    "weaves": 724,
+    "brakes": 1126,
+    "trace": [
+      {
+        "i": 28,
+        "t": 4864,
+        "z": 664,
+        "dx": 0.08,
+        "dz": 4.28,
+        "v": 7,
+        "signal": 0,
+        "angle": 0,
+        "gap": 38
+      },
+      {
+        "i": 34,
+        "t": 3767,
+        "z": 716,
+        "dx": 0.75,
+        "dz": 4.41,
+        "v": 7,
+        "signal": 0,
+        "angle": 1.8,
+        "gap": 3
+      },
+      {
+        "i": 34,
+        "t": 3780,
+        "z": 716,
+        "dx": 0.83,
+        "dz": 1.88,
+        "v": 0,
+        "signal": 0,
+        "angle": 1.4,
+        "gap": 3
+      },
+      {
+        "i": 35,
+        "t": 3630,
+        "z": 716,
+        "dx": 0.75,
+        "dz": 4.41,
+        "v": 7,
+        "signal": 0,
+        "angle": 1.8,
+        "gap": 3
+      },
+      {
+        "i": 35,
+        "t": 3643,
+        "z": 716,
+        "dx": 0.83,
+        "dz": 1.88,
+        "v": 0,
+        "signal": 0,
+        "angle": 1.4,
+        "gap": 3
+      },
+      {
+        "i": 36,
+        "t": 3492,
+        "z": 716,
+        "dx": 0.77,
+        "dz": 4.27,
+        "v": 7,
+        "signal": 0,
+        "angle": 1.9,
+        "gap": 3
+      },
+      {
+        "i": 36,
+        "t": 3505,
+        "z": 716,
+        "dx": 0.85,
+        "dz": 1.74,
+        "v": 0,
+        "signal": 0,
+        "angle": 1.3,
+        "gap": 3
+      }
+    ]
+  },
+  "skilled": {
+    "count": 50,
+    "ticks": 88024,
+    "overlaps": 0,
+    "spawnOverlaps": 0,
+    "worst": 0,
+    "playerOverlap": 0,
+    "minGap": 5.598,
+    "sideStep": 0.235,
+    "jump": 0.817,
+    "peakSpeed": 49,
+    "weaves": 756,
+    "brakes": 1058,
+    "trace": []
+  },
+  "straight": {
+    "count": 50,
+    "ticks": 179548,
+    "overlaps": 0,
+    "spawnOverlaps": 0,
+    "worst": 0,
+    "playerOverlap": 0,
+    "minGap": 4.65,
+    "sideStep": 0.187,
+    "jump": 0.779,
+    "peakSpeed": 46.752,
+    "weaves": 373,
+    "brakes": 597,
+    "trace": []
+  }
+}

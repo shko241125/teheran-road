@@ -1,0 +1,94 @@
+{
+  "version": "159.0.8154.113",
+  "timing": [],
+  "checks": [
+    "Weather selection, persistence, reduced motion and separate thumb areas in six viewport sizes"
+  ],
+  "result": [
+    {
+      "name": "sky-evening",
+      "fps": 60,
+      "quality": 2,
+      "paused": false,
+      "draws": 211,
+      "triangles": 440906,
+      "x": 34,
+      "z": 49.5,
+      "a": 1.542099784477826,
+      "v": 0,
+      "stage": 6,
+      "walk": false
+    },
+    {
+      "name": "sky-shower",
+      "fps": 45.306805865398495,
+      "quality": 2,
+      "paused": false,
+      "draws": 243,
+      "triangles": 431603,
+      "x": 11.784363295880151,
+      "z": 49.5,
+      "a": -0.035956582987857144,
+      "v": 0,
+      "stage": 4,
+      "walk": false
+    },
+    {
+      "name": "sky-walk",
+      "fps": 60,
+      "quality": 2,
+      "paused": false,
+      "draws": 303,
+      "triangles": 722244,
+      "x": 80.86153476738497,
+      "z": 2476.941471799568,
+      "a": 0.03234166018115542,
+      "v": 0,
+      "stage": 0,
+      "walk": true
+    },
+    {
+      "name": "sky-quiet",
+      "fps": 47.412090086879054,
+      "quality": 2,
+      "paused": false,
+      "draws": 302,
+      "triangles": 718228,
+      "x": 80.86153476738497,
+      "z": 2476.941471799568,
+      "a": 0.03234166018115542,
+      "v": 0,
+      "stage": 0,
+      "walk": true
+    },
+    {
+      "name": "sky-contact-890",
+      "fps": 60,
+      "quality": 1,
+      "paused": false,
+      "draws": 291,
+      "triangles": 401280,
+      "x": 1.2149063670411993,
+      "z": 74,
+      "a": 3.103221982731342,
+      "v": 0,
+      "stage": 7,
+      "walk": false
+    },
+    {
+      "name": "sky-contact-320",
+      "fps": 49.94007191191969,
+      "quality": 1,
+      "paused": false,
+      "draws": 235,
+      "triangles": 339296,
+      "x": 1.2149063670411993,
+      "z": 74,
+      "a": 3.103221982731342,
+      "v": 0,
+      "stage": 7,
+      "walk": false
+    }
+  ],
+  "errors": []
+}

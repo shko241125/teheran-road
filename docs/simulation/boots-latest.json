@@ -1,0 +1,27 @@
+{
+  "about": "World-space web renderer under Chrome. Values in mm except speed (m/s) and counts. 180 steps/cycle on each side. Full mesh, visual IK and lateral twist included.",
+  "rows": [
+    {
+      "speed": 2.35,
+      "vertices": 28896,
+      "samples": 360,
+      "contacts": 186,
+      "minContact": 0,
+      "maxContact": 0,
+      "min": 0,
+      "max": 42.31,
+      "maxAnkleSlide": 0
+    },
+    {
+      "speed": 6.35,
+      "vertices": 28896,
+      "samples": 360,
+      "contacts": 88,
+      "minContact": 0,
+      "maxContact": 0,
+      "min": 0,
+      "max": 252.81,
+      "maxAnkleSlide": 0
+    }
+  ]
+}

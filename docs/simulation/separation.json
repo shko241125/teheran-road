@@ -1,0 +1,47 @@
+{
+  "casual": {
+    "count": 105,
+    "ticks": 272278,
+    "overlaps": 0,
+    "spawnOverlaps": 0,
+    "worst": 0,
+    "playerOverlap": 0,
+    "minGap": 2.492,
+    "sideStep": 0.212,
+    "jump": 0.817,
+    "peakSpeed": 49,
+    "weaves": 1210,
+    "brakes": 1826,
+    "trace": []
+  },
+  "skilled": {
+    "count": 105,
+    "ticks": 177814,
+    "overlaps": 0,
+    "spawnOverlaps": 0,
+    "worst": 0,
+    "playerOverlap": 0,
+    "minGap": 5.67,
+    "sideStep": 0.235,
+    "jump": 0.817,
+    "peakSpeed": 49,
+    "weaves": 1185,
+    "brakes": 1409,
+    "trace": []
+  },
+  "straight": {
+    "count": 105,
+    "ticks": 426500,
+    "overlaps": 0,
+    "spawnOverlaps": 0,
+    "worst": 0,
+    "playerOverlap": 0,
+    "minGap": 2.008,
+    "sideStep": 0.299,
+    "jump": 0.817,
+    "peakSpeed": 49,
+    "weaves": 849,
+    "brakes": 1322,
+    "trace": []
+  }
+}
