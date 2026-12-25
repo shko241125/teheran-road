@@ -50,6 +50,36 @@ export async function showcaseQA({ open, checks }) {
       return fail
     })
     assert.deepEqual(all, [])
+    await p.getByRole('button', { name: '삼성역 출발', exact: true }).click()
+    assert.equal(await p.locator('#sceneLink').getAttribute('href'), 'gallery/v22/start.html')
+    await p.locator('#sceneLink').click()
+    await p.waitForSelector('#tracks .ready')
+    await p.evaluate(() => document.fonts.ready)
+    await snap('start')
+    for (const [k, label] of ['mobile', 'slow', 'slow-lite', 'desktop', 'offline'].entries()) {
+      await p.locator('[data-env="' + label + '"]').click()
+      assert.equal(await p.locator('#tracks .ready').count(), 2)
+      assert.equal(await p.locator('#stages tr').count(), label === 'offline' ? 5 : 6)
+      assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1))
+      if (k === 2) assert.match(await p.locator('#play').getAttribute('href'), /lite=1/)
+    }
+    await p.locator('[data-env=slow]').click()
+    await p.locator('#trials button').nth(1).click()
+    assert.equal(
+      await p.locator('#diff').innerText(),
+      await p.evaluate(() => (results.slow[1].trials[0].total / 1000).toFixed(3) + '초')
+    )
+    await p.locator('#replay').click()
+    await p.waitForFunction(() => Number(document.querySelector('input[type=range]').value) > 60)
+    await p.locator('#replay').click()
+    assert.equal(await p.locator('#tracks .ready').count(), 0)
+    await p.locator('input[type=range]').press('End')
+    assert.equal(await p.locator('#tracks .ready').count(), 2)
+    await p.locator('summary').click()
+    await snap('durations')
+    await p.locator('header a').first().click()
+    await p.waitForSelector('#mainImage')
+    checks.push('Five profiles, three readings, replay controls and chart navigation at ' + w + ' px')
     if (await p.evaluate(() => !!document.documentElement.dataset.studio)) {
       await p.getByRole('button', { name: '3D 전시실', exact: true }).click()
       assert.equal(await p.locator('#sceneLink').getAttribute('href'), '../studio/')

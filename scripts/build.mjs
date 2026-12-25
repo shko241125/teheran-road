@@ -1,10 +1,19 @@
+import { startZone } from './start-zone.mjs'
 import { makeStudio } from './studio-build.mjs'
 import { packMap, encodeMap } from './pack-map.mjs'
 import { splitSurroundings, unpackSurroundings } from '../src/perimeter.js'
 import { deepStrictEqual } from 'node:assert'
 import { resolve } from 'node:path'
 import { build } from 'esbuild'
-import { cpSync, mkdirSync, copyFileSync, readFileSync, writeFileSync } from 'node:fs'
+import {
+  cpSync,
+  mkdirSync,
+  copyFileSync,
+  readFileSync,
+  writeFileSync,
+  readdirSync,
+  renameSync,
+} from 'node:fs'
 import { createHash } from 'node:crypto'
 import { relative } from 'node:path'
 const id = (buf) => createHash('sha256').update(buf).digest('hex').slice(0, 12)
@@ -35,6 +44,7 @@ const splitGrid = {
     })
   },
 }
+const zone = startZone(JSON.parse(readFileSync('data/corridor.json')))
 const district = JSON.parse(readFileSync('data/district.json'))
 const { seed, later, limits } = splitSurroundings(district)
 const [, [, num, stream]] = encodeMap({ context: later })
@@ -66,31 +76,54 @@ const [embedded, web] = await Promise.all([
   build({
     ...shared,
     loader: { ...loaders, '.jpg': 'file' },
-    plugins: [splitPerimeter, packMap, splitGrid],
+    plugins: [zone.plugin, splitPerimeter, packMap, splitGrid],
     outdir: 'dist',
     assetNames: 'media/[name]',
     entryNames: 'game',
+    format: 'esm',
+    splitting: true,
+    chunkNames: 'stages/[name]-[hash]',
+    metafile: true,
   }),
 ])
 const entry = web.outputFiles.find((f) => f.path.endsWith('/game.js'))
 if (!entry || entry.contents.length > 3500000)
   throw Error('Web entry size budget exceeded, check for inline assets')
 const version = id(entry.contents)
+const entryInfo = web.metafile.outputs['dist/game.js']
+const stagePaths = Object.entries(web.metafile.outputs).filter(
+  ([k]) => k.startsWith('dist/stages/') && k.endsWith('.js')
+)
+const kitPath = stagePaths.find(([, info]) => info.entryPoint === 'src/crew-kit.js')?.[0].slice(5)
+if (!kitPath) throw Error('Missing character module')
+const preloads = entryInfo.imports
+  .filter((i) => i.kind === 'import-statement')
+  .map((i) => '<link rel="modulepreload" href="' + i.path.slice(5) + '" fetchpriority="high">')
+  .join('')
 const webCSS = css.replace(
   'src: url(fonts/lean.woff2);',
   `src:url(fonts/initial.woff2); font-display:swap; }
 @font-face{font-family:ui;src:url(fonts/extra.woff2);unicode-range:${readFileSync('public/fonts/ranges.txt', 'utf8').trim()};`
 )
 // Keep the two typefaces out of the transfer queue while the 3D game downloads.
-// A template is inert. Activating it on the first playable frame preserves the
-// normal font cascade while allowing the controls to work on the system fonts.
+// The inert template activates after the first frame and the character module
+// (or the short grace period). System fonts keep controls usable meanwhile.
 const faces = []
 const instantCSS = webCSS.replace(/@font-face\s*\{[^{}]*\}/g, (face) => {
   faces.push(face)
   return ''
 })
 if (faces.length !== 3 || instantCSS.includes('woff2')) throw Error('Unexpected web font layout')
+const preloadKit =
+  '<script>if(new URLSearchParams(location.search).has("studio")||/[?&](?:mission=paper|visit=plaza)(?:&|$)/.test(location.search)){const link=document.createElement("link");link.rel="modulepreload";link.href="' +
+  kitPath +
+  '";document.head.append(link)}</script>'
 const webHTML = html
+  .replace(
+    /<link rel="preload" href="game\.js"[^>]*>/,
+    () => preloads + '<link rel="modulepreload" href="game.js" fetchpriority="high">' + preloadKit
+  )
+  .replace('<script id="runtime"', () => '<script id="runtime" type="module" data-crew="' + kitPath + '"')
   .replaceAll('"game.js"', '"game.js?v=' + version + '"')
   .replace(
     /<link rel="stylesheet" href="style\.css"\s*\/?\s*>/,
@@ -102,16 +135,28 @@ const webHTML = html
       '</style></template>'
   )
 for (const dir of ['dist', 'play']) {
+  mkdirSync(dir + '/stages', { recursive: true })
   mkdirSync(dir + '/data', { recursive: true })
   mkdirSync(dir + '/media', { recursive: true })
   mkdirSync(dir + '/fonts', { recursive: true })
   for (const f of web.outputFiles) writeFileSync(dir + '/' + relative('dist', f.path), f.contents)
+  // Old content-addressed bundles are no longer referenced by this
+  // build. Preserve them outside the web packages for local rollback.
+  for (const file of readdirSync(dir + '/stages')) {
+    if (!/^(?:crew-kit|chunk)-[A-Z0-9]{8}\.js$/.test(file) || web.metafile.outputs['dist/stages/' + file])
+      continue
+    const old = dir + '/stages/' + file
+    const archive = '.tools/previous-modules/' + dir + '/' + id(readFileSync(old))
+    mkdirSync(archive, { recursive: true })
+    renameSync(old, archive + '/' + file)
+  }
   for (const name of ['licenses', 'audio']) cpSync('public/' + name, dir + '/' + name, { recursive: true })
   for (const font of ['speed', 'initial', 'extra'])
     copyFileSync('public/fonts/' + font + '.woff2', dir + '/fonts/' + font + '.woff2')
   for (const name of ['corridor', 'district', 'footpaths', 'drive-grid', 'details'])
     copyFileSync('data/' + name + '.json', dir + '/data/' + name + '.json')
   writeFileSync(dir + '/data/skyline.json', background)
+  writeFileSync(dir + '/data/west.json', zone.extra)
   writeFileSync(dir + '/style.css', webCSS)
   writeFileSync(dir + '/index.html', webHTML)
 }

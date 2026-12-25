@@ -220,7 +220,7 @@ export function cockpit(parent, id) {
     if (occupied && !inside && outerKit !== climb) {
       streetDriver?.torso.removeFromParent()
       outerKit = climb
-      streetDriver = outfits[+climb] ??= seatedDriver(g, drivingPosition(id), false, climb)
+      streetDriver = outfits[+climb] ??= seatedDriver(g, drivingPosition(id), null, climb)
       if (!streetDriver.torso.parent) g.add(streetDriver.torso)
     }
     if (streetDriver) {
@@ -269,7 +269,7 @@ function drivingPosition(id) {
 }
 // The showroom is an independent copy. Its steering and gear preview
 // must not steer the parked car, nor leave the player's camera inside it.
-export function withDriver(preview, id, climb = false, cache = []) {
+export function withDriver(preview, id, kit, climb = false, cache = []) {
   const g = preview.getObjectByName('cabin')
   const wheel = g.getObjectByName('steering')
   const grip = g.getObjectByName('grip')
@@ -281,7 +281,7 @@ export function withDriver(preview, id, climb = false, cache = []) {
   const seat = drivingPosition(id)
   let driver = cache[+climb]
   if (!driver) {
-    driver = cache[+climb] = seatedDriver(g, seat, true, climb)
+    driver = cache[+climb] = seatedDriver(g, seat, kit, climb)
     const links = new T.Group()
     links.name = 'driver arms'
     links.add(...driver.arms.flatMap((a) => [a.shoulder, a.elbow]))

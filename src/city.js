@@ -9,7 +9,7 @@ import * as T from 'three'
 import { buildings, roads, blocked, bearing, crossings, center, hash, parks } from './world.js'
 import { furnishTransit } from './transit.js'
 import { occupiedStreet, avenueProps } from './transit-layout.js'
-import { furnishBlocks } from './shops.js'
+import { furnishBlocks, finishShops } from './shops.js'
 import { roadWidth } from './ground.js'
 import { finish, noise } from './sky.js'
 const facade = new T.ShaderMaterial({
@@ -273,7 +273,7 @@ function billboard(i) {
     c.fillText('S E O U L     /     0' + (i + 1), 35, 714)
   })
 }
-export function buildCity(scene) {
+export function buildCity(scene, seam = null) {
   const chunks = new Map(),
     dummy = new T.Object3D()
   const signs = shopList.map((s) => signTexture(...s)),
@@ -315,63 +315,77 @@ export function buildCity(scene) {
       item((a[0] + b[0]) / 2, y, (a[1] + b[1]) / 2, w, h, d + 0.026, col, Math.atan2(dx, dz), cube, mat)
   }
   districts(buildings, chunk, facade.uniforms.restored, { item, bright, glow })
-  for (const { x, z, w, d, h, p, id, top, bottom, left, right } of buildings) {
-    if (names.has(id)) continue
-    let group = chunk(x, z),
-      wall = group.wall,
-      seed = facadeSeed(id, hash(id))
-    function vertex(a, y, u, side) {
-      wall.push(a[0], y, a[1], u, y, seed, side, h)
-    }
-    for (let j = 1; j < p.length; j++) {
-      let a = p[j - 1],
-        b = p[j],
-        len = Math.hypot(b[0] - a[0], b[1] - a[1])
-      if (len < 0.04) continue
-      let side = Math.atan2(b[1] - a[1], b[0] - a[0])
-      vertex(a, 0, 0, side)
-      vertex(b, 0, len, side)
-      vertex(b, h, len, side)
-      vertex(a, 0, 0, side)
-      vertex(b, h, len, side)
-      vertex(a, h, 0, side)
-    }
-    for (const face of T.ShapeUtils.triangulateShape(
-      p.slice(0, -1).map((v) => new T.Vector2(...v)),
-      []
-    ))
-      for (let j of face) vertex(p[j], h, 0, -10)
-    if (h > 34) {
-      item(x, h + 0.96, z, w * 0.37, 2, d * 0.34, 0x353849)
-      if (h > 75) {
-        bright(x, h + 4, z, 0.21, 7, 0.21, 0x423746)
-        bright(x, h + 7.54, z, 0.5, 0.5, 0.5, 0xff3043)
-        glow(x, h + 7.6, z, 3, 3, 0xff3232)
+  function exteriors(low, high) {
+    for (const { x, z, w, d, h, p, id, top, bottom, left, right } of buildings) {
+      // The south-facing sign extends 32 cm beyond a plot. Include
+      // buildings whose last decal crosses the band boundary.
+      if (bottom + 0.32 < low || bottom + 0.32 >= high) continue
+      if (names.has(id)) continue
+      let group = chunk(x, z),
+        wall = group.wall,
+        seed = facadeSeed(id, hash(id))
+      function vertex(a, y, u, side) {
+        wall.push(a[0], y, a[1], u, y, seed, side, h)
       }
-    }
-    if (Math.abs(x - center(z)) < 95 && d > 10 && w > 9) {
-      let s = Math.sign(x - center(z)),
-        base = s > 0 ? left : right
-      let px = base - s * 0.22
-      if (Math.abs(px - center(z)) < 62) {
-        sign(px, 5.1, z, Math.min(13, d * 0.85), 2.32, (-s * Math.PI) / 2, signs[id % 8])
-        if (d > 27)
-          sign(px, 5.3, z + d * 0.33, Math.min(10, d * 0.29), 2.1, (-s * Math.PI) / 2, signs[(id + 1) % 8])
-        if (h > 24 && w > 14 && seed > 0.46) {
-          let wid = Math.min(w * 0.7, 14)
-          sign(
-            x - s * w * 0.11,
-            9 + wid * 0.75,
-            bottom + 0.32,
-            wid,
-            wid * 1.5,
-            0,
-            ads[Math.abs(Math.floor(z / 80) % 3)]
-          )
+      for (let j = 1; j < p.length; j++) {
+        let a = p[j - 1],
+          b = p[j],
+          len = Math.hypot(b[0] - a[0], b[1] - a[1])
+        if (len < 0.04) continue
+        let side = Math.atan2(b[1] - a[1], b[0] - a[0])
+        vertex(a, 0, 0, side)
+        vertex(b, 0, len, side)
+        vertex(b, h, len, side)
+        vertex(a, 0, 0, side)
+        vertex(b, h, len, side)
+        vertex(a, h, 0, side)
+      }
+      for (const face of T.ShapeUtils.triangulateShape(
+        p.slice(0, -1).map((v) => new T.Vector2(...v)),
+        []
+      ))
+        for (let j of face) vertex(p[j], h, 0, -10)
+      if (h > 34) {
+        item(x, h + 0.96, z, w * 0.37, 2, d * 0.34, 0x353849)
+        if (h > 75) {
+          bright(x, h + 4, z, 0.21, 7, 0.21, 0x423746)
+          bright(x, h + 7.54, z, 0.5, 0.5, 0.5, 0xff3043)
+          glow(x, h + 7.6, z, 3, 3, 0xff3232)
+        }
+      }
+      if (Math.abs(x - center(z)) < 95 && d > 10 && w > 9) {
+        let s = Math.sign(x - center(z)),
+          base = s > 0 ? left : right
+        let px = base - s * 0.22
+        if (Math.abs(px - center(z)) < 62) {
+          sign(px, 5.1, z, Math.min(13, d * 0.85), 2.32, (-s * Math.PI) / 2, signs[id % 8])
+          if (d > 27)
+            sign(
+              px,
+              5.3,
+              z + d * 0.33,
+              Math.min(10, d * 0.29),
+              2.1,
+              (-s * Math.PI) / 2,
+              signs[(id + 1) % 8]
+            )
+          if (h > 24 && w > 14 && seed > 0.46) {
+            let wid = Math.min(w * 0.7, 14)
+            sign(
+              x - s * w * 0.11,
+              9 + wid * 0.75,
+              bottom + 0.32,
+              wid,
+              wid * 1.5,
+              0,
+              ads[Math.abs(Math.floor(z / 80) % 3)]
+            )
+          }
         }
       }
     }
   }
+  exteriors(seam ?? -Infinity, Infinity)
   // Filled road margins meet a single continuous wet pavement.
   for (let z = -340; z < 3020; z += 8) {
     const x = center(z + 4),
@@ -537,9 +551,14 @@ export function buildCity(scene) {
       item(x, 5.67, z, 0.39, 0.737, 1.927, 0x191a2b)
       bright(r.x0 - r.d * 18.03, 0.047, r.at(-18.03), 0.33, 0.016, 5.906, 0xf2ece2)
     }
-  finishAtlas()
-  furnishBlocks({ item, bright, chunk, chunks, canvasTexture })
-  for (const c of chunks.values()) {
+  // A storefront deduplication bin is eight metres wide. Split only
+  // between bins. Reuse the same two texture atlases in both passes.
+  const shopLine = seam == null ? -Infinity : 8 * Math.floor(seam / 8) - 8
+  const storefronts = { item, bright, chunk, chunks, canvasTexture }
+  const boundary = seam ?? -Infinity
+  const shopMat = furnishBlocks(storefronts, shopLine, Infinity, null, boundary)
+  finishAtlas(boundary)
+  function commit(c) {
     if (c.wall.length) {
       const geo = new T.BufferGeometry(),
         data = new T.InterleavedBuffer(new Float32Array(c.wall), 8)
@@ -547,7 +566,7 @@ export function buildCity(scene) {
       geo.setAttribute('uv', new T.InterleavedBufferAttribute(data, 2, 3))
       geo.setAttribute('tone', new T.InterleavedBufferAttribute(data, 3, 5))
       c.large.add(new T.Mesh(geo, facade))
-      c.wall = null
+      c.wall = []
     }
     for (const { geo, mat, below, objects } of c.props.values()) {
       const inst = new T.InstancedMesh(geo, mat, objects.length)
@@ -560,9 +579,15 @@ export function buildCity(scene) {
       c.group.add(inst)
     }
     c.props.clear()
-    scene.add(c.group, c.large)
+    c.dense = undefined
+    if (!c.group.parent) {
+      c.group.name = 'street ' + c.id
+      c.large.name = 'walls ' + c.id
+      scene.add(c.group, c.large)
+    }
   }
-  return (x, z, quality, stage, dt) => {
+  for (const c of chunks.values()) if (c.z >= boundary) commit(c)
+  const draw = (x, z, quality, stage, dt) => {
     let power = facade.uniforms.restored
     if (stage < 2) power.value = -34
     else if (stage >= 4) power.value = 2100
@@ -570,9 +595,36 @@ export function buildCity(scene) {
     for (const c of chunks.values()) {
       let d = Math.max(Math.abs(c.x - x) - 110, Math.abs(c.z - z) - 85)
       c.group.visible = d < (quality ? 295 : 185)
-      if (c.group.visible)
-        for (const { inst, geo } of c.lod) inst.geometry = quality && d < 96 ? geo : geo.userData.sparse
+      const dense = !!quality && d < 96
+      if (c.dense !== dense) {
+        for (const { inst, geo } of c.lod) inst.geometry = dense ? geo : geo.userData.sparse
+        c.dense = dense
+      }
       c.large.visible = d < (quality ? 680 : 400)
     }
   }
+  draw.extend = function* () {
+    if (seam == null) return
+    // Start nearest the camera and stop only between complete storefront
+    // bins. Accumulate the west in the same instance buffers as a full load.
+    let ceiling = seam
+    for (let high = shopLine; high > -512; high -= 88) {
+      const low = high - 88 <= -512 ? -Infinity : high - 88
+      exteriors(low, ceiling)
+      yield 'buildings'
+      furnishBlocks(storefronts, low, high, shopMat, Infinity)
+      yield 'shops'
+      ceiling = low
+    }
+    finishAtlas()
+    finishShops(chunks, shopMat)
+    yield 'labels'
+    for (const c of chunks.values()) {
+      if (c.group.parent && !c.wall.length && !c.props.size) continue
+      commit(c)
+      yield 'instances'
+    }
+    seam = null
+  }
+  return draw
 }

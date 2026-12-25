@@ -3,6 +3,9 @@ import { writeFileSync } from 'node:fs'
 import assert from 'node:assert/strict'
 export async function treadQA({ open, checks }) {
   const p = await open(1133, 788)
+  await p.evaluate(async () => {
+    await nightline.kit?.request()
+  })
   const cases = []
   const [a, b] = [stepPoint(0), stepPoint(20)],
     dir = Math.atan2(b[0] - a[0], a[1] - b[1])

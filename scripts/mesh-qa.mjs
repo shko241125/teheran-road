@@ -2,6 +2,9 @@ import assert from 'node:assert/strict'
 import fs from 'node:fs'
 export async function meshQA({ open, checks }) {
   const p = await open(1440, 900)
+  await p.evaluate(async () => {
+    await nightline.kit?.request()
+  })
   const measures = await p.evaluate(() => {
     const result = {}
     const measure = (object) => {

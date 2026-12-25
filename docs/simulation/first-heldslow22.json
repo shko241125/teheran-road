@@ -1,0 +1,342 @@
+[
+  {
+    "key": "21",
+    "rate": 1,
+    "cpu": 4,
+    "profile": false,
+    "ready": 6165,
+    "velocity": 119,
+    "frames": 302,
+    "p50": 16.69999998807907,
+    "p95": 19.099999964237213,
+    "max": 58.89999997615814,
+    "distance": 90.33315013930815,
+    "backsteps": 0,
+    "gaps": [
+      [
+        60,
+        59
+      ],
+      [
+        142,
+        37
+      ],
+      [
+        207,
+        33
+      ],
+      [
+        254,
+        31
+      ],
+      [
+        1304,
+        31
+      ],
+      [
+        1401,
+        35
+      ],
+      [
+        2234,
+        34
+      ]
+    ],
+    "marks": {
+      "nightline-2": 4617,
+      "context": 4648,
+      "nightline-3": 5074,
+      "traffic": 5195,
+      "vehicle": 5510,
+      "nightline-4": 5531,
+      "nightline-5": 6165,
+      "typefaces": 6221,
+      "perimeter": 7588
+    },
+    "long": [
+      [
+        4421,
+        1110
+      ],
+      [
+        5532,
+        647
+      ],
+      [
+        6186,
+        54
+      ]
+    ],
+    "gl": {},
+    "resources": [
+      [
+        "game.js",
+        -5988,
+        -1749,
+        505048
+      ],
+      [
+        "skyline.json",
+        60,
+        1390,
+        32355
+      ],
+      [
+        "initial.woff2",
+        62,
+        2222,
+        62672
+      ],
+      [
+        "speed.woff2",
+        72,
+        1285,
+        24096
+      ]
+    ],
+    "west": true,
+    "rig": "eager",
+    "issues": []
+  },
+  {
+    "key": "current",
+    "rate": 1,
+    "cpu": 4,
+    "profile": false,
+    "ready": 5360,
+    "velocity": 77,
+    "frames": 301,
+    "p50": 16.799999952316284,
+    "p95": 20.100000023841858,
+    "max": 36.19999998807907,
+    "distance": 90.33315013930815,
+    "backsteps": 0,
+    "gaps": [
+      [
+        106,
+        32
+      ],
+      [
+        138,
+        30
+      ],
+      [
+        829,
+        36
+      ],
+      [
+        2250,
+        35
+      ],
+      [
+        3133,
+        33
+      ]
+    ],
+    "slices": [
+      [
+        "index",
+        11.6
+      ],
+      [
+        "buildings",
+        4.7
+      ],
+      [
+        "shops",
+        5
+      ],
+      [
+        "shops",
+        4.3
+      ],
+      [
+        "shops",
+        3.9
+      ],
+      [
+        "shops",
+        3.3
+      ],
+      [
+        "buildings",
+        3.6
+      ],
+      [
+        "buildings",
+        3.4
+      ],
+      [
+        "buildings",
+        4.5
+      ],
+      [
+        "shops",
+        3.8
+      ],
+      [
+        "shops",
+        3.4
+      ],
+      [
+        "buildings",
+        4.2
+      ],
+      [
+        "shops",
+        4.5
+      ],
+      [
+        "shops",
+        4.6
+      ],
+      [
+        "shops",
+        4.9
+      ],
+      [
+        "shops",
+        4.9
+      ],
+      [
+        "shops",
+        3.3
+      ],
+      [
+        "buildings",
+        3.2
+      ],
+      [
+        "shops",
+        4.2
+      ],
+      [
+        "buildings",
+        7.5
+      ],
+      [
+        "buildings",
+        4.2
+      ],
+      [
+        "buildings",
+        3.5
+      ],
+      [
+        "instances",
+        3.3
+      ],
+      [
+        "instances",
+        3
+      ],
+      [
+        "instances",
+        3.1
+      ],
+      [
+        "instances",
+        3.1
+      ],
+      [
+        "instances",
+        3
+      ],
+      [
+        "instances",
+        3.4
+      ],
+      [
+        "instances",
+        3
+      ],
+      [
+        "instances",
+        3.4
+      ],
+      [
+        "map",
+        8.3
+      ],
+      [
+        "complete",
+        0
+      ]
+    ],
+    "marks": {
+      "nightline-2": 4067,
+      "context": 4100,
+      "nightline-3": 4429,
+      "prime-begin": 4429,
+      "prime-sent": 4489,
+      "traffic": 4611,
+      "vehicle": 4924,
+      "paint-begin": 4925,
+      "paint-sent": 4972,
+      "nightline-4": 4986,
+      "nightline-5": 5360,
+      "west-start": 6070,
+      "typefaces": 6195,
+      "west-ready": 6661,
+      "perimeter": 7631
+    },
+    "long": [
+      [
+        3890,
+        1105
+      ],
+      [
+        4995,
+        376
+      ]
+    ],
+    "gl": {},
+    "resources": [
+      [
+        "chunk-QVEVZCD7.js",
+        -5183,
+        -1478,
+        314924
+      ],
+      [
+        "game.js",
+        -5183,
+        -3002,
+        124158
+      ],
+      [
+        "crew-kit-QOAV6OE4.js",
+        51,
+        790,
+        43367
+      ],
+      [
+        "west.json",
+        51,
+        685,
+        29607
+      ],
+      [
+        "skyline.json",
+        838,
+        2242,
+        32355
+      ],
+      [
+        "initial.woff2",
+        852,
+        3122,
+        62672
+      ],
+      [
+        "speed.woff2",
+        863,
+        2044,
+        24096
+      ]
+    ],
+    "west": true,
+    "rig": "ready",
+    "issues": []
+  }
+]

@@ -7,6 +7,7 @@ export function boulevardAtlas(canvasTexture, chunk, chunks) {
     c = map.image.getContext('2d')
   const mat = new T.MeshBasicMaterial({ map }),
     index = new WeakMap()
+  let dirty = false
   let posters = 0,
     fronts = 0,
     blades = 0,
@@ -36,6 +37,7 @@ export function boulevardAtlas(canvasTexture, chunk, chunks) {
       y = Math.floor(i / 3) * 438 + 2
       if (i >= 6) throw Error('Blade sign count')
     } else throw Error('Unrecognized sign dimensions')
+    dirty = true
     c.drawImage(tex.image, x, y, w, h)
     const l = (x + 1) / 2048,
       r = (x + w - 1) / 2048,
@@ -65,9 +67,11 @@ export function boulevardAtlas(canvasTexture, chunk, chunks) {
       }
     }
   }
-  function finish() {
-    map.needsUpdate = true
+  function finish(minimumZ = -Infinity) {
+    if (dirty) map.needsUpdate = true
+    dirty = false
     for (const part of chunks.values()) {
+      if (part.z < minimumZ) continue
       const data = part.boulevard
       if (!data) continue
       const geo = new T.BufferGeometry()

@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#090f19" />
+    <title>출발 시간 비교 · 테헤란로 심야선</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="start.css" />
+  </head>
+  <body>
+    <header>
+      <a href="../../index.html#build-22">← 제작 기록</a><span>테헤란로 <b>심야선</b></span
+      ><a id="play" href="../../../">게임 시작 ↗</a>
+    </header>
+    <main>
+      <section class="intro">
+        <span class="station">219</span>
+        <div>
+          <div class="eyebrow">삼성역 &nbsp; / &nbsp; 주행 준비</div>
+          <h1>첫 신호가 바뀌기 전에</h1>
+        </div>
+      </section>
+      <div id="options" role="group" aria-label="실행 환경">
+        <button data-env="mobile" aria-pressed="true">모바일 8Mbps</button>
+        <button data-env="slow">모바일 1Mbps</button>
+        <button data-env="slow-lite">1Mbps 저사양</button>
+        <button data-env="desktop">데스크톱</button>
+        <button data-env="offline">오프라인</button>
+      </div>
+      <section class="timing">
+        <div class="interval">
+          <div><b id="diff"></b><span id="saved"></span></div>
+          <div id="trials" role="group" aria-label="실행 기록">
+            <button aria-pressed="true">중앙값</button><button>1회</button><button>2회</button
+            ><button>3회</button>
+          </div>
+        </div>
+        <div id="tracks" aria-live="polite"></div>
+        <div class="labels">
+          <span>초기 파일과 실행 준비</span><span>도시</span><span>차량과 교통</span><span>첫 화면</span>
+        </div>
+        <div class="playhead">
+          <button id="replay">▶ 재생</button
+          ><input
+            type="range"
+            aria-label="실행 후 지난 시간"
+            value="0"
+            min="0"
+            max="1000"
+            step="1"
+          /><output id="time"></output>
+        </div>
+      </section>
+      <div id="notes">
+        <div>
+          <h2>출발 시점</h2>
+          <p>
+            페이지를 연 순간부터 도로를 처음 그리고 로딩 화면을 닫기까지의 시간입니다. 이후 운전석 시점으로
+            바뀌는지도 확인했습니다.
+          </p>
+        </div>
+        <div>
+          <h2>시험 조건</h2>
+          <p id="conditions"></p>
+        </div>
+      </div>
+      <details>
+        <summary>단계별 시간과 측정 방법</summary>
+        <table>
+          <caption>
+            선택한 기록의 소요 시간
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">구간</th>
+              <th scope="col">21판</th>
+              <th scope="col">22판</th>
+            </tr>
+          </thead>
+          <tbody id="stages"></tbody>
+        </table>
+        <p>
+          두 판을 번갈아 세 차례씩 열었습니다. 중앙값은 각 판에서 출발 시간이 가운데인 한 번의 기록입니다.
+          색 띠는 그 실행에서 각 단계가 시작된 시각으로 나눴습니다. 셰이더가 준비되는 동안 차체도 만듭니다.
+          각 구간에 여러 작업이 겹칩니다.
+        </p>
+        <p>
+          웹 전송량은 첫 화면에 필요한 HTML과 자바스크립트 파일 합계입니다. 브라우저의 전송량 기록에는 응답
+          헤더도 포함됩니다. 도로 질감, 인물 사진, 글꼴 등은 별도입니다. 오프라인 파일에는 지도와 음악,
+          인물까지 들어 있습니다.
+        </p>
+      </details>
+      <footer>테헤란로 심야선 &nbsp; / &nbsp; 22판 제작 기록 · 로컬 Chrome 측정</footer>
+    </main>
+    <script src="timings.js"></script>
+    <script src="start.js"></script>
+  </body>
+</html>

@@ -1,0 +1,275 @@
+[
+  {
+    "key": "current",
+    "rate": 8,
+    "cpu": 1,
+    "profile": true,
+    "ready": 1115,
+    "velocity": 29,
+    "frames": 312,
+    "p50": 16.600000023841858,
+    "p95": 18.399999976158142,
+    "max": 30,
+    "distance": 90.58525822129832,
+    "backsteps": 0,
+    "gaps": [],
+    "slices": [
+      [
+        "buildings",
+        3.7
+      ],
+      [
+        "shops",
+        3.2
+      ],
+      [
+        "buildings",
+        3.2
+      ],
+      [
+        "shops",
+        3.3
+      ],
+      [
+        "buildings",
+        3.6
+      ],
+      [
+        "shops",
+        3.1
+      ],
+      [
+        "buildings",
+        3.4
+      ],
+      [
+        "instances",
+        3.1
+      ],
+      [
+        "instances",
+        3
+      ],
+      [
+        "map",
+        3
+      ],
+      [
+        "complete",
+        0
+      ]
+    ],
+    "marks": {
+      "nightline-2": 679,
+      "context": 689,
+      "nightline-3": 779,
+      "prime-begin": 812,
+      "prime-sent": 841,
+      "traffic": 841,
+      "vehicle": 931,
+      "nightline-4": 939,
+      "nightline-5": 1115,
+      "typefaces": 1128,
+      "west-start": 1363,
+      "perimeter": 1378,
+      "west-ready": 1530
+    },
+    "long": [
+      [
+        599,
+        341
+      ],
+      [
+        940,
+        177
+      ]
+    ],
+    "gl": {
+      "shaderSource": {
+        "calls": 182,
+        "ms": 10.20000010728836,
+        "max": 0.30000001192092896
+      },
+      "createShader": {
+        "calls": 182,
+        "ms": 0.10000002384185791,
+        "max": 0.10000002384185791
+      },
+      "compileShader": {
+        "calls": 182,
+        "ms": 0,
+        "max": 0
+      },
+      "linkProgram": {
+        "calls": 91,
+        "ms": 0.3999999165534973,
+        "max": 0.10000002384185791
+      },
+      "getProgramParameter": {
+        "calls": 204,
+        "ms": 4.699999928474426,
+        "max": 0.2999999523162842
+      },
+      "texImage2D": {
+        "calls": 9,
+        "ms": 0,
+        "max": 0
+      },
+      "texSubImage2D": {
+        "calls": 17,
+        "ms": 0.19999998807907104,
+        "max": 0.19999998807907104
+      },
+      "texStorage2D": {
+        "calls": 17,
+        "ms": 0,
+        "max": 0
+      },
+      "texParameteri": {
+        "calls": 84,
+        "ms": 0,
+        "max": 0
+      },
+      "generateMipmap": {
+        "calls": 14,
+        "ms": 0,
+        "max": 0
+      },
+      "bufferData": {
+        "calls": 489,
+        "ms": 1.9000000953674316,
+        "max": 0.10000002384185791
+      },
+      "getActiveUniform": {
+        "calls": 715,
+        "ms": 0.40000009536743164,
+        "max": 0.10000002384185791
+      },
+      "getUniformLocation": {
+        "calls": 715,
+        "ms": 0.5000000596046448,
+        "max": 0.10000002384185791
+      },
+      "drawElements": {
+        "calls": 143,
+        "ms": 0,
+        "max": 0
+      },
+      "drawElementsInstanced": {
+        "calls": 92,
+        "ms": 0.10000002384185791,
+        "max": 0.10000002384185791
+      },
+      "drawArrays": {
+        "calls": 57,
+        "ms": 0.10000002384185791,
+        "max": 0.10000002384185791
+      },
+      "drawArraysInstanced": {
+        "calls": 24,
+        "ms": 0,
+        "max": 0
+      },
+      "useProgram": {
+        "calls": 110,
+        "ms": 0,
+        "max": 0
+      },
+      "uniformMatrix4fv": {
+        "calls": 240,
+        "ms": 0.19999992847442627,
+        "max": 0.09999996423721313
+      },
+      "getShaderInfoLog": {
+        "calls": 136,
+        "ms": 8.200000047683716,
+        "max": 0.30000001192092896
+      },
+      "getShaderParameter": {
+        "calls": 0,
+        "ms": 0,
+        "max": 0
+      },
+      "getAttribLocation": {
+        "calls": 201,
+        "ms": 0.20000004768371582,
+        "max": 0.10000002384185791
+      },
+      "getActiveAttrib": {
+        "calls": 201,
+        "ms": 0.19999998807907104,
+        "max": 0.10000002384185791
+      },
+      "getProgramInfoLog": {
+        "calls": 68,
+        "ms": 86.59999996423721,
+        "max": 8.5
+      }
+    },
+    "resources": [
+      [
+        "chunk-QL7CUZGQ.js",
+        -1040,
+        -529,
+        314635
+      ],
+      [
+        "game.js",
+        -1040,
+        -721,
+        123974
+      ],
+      [
+        "asphalt.jpg",
+        -176,
+        1364,
+        732007
+      ],
+      [
+        "crew-kit-JF5IX7RC.js",
+        14,
+        299,
+        43368
+      ],
+      [
+        "west.json",
+        14,
+        240,
+        29607
+      ],
+      [
+        "skyline.json",
+        14,
+        256,
+        32355
+      ],
+      [
+        "initial.woff2",
+        15,
+        404,
+        62672
+      ],
+      [
+        "speed.woff2",
+        17,
+        402,
+        24096
+      ],
+      [
+        "cast.jpg",
+        28,
+        1600,
+        779858
+      ],
+      [
+        "extra.woff2",
+        2461,
+        2634,
+        110036
+      ]
+    ],
+    "west": true,
+    "rig": "ready",
+    "issues": []
+  }
+]

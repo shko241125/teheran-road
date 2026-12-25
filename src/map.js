@@ -20,53 +20,56 @@ function path(c, p) {
   c.beginPath()
   for (let [x, z] of p) c.lineTo(x, z)
 }
-brush.fillStyle = '#171f30'
-brush.fillRect(-530, -380, 1080, 3500)
-for (const outline of parks) {
-  path(brush, outline)
-  brush.fillStyle = '#203c42'
-  brush.fill()
-}
-for (const b of buildings) {
-  path(brush, b.p)
-  brush.fillStyle = b.h > 98 ? '#3e5772' : b.h > 40 ? '#31435b' : '#25334b'
-  brush.fill()
-}
-for (const { p, t } of roads) {
-  const width = { trunk: 15, primary: 14, secondary: 12, tertiary: 9, residential: 5, service: 3 }[
-    t.highway
-  ]
-  if (!width) continue
-  path(brush, p)
-  brush.lineWidth = width
-  brush.lineJoin = 'round'
-  brush.strokeStyle = width > 6 ? '#5b6a82' : '#414f67'
+export function refreshMap() {
+  brush.fillStyle = '#171f30'
+  brush.fillRect(-530, -380, 1080, 3500)
+  for (const outline of parks) {
+    path(brush, outline)
+    brush.fillStyle = '#203c42'
+    brush.fill()
+  }
+  for (const b of buildings) {
+    path(brush, b.p)
+    brush.fillStyle = b.h > 98 ? '#3e5772' : b.h > 40 ? '#31435b' : '#25334b'
+    brush.fill()
+  }
+  for (const { p, t } of roads) {
+    const width = { trunk: 15, primary: 14, secondary: 12, tertiary: 9, residential: 5, service: 3 }[
+      t.highway
+    ]
+    if (!width) continue
+    path(brush, p)
+    brush.lineWidth = width
+    brush.lineJoin = 'round'
+    brush.strokeStyle = width > 6 ? '#5b6a82' : '#414f67'
+    brush.stroke()
+  }
+  for (const [p, fill] of [
+    [forecourt, '#415264'],
+    [dais, '#917c60'],
+    [atriumPit, '#244952'],
+  ]) {
+    path(brush, p)
+    brush.fillStyle = fill
+    brush.fill()
+    brush.lineWidth = 0.92
+    brush.strokeStyle = '#6d969e'
+    brush.stroke()
+  }
+  path(brush, stairLine)
+  brush.strokeStyle = '#bce2d2'
+  brush.lineWidth = 2.15
+  brush.setLineDash([0.62, 0.82])
+  brush.stroke()
+  brush.setLineDash([])
+  const route = []
+  for (let z = -330; z <= 3000; z += 12) route.push([center(z), z])
+  path(brush, route)
+  brush.lineWidth = 31
+  brush.strokeStyle = '#62728a'
   brush.stroke()
 }
-for (const [p, fill] of [
-  [forecourt, '#415264'],
-  [dais, '#917c60'],
-  [atriumPit, '#244952'],
-]) {
-  path(brush, p)
-  brush.fillStyle = fill
-  brush.fill()
-  brush.lineWidth = 0.92
-  brush.strokeStyle = '#6d969e'
-  brush.stroke()
-}
-path(brush, stairLine)
-brush.strokeStyle = '#bce2d2'
-brush.lineWidth = 2.15
-brush.setLineDash([0.62, 0.82])
-brush.stroke()
-brush.setLineDash([])
-const route = []
-for (let z = -330; z <= 3000; z += 12) route.push([center(z), z])
-path(brush, route)
-brush.lineWidth = 31
-brush.strokeStyle = '#62728a'
-brush.stroke()
+refreshMap()
 function transform(c, x, z, a, k) {
   c.translate(x, z)
   c.rotate(-a)

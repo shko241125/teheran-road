@@ -1,10 +1,7 @@
 import * as T from 'three'
 import { box, oval, mesh, bar, bake, unlit } from './models.js'
 import { cord } from './coachwork.js'
-import { createHead } from './headgear.js'
-import { seatedAscent } from './ascent.js'
-import { drivingSuit } from './workwear.js'
-import { skinPoint } from './face.js'
+import { skinPoint } from './cranium.js'
 
 // An upper body for each driving position. The street version has no
 // external textures or morph buffers. The garage uses the full head rig.
@@ -150,18 +147,18 @@ function smallHead(parent) {
     },
   }
 }
-export function seatedDriver(cabin, seat, high = false, climb = false) {
+export function seatedDriver(cabin, seat, detail = null, climb = false) {
   const torso = new T.Group(),
     head = new T.Group()
-  torso.name = high ? 'driver close' : 'driver street'
+  torso.name = detail ? 'driver close' : 'driver street'
   torso.position.copy(seat)
   cabin.add(torso)
-  const arms = high ? (climb ? seatedAscent(torso) : drivingSuit(torso)) : null
-  if (high) restraint(torso)
+  const arms = detail ? (climb ? detail.seatedAscent(torso) : detail.drivingSuit(torso)) : null
+  if (detail) restraint(torso)
   else jacket(torso, climb)
   torso.add(head)
   head.position.z = -0.016
-  const rig = high ? createHead(head, climb) : smallHead(head)
+  const rig = detail ? detail.createHead(head, climb) : smallHead(head)
   let t = 0,
     yaw = 0
   return {

@@ -60,36 +60,51 @@ export const area = (z) => (z > 1580 ? '삼성역' : z > 640 ? '선릉역' : '�
 const bins = new Map(),
   key = (x, z) => Math.floor(x / 40) * 1000 + Math.floor(z / 40)
 export const buildings = []
-for (const [id, t, points] of raw.buildings) {
-  const p = points.map(convert)
-  // Preserve a continuous drivable lane past two small roadside kiosks.
-  if (id === 838313294 || id === 838313295) for (const v of p) v[0] += Math.sign(v[0] - center(v[1])) * 4
-  if (p.length < 4) continue
-  const xs = p.map((v) => v[0]),
-    zs = p.map((v) => v[1])
-  const left = Math.min(...xs),
-    right = Math.max(...xs),
-    top = Math.min(...zs),
-    bottom = Math.max(...zs)
-  const z = (top + bottom) / 2,
-    x = (left + right) / 2
-  const w = right - left,
-    d = bottom - top
-  if (w < 1 || d < 1 || t.building === 'roof') continue
-  const h =
-    parseFloat(t.height) ||
-    parseFloat(t['building:levels']) * 3.65 ||
-    Math.max(5, Math.round((Math.sqrt(w * d) * 0.68 + 4) * (hash(id) + 0.58)))
-  const b = { x, z, w, d, h, left, right, top, bottom, id, p, name: t.name }
-  buildings.push(b)
-  for (let i = Math.floor((left - 4) / 40); i <= Math.floor((right + 4) / 40); i++)
-    for (let j = Math.floor((top - 4) / 40); j <= Math.floor((bottom + 4) / 40); j++) {
-      const k = i * 1000 + j
-      if (!bins.has(k)) bins.set(k, [])
-      bins.get(k).push(b)
-    }
+function indexBuildings(data) {
+  for (const [id, t, points] of data) {
+    const p = points.map(convert)
+    // Preserve a continuous drivable lane past two small roadside kiosks.
+    if (id === 838313294 || id === 838313295) for (const v of p) v[0] += Math.sign(v[0] - center(v[1])) * 4
+    if (p.length < 4) continue
+    const xs = p.map((v) => v[0]),
+      zs = p.map((v) => v[1])
+    const left = Math.min(...xs),
+      right = Math.max(...xs),
+      top = Math.min(...zs),
+      bottom = Math.max(...zs)
+    const z = (top + bottom) / 2,
+      x = (left + right) / 2
+    const w = right - left,
+      d = bottom - top
+    if (w < 1 || d < 1 || t.building === 'roof') continue
+    const h =
+      parseFloat(t.height) ||
+      parseFloat(t['building:levels']) * 3.65 ||
+      Math.max(5, Math.round((Math.sqrt(w * d) * 0.68 + 4) * (hash(id) + 0.58)))
+    const b = { x, z, w, d, h, left, right, top, bottom, id, p, name: t.name }
+    buildings.push(b)
+    for (let i = Math.floor((left - 4) / 40); i <= Math.floor((right + 4) / 40); i++)
+      for (let j = Math.floor((top - 4) / 40); j <= Math.floor((bottom + 4) / 40); j++) {
+        const k = i * 1000 + j
+        if (!bins.has(k)) bins.set(k, [])
+        bins.get(k).push(b)
+      }
+  }
 }
-export function blocked(x, z, r = 1) {
+// Keep the existing arrays alive for the collision grid, map and scene.
+// Input rows are in stable OSM id order before the first frame and after
+// the two districts have been merged.
+indexBuildings(raw.buildings)
+export function fillBuildings(remaining) {
+  if (!raw.west) return false
+  raw.buildings.push(...remaining)
+  raw.buildings.sort((a, b) => a[0] - b[0])
+  indexBuildings(remaining)
+  buildings.sort((a, b) => a.id - b.id)
+  delete raw.west
+  return true
+}
+export function blocked(x, z, r = 1, record) {
   if (z < -280 || z > 2890 || x < -325 || x > 440) return true
   if (Math.abs(x - center(z)) < 17) return false
   for (const b of bins.get(key(x, z)) || []) {
@@ -102,9 +117,15 @@ export function blocked(x, z, r = 1) {
         dz = v - c
       if (v > z != c > z && x < a + (dx * (z - c)) / dz) inside = !inside
       let f = clamp(((x - a) * dx + (z - c) * dz) / (dx * dx + dz * dz || 1), 0, 1)
-      if ((a + dx * f - x) ** 2 + (c + dz * f - z) ** 2 < r * r) return true
+      if ((a + dx * f - x) ** 2 + (c + dz * f - z) ** 2 < r * r) {
+        record?.add(b.id)
+        return true
+      }
     }
-    if (inside) return true
+    if (inside) {
+      record?.add(b.id)
+      return true
+    }
   }
   return false
 }

@@ -2,7 +2,7 @@
 // JSON in data/ and the maps offered from the menu keep the original schema.
 function reader(chars) {
   let index = 0
-  return () => {
+  const next = () => {
     let n = 0,
       weight = 1,
       code
@@ -12,13 +12,24 @@ function reader(chars) {
       n += (code & 31) * weight
       weight *= 32
     } while (code >= 32)
+    if (n > 0xffffffff) throw Error('Malformed survey delta')
     return n
   }
+  next.left = () => chars.length - index
+  return next
 }
 const signed = (n) => (n & 1 ? -(n >>> 1) : n >>> 1)
 // A negative-zero code is reserved for survey samples recorded as -0.0.
 const coord = (prev, code) => (code === 1 ? -0 : prev + signed(code))
-function restorePaths([size, tags, stream]) {
+export function restorePaths([size, tags, stream]) {
+  if (
+    !Number.isInteger(size) ||
+    size < 0 ||
+    typeof stream !== 'string' ||
+    size > Math.floor(stream.length / 3) ||
+    !Array.isArray(tags)
+  )
+    throw Error('Malformed survey size')
   const read = reader(stream),
     paths = new Array(size)
   let id = 0,
@@ -27,9 +38,11 @@ function restorePaths([size, tags, stream]) {
   for (let i = 0; i < size; i++) {
     id += read()
     const tag = tags[read()]
+    if (tag === undefined) throw Error('Malformed survey tag')
     const info = read(),
       count = info >>> 1,
       loop = info & 1
+    if (count > Math.floor(read.left() / 2) || (!count && loop)) throw Error('Malformed survey span')
     const line = new Array(count + loop)
     let ax = 0,
       ay = 0,
@@ -55,6 +68,7 @@ function restorePaths([size, tags, stream]) {
     if (loop) line[count] = [line[0][0], line[0][1]]
     paths[i] = [id, tag, line]
   }
+  if (read.left()) throw Error('Trailing survey data')
   return paths
 }
 export function unpackCorridor(meta, roads, buildings, parks) {

@@ -69,6 +69,9 @@ export function forbidden(x, z) {
     false
   )
 }
+// The web seed must include every facade that rejected a stop or a
+// street fixture at build time, including those outside the start view.
+export const siteBlockers = new Set()
 function available(x, z, yaw, w, d) {
   const c = Math.cos(yaw),
     s = Math.sin(yaw)
@@ -76,7 +79,7 @@ function available(x, z, yaw, w, d) {
     for (const j of [-0.5, 0, 0.5]) {
       const X = x + c * w * i + s * d * j,
         Z = z - s * w * i + c * d * j
-      if (forbidden(X, Z) || blocked(X, Z, 0.065)) return false
+      if (forbidden(X, Z) || blocked(X, Z, 0.065, siteBlockers)) return false
     }
   return true
 }

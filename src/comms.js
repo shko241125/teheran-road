@@ -22,7 +22,20 @@ const $ = (id) => document.getElementById(id)
 const text = (id, msg) => {
   if ($(id).textContent !== msg) $(id).textContent = msg
 }
-document.documentElement.style.setProperty('--cast', 'url("' + portraits + '")')
+export function showPortraits() {
+  const image = new Image()
+  image.fetchPriority = 'low'
+  image.decoding = 'async'
+  image.src = portraits
+  image
+    .decode()
+    .then(() => {
+      document.documentElement.style.setProperty('--cast', 'url("' + portraits + '")')
+      document.documentElement.classList.add('portraits')
+      performance.mark('portraits')
+    })
+    .catch(() => {})
+}
 const wave = $('wave').getContext('2d')
 function waveform(value, target) {
   const w = wave.canvas.width,

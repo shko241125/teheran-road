@@ -1,3 +1,6 @@
+import { streetSites, avenueProps } from './transit-layout.js'
+import { prime } from './prime.js'
+import { westSurvey } from './west.js'
 import { roadView } from './road-view.js'
 import { doubleTurn } from './sidestep.js'
 import { paperScene, paperCamera } from './paper-scene.js'
@@ -30,10 +33,10 @@ import binary from './sim.wasm'
 import { stepTime, clamp } from './sim.js'
 import { thumbPad } from './thumb-pad.js'
 import { buildCity } from './city.js'
-import { area, center } from './world.js'
+import { area, center, fillBuildings, buildings } from './world.js'
 import { Game, badges, gates, relay, distance, angleDelta } from './play.js'
 import { atmosphere } from './sky.js'
-import { runner } from './haesol.js'
+import { crewGate } from './crew-gate.js'
 import { traffic } from './motorpool.js'
 import { pedestrians } from './crowd.js'
 import { plazaY, stairFrame } from './square-plan.js'
@@ -41,9 +44,9 @@ import { curbY } from './footpaths.js'
 import { coupe, shuttle } from './models.js'
 import { missionScenery } from './signals.js'
 import { readCheckpoint, restore, whereSaved } from './progress.js'
-import { episodeHUD, updatePanel } from './comms.js'
+import { episodeHUD, updatePanel, showPortraits } from './comms.js'
 import { stationBay, trace, lamps, screens } from './episode.js'
-import { drawMap, installAtlas } from './map.js'
+import { drawMap, installAtlas, refreshMap } from './map.js'
 import { currentStreet } from './road-index.js'
 import { updateTrip } from './trip.js'
 import driveGrid from '../data/drive-grid.json' with { type: 'json' }
@@ -66,10 +69,11 @@ function prepareDistrict() {
   )
 }
 $('credits').ontoggle = () => {
-  if ($('credits').open && !$('download').href.startsWith('blob:')) {
-    $('download').href = URL.createObjectURL(
-      new Blob([JSON.stringify(mapData)], { type: 'application/json' })
-    )
+  if ($('credits').open && !$('footpathFile').href.startsWith('blob:')) {
+    if (!mapData.west)
+      $('download').href = URL.createObjectURL(
+        new Blob([JSON.stringify(mapData)], { type: 'application/json' })
+      )
     $('gridFile').href =
       driveGrid.url ||
       URL.createObjectURL(new Blob([JSON.stringify(driveGrid)], { type: 'application/json' }))
@@ -84,7 +88,8 @@ $('credits').ontoggle = () => {
 }
 const touch = matchMedia('(pointer:coarse)').matches
 let motion = !matchMedia('(prefers-reduced-motion: reduce)').matches
-const pressed = new Set()
+const pressed = new Set(),
+  touchPressed = new Set()
 let paused = false,
   audioOn = false,
   quality = lite ? 0 : touch ? 1 : 2,
@@ -200,7 +205,16 @@ const scene = new T.Scene(),
 performance.mark('context')
 const render = atmosphere(scene),
   drawSkyline = skyline(scene),
-  updateCity = buildCity(scene)
+  updateCity = buildCity(scene, mapData.west?.seam)
+const west = westSurvey(mapData, function* (rows) {
+  performance.mark('west-start')
+  fillBuildings(rows)
+  yield 'index'
+  yield* updateCity.extend()
+  refreshMap()
+  yield 'map'
+  performance.mark('west-ready')
+})
 let retries = 0,
   retryHandle
 async function fillDistrict() {
@@ -214,6 +228,7 @@ async function fillDistrict() {
     retryHandle = setTimeout(fillDistrict, 2200 * retries)
 }
 boot(3, '차량과 교통을 준비하는 중')
+prime(renderer, scene, camera, quality)
 const vehicles = [],
   updateLights = trafficLights(scene),
   updateTraffic = traffic(scene),
@@ -234,12 +249,28 @@ canvas.addEventListener('webglcontextrestored', () => {
   if (activeFrame) $('loading').hidden = true
   last = performance.now()
 })
+const kit = crewGate({
+  west,
+  hold() {
+    const wasPaused = paused
+    clearInput()
+    paused = true
+    audioState()
+    return wasPaused
+  },
+  restore(wasPaused) {
+    paused = wasPaused
+    clearInput()
+    last = performance.now()
+    audioState()
+  },
+})
 const walkers = new Map()
 function ensureWalker() {
   const climb = !!game.climb
   if (!walker || walker.climb !== climb) {
     if (walker) walker.root.visible = false
-    if (!walkers.has(climb)) walkers.set(climb, runner(climb))
+    if (!walkers.has(climb)) walkers.set(climb, kit.current.runner(climb))
     walker = walkers.get(climb)
     walker.root.visible = false
     scene.add(walker.root)
@@ -259,22 +290,30 @@ function getVehicle(id, build = true) {
 }
 let player = getVehicle(game.vehicleId)
 performance.mark('vehicle')
+prime(renderer, scene, camera, quality, player.root)
 let drawCourtyard, drawEcho, drawPaper
-const garage = createGarage(renderer, game, getVehicle, (commit, crew, gear) => {
-  player.root.visible = false
-  player = getVehicle(game.vehicleId)
-  resume()
-  if (commit && crew)
-    toast('윤해솔  ·  ' + (game.climb ? '등강복' : game.helmet ? '현장 헬멧' : '무전 이어셋'))
-  else if (commit)
-    toast(
-      game.vehicle.name +
-        '  ·  ' +
-        game.vehicle.colors[game.paint[game.vehicleId]][0] +
-        (gear ? '　/　' + gear : '')
-    )
-})
+const garage = createGarage(
+  renderer,
+  game,
+  getVehicle,
+  () => kit.current,
+  (commit, crew, gear) => {
+    player.root.visible = false
+    player = getVehicle(game.vehicleId)
+    resume()
+    if (commit && crew)
+      toast('윤해솔  ·  ' + (game.climb ? '등강복' : game.helmet ? '현장 헬멧' : '무전 이어셋'))
+    else if (commit)
+      toast(
+        game.vehicle.name +
+          '  ·  ' +
+          game.vehicle.colors[game.paint[game.vehicleId]][0] +
+          (gear ? '　/　' + gear : '')
+      )
+  }
+)
 function openGarage(crew = false, showId, pair = false) {
+  if (!kit.current) return kit.run(() => openGarage(crew, showId, pair))
   clearInput()
   if ($('panel').open) $('panel').close()
   paused = true
@@ -348,20 +387,27 @@ const stick = thumbPad({
   game,
   heading: () => heading + orbit,
   ready: () => activeFrame && !paused && !game.interaction && !garage.open,
-  pulse: (k) => pressed.add(k),
-  reset: clearInput,
+  pulse: (k) => touchPressed.add(k),
+  reset: clearTouch,
 })
 function clearInput() {
   tapTurn(0, 0)
   evade = 0
   keys.clear()
   pressed.clear()
+  clearTouch()
+}
+// Orientation and CSS breakpoints invalidate pointer coordinates. Physical
+// keys keep their ownership until keyup, blur, a menu, or a true pause.
+function clearTouch() {
+  touchPressed.clear()
   pointers.clear()
   stick.cancel()
   drag = null
   document.querySelectorAll('.held').forEach((b) => b.classList.remove('held'))
 }
 function panel(mode = 'pause') {
+  if (mode === 'map' && !west.current) return kit.run(() => panel(mode), undefined, true)
   paused = true
   clearInput()
   audioState()
@@ -543,6 +589,22 @@ $('free').onclick = () => {
   resume()
   toast('자유 주행  ·  지도를 눌러 목적지를 지정하세요')
 }
+// Keep the current route intact until a playable character is available.
+for (const id of [
+  'squareVisit',
+  'paperMission',
+  'echoMission',
+  'continueEcho',
+  'sideMission',
+  'continueSide',
+  'continueRun',
+]) {
+  const action = $(id).onclick
+  $(id).onclick = () => {
+    if (['paperMission', 'squareVisit'].includes(id)) kit.run(action)
+    else kit.run(() => kit.run(action), undefined, true)
+  }
+}
 const showAtlas = installAtlas(game, resume, toast)
 $('minibtn').onclick = $('bigmap').onclick = () => panel('map')
 function changeView(driver = false) {
@@ -589,6 +651,7 @@ $('lowmotion').onclick = () => {
   panel()
 }
 function operate() {
+  if (!kit.current && !game.walk && game.speed <= 8 && game.stage < 5) return kit.run(operate)
   const before = game.interaction
   tapTurn(0, 0)
   evade = 0
@@ -617,8 +680,8 @@ function replay(opposite) {
 }
 $('other').onclick = () => replay(true)
 $('replay').onclick = () => replay(false)
-function command(k, when = performance.now()) {
-  if (!activeFrame) return
+function command(k, when = performance.now(), pending = pressed) {
+  if (!activeFrame || kit.busy) return
   if (garage.open) {
     garage.command(k)
     return
@@ -675,7 +738,7 @@ function command(k, when = performance.now()) {
       'ShiftRight',
     ].includes(k)
   )
-    pressed.add(k)
+    pending.add(k)
   if (k === 'KeyR') {
     clearInput()
     game.recover()
@@ -686,6 +749,13 @@ function command(k, when = performance.now()) {
   if (k === 'KeyM') $('sound').click()
 }
 addEventListener('keydown', (e) => {
+  if (kit.busy) {
+    if (e.code === 'Escape') {
+      e.preventDefault()
+      kit.cancel()
+    }
+    return
+  }
   if (
     (garage.open && ['Enter', 'ArrowLeft', 'ArrowRight'].includes(e.code)) ||
     e.code === 'Tab' ||
@@ -698,11 +768,10 @@ addEventListener('keydown', (e) => {
 })
 addEventListener('keyup', (e) => keys.delete(e.code))
 addEventListener('blur', clearInput)
-addEventListener('resize', () => {
-  if (stick.active) clearInput()
-})
+addEventListener('resize', clearTouch)
 addEventListener('pagehide', clearInput)
 document.addEventListener('visibilitychange', () => {
+  if (document.hidden && kit.busy) kit.cancel()
   if (document.hidden && !paused && activeFrame) panel()
 })
 document.querySelectorAll('[data-key]').forEach((b) => {
@@ -712,7 +781,7 @@ document.querySelectorAll('[data-key]').forEach((b) => {
     b.setPointerCapture(e.pointerId)
     b.classList.add('held')
     pointers.set(e.pointerId, b.dataset.key)
-    command(b.dataset.key, e.timeStamp)
+    command(b.dataset.key, e.timeStamp, touchPressed)
   }
   b.onlostpointercapture =
     b.onpointercancel =
@@ -736,7 +805,7 @@ canvas.onlostpointercapture = () => (drag = null)
 document.oncontextmenu = (e) => e.preventDefault()
 function input() {
   const pad = stick.read()
-  const current = new Set([...keys, ...pressed, ...pointers.values()])
+  const current = new Set([...keys, ...pressed, ...touchPressed, ...pointers.values()])
   const held = (a, b) => +(current.has(a) || current.has(b))
   const horizontal = held('KeyD', 'ArrowRight') - held('KeyA', 'ArrowLeft')
   const vertical = held('KeyW', 'ArrowUp') - held('KeyS', 'ArrowDown')
@@ -841,6 +910,28 @@ const road = roadView(game)
 let last = performance.now(),
   acc = 0,
   t = 0
+function warmDetails() {
+  // Top priority after the first frame is getting out of the car and
+  // continuing beyond Samseong. If either file stalls, keep the rest
+  // of the scene independent of that connection.
+  const crew = kit.request().catch(() => {})
+  if (!west.current) west.warm()
+  let waiting = true
+  const timer = setTimeout(load, 850)
+  crew.then(load)
+  function load() {
+    if (!waiting) return
+    waiting = false
+    clearTimeout(timer)
+    window.activateFonts()
+    render.paving()
+    showPortraits()
+    if (districtData.layer) {
+      window.addEventListener('online', fillDistrict)
+      fillDistrict()
+    }
+  }
+}
 function frame(now) {
   requestAnimationFrame(frame)
   const elapsed = (now - last) * 0.001,
@@ -852,6 +943,14 @@ function frame(now) {
     return
   }
   if (paused) return
+  if (!west.current && game.z < 1950) {
+    kit.run(
+      () => {},
+      () => panel(),
+      true
+    )
+    return
+  }
   const controls = input()
   t += dt
   acc += dt
@@ -860,6 +959,7 @@ function frame(now) {
     game.update(controls)
     controls.dodge = evade = 0
     pressed.clear()
+    touchPressed.clear()
     acc -= stepTime
   }
   callHUD(game)
@@ -904,7 +1004,13 @@ function frame(now) {
     game,
     motion
   )
-  if (walk || game.echo?.phase === 'call') ensureWalker()
+  if (walk || game.echo?.phase === 'call') {
+    if (!kit.current) {
+      kit.run(ensureWalker, () => panel())
+      return
+    }
+    ensureWalker()
+  }
   if (walker) walker.root.visible = walk
   const ground = walk ? plazaY(x, z) : 0
   if (walk) {
@@ -1105,10 +1211,9 @@ function frame(now) {
   if (!activeFrame) {
     activeFrame = true
     boot(5, '출발 준비 완료')
-    if (districtData.layer) {
-      window.addEventListener('online', fillDistrict)
-      requestAnimationFrame(fillDistrict)
-    }
+    // Prefetch immediately after the player can drive. A missing character
+    // file does not block driving. A foreground request can retry it.
+    requestAnimationFrame(warmDetails)
     const studio = new URLSearchParams(location.search).get('studio')
     if (studio === 'ascent' || studio === 'haesol' || studio === 'eyes' || studio === 'gear') {
       openGarage(true)
@@ -1155,12 +1260,29 @@ if (location.search.includes('qa'))
     controls: input,
     center,
     audio: mix.status,
+    kit,
+    west,
+    blocked,
+    streetSites,
+    avenueProps,
+    survey: () => ({ raw: mapData.buildings.length, buildings: buildings.length, west: !!mapData.west }),
     get walker() {
-      return ensureWalker()
+      return kit.current ? ensureWalker() : null
     },
     garage,
   }
 if (new URLSearchParams(location.search).get('mission') === 'paper') game.startPaper()
 else if (new URLSearchParams(location.search).get('visit') === 'plaza') game.visitPlaza()
-boot(4, '첫 화면을 그리는 중')
-requestAnimationFrame(frame)
+if (game.walk || new URLSearchParams(location.search).has('studio')) {
+  boot(4, '해솔과 현장 장비를 준비하는 중')
+  kit.request().then(
+    () => {
+      last = performance.now()
+      requestAnimationFrame(frame)
+    },
+    () => window.startupIssue('장비 파일을 받지 못했습니다. 연결을 확인한 뒤 다시 열어 주세요.')
+  )
+} else {
+  boot(4, '첫 화면을 그리는 중')
+  requestAnimationFrame(frame)
+}

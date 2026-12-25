@@ -31,7 +31,10 @@ export function createFileServer(dir) {
       res.setHeader('Vary', 'Accept-Encoding')
       res.setHeader(
         'Cache-Control',
-        /^[0-9a-f]{12}$/.test(u.searchParams.get('v')) ? 'public,max-age=3600,immutable' : 'no-cache'
+        /^[0-9a-f]{12}$/.test(u.searchParams.get('v')) ||
+          /\/stages\/(?:crew-kit|chunk)-[A-Z0-9]{8}\.js$/.test(route)
+          ? 'public,max-age=3600,immutable'
+          : 'no-cache'
       )
       if (req.headers['if-none-match'] === etag) {
         res.writeHead(304)

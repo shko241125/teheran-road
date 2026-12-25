@@ -65,12 +65,26 @@ export function atmosphere(scene) {
   // is still in flight on a slow connection.
   const fallback = new T.DataTexture(new Uint8Array([128, 123, 126, 255]), 1, 1)
   fallback.needsUpdate = true
-  const surface = new T.TextureLoader().load(asphalt, (map) => {
-    uniforms.paving.value = map
-    fallback.dispose()
-  })
-  surface.wrapS = surface.wrapT = T.RepeatWrapping
-  surface.anisotropy = 4
+  // Leave the network to the first drive, the district and the crew.
+  // Decoding can also happen off the paint path.
+  render.paving = () => {
+    const image = new Image()
+    image.decoding = 'async'
+    image.fetchPriority = 'low'
+    image.src = asphalt
+    image
+      .decode()
+      .then(() => {
+        const surface = new T.Texture(image)
+        surface.wrapS = surface.wrapT = T.RepeatWrapping
+        surface.anisotropy = 4
+        surface.needsUpdate = true
+        uniforms.paving.value = surface
+        fallback.dispose()
+        performance.mark('asphalt')
+      })
+      .catch(() => {})
+  }
   const target = new T.WebGLRenderTarget(640, 360, { depthBuffer: true, minFilter: T.LinearFilter })
   const uniforms = {
     night,
@@ -201,20 +215,8 @@ export function atmosphere(scene) {
   const side = new T.PerspectiveCamera(35, 3.84, 0.25, 382)
   let lastSide = -1e9,
     priorCar = null
-  return function render(
-    renderer,
-    camera,
-    x,
-    z,
-    a,
-    level,
-    inset,
-    player,
-    inside = false,
-    time = 0,
-    game,
-    brake
-  ) {
+  return render
+  function render(renderer, camera, x, z, a, level, inset, player, inside = false, time = 0, game, brake) {
     hemi.intensity = 1.68 - night.value * 0.67
     sun.intensity = 2.3 - night.value * 1.04
     sun.color.copy(warm).lerp(cold, night.value)

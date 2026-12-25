@@ -6,9 +6,11 @@
 
 ## 작업 폴더 최신판
 
+[바로 운전하기](http://127.0.0.1:4173/) · [5개 환경에서 출발 시간 비교](http://127.0.0.1:4173/showcase/gallery/v22/start.html) · [출발 지연과 재시도](docs/STARTUP.md#22판--삼성역부터-출발)
+
 [걷는 해솔과 장비](http://127.0.0.1:4173/?studio=gear) · [작업복과 장갑 제작 과정](docs/WORKWEAR.md) · [해솔 얼굴](http://127.0.0.1:4173/?studio=haesol) · [눈과 시선](http://127.0.0.1:4173/?studio=eyes) · [얼굴과 머리 제작 과정](docs/PORTRAIT.md) · [새 해태 GT](http://127.0.0.1:4173/?studio=haetae) · [모델과 실측](docs/HAETAE.md) · [주행 떨림과 조향 개선](docs/RIDE.md) · [왼손 원형 스틱](#모바일-조작) · [삼성역 두 광장](docs/SQUARE.md) · [해솔의 등강복](docs/ASCENT.md) · [설호 S](docs/SEOLHO.md) · [3D 전시실](docs/STUDIO.md) · [초기 로딩 개선](docs/STARTUP.md)
 
-`npm start` 실행 후 [광장 산책](http://127.0.0.1:4173/?visit=plaza)이나 [단계별 비교](http://127.0.0.1:4173/showcase/index.html#build-21)를 열어 보세요. 최신 개발판은 로컬에 있습니다. 아래 공개 웹 주소에서는 10판이 열립니다.
+`npm start` 실행 후 [광장 산책](http://127.0.0.1:4173/?visit=plaza)이나 [단계별 비교](http://127.0.0.1:4173/showcase/index.html#build-22)를 열어 보세요. 최신 개발판은 로컬에 있습니다. 아래 공개 웹 주소에서는 10판이 열립니다.
 
 ## 바로 플레이
 

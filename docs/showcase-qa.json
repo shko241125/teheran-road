@@ -2,6 +2,9 @@
   "version": "159.0.8154.113",
   "timing": [],
   "checks": [
+    "Five profiles, three readings, replay controls and chart navigation at 1450 px",
+    "Five profiles, three readings, replay controls and chart navigation at 390 px",
+    "Five profiles, three readings, replay controls and chart navigation at 320 px",
     "Local and hosted build journals, gallery, full screen, play link and all images"
   ],
   "result": [],

@@ -2,9 +2,9 @@ import { buildings, roads, blocked, hash, center } from './world.js'
 import { roadWidth } from './ground.js'
 const cell = (x, z) => Math.floor(x / 36) + 256 * Math.floor(z / 36)
 // Index local road segments so signs are attached to exposed walls facing a street.
-export function streetFronts() {
-  const grid = new Map(),
-    out = []
+let index
+function makeIndex() {
+  const grid = new Map()
   for (const { p, t } of roads) {
     const w = roadWidth[t.highway] || 0
     if (w < 4 || t.name === '테헤란로') continue
@@ -24,7 +24,13 @@ export function streetFronts() {
       }
     }
   }
+  return grid
+}
+export function streetFronts(low = -Infinity, high = Infinity) {
+  const grid = (index ??= makeIndex())
+  const out = []
   for (const b of buildings) {
+    if (b.bottom < low || b.top >= high) continue
     if (b.h < 5.4 || b.z < -300 || b.z > 2920 || b.x < -340 || b.x > 452) continue
     const local = Math.abs(b.x - center(b.z)) < 62
     const candidates = []

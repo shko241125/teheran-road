@@ -110,9 +110,14 @@ function createAtlas(canvasTexture) {
   })
 }
 // All street-level labels in one atlas and a single buffered draw per visible city chunk.
-export function furnishBlocks({ item, bright, chunk, chunks, canvasTexture }) {
-  const texture = createAtlas(canvasTexture)
-  const mat = new T.MeshBasicMaterial({ map: texture })
+export function furnishBlocks(
+  { item, bright, chunk, chunks, canvasTexture },
+  low = -Infinity,
+  high = Infinity,
+  material,
+  minimumZ = -Infinity
+) {
+  const mat = material ?? new T.MeshBasicMaterial({ map: createAtlas(canvasTexture) })
   function plane(x, y, z, w, h, nx, nz, index, blade = false) {
     const c = chunk(x, z)
     if (!c.labels) c.labels = { pos: [], uv: [] }
@@ -142,7 +147,8 @@ export function furnishBlocks({ item, bright, chunk, chunks, canvasTexture }) {
     }
   }
   const used = new Set()
-  for (const f of streetFronts()) {
+  for (const f of streetFronts(low, high)) {
+    if (f.z < low || f.z >= high) continue
     const { x, z, id, nx, nz, road, gap } = f
     if (Math.abs(x - 266) < 10 && Math.abs(z - 305) < 9) continue
     const rand = (k) => hash(id * 2.14 + k * 31)
@@ -215,8 +221,12 @@ export function furnishBlocks({ item, bright, chunk, chunks, canvasTexture }) {
       fixture(l + 0.47, y - 0.445, 0.17, 0.052, 1.211, 0.086, 0x86766c)
     }
   }
+  if (minimumZ !== Infinity) finishShops(chunks, mat, minimumZ)
+  return mat
+}
+export function finishShops(chunks, mat, minimumZ = -Infinity) {
   for (const c of chunks.values()) {
-    if (!c.labels) continue
+    if (!c.labels || c.z < minimumZ) continue
     const geo = new T.BufferGeometry()
     geo.setAttribute('position', new T.Float32BufferAttribute(c.labels.pos, 3))
     geo.setAttribute('uv', new T.Float32BufferAttribute(c.labels.uv, 2))

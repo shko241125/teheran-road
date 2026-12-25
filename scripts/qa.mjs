@@ -38,7 +38,13 @@ import { headStudy } from './head-study.mjs'
 import { hairQA } from './hair-qa.mjs'
 import { fabricQA } from './fabric-qa.mjs'
 import { gearQA } from './gear-qa.mjs'
+import { arrivalQA } from './arrival-qa.mjs'
+import { zoneQA } from './zone-qa.mjs'
+import { firstRoad } from './first-road.mjs'
 const suites = {
+  firstRoad,
+  zone: zoneQA,
+  arrival: arrivalQA,
   gear: gearQA,
   fabric: fabricQA,
   hair: hairQA,

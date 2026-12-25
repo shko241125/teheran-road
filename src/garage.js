@@ -4,7 +4,6 @@ import { radioCue } from './eye-motion.js'
 import * as T from 'three'
 import { flightFrame, totalJump } from './leap.js'
 import { axles } from './running-gear.js'
-import { runner } from './haesol.js'
 import { mesh, box, material, unlit, bake } from './models.js'
 import { canvasTexture } from './city.js'
 import { fleet, selectPaint, installVehicle } from './vehicles.js'
@@ -205,7 +204,7 @@ function depot() {
   }
   return { scene, camera, turntable, shadow, shell, lamps, sweep, setGround }
 }
-export function createGarage(renderer, game, getVehicle, onFinish) {
+export function createGarage(renderer, game, getVehicle, crewKit, onFinish) {
   let room = null,
     selected = 0,
     colors,
@@ -241,7 +240,7 @@ export function createGarage(renderer, game, getVehicle, onFinish) {
   const loaded = new Map()
   function fit(active) {
     climb = active
-    if (!loaded.has(climb)) loaded.set(climb, runner(climb))
+    if (!loaded.has(climb)) loaded.set(climb, crewKit().runner(climb))
     inspect = loaded.get(climb)
     room.turntable.clear()
     room.turntable.add(inspect.root)
@@ -479,7 +478,7 @@ export function createGarage(renderer, game, getVehicle, onFinish) {
     camera.aspect = aspect
     const focus = !crew && carView === 5
     room.scene.userData.occupant = focus
-    if (focus && !driving) driving = withDriver(turntable.children[0], selected, climb, actors)
+    if (focus && !driving) driving = withDriver(turntable.children[0], selected, crewKit(), climb, actors)
     if (!crew && driving) driving(focus, dt, helmet, motion)
     if (crew) {
       const d = [3.67, 1.589, 0.884, 1.143, 1.204][frameIndex],
