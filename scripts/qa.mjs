@@ -53,6 +53,9 @@ import { shareQA } from './share-qa.mjs'
 import { textureQA } from './texture-qa.mjs'
 import { hostedQA } from './hosted-qa.mjs'
 const suites = {
+  warm: async (suite) => (await import('./warm-qa.mjs')).warmQA(suite),
+  photo: async (suite) => (await import('./photo-qa.mjs')).photoQA(suite),
+  track: async (suite) => (await import('./tracking-qa.mjs')).trackingQA(suite),
   transition: async (suite) => (await import('./transition-qa.mjs')).transitionQA(suite),
   invite: async (suite) => (await import('./invite-qa.mjs')).inviteQA(suite),
   tex: textureQA,

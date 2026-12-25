@@ -786,6 +786,12 @@ function command(k, when = performance.now(), pending = pressed) {
   if (k === 'KeyM') $('sound').click()
 }
 addEventListener('keydown', (e) => {
+  if (garage?.open && $('photoSheet').open) return
+  if (
+    garage?.open &&
+    (e.code === 'Tab' || (e.code === 'Enter' && e.target.closest?.('#motionRack button')))
+  )
+    return
   if (kit.busy) {
     if (e.code === 'Escape') {
       e.preventDefault()
@@ -1270,7 +1276,13 @@ function frame(now) {
     // file does not block driving. A foreground request can retry it.
     requestAnimationFrame(warmDetails)
     const studio = new URLSearchParams(location.search).get('studio')
-    if (studio === 'ascent' || studio === 'haesol' || studio === 'eyes' || studio === 'gear') {
+    if (
+      studio === 'ascent' ||
+      studio === 'haesol' ||
+      studio === 'eyes' ||
+      studio === 'gear' ||
+      studio === 'motion'
+    ) {
       openGarage(true)
       garage.previewCharacter(studio)
     } else if (studio === 'haetae') openGarage(false, 0)

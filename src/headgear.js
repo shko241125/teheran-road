@@ -424,9 +424,22 @@ export function createHead(parent, field = false) {
   bake(radio)
   return {
     cap,
-    update(t, dt, gait, amp, yaw, crouch, cover = true, emotion = 0, look = 0, breath = 0, shut = 0) {
+    update(
+      t,
+      dt,
+      gait,
+      amp,
+      yaw,
+      crouch,
+      cover = true,
+      emotion = 0,
+      look = 0,
+      breath = 0,
+      shut = 0,
+      effort
+    ) {
       cap.visible = cover
-      faceUpdate(t, cover, emotion, look, breath, shut)
+      faceUpdate(t, cover, emotion, look, breath, shut, effort)
       hairUpdate(t, dt, gait, amp, yaw, crouch)
     },
   }

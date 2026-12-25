@@ -9,7 +9,7 @@ let albedo
 const signature = `
  uniform float cover;
  uniform float field;
- uniform vec2 expression;
+ uniform vec3 expression;
  varying vec4 outline;
  varying vec3 mm;
  float cellhash(vec2 p) {
@@ -73,6 +73,7 @@ const tint = `
  float height=(cells*.0185+grain*.0235)*(1.-eye)*(.62+.56*mouth+.28*nose);
  diffuseColor.rgb*=1.+(.079*cells+.046*grain)*fine*skinOnly;
  diffuseColor.rgb*=vec3(1.021,.988,.961)+vec3(.096,-.013,-.016)*warmth*skinOnly;
+ diffuseColor.rgb*=1.+vec3(.114,-.079,-.057)*expression.z*(warmth+.24*nose)*skinOnly;
  if(field>.5){
     float residue=pore(uvDetail*.29+grain*.43);
     float freckles=smoothstep(.72,.94,pore(uvDetail*1.04+residue*.62))*fine;
@@ -122,7 +123,8 @@ const surface = `
 `
 const shine = `
  #include <lights_phong_fragment>
- float oil=clamp(.51*nose+.34*cheekHigh+.12*forehead+.24*mouth+.67*lower,0.,1.);
+ float sheen=expression.z*(.43*forehead+.35*cheekHigh+.14*nose);
+ float oil=clamp(.51*nose+.34*cheekHigh+.12*forehead+.24*mouth+.67*lower+sheen,0.,1.);
  material.specularColor=vec3(.021,.017,.015)*(.64+oil*.87);
  material.specularStrength=(1.-gap)*(1.-.81*eye)*(.8+.26*grain*fine)*skinOnly;
  material.specularShininess=22.+oil*36.;
@@ -158,7 +160,7 @@ export function skinSurface(field = false) {
   }
   const m = new T.MeshPhongMaterial({ map: albedo })
   const helmet = { value: 0 },
-    expression = { value: new T.Vector2() }
+    expression = { value: new T.Vector3() }
   m.userData = { helmet, expression }
   m.onBeforeCompile = (s) => {
     s.uniforms.cover = helmet

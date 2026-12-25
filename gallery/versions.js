@@ -1,5 +1,30 @@
 const builds = [
   {
+    id: '28',
+    label: '차고 촬영',
+    title: '도약하는 순간',
+    description:
+      '점프를 멈추고 해솔이 바라보는 곳을 따라가 보세요. 몸을 틀고 착지를 준비하는 동안에도 눈과 표정을 가까이서 볼 수 있습니다.',
+    notes: [
+      '동작을 고른 다음 얼굴이나 눈빛을 누르면 카메라가 따라갑니다.',
+      '재생 속도를 ¼배까지 늦추거나 정지한 뒤 한 번에 1/30초씩 넘겨 보세요.',
+      '카메라 버튼으로 인물, 차량, 운전석을 촬영하세요. 조작 버튼이 없는 사진이 기기에 저장됩니다.',
+    ],
+    verified:
+      '두 눈의 중심을 11,396번 확인했습니다. 화면 밖으로 한쪽이라도 나간 횟수가 5,464회에서 0회로 줄었습니다.',
+    shots: [
+      ['photo28-test-1370-motion-clean', '공중에서 착지 지점을 살피는 해솔'],
+      ['focus28-desktop-1-face-jump', '도약할 때 확대 구도 비교', 'focus27-desktop-1-face-jump'],
+      ['focus28-desktop-1-face-run', '달리는 해솔의 표정', 'focus27-desktop-1-face-run'],
+      ['photo28-test-844-haetae-clean', '차고에서 촬영한 해태 GT'],
+      ['photo28-test-475-pair-clean', '운전석 창가로 보는 옆모습'],
+      ['focus28-wide-1-eyes-slip', '회피하는 순간의 시선', 'focus27-wide-1-eyes-slip'],
+      ['photo28-test-390-motion-preview', '휴대폰 세로 화면에서 사진 저장'],
+      ['photo28-test-320-gear-start', '작은 화면에서 작업복과 발 디딤 보기'],
+      ['photo28-test-1280-ascent-clean', '인터넷 없이 촬영한 등강복 전신'],
+    ],
+  },
+  {
     id: '27',
     label: '초대장',
     title: '삼성역 출발 초대장',

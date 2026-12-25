@@ -160,10 +160,10 @@ export function eyes(parent, eyeline, scale) {
   parent.add(eyes)
   let pupil = 0.025,
     lastTime = -1
-  return (time, look, cover, shut, feeling) => {
+  return (time, look, cover, shut, feeling, effort) => {
     const dt = Math.min(0.12, Math.max(0, time - lastTime))
     lastTime = time
-    gaze.value.set(...fixation(time, look, feeling))
+    gaze.value.set(...fixation(time, look, feeling, effort))
     const light = (cover ? 0.046 : 0) + evening.value * 0.076 + 0.018 * Math.sin(0.914 * time)
     pupil += (light - pupil) * (1 - Math.exp(-dt * 4.67))
     const margin = aperture(feeling, shut, gaze.value.y)

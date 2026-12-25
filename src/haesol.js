@@ -6,6 +6,7 @@ import { canvasTexture } from './city.js'
 import { pivot, suit } from './workwear.js'
 import { fitTreads, matchStairs, stairPosture } from './stair-pose.js'
 import { gait, hipHeight, footPose } from './stride.js'
+import { perform } from './effort.js'
 import { weightShift } from './balance.js'
 import { clamp } from './sim.js'
 
@@ -32,7 +33,8 @@ export function runner(climb = false) {
     s.contact = mesh(root, new T.PlaneGeometry(0.285, 0.456), shade, 0, 0.034, 0)
     s.contact.rotation.x = -Math.PI / 2
   }
-  const balance = weightShift()
+  const balance = weightShift(),
+    expressionRig = perform()
   let shifting
   let cycle = 0,
     t = 0,
@@ -40,8 +42,7 @@ export function runner(climb = false) {
     crouch = 0,
     speed = 0,
     emotion = 0,
-    look = 0,
-    exertion = 0
+    look = 0
   return {
     root,
     climb,
@@ -130,9 +131,11 @@ export function runner(climb = false) {
         0.111 * reach + 0.058 * Math.sin(t * 1.334) + weight.headTurn + 0.108 * relaxed,
         -0.019 * step - weight.roll * 0.55 - 0.083 * rest
       )
-      const hard = Math.max(0, (Math.abs(v) - 2.35) * 0.25)
-      exertion += (hard - exertion) * (1 - Math.exp(-dt * (hard > exertion ? 1.88 : 0.49)))
-      const breath = (0.11 + 0.38 * exertion) * Math.max(0, 0.34 + 0.66 * Math.sin(2.96 * t + 0.16))
+      const effort = expressionRig(dt, v, j, weight.dodge)
+      const breath = (0.11 + 0.38 * effort.heat) * Math.max(0, 0.34 + 0.66 * Math.sin(2.96 * t + 0.16))
+      // A deliberate smile or a radio line still takes precedence over a
+      // passing effort. A neutral face is free to react to the whole move.
+      const feeling = emotion - (1 - Math.abs(emotion)) * effort.brow
       portrait.update(
         t,
         dt,
@@ -141,10 +144,11 @@ export function runner(climb = false) {
         head.rotation.y,
         crouch,
         helmet,
-        emotion,
+        feeling,
         clamp(look + 0.84 * weight.look, -1, 1),
-        Math.max(breath, articulation),
-        shut
+        Math.max(breath * (1 - 0.54 * effort.brow), articulation, effort.exhale),
+        shut,
+        effort
       )
       for (const limb of sides) {
         const { s, thigh, shin, foot, shoulder, elbow, hand, contact } = limb

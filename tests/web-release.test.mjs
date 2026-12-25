@@ -65,3 +65,29 @@ test('all files held for a previous session have the expected release digest', a
   const files = previousRelease()
   if (Object.keys(files).length) assert.ok(Object.keys(files).some((n) => n.includes('/crew-kit-')))
 })
+
+test('revisiting only reuses unchanged chunks, updating early and late imports consistently', async () => {
+  const { reuseStages } = await import('../scripts/reuse-stages.mjs')
+  const engine = { link: (file) => file.text }
+  const leaf = 'export const car=1'
+  const fingerprint = (s) => createHash('sha256').update(s).digest('hex')
+  const previous = { 'stages/chunk-PRIOR111.js': fingerprint(leaf) }
+  const set = (text, name = 'CURRENT2') => ({
+    outputFiles: [
+      { path: 'dist/game.js', text: 'import "./stages/chunk-' + name + '.js";' },
+      { path: 'dist/stages/crew-kit-CURRENT2.js', text: 'import "./chunk-' + name + '.js";' },
+      { path: 'dist/stages/chunk-' + name + '.js', text },
+    ],
+  })
+  const current = reuseStages(set(leaf), engine, previous)
+  assert.equal(current.linked.get('stages/chunk-PRIOR111.js'), leaf)
+  assert.equal(current.path('stages/chunk-CURRENT2.js'), 'stages/chunk-PRIOR111.js')
+  assert.equal(current.linked.get('game.js'), 'import "./stages/chunk-PRIOR111.js";')
+  assert.equal(current.linked.get('stages/crew-kit-CURRENT2.js'), 'import "./chunk-PRIOR111.js";')
+  const changed = reuseStages(set(leaf + ' '), engine, previous)
+  assert.equal(changed.linked.get('stages/chunk-CURRENT2.js'), leaf + ' ')
+  assert.throws(
+    () => reuseStages(set(leaf + ' ', 'PRIOR111'), engine, previous),
+    /published module changed/
+  )
+})

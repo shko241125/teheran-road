@@ -1,3 +1,4 @@
+import { inspection } from './inspection.js'
 import { withDriver, seatCentre } from './cockpit.js'
 import { dodgeFrame, evadeTicks } from './sidestep.js'
 import { radioCue } from './eye-motion.js'
@@ -212,6 +213,7 @@ export function createGarage(renderer, game, getVehicle, crewKit, onFinish) {
     height = 0,
     drag = null,
     start = 0
+  const playback = inspection()
   const area = $('turntable')
   let driving
   const actors = []
@@ -219,6 +221,7 @@ export function createGarage(renderer, game, getVehicle, crewKit, onFinish) {
   let carView = 0
   const carCams = [...$('carView').children]
   const wheelPoint = new T.Vector3(),
+    subjectPoint = new T.Vector3(),
     upAxis = new T.Vector3(0, 1, 0)
   function carFraming(i) {
     carView = i
@@ -380,6 +383,8 @@ export function createGarage(renderer, game, getVehicle, crewKit, onFinish) {
       b.setAttribute('aria-pressed', i === c ? 'true' : 'false')
   }
   function enter(seeCrew = false, showId, pair = false) {
+    playback.reset()
+    previewT = 0
     if (!room) room = depot()
     selected = showId ?? game.vehicleId
     colors = [...game.paint]
@@ -463,6 +468,7 @@ export function createGarage(renderer, game, getVehicle, crewKit, onFinish) {
         drag = null
       }
   function command(k) {
+    if (playback.control(k)) return
     if (k === 'ArrowLeft' || k === 'KeyA') step(-1)
     if (k === 'ArrowRight' || k === 'KeyD') step(1)
     if (k === 'Escape' || k === 'KeyG') finish(false)
@@ -470,7 +476,8 @@ export function createGarage(renderer, game, getVehicle, crewKit, onFinish) {
     if (k === 'Enter') finish(true)
   }
   function draw(now, dt, motion) {
-    if (!room || $('showroom').hidden) return
+    if (!room || $('showroom').hidden || playback.reviewing) return
+    dt = playback.tick(dt)
     if (!drag && motion && now - start > 2000 && !crew && !carView) spin += dt * 0.118
     const rect = area.getBoundingClientRect()
     const aspect = rect.width / rect.height
@@ -481,24 +488,30 @@ export function createGarage(renderer, game, getVehicle, crewKit, onFinish) {
     if (focus && !driving) driving = withDriver(turntable.children[0], selected, crewKit(), climb, actors)
     if (!crew && driving) driving(focus, dt, helmet, motion)
     if (crew) {
-      const d = [3.67, 1.589, 0.884, 1.143, 1.204][frameIndex],
-        up = [pace === 3 ? 1.052 : 0.877, 1.322, 1.566, 1.566, 1.573][frameIndex]
-      const span = [pace === 3 ? 1.35 : 1.19, 0.48, 0.208, 0.147, 0.061][frameIndex],
-        width = [pace === 4 ? 0.975 : 0.5, 0.405, 0.184, 0.152, 0.074][frameIndex]
+      const d = [3.67, 1.589, 0.884, 1.143, 1.204][frameIndex]
+      const width = [pace === 4 ? 0.975 : 0.5, 0.405, 0.184, 0.152, 0.074][frameIndex]
+      let span = [pace === 3 ? 1.35 : 1.19, 0.48, 0.208, 0.147, 0.061][frameIndex]
+      let up = pace === 3 ? 1.052 : 0.877
+      if (!frameIndex && rect.height < 480) {
+        // Reserve the band occupied by the playback controls on a phone.
+        const bottom = Math.min(0.29, 65 / rect.height),
+          top = 0.072
+        const height = pace === 3 ? 2.24 : 1.86
+        span = Math.max(span, height / (2 * (1 - bottom - top)))
+        up = height * 0.5 + Math.max(span, width / aspect) * (top - bottom)
+      }
       camera.fov = (2 * Math.atan(Math.max(span, width / aspect) / d) * 180) / Math.PI
-      camera.position.set(0, up + Math.sin(height) * d, Math.cos(height) * d)
-      camera.lookAt(0, up, 0)
       previewT += dt
       let travel = null
       if (pace === 3) {
-        const time = previewT * 0.67
+        const time = previewT
         const tick = ((time % 2.12) - 0.618) * 60
         const lead = Math.floor(time / 2.12) % 2 ? 1 : -1
         travel = { jump: tick < 0 || tick > totalJump ? null : { ...flightFrame(tick), lead } }
       }
       if (crew) inspect.root.position.x = 0
       if (pace === 4) {
-        const time = previewT * 0.557
+        const time = previewT
         const tick = ((time % 1.337) - 0.318) * 60
         const side = Math.floor(time / 1.337) % 2 ? 1 : -1
         const dodge = tick > 0 && tick < evadeTicks ? dodgeFrame(tick, side) : null
@@ -509,7 +522,7 @@ export function createGarage(renderer, game, getVehicle, crewKit, onFinish) {
       }
       const cue = expression === 3 ? radioCue(previewT) : null
       inspect.update(
-        dt * (pace === 3 ? 0.67 : 1),
+        dt,
         [0, 2.35, 6.35, 5.33, 0][pace],
         0,
         helmet,
@@ -519,6 +532,22 @@ export function createGarage(renderer, game, getVehicle, crewKit, onFinish) {
         0,
         travel
       )
+      turntable.rotation.y = spin
+      if (frameIndex >= 2) {
+        subjectPoint.set(
+          0,
+          frameIndex === 4 ? -0.003 : -0.012,
+          frameIndex === 4 ? -0.081 : frameIndex === 3 ? -0.023 : -0.016
+        )
+        inspect.head.localToWorld(subjectPoint)
+      } else if (frameIndex === 1) {
+        subjectPoint.set(0, 0.397, -0.024)
+        inspect.body.localToWorld(subjectPoint)
+      } else subjectPoint.set(0, up, 0)
+      camera.position.copy(subjectPoint)
+      camera.position.z += d * Math.cos(height)
+      camera.position.y += d * Math.sin(height)
+      camera.lookAt(subjectPoint)
     } else if (focus) {
       const d = 2.43
       wheelPoint
@@ -589,6 +618,7 @@ export function createGarage(renderer, game, getVehicle, crewKit, onFinish) {
     renderer.setViewport(0, innerHeight - rect.bottom, rect.width, rect.height)
     renderer.info.reset()
     renderer.render(room.scene, camera)
+    playback.capture(renderer, room, rect, crew ? 'Haesol' : ['Haetae-GT', 'Moa-R', 'Seolho-S'][selected])
   }
   return {
     enter,
@@ -599,7 +629,13 @@ export function createGarage(renderer, game, getVehicle, crewKit, onFinish) {
       helmet = false
       fit(studio === 'ascent')
       if (studio === 'gear') pace = 1
-      frameIndex = studio === 'eyes' ? 4 : studio === 'haesol' ? 3 : 0
+      if (studio === 'motion') {
+        pace = 3
+        previewT = 0.914
+        playback.control('KeyL')
+        playback.control('KeyL')
+      }
+      frameIndex = studio === 'eyes' ? 4 : studio === 'haesol' || studio === 'motion' ? 3 : 0
       if (!climb) {
         spin = Math.PI + (studio === 'gear' ? 0.667 : 0.193)
         height = 0.013

@@ -13,7 +13,7 @@ export function aperture(emotion, blink, elevation = 1.78) {
   const close = clamp(blink)
   return [high + (0.782 - high) * close, low + (0.247 - low) * close]
 }
-export function blinkAt(t, held = 0) {
+export function blinkAt(t, held = 0, attention = 0) {
   // The downstroke leads the recovery, including the shorter second
   // closure when Haesol refocuses. No variable timer or frame dependence.
   const at = (start, down, hold, rise) => {
@@ -24,19 +24,22 @@ export function blinkAt(t, held = 0) {
   }
   return Math.max(
     ease(clamp(held)),
-    at(2.126, 0.087, 0.026, 0.16),
-    at(5.335, 0.086, 0.023, 0.147),
-    at(5.782, 0.072, 0.009, 0.118) * 0.67,
-    at(8.88, 0.085, 0.018, 0.178),
-    at(13.354, 0.074, 0.021, 0.134)
+    (1 - 0.91 * clamp(attention)) *
+      Math.max(
+        at(2.126, 0.087, 0.026, 0.16),
+        at(5.335, 0.086, 0.023, 0.147),
+        at(5.782, 0.072, 0.009, 0.118) * 0.67,
+        at(8.88, 0.085, 0.018, 0.178),
+        at(13.354, 0.074, 0.021, 0.134)
+      )
   )
 }
-export function fixation(t, look, expression) {
+export function fixation(t, look, expression, effort) {
   const a = ((t % 11.18) + 11.18) % 11.18
   const step = (begin, end) => ease(clamp((a - begin) / 0.064)) - ease(clamp((a - end) / 0.09))
   const outward = step(1.317, 2.224) - 0.73 * step(5.39, 6.43) + 0.66 * step(8.55, 9.98)
   const down = step(3.8, 4.27) + 0.68 * step(8.65, 9.07)
-  const amplitude = 1 - 0.38 * Math.abs(expression)
+  const amplitude = (1 - 0.38 * Math.abs(expression)) * (1 - 0.94 * (effort?.attention || 0))
   return [
     Math.max(
       -14.6,
@@ -45,9 +48,16 @@ export function fixation(t, look, expression) {
         11.9 * look + amplitude * (3.86 * outward + 0.49 * Math.sin(2.03 * t) + 0.27 * Math.cos(8.61 * t))
       )
     ),
-    1.78 +
-      amplitude * (3.96 * down + 0.52 * Math.sin(1.543 * t) + 0.39 * Math.cos(2.47 * t)) -
-      0.75 * expression,
+    Math.max(
+      -2.2,
+      Math.min(
+        7.5,
+        1.78 +
+          (effort?.vertical || 0) +
+          amplitude * (3.96 * down + 0.52 * Math.sin(1.543 * t) + 0.39 * Math.cos(2.47 * t)) -
+          0.75 * expression
+      )
+    ),
   ]
 }
 export function orbital(side, t) {

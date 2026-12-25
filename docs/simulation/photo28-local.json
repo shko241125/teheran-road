@@ -1,0 +1,625 @@
+[
+  {
+    "width": 1370,
+    "height": 880,
+    "studio": "motion",
+    "touch": false,
+    "offline": false,
+    "deviceScaleFactor": 1,
+    "geometry": [
+      [
+        "#poseHold",
+        29,
+        75,
+        44,
+        true
+      ],
+      [
+        "#poseRate",
+        75,
+        121,
+        44,
+        true
+      ],
+      [
+        "#poseStep",
+        121,
+        167,
+        44,
+        true
+      ],
+      [
+        "#photoTake",
+        167,
+        213,
+        44,
+        true
+      ],
+      [
+        "#inspectMode",
+        823,
+        933,
+        42,
+        true
+      ]
+    ],
+    "drift": 0,
+    "restore": 0,
+    "reference": {
+      "w": 1370,
+      "h": 880,
+      "t": 31,
+      "g": 170
+    },
+    "comparison": {
+      "mean": 2.3833557800224465,
+      "light": 70.56869809203143,
+      "width": 1808,
+      "height": 1659
+    },
+    "state": {
+      "w": 1370,
+      "h": 880,
+      "t": 31,
+      "g": 170,
+      "error": 0,
+      "revoked": true
+    },
+    "bytes": 615396,
+    "repeated": [
+      [
+        31,
+        170,
+        0
+      ],
+      [
+        31,
+        170,
+        0
+      ],
+      [
+        31,
+        170,
+        0
+      ],
+      [
+        31,
+        170,
+        0
+      ]
+    ],
+    "errors": []
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "studio": "motion",
+    "touch": true,
+    "offline": false,
+    "deviceScaleFactor": 3,
+    "geometry": [
+      [
+        "#poseHold",
+        11,
+        55,
+        44,
+        true
+      ],
+      [
+        "#poseRate",
+        55,
+        99,
+        44,
+        true
+      ],
+      [
+        "#poseStep",
+        99,
+        143,
+        44,
+        true
+      ],
+      [
+        "#photoTake",
+        143,
+        187,
+        44,
+        true
+      ],
+      [
+        "#inspectMode",
+        284,
+        377,
+        36,
+        true
+      ]
+    ],
+    "drift": 0,
+    "restore": 0,
+    "reference": {
+      "w": 487,
+      "h": 1055,
+      "t": 30,
+      "g": 150
+    },
+    "comparison": {
+      "mean": 2.5760397268777155,
+      "light": 70.89667908131595,
+      "width": 1461,
+      "height": 1454
+    },
+    "state": {
+      "w": 487,
+      "h": 1055,
+      "t": 30,
+      "g": 150,
+      "error": 0,
+      "revoked": true
+    },
+    "bytes": 490417,
+    "repeated": [
+      [
+        30,
+        150,
+        0
+      ],
+      [
+        30,
+        150,
+        0
+      ],
+      [
+        30,
+        150,
+        0
+      ],
+      [
+        30,
+        150,
+        0
+      ]
+    ],
+    "errors": []
+  },
+  {
+    "width": 320,
+    "height": 568,
+    "studio": "gear",
+    "touch": true,
+    "offline": false,
+    "deviceScaleFactor": 2,
+    "geometry": [
+      [
+        "#poseHold",
+        8,
+        50,
+        44,
+        true
+      ],
+      [
+        "#poseRate",
+        50,
+        92,
+        44,
+        true
+      ],
+      [
+        "#poseStep",
+        92,
+        134,
+        44,
+        true
+      ],
+      [
+        "#photoTake",
+        134,
+        176,
+        44,
+        true
+      ],
+      [
+        "#inspectMode",
+        234,
+        313,
+        37,
+        true
+      ]
+    ],
+    "drift": 0,
+    "restore": 0,
+    "reference": {
+      "w": 400,
+      "h": 710,
+      "t": 32,
+      "g": 175
+    },
+    "comparison": {
+      "mean": 2.6910304862685814,
+      "light": 79.6119173595364,
+      "width": 1200,
+      "height": 979
+    },
+    "state": {
+      "w": 400,
+      "h": 710,
+      "t": 32,
+      "g": 175,
+      "error": 0,
+      "revoked": true
+    },
+    "bytes": 176972,
+    "repeated": [],
+    "errors": []
+  },
+  {
+    "width": 844,
+    "height": 390,
+    "studio": "haetae",
+    "touch": true,
+    "offline": false,
+    "deviceScaleFactor": 2,
+    "geometry": [
+      [
+        "#poseHold",
+        11,
+        55,
+        44,
+        true
+      ],
+      [
+        "#poseRate",
+        55,
+        99,
+        44,
+        true
+      ],
+      [
+        "#poseStep",
+        99,
+        143,
+        44,
+        true
+      ],
+      [
+        "#photoTake",
+        143,
+        187,
+        44,
+        true
+      ],
+      [
+        "#inspectMode",
+        416,
+        519,
+        36,
+        true
+      ]
+    ],
+    "drift": 0,
+    "restore": 0,
+    "reference": {
+      "w": 1055,
+      "h": 487,
+      "t": 21,
+      "g": 150
+    },
+    "comparison": {
+      "mean": 5.330934343434343,
+      "light": 78.33107463524131,
+      "width": 1991,
+      "height": 1461
+    },
+    "state": {
+      "w": 1055,
+      "h": 487,
+      "t": 21,
+      "g": 150,
+      "error": 0,
+      "revoked": true
+    },
+    "bytes": 533144,
+    "repeated": [
+      [
+        21,
+        150,
+        0
+      ],
+      [
+        21,
+        150,
+        0
+      ],
+      [
+        21,
+        150,
+        0
+      ],
+      [
+        21,
+        150,
+        0
+      ]
+    ],
+    "errors": []
+  },
+  {
+    "width": 568,
+    "height": 320,
+    "studio": "motion",
+    "touch": true,
+    "offline": false,
+    "deviceScaleFactor": 1,
+    "geometry": [
+      [
+        "#poseHold",
+        11,
+        55,
+        44,
+        true
+      ],
+      [
+        "#poseRate",
+        55,
+        99,
+        44,
+        true
+      ],
+      [
+        "#poseStep",
+        99,
+        143,
+        44,
+        true
+      ],
+      [
+        "#photoTake",
+        143,
+        187,
+        44,
+        true
+      ],
+      [
+        "#inspectMode",
+        252,
+        345,
+        36,
+        true
+      ]
+    ],
+    "drift": 0,
+    "restore": 0,
+    "reference": {
+      "w": 568,
+      "h": 320,
+      "t": 31,
+      "g": 171
+    },
+    "comparison": {
+      "mean": 1.763768115942029,
+      "light": 70.73600184034967,
+      "width": 1073,
+      "height": 960
+    },
+    "state": {
+      "w": 568,
+      "h": 320,
+      "t": 31,
+      "g": 171,
+      "error": 0,
+      "revoked": true
+    },
+    "bytes": 246669,
+    "repeated": [],
+    "errors": []
+  },
+  {
+    "width": 1060,
+    "height": 738,
+    "studio": "haetae",
+    "touch": false,
+    "offline": false,
+    "deviceScaleFactor": 1.5,
+    "geometry": [
+      [
+        "#poseHold",
+        29,
+        75,
+        44,
+        true
+      ],
+      [
+        "#poseRate",
+        75,
+        121,
+        44,
+        true
+      ],
+      [
+        "#poseStep",
+        121,
+        167,
+        44,
+        true
+      ],
+      [
+        "#photoTake",
+        167,
+        213,
+        44,
+        true
+      ],
+      [
+        "#inspectMode",
+        572,
+        694,
+        42,
+        true
+      ]
+    ],
+    "drift": 0,
+    "restore": 0,
+    "reference": {
+      "w": 1590,
+      "h": 1107,
+      "t": 21,
+      "g": 144
+    },
+    "comparison": {
+      "mean": 4.892862862862863,
+      "light": 75.99864864864865,
+      "width": 1710,
+      "height": 1753
+    },
+    "state": {
+      "w": 1590,
+      "h": 1107,
+      "t": 21,
+      "g": 144,
+      "error": 0,
+      "revoked": true
+    },
+    "bytes": 483873,
+    "repeated": [],
+    "errors": []
+  },
+  {
+    "width": 475,
+    "height": 845,
+    "studio": "pair",
+    "touch": true,
+    "offline": false,
+    "deviceScaleFactor": 1,
+    "geometry": [
+      [
+        "#poseHold",
+        11,
+        55,
+        44,
+        true
+      ],
+      [
+        "#poseRate",
+        55,
+        99,
+        44,
+        true
+      ],
+      [
+        "#poseStep",
+        99,
+        143,
+        44,
+        true
+      ],
+      [
+        "#photoTake",
+        143,
+        187,
+        44,
+        true
+      ],
+      [
+        "#inspectMode",
+        359,
+        462,
+        36,
+        true
+      ]
+    ],
+    "drift": 0,
+    "restore": 0,
+    "reference": {
+      "w": 475,
+      "h": 845,
+      "t": 27,
+      "g": 177
+    },
+    "comparison": {
+      "mean": 4.320219198790627,
+      "light": 113.07131519274377,
+      "width": 1425,
+      "height": 1166
+    },
+    "state": {
+      "w": 475,
+      "h": 845,
+      "t": 27,
+      "g": 177,
+      "error": 0,
+      "revoked": true
+    },
+    "bytes": 406263,
+    "repeated": [],
+    "errors": []
+  },
+  {
+    "width": 1280,
+    "height": 840,
+    "studio": "ascent",
+    "touch": false,
+    "offline": true,
+    "deviceScaleFactor": 1,
+    "geometry": [
+      [
+        "#poseHold",
+        29,
+        75,
+        44,
+        true
+      ],
+      [
+        "#poseRate",
+        75,
+        121,
+        44,
+        true
+      ],
+      [
+        "#poseStep",
+        121,
+        167,
+        44,
+        true
+      ],
+      [
+        "#photoTake",
+        167,
+        213,
+        44,
+        true
+      ],
+      [
+        "#inspectMode",
+        760,
+        870,
+        42,
+        true
+      ]
+    ],
+    "drift": 0,
+    "restore": 0,
+    "reference": {
+      "w": 1280,
+      "h": 840,
+      "t": 32,
+      "g": 205
+    },
+    "comparison": {
+      "mean": 1.3345605960990576,
+      "light": 54.162152092921325,
+      "width": 1788,
+      "height": 1677
+    },
+    "state": {
+      "w": 1280,
+      "h": 840,
+      "t": 32,
+      "g": 205,
+      "error": 0,
+      "revoked": true
+    },
+    "bytes": 333088,
+    "repeated": [],
+    "errors": []
+  }
+]

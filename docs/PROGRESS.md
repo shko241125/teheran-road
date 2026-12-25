@@ -269,3 +269,23 @@
 - [조향 여섯 장면](simulation/turns27.json), [스틱과 기능키](simulation/stick27.json), [장비 지연과 모듈 재시도](simulation/arrival27.json), 도로 카메라와 전시실을 다시 조작했다. 다음 과제는 차고에서 걷거나 도약한 상태로 얼굴과 눈을 확대했을 때 인물이 프레임을 벗어나는 문제다.
 
 - [배포 전후의 탭 비교](simulation/transition-local.json)에서 오래된 첫 실행 파일이 새 서버에서 404를 만나는 상황을 재현했다. 직전 판 파일을 보관한 서버에서는 26판과 27판 모두 하차에 성공했고, 새 탭의 26판 전용 파일 요청은 없었다. [전체 회귀 실행](simulation/qa27.json)은 검증 항목 19개와 151장면, 오류 0건이었다. 150프레임씩 측정한 데스크톱 직진, 추격 후방 카메라, 모바일 모의 화면은 각각 평균 60 FPS였다. Node 테스트는 165개 통과했다.
+
+### 27판 공개 서버 확인
+
+- [890b55b](https://github.com/shko241125/teheran-road/commit/890b55b)의 Pages 배포가 성공했다. [초대장](https://shko241125.github.io/teheran-road/gallery/invite.html)에서 [다운로드한 이미지 두 종류](simulation/invite-public27.json)를 대조했다. [게임](https://shko241125.github.io/teheran-road/play/)은 390 × 844 터치와 1360 × 866 키보드에서 모두 [시속 22 km](simulation/share-public27.json)에 도달했다.
+- [실제 웹 파일의 경로와 내용](simulation/pages-media27.json), [26판 화면과 27판 화면의 하차](simulation/transition-public27.json), [전시실과 빗길·종이비행기 임무, 오프라인 단일 파일](simulation/online27.json)을 확인했다. 이전 화면은 기존 HTML과 첫 스크립트만 26판으로 고정하고 나머지 파일은 실제 서버에서 받았다.
+- 새 브라우저 3개씩의 중앙값은 [8 Mbps](simulation/start-posted27.json) 첫 조작 1.102초, 다시 열기 0.491초, [1 Mbps 및 CPU 4배 감속](simulation/start-postedslow27.json)은 5.297초와 1.385초, 같은 저속 조건의 저사양 모드는 5.190초와 1.239초였다. 첫 전송은 434 KiB였다. 실제 스마트폰이나 통신사의 속도는 별도로 확인해야 한다.
+
+## 2026-12-25 17시 40분 KST · 28판 도약하는 순간
+
+- [차고와 사진](CAMERA.md)에 동작을 고른 뒤 상반신부터 눈까지 따라가는 구도, 1·0.5·0.25배 재생, 정지, 1/30초 넘기기와 JPEG 저장을 추가했다. 27판에서 확대하고 도약하면 작업복만 보이는 현상을 재현했다. 같은 [11,396개 시점](simulation/framing28.json)에서 눈 중심이 화면 밖으로 나간 수가 5,464 → 0회가 됐다. 해솔의 시선, 눈꺼풀, 표정, 날숨과 혈색을 도약과 회피에 맞췄다.
+- [촬영 화면 8개](simulation/photo28-local.json)에서 사진 다운로드, 미리보기 닫기와 운전 복귀를 확인했다. 작은 화면에서 재생 버튼이 발을 가리는 현상과 마지막 타일이 화면 밖의 메시까지 그리는 현상을 잡았다. 3개 화면에서 5회씩 연속 촬영한 뒤 원래 GPU 텍스처와 형상 수가 유지됐다.
+- [기존 방문자](simulation/warm28.json)의 로딩을 재현했다. 빌드 작업 폴더가 바뀐 경우 1 Mbps, CPU 4배 감속의 재방문 중앙값은 3.852 → 2.080초였다. 같은 경로에 빌드하면 기존에도 파일 이름이 유지됐다.
+- [장비](simulation/operator28.json), [차량 조향](simulation/turns28.json), [터치](simulation/stick28.json), [지연과 복구](simulation/arrival28.json), [도로](simulation/street28.json), [지도 분리](simulation/heldmap28.json) 시험 후 [전체 게임](simulation/qa28.json)에서 19항목 151장면을 확인했다. 콘솔과 페이지 오류가 없었다. 150프레임의 키보드 가속, 추격 후방 시점, 오프라인 모바일 모의 화면 모두 평균 60 FPS였다. 단위 시험 170개를 통과했다.
+- 다음 단계는 테헤란로의 포스코센터다. 기존 지도와 건축 자료를 함께 검토하니 지도에 나타난 서관 층수와 실제 개관 기록이 달랐다. 이를 구분하고 두 동, 낮은 유리홀, 광장과 횡단보도를 이동하면서 확인한다.
+
+- 27판과 같은 순서로 번갈아 세 번씩 측정한 결과 [8 Mbps](simulation/start-normal28.json)의 첫 조작 중앙값은 1.070 → 1.069초, [1 Mbps와 CPU 4배 감속](simulation/start-slow28.json)은 5.285 → 5.285초였다. 28판의 전송량은 437 KiB였다. [5.2초 동안의 출발](simulation/first-held28.json)에서는 갱신 간격 95백분위 18.1 ms, 최대 27.8 ms였다.
+
+- [1 Mbps와 CPU 4배 감속의 출발](simulation/first-heldslow28.json)은 300프레임 중 30 ms 초과 5회, 최대 37.3 ms, 95백분위 20.2 ms였다. 지도와 글꼴이 뒤늦게 도착할 때 생기는 긴 프레임은 추가 개선 대상이다.
+
+- [직전 판과 현재 판의 탭](simulation/transition-local28.json), [미디어 경로](simulation/mounted-media28.json), [공유 메뉴](simulation/share-local28.json)와 전시실의 화면 비교를 확인했다.

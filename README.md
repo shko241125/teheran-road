@@ -10,6 +10,10 @@
 
 ## 새로 추가한 장면
 
+**[해솔의 도약 장면 촬영](https://shko241125.github.io/teheran-road/play/?studio=motion)** · [구도 비교](https://shko241125.github.io/teheran-road/#build-28) · [카메라와 표정 검사](docs/CAMERA.md)
+
+차고에서 P로 멈추고 마침표 키로 1/30초씩 넘깁니다. L로 재생 속도를 바꾸고 F로 촬영합니다. 터치 화면에서는 왼쪽 아래 버튼을 쓰세요. 인물의 동작을 고른 뒤 **확대**나 **눈빛**을 누르면 움직이는 얼굴을 가까이에서 볼 수 있습니다. 사진은 미리보기에서 **사진 저장**을 눌러 JPEG로 받습니다.
+
 [초대장과 해솔의 얼굴 비교](https://shko241125.github.io/teheran-road/#build-27) · [휴대폰으로 찍는 QR](gallery/play-qr.png) · [공유와 저속 연결 검사](docs/SHARE.md)
 
 [선릉로 3D 도로 카메라](https://shko241125.github.io/teheran-road/gallery/v26/road.html) · [택시와 주변 차량 전후 비교](https://shko241125.github.io/teheran-road/#build-26) · [바퀴 궤적과 차체 검사](docs/FLEET.md)
@@ -20,7 +24,7 @@
 
 [걷는 해솔과 장비](https://shko241125.github.io/teheran-road/play/?studio=gear) · [작업복과 장갑 제작 과정](docs/WORKWEAR.md) · [해솔 얼굴](https://shko241125.github.io/teheran-road/play/?studio=haesol) · [눈과 시선](https://shko241125.github.io/teheran-road/play/?studio=eyes) · [얼굴과 머리 제작 과정](docs/PORTRAIT.md) · [새 해태 GT](https://shko241125.github.io/teheran-road/play/?studio=haetae) · [모델과 실측](docs/HAETAE.md) · [주행 떨림과 조향 개선](docs/RIDE.md) · [왼손 원형 스틱](#모바일-조작) · [삼성역 두 광장](docs/SQUARE.md) · [해솔의 등강복](docs/ASCENT.md) · [설호 S](docs/SEOLHO.md) · [3D 전시실](docs/STUDIO.md) · [초기 로딩 개선](docs/STARTUP.md)
 
-로컬에서는 `npm start` 실행 후 [게임](http://127.0.0.1:4173/)이나 [단계별 비교](http://127.0.0.1:4173/showcase/index.html#build-27)를 엽니다.
+로컬에서는 `npm start` 실행 후 [게임](http://127.0.0.1:4173/)이나 [단계별 비교](http://127.0.0.1:4173/showcase/index.html#build-28)를 엽니다.
 
 ## 실행 방법
 

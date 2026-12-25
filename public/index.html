@@ -267,6 +267,57 @@
           </div>
           <small>YEOKSAM　/　B2</small>
         </div>
+        <div id="motionRack" role="group" aria-label="차고 동작과 촬영">
+          <button
+            type="button"
+            id="poseHold"
+            aria-label="동작 정지"
+            title="동작 정지 (P)"
+            aria-keyshortcuts="P"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <use href="#pause" fill="currentColor" stroke="none" />
+            </svg>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M7 4l13 8-13 8z" fill="currentColor" stroke="none" />
+            </svg>
+          </button>
+          <button
+            type="button"
+            id="poseRate"
+            aria-label="재생 속도 1배"
+            title="재생 속도 (L)"
+            aria-keyshortcuts="L"
+          >
+            1×
+          </button>
+          <button
+            type="button"
+            id="poseStep"
+            aria-label="한 프레임 진행"
+            title="한 프레임 진행 (.)"
+            aria-keyshortcuts="."
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 5l10 7-10 7z" fill="currentColor" stroke="none" />
+              <path d="M19 5v14" />
+            </svg>
+          </button>
+          <button
+            type="button"
+            id="photoTake"
+            aria-label="차고 사진 촬영"
+            title="사진 촬영 (F)"
+            aria-keyshortcuts="F"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M4 6.8h3L9 4h6l2 2.8h3A2 2 0 0 1 22 9v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2.2z"
+              />
+              <circle cx="12" cy="13" r="4" />
+            </svg>
+          </button>
+        </div>
         <div class="dragHint" id="dragText">드래그해서 차량 둘러보기</div>
         <button id="inspectMode" type="button" aria-label="윤해솔 인물 보기">윤해솔 보기　↗</button>
       </div>
@@ -448,6 +499,14 @@
       <div>
         <button id="kitBack">돌아가기</button>
         <button id="kitTry" hidden>다시 받기</button>
+      </div>
+    </dialog>
+    <dialog id="photoSheet" aria-label="차고 사진 미리보기">
+      <img id="printShot" alt="촬영한 차고 사진" hidden />
+      <div class="photoBar">
+        <div id="photoStatus" role="status"></div>
+        <button id="photoClose" type="button">닫기</button>
+        <a id="photoSave" download hidden>사진 저장 ↓</a>
       </div>
     </dialog>
     <div id="loading">

@@ -1,3 +1,4 @@
+import { reuseStages } from './reuse-stages.mjs'
 import { previousRelease } from './pin-stages.mjs'
 import { pageImages } from './page-images.mjs'
 import { makeObserver } from './observer-build.mjs'
@@ -20,7 +21,6 @@ import {
   renameSync,
 } from 'node:fs'
 import { createHash } from 'node:crypto'
-import { relative } from 'node:path'
 const id = (buf) => createHash('sha256').update(buf).digest('hex').slice(0, 12)
 const html = readFileSync('public/index.html', 'utf8'),
   css = readFileSync('public/style.css', 'utf8')
@@ -137,7 +137,9 @@ const [embedded, web] = await Promise.all([
 const entry = web.outputFiles.find((f) => f.path.endsWith('/game.js'))
 if (!entry || entry.contents.length > 3500000)
   throw Error('Web entry size budget exceeded, check for inline assets')
-const version = id(engine.link(entry))
+const previous = previousRelease()
+const releases = reuseStages(web, engine, previous)
+const version = id(releases.linked.get('game.js'))
 const stagePaths = Object.entries(web.metafile.outputs).filter(
   ([k]) => k.startsWith('dist/stages/') && k.endsWith('.js')
 )
@@ -155,6 +157,7 @@ function visit(path) {
 }
 visit('dist/game.js')
 const preloads = [...eager]
+  .map(releases.path)
   .map((path) => '<link rel="modulepreload" href="' + path + '" fetchpriority="high">')
   .join('')
 const originalCSS = css.replace(
@@ -195,17 +198,13 @@ const webHTML = html
       faces.join('') +
       '</style></template>'
   )
-const previous = previousRelease()
 for (const dir of ['dist', 'play']) {
   mkdirSync(dir + '/stages', { recursive: true })
   mkdirSync(dir + '/data', { recursive: true })
   mkdirSync(dir + '/media', { recursive: true })
   for (const [path, bytes] of pictures.files) writeFileSync(dir + '/' + path, bytes)
   mkdirSync(dir + '/fonts', { recursive: true })
-  for (const f of web.outputFiles) {
-    const name = relative('dist', f.path)
-    writeFileSync(dir + '/' + name, engine.link(f))
-  }
+  for (const [name, text] of releases.linked) writeFileSync(dir + '/' + name, text)
   writeFileSync(dir + '/' + engine.path, engine.data)
   // Only Pages needs the previous release. Retire older assets and all
   // intermediate bundles outside the distribution.
@@ -213,7 +212,7 @@ for (const dir of ['dist', 'play']) {
     if (
       !/^(?:(?:crew-kit|chunk)-[A-Z0-9]{8}|engine-[a-f0-9]{12})\.js$/.test(file) ||
       (dir === 'play' && previous['stages/' + file]) ||
-      web.metafile.outputs['dist/stages/' + file] ||
+      releases.linked.has('stages/' + file) ||
       'stages/' + file === engine.path
     )
       continue
@@ -231,6 +230,21 @@ for (const dir of ['dist', 'play']) {
   writeFileSync(dir + '/data/west.json', zone.extra)
   writeFileSync(dir + '/style.css', webCSS)
   writeFileSync(dir + '/index.html', webHTML)
+}
+// For reloading across releases retain the unmodified esbuild filenames
+// in an isolated copy. Only generated module paths and version keys may
+// differ, so both candidates originate from one compilation.
+if (process.argv.includes('--warm-control')) {
+  const dir = '.tools/raw28/play'
+  cpSync('play', dir, { recursive: true })
+  const raw = reuseStages(web, engine, {})
+  const key = id(raw.linked.get('game.js'))
+  let control = webHTML.replaceAll('game.js?v=' + version, 'game.js?v=' + key)
+  for (const [name, code] of raw.linked) {
+    control = control.replaceAll('"' + releases.path(name) + '"', '"' + name + '"')
+    writeFileSync(dir + '/' + name, code)
+  }
+  writeFileSync(dir + '/index.html', control)
 }
 // Keep old web bookmarks lightweight. This redirect never runs in a downloaded file.
 const oldBookmark = `<script>if(location.hostname==='shko241125.github.io'&&location.pathname==='/teheran-road/Nightline.html'){location.replace('play/'+location.search+location.hash)}</script>`

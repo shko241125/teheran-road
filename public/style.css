@@ -3937,3 +3937,145 @@ html:not(.portraits) .portrait {
     height: 35dvh;
   }
 }
+
+/* Keep the frame controls away from the rotating model and the view switch. */
+#motionRack {
+  position: absolute;
+  left: max(26px, env(safe-area-inset-left));
+  bottom: calc(24px + env(safe-area-inset-bottom));
+  display: flex;
+  background: #0a1528e3;
+  border: var(--line);
+  border-radius: 14px;
+  box-shadow: 0 4px 19px #0002;
+  padding: 2px;
+  cursor: default;
+}
+#motionRack button {
+  width: 46px;
+  height: 44px;
+  font-size: 15px;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  font-weight: 820;
+  border: 0;
+  border-radius: 11px;
+  background: none;
+  color: white;
+  touch-action: manipulation;
+}
+#motionRack button:hover {
+  background: #f8ffff1a;
+}
+#motionRack #poseHold[aria-pressed='true'],
+#motionRack #poseRate[data-slow='true'] {
+  color: var(--accent);
+  background: #c4ff5e19;
+}
+#motionRack #photoTake {
+  color: var(--ice);
+}
+#poseHold[aria-pressed='true'] svg:first-child,
+#poseHold:not([aria-pressed='true']) svg + svg {
+  display: none;
+}
+#poseRate[data-slow='true'] {
+  font-size: 13px;
+}
+#photoSheet {
+  width: fit-content;
+  max-width: 95vw;
+  max-height: 96dvh;
+  padding: 7px;
+  border-radius: 15px;
+  overflow: hidden;
+}
+#printShot {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: min(91vw, 1480px);
+  max-height: calc(94dvh - 80px);
+  object-fit: contain;
+  margin: auto;
+  border-radius: 10px;
+  user-select: auto;
+  -webkit-user-select: auto;
+  -webkit-touch-callout: default;
+  touch-action: manipulation;
+}
+.photoBar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 9px;
+  padding: 9px 3px 2px;
+  min-width: min(288px, 86vw);
+}
+#photoStatus {
+  font-size: 13px;
+  font-weight: 720;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.5;
+  color: var(--ice);
+  margin-right: auto;
+  padding-left: 5px;
+  word-break: keep-all;
+}
+.photoBar :is(button, a) {
+  font-size: 15px;
+  white-space: nowrap;
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  border-radius: 10px;
+  text-decoration: none;
+  touch-action: manipulation;
+}
+#photoSave {
+  font-weight: 810;
+  color: #0c1422;
+  background: var(--accent);
+}
+@media (max-width: 980px), (max-height: 620px) {
+  #motionRack {
+    bottom: calc(9px + env(safe-area-inset-bottom));
+    left: max(10px, env(safe-area-inset-left));
+    padding: 0;
+  }
+  #motionRack button {
+    width: 44px;
+  }
+}
+@media (max-width: 979px), (orientation: portrait) {
+  #turntable .dragHint {
+    display: none;
+  }
+}
+@media (max-width: 365px) {
+  #motionRack {
+    left: 7px;
+  }
+  #motionRack button {
+    width: 42px;
+  }
+  #inspectMode {
+    right: 7px;
+    padding: 11px 8px;
+    font-size: 11px;
+  }
+}
+@media (max-width: 440px) {
+  .photoBar {
+    gap: 6px;
+  }
+  .photoBar :is(button, a) {
+    font-size: 13px;
+    padding: 0 11px;
+  }
+  #photoStatus {
+    font-size: 12px;
+    padding-left: 0;
+  }
+}

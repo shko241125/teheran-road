@@ -260,15 +260,15 @@ export function face(parent, field = false) {
   }
   const pupils = eyes(parent, eyeline, scale)
   const lids = [eyelid(parent, 1, shade), eyelid(parent, -1, shade)]
-  return (t, covered, emotion = 0, look = 0, breath = 0, shut = 0) => {
+  return (t, covered, emotion = 0, look = 0, breath = 0, shut = 0, effort) => {
     skin.morphTargetInfluences[2] = clamp(breath, 0, 1)
-    mat.userData.expression.value.set(emotion, breath)
+    mat.userData.expression.value.set(emotion, breath, effort?.heat || 0)
     skin.morphTargetInfluences[0] = clamp(-emotion, 0, 1)
     skin.morphTargetInfluences[1] = clamp(emotion, 0, 1)
     mat.userData.helmet.value = covered ? 1 : 0
-    const blink = blinkAt(t, shut)
+    const blink = blinkAt(t, shut, effort?.attention)
     shade.userData.shut.value = blink
-    const margins = pupils(t, look, covered, blink, emotion)
+    const margins = pupils(t, look, covered, blink, emotion, effort)
     for (const f of lids) f(blink, margins)
   }
 }
