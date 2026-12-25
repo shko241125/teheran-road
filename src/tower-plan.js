@@ -23,7 +23,7 @@ export const names = new Map([
   [117823787, 'GFC'],
 ])
 // Styles: silver blue, folded glass, green steel, half-mirror, granite,
-// champagne fins, night crown, clear lobby, dark core, media, limestone.
+// silver fins, night crown, clear lobby, dark core, media, limestone.
 export const block = (x, z, w, d, a = 0) => {
   const c = Math.cos(a),
     s = Math.sin(a)
@@ -105,12 +105,30 @@ export function stacks(b) {
       cap(0.36)
       break
     case 836753661:
-    case 836753662:
-      base(10)
-      add(p, 10, 151, 5, 4.15)
-      add(p, 151, h, 6)
-      add(block(x, z, 35, 36, -0.019), h, h + 4, 8)
+    case 836753662: {
+      // Retain every surveyed turn at the pavement. Above the lobby the
+      // three groups of fins step up separately, following the four
+      // structural corners rather than the bounding box of the building.
+      const corners = b.id === 836753661 ? [p[0], p[1], p[3], p[4], p[0]] : [p[0], p[1], p[4], p[7], p[0]]
+      const fins = []
+      for (let i = 0; i < 4; i++) {
+        const [ax, az] = corners[i],
+          dx = corners[i + 1][0] - ax,
+          dz = corners[i + 1][1] - az
+        for (let j = 0; j < 3; j++)
+          for (const edge of [0, 1]) {
+            const u = (j + edge) / 3,
+              v = (0.14 + j * 0.36) / Math.hypot(dx, dz)
+            fins.push([ax + u * dx - v * dz, az + u * dz + v * dx])
+          }
+      }
+      fins.push(fins[0])
+      add(p, 0, 13.5, 19, 4.5)
+      add(fins, 13.5, h - 6.5, 5, (h - 20) / (b.levels - 3))
+      add(fins, h - 6.5, h - 1.95, 6, 4.55)
+      add(block(x, z, 45, 43, -0.019), h - 1.95, h, 8, 1.95)
       break
+    }
     case 562011101: {
       base(10)
       add(p, 10, 23, 8)

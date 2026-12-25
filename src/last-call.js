@@ -11,12 +11,14 @@ const smooth = (x, a, b) => {
 const y = Math.max(0.048, curbY(callSite.x, callSite.z))
 export function callHUD(g) {
   const e = g.echo,
-    show = g.stage === 7 && endingShot(e)
+    garden = !!g.grove?.film,
+    show = garden || (g.stage === 7 && endingShot(e))
   document.body.classList.toggle('last-call', show)
   $('callStrip').hidden = !show
   if (!show) return
-  const row =
-    e.phase === 'parking'
+  const row = garden
+    ? [g.radio?.who === 'byeol' ? '윤별  ·  02:19' : '윤해솔  ·  02:19', g.radio?.line || '']
+    : e.phase === 'parking'
       ? [
           '삼성역 1번 출구',
           e.both ? '두 회선 모두 복구' : e.primary === 'station' ? '승강기 전력 복구' : '막차 전력 복구',

@@ -59,3 +59,9 @@ Sound에서 새로 생성한 추격용 기악곡을 유인 경로와 기록 도�
 ## 나머지 효과음과 실내외 전환
 
 이 게임 전용으로 Sound에서 빗소리, 젖은 보도의 작업화 소리, 차 문과 타이어 마찰음을 각각 만들고 원본과 게임용 편집본을 청취했다. 비는 처음과 끝의 일부를 1.5초씩 겹친 16초 순환 구간이다. 차 안에서는 고음을 줄이고, 하차하면 직접 들리는 비의 비중을 높인다. 발소리는 서로 다른 7회 접지 구간을 0.32초 간격으로 보관한다. 실제 발이 닿는 위상과 연결하며, 정지·공중·상호작용 중에는 반복하지 않는다. 문은 걸쇠와 닫히는 소리 두 구간을 이어 사용한다. 운전 중 강한 제동에는 타이어음을 한 번 낸다. 소리는 M으로 켜며 외부 요청이 없다.
+
+## 역삼동 테헤란로 231
+
+[센터필드 임대 안내](https://www.centerfield.co.kr/lease-inquiry)에서 높이 158.9m와 서관 36층, 동관 35층을 확인했다. [운영사 소개](https://www.centerfield.co.kr/about)와 [층별 안내](https://shops.centerfield.co.kr/centerfield/floorMap.do)로 지상층의 연결과 외부 공간을 대조했다. [준 미쓰이 설계사무소](https://www.jma.co.jp/en/works/center-field/)의 저층부 사진과 [디에이그룹](https://www.dagroup.co.kr/eng/works/design.php?code=design&idx=922&page=1&ptype=view)의 수직 루버 및 공개공지 설명은 3D 외형을 설계할 때 참고했다. 과거 부지와 공사 경위는 [현대건설 현장 기록](https://www.hdec.kr/kr/newsroom/news_view.aspx?NewsListType=news_list&NewsSeq=25&NewsType=JOURNAL)에서도 확인할 수 있다. 외부 사진과 평면도 이미지는 배포물에 싣지 않았다.
+
+[전용 추출기](../scripts/field-survey.py)가 위와 같은 OSM 스냅샷에서 점 243개, 길과 폐곡선 29개, 보행 구역 관계 4개를 읽는다. [원형 좌표](../data/centerfield.json)와 [산책 지도에 든 같은 지리 데이터](../gallery/v34/survey.js)의 survey 필드는 © OpenStreetMap contributors, [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/)으로 제공한다. [3D 구현과 실제 지도 비교](GARDEN.md)에 게임을 위해 바꾼 부분을 기록했다.

@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" href="data:," />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>역삼 물시계 정원 · 테헤란로 심야선</title>
+    <meta
+      name="description"
+      content="역삼 센터필드의 지도와 심야선에서 걸을 수 있는 정원을 겹쳐 보세요. 휴대폰 조작으로 기록한 동선을 따라갑니다."
+    />
+    <meta name="theme-color" content="#112b2c" />
+    <link rel="stylesheet" href="garden.css" />
+  </head>
+  <body>
+    <header>
+      <a class="home" href="../../index.html#build-34"><b>←</b> 테헤란로 심야선</a>
+      <span>FIELD NOTES &nbsp; / &nbsp; 34</span>
+      <a class="play" href="../../play/?visit=grove" id="start">정원에서 시작 <b>↗</b></a>
+    </header>
+    <main>
+      <section class="heading">
+        <div>
+          <small>YEOKSAM &nbsp;·&nbsp; 231 TEHERAN-RO</small>
+          <h1>물시계 정원</h1>
+        </div>
+        <p>
+          역삼역과 선릉역 사이, 두 탑이 마주 보는 자리입니다.<br />지도 위를 걸으며 금빛 발판 세 곳을
+          찾아보세요.
+        </p>
+      </section>
+      <div class="spread">
+        <section class="mapSheet" aria-label="센터필드와 게임 속 정원">
+          <nav aria-label="지도에 표시할 내용">
+            <button id="mapOnly" type="button" aria-pressed="false">지도 원형</button>
+            <button id="additions" type="button" aria-pressed="true">게임 속 정원</button>
+            <button id="zoom" aria-pressed="true" type="button">전체 보기</button>
+          </nav>
+          <svg
+            id="map"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 510 460"
+            role="img"
+            aria-labelledby="mt md"
+          >
+            <title id="mt">테헤란로 231 센터필드 동관과 서관</title>
+            <desc id="md">
+              왼쪽 서관과 오른쪽 동관 사이에 있는 보행 공간입니다. 금빛 선은 게임에서 따라갈 수 있는
+              길입니다.
+            </desc>
+            <defs>
+              <pattern id="mesh" width="20" height="20" patternUnits="userSpaceOnUse">
+                <path d="M0 0H20V20H0Z" fill="none" stroke="#36565a" stroke-width=".38" />
+              </pattern>
+              <pattern id="facade" width="8" height="8" patternUnits="userSpaceOnUse">
+                <rect width="8" height="8" fill="#314c52" />
+                <path d="M0 8L8 0" stroke="#496265" stroke-width=".76" />
+              </pattern>
+            </defs>
+            <rect width="510" height="460" fill="url(#mesh)" />
+            <g id="plan"></g>
+            <g id="field"></g>
+            <g id="trip"></g>
+            <g id="type"></g>
+            <g transform="translate(32 38) rotate(19.14)" fill="#f6ead2" text-anchor="middle">
+              <path d="M0 -10L7 11L0 7L-7 11Z" />
+              <text y="-15" font-size="12">N</text>
+            </g>
+            <g id="scale"></g>
+          </svg>
+          <div id="legend">
+            <span>보행 공간</span><span>정원·잔디</span><span class="authored">수조</span
+            ><span class="authored">터치 동선</span>
+          </div>
+        </section>
+        <section class="page" aria-label="산책 장면">
+          <figure>
+            <img
+              id="shot"
+              width="1580"
+              height="974"
+              src="field34-court.jpg"
+              alt="센터필드 두 건물 사이에 만든 정원"
+            />
+            <figcaption>게임 화면</figcaption>
+          </figure>
+          <div class="intro">
+            <div class="byline">
+              <b id="index">01 / 06</b>
+              <div>
+                <button id="prev" aria-label="앞 장면">←</button
+                ><button id="next" aria-label="다음 장면">→</button>
+              </div>
+            </div>
+            <h2 id="title" aria-live="polite">가로수 사이로</h2>
+            <p id="caption">
+              왼쪽 원을 위로 밀면 계단을 향해 걸어갑니다. 입구의 불빛 사이로 시계를 찾아보세요.
+            </p>
+            <div id="slider">
+              <label for="path"><span>걸어간 길</span><output id="value" for="path"></output></label>
+              <input id="path" type="range" value="0" min="0" max="100" aria-label="기록한 동선의 위치" />
+            </div>
+          </div>
+        </section>
+      </div>
+      <footer>
+        <div>
+          <h3>실제 지도에서</h3>
+          <p>
+            두 탑과 보행 구역, 녹지 17곳의 모양을 옮겼습니다. 북쪽은 화살표 방향입니다. 지도 원형을 누르면
+            공개 자료의 윤곽만 볼 수 있습니다.
+          </p>
+        </div>
+        <div>
+          <h3>심야선에서</h3>
+          <p>
+            물시계, 상가와 계단은 이야기를 위해 만든 공간입니다. 선은 모바일 화면을 모의해 스틱으로 왕복한
+            위치입니다. 실제 길 안내에는 쓸 수 없습니다.
+          </p>
+        </div>
+        <div class="links">
+          <a href="https://www.openstreetmap.org/copyright" rel="noopener"
+            >© OpenStreetMap contributors · ODbL 1.0</a
+          ><a href="../../play/data/centerfield.json" download="centerfield.json">지도 데이터 받기 ↓</a>
+        </div>
+      </footer>
+    </main>
+    <script src="survey.js"></script>
+    <script src="garden.js"></script>
+  </body>
+</html>

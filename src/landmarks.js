@@ -91,19 +91,19 @@ function towerMaterial(restored, buildings) {
      float grazing=pow(1.-min(1.,abs(dot(normal,ray.xz))),2.);
      float level=P.y;
      bool granite=kind==4.||kind==10.;
-     bool champagne=kind==5.;
+     bool silver=kind==5.;
      bool crown=kind==6.||kind==22.;
-     bool lobby=kind==7.||kind==21.||kind==24.;
+     bool lobby=kind==7.||kind==19.||kind==21.||kind==24.;
      bool trade=kind==0.;
      bool steel=kind==2.||kind>=20.;
      bool deep=kind==8.;
-     float pitch=granite?2.45:(trade?1.25:(lobby?2.31:(champagne?1.94:1.618)));
+     float pitch=granite?2.45:(trade?1.25:(lobby?2.31:(silver?1.94:1.618)));
      float bays=max(1.,floor(B.x/pitch+.5));
      vec2 grid=vec2(U.x*bays/max(.01,B.x),level/F.z);
      vec2 cell=floor(grid);
      float floorline=stripe(grid.y,granite?.178:(steel?.074:.043));
-     float jamb=stripe(grid.x,granite?.122:(champagne?.071:.033));
-     float seam=stripe(grid.x/4.,champagne?.03:.011);
+     float jamb=stripe(grid.x,granite?.122:(silver?.071:.033));
+     float seam=stripe(grid.x/4.,silver?.03:.011);
      float ribbon=stripe(grid.y-.245,.014);
      float edge=min(U.x,B.x-U.x);
      float room=H(cell+seed*37.);
@@ -113,7 +113,7 @@ function towerMaterial(restored, buildings) {
      if(trade)tint=vec3(.239,.394,.558);
      if(steel)tint=vec3(.145,.417,.401);
      if(kind==3.)tint=vec3(.127,.324,.453);
-     if(champagne)tint=vec3(.236,.353,.446);
+     if(silver)tint=vec3(.236,.353,.446);
      if(granite)tint=vec3(.253,.249,.296);
      if(deep)tint=vec3(.109,.173,.237);
      if(lobby)tint=vec3(.169,.321,.381);
@@ -146,10 +146,10 @@ function towerMaterial(restored, buildings) {
      }
      vec3 rail=mix(vec3(.603,.656,.669),vec3(.152,.254,.32),night);
      if(granite)rail=mix(vec3(.659,.56,.512),vec3(.36,.315,.339),night);
-     if(champagne)rail=mix(vec3(.85,.726,.54),vec3(.72,.461,.21),night);
+     if(silver)rail=mix(vec3(.771,.806,.807),vec3(.319,.41,.519),night);
      if(steel)rail*=.581;
      vec3 col=mix(pane,rail*(.715+.24*sunset),floorline*(granite?1.:.73));
-     col=mix(col,rail,max(jamb,seam)*(champagne||granite?.959:.73));
+     col=mix(col,rail,max(jamb,seam)*(silver||granite?.959:.73));
      col+=ribbon*(trade?.086:.042);
      if(kind==1.){
        float fold=abs(fract(U.x/39.+.0027*level)-.5);
@@ -251,23 +251,24 @@ export function districts(buildings, chunk, restored, tools) {
           }
         }
         if ((kind === 5 || kind === 1 || kind === 2) && high - low > 36) {
-          const count = Math.round(len / (kind === 5 ? 4.15 : 10.8))
+          const count = Math.round(len / (kind === 5 ? 1.88 : 10.8))
           for (let j = 0; j < count; j++) {
             const [x, z] = point(j / count)
             item(
               x,
               (low + high) * 0.5,
               z,
-              kind === 2 ? 0.22 : 0.31,
+              kind === 2 ? 0.22 : kind === 5 ? 0.125 : 0.31,
               high - low,
               kind === 5 ? 0.89 : 0.53,
-              kind === 2 ? 0x294d50 : kind === 5 ? 0xacada9 : 0x7a9caf,
+              kind === 2 ? 0x294d50 : kind === 5 ? 0xb5bec6 : 0x7a9caf,
               angle
             )
           }
           if (kind === 5) {
             const [x, z] = point(0.5)
-            for (const q of [49, 102, 147]) item(x, q, z, len, 1.42, 0.56, 0x93a4ad, angle)
+            for (const q of [low + floor * 9, low + floor * 22, high - 0.8])
+              item(x, q, z, len, 0.796, 0.51, 0x8996a3, angle)
           }
         }
       }

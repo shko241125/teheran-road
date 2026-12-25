@@ -1,3 +1,4 @@
+import { groveFixtures } from './grove-plan.js'
 import { inAtrium, steelFixtures } from './steel-plan.js'
 import { courtFixtures } from './glass-layout.js'
 import { plazaFixtures } from './square-plan.js'
@@ -34,6 +35,7 @@ for (let { type, x, z, yaw, w, d } of streetSites) {
 plazaFixtures(add)
 courtFixtures(add)
 steelFixtures(add)
+groveFixtures(add)
 add(relay.x, relay.z, 0, 0.862, 0.875, 2.261)
 for (let p of avenueProps) add(p.x, p.z, 0, p.lamp ? 0.28 : 0.32, p.lamp ? 0.28 : 0.32, 6.5)
 export function hitsFixture(x, z, r = 0.36, y = 0) {

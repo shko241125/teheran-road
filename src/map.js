@@ -266,7 +266,7 @@ export function drawMap(canvas, game, full = false, detail = null) {
   c.transform(0, 1, -1, 0, 520, -360)
   c.drawImage(buffer, 0, 0, 3450, 1050)
   c.restore()
-  detail?.draw(c)
+  detail?.draw(c, game)
   if (full && view.roofs) drawRoofs(c, buildings, x, z, k, view.selected)
   const o = full && view.roofs ? null : game.objective
   if (o) {

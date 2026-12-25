@@ -1,0 +1,343 @@
+[
+  {
+    "mode": "late",
+    "requests": [
+      "grove-scene-TKP6IO4N.js"
+    ],
+    "failed": [],
+    "errors": [],
+    "first": {
+      "x": 82.67195104991688,
+      "z": 2477,
+      "walk": false,
+      "stage": 0,
+      "paused": false,
+      "busy": false,
+      "kit": "loading",
+      "garden": "cold",
+      "west": "loading",
+      "panel": false,
+      "visits": 0
+    },
+    "prior": {
+      "x": 82.67195104991688,
+      "z": 2477,
+      "walk": false,
+      "stage": 0,
+      "paused": true,
+      "busy": false,
+      "kit": "ready",
+      "garden": "cold",
+      "west": "loading",
+      "panel": true,
+      "visits": 0
+    },
+    "blocked": {
+      "x": 82.67195104991688,
+      "z": 2477,
+      "walk": false,
+      "stage": 0,
+      "paused": true,
+      "busy": true,
+      "kit": "ready",
+      "garden": "loading",
+      "west": "ready",
+      "panel": true,
+      "visits": 0
+    },
+    "canceled": {
+      "x": 82.67195104991688,
+      "z": 2477,
+      "walk": false,
+      "stage": 0,
+      "paused": true,
+      "busy": false,
+      "kit": "ready",
+      "garden": "ready",
+      "west": "ready",
+      "panel": true,
+      "visits": 0
+    },
+    "finish": {
+      "x": 58.01,
+      "z": 535,
+      "walk": true,
+      "stage": 4,
+      "paused": false,
+      "busy": false,
+      "kit": "ready",
+      "garden": "ready",
+      "west": "ready",
+      "panel": false,
+      "visits": 1
+    }
+  },
+  {
+    "mode": "retry",
+    "requests": [
+      "grove-scene-TKP6IO4N.js",
+      "grove-scene-TKP6IO4N.js?retry=1"
+    ],
+    "failed": [
+      "net::ERR_FAILED"
+    ],
+    "errors": [],
+    "first": {
+      "x": 82.67195104991688,
+      "z": 2477,
+      "walk": false,
+      "stage": 0,
+      "paused": false,
+      "busy": false,
+      "kit": "loading",
+      "garden": "cold",
+      "west": "loading",
+      "panel": false,
+      "visits": 0
+    },
+    "prior": {
+      "x": 82.67195104991688,
+      "z": 2477,
+      "walk": false,
+      "stage": 0,
+      "paused": true,
+      "busy": false,
+      "kit": "ready",
+      "garden": "cold",
+      "west": "loading",
+      "panel": true,
+      "visits": 0
+    },
+    "blocked": {
+      "x": 82.67195104991688,
+      "z": 2477,
+      "walk": false,
+      "stage": 0,
+      "paused": true,
+      "busy": true,
+      "kit": "ready",
+      "garden": "loading",
+      "west": "ready",
+      "panel": true,
+      "visits": 0
+    },
+    "finish": {
+      "x": 58.01,
+      "z": 535,
+      "walk": true,
+      "stage": 4,
+      "paused": false,
+      "busy": false,
+      "kit": "ready",
+      "garden": "ready",
+      "west": "ready",
+      "panel": false,
+      "visits": 1
+    }
+  },
+  {
+    "mode": "inbound",
+    "requests": [
+      "grove-scene-TKP6IO4N.js"
+    ],
+    "failed": [],
+    "errors": [],
+    "first": {
+      "x": 82.67195104991688,
+      "z": 2477,
+      "walk": false,
+      "stage": 0,
+      "paused": false,
+      "busy": false,
+      "kit": "loading",
+      "garden": "cold",
+      "west": "loading",
+      "panel": false,
+      "visits": 0
+    },
+    "approach": {
+      "x": 51.72248992572228,
+      "z": 1213.0629259226378,
+      "walk": false,
+      "stage": 4,
+      "paused": false,
+      "busy": false,
+      "kit": "ready",
+      "garden": "loading",
+      "west": "ready",
+      "panel": false,
+      "visits": 0
+    },
+    "boundary": {
+      "x": 51,
+      "z": 535,
+      "walk": false,
+      "stage": 4,
+      "paused": true,
+      "busy": true,
+      "kit": "ready",
+      "garden": "loading",
+      "west": "ready",
+      "panel": false,
+      "visits": 0
+    },
+    "finish": {
+      "x": 51,
+      "z": 535,
+      "walk": false,
+      "stage": 4,
+      "paused": false,
+      "busy": false,
+      "kit": "ready",
+      "garden": "ready",
+      "west": "ready",
+      "panel": false,
+      "visits": 1
+    }
+  },
+  {
+    "mode": "direct",
+    "requests": [
+      "grove-scene-TKP6IO4N.js",
+      "grove-scene-TKP6IO4N.js",
+      "grove-scene-TKP6IO4N.js"
+    ],
+    "failed": [
+      "net::ERR_FAILED",
+      "net::ERR_FAILED"
+    ],
+    "errors": [],
+    "first": {
+      "x": 58.01,
+      "z": 535,
+      "walk": true,
+      "stage": 4,
+      "paused": false,
+      "busy": false,
+      "kit": "ready",
+      "garden": "ready",
+      "west": "ready",
+      "panel": false,
+      "visits": 1
+    },
+    "finish": {
+      "x": 58.01,
+      "z": 535,
+      "walk": true,
+      "stage": 4,
+      "paused": false,
+      "busy": false,
+      "kit": "ready",
+      "garden": "ready",
+      "west": "ready",
+      "panel": false,
+      "visits": 1
+    }
+  },
+  {
+    "mode": "offline",
+    "requests": [],
+    "failed": [],
+    "errors": [],
+    "first": {
+      "x": 82.67195104991688,
+      "z": 2477,
+      "walk": false,
+      "stage": 0,
+      "paused": false,
+      "busy": false,
+      "kit": "ready",
+      "garden": "cold",
+      "west": "ready",
+      "panel": false,
+      "visits": 0
+    },
+    "data": {
+      "ways": 29,
+      "relations": 4
+    },
+    "finish": {
+      "x": 58.01,
+      "z": 535,
+      "walk": true,
+      "stage": 4,
+      "paused": false,
+      "busy": false,
+      "kit": "ready",
+      "garden": "ready",
+      "west": "ready",
+      "panel": false,
+      "visits": 1
+    }
+  },
+  {
+    "mode": "data",
+    "requests": [],
+    "failed": [],
+    "errors": [],
+    "first": {
+      "x": 82.67195104991688,
+      "z": 2477,
+      "walk": false,
+      "stage": 0,
+      "paused": false,
+      "busy": false,
+      "kit": "loading",
+      "garden": "cold",
+      "west": "loading",
+      "panel": false,
+      "visits": 0
+    },
+    "data": {
+      "ways": 29,
+      "relations": 4
+    },
+    "finish": {
+      "x": 82.67195104991688,
+      "z": 2477,
+      "walk": false,
+      "stage": 0,
+      "paused": false,
+      "busy": false,
+      "kit": "ready",
+      "garden": "cold",
+      "west": "ready",
+      "panel": false,
+      "visits": 0
+    }
+  },
+  {
+    "mode": "lite",
+    "requests": [
+      "grove-scene-TKP6IO4N.js"
+    ],
+    "failed": [],
+    "errors": [],
+    "first": {
+      "x": 58.01,
+      "z": 535,
+      "walk": true,
+      "stage": 4,
+      "paused": false,
+      "busy": false,
+      "kit": "ready",
+      "garden": "ready",
+      "west": "ready",
+      "panel": false,
+      "visits": 1
+    },
+    "finish": {
+      "x": 58.01,
+      "z": 535,
+      "walk": true,
+      "stage": 4,
+      "paused": false,
+      "busy": false,
+      "kit": "ready",
+      "garden": "ready",
+      "west": "ready",
+      "panel": false,
+      "visits": 1
+    }
+  }
+]

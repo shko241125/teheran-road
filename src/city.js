@@ -1,5 +1,6 @@
 import { canvasTexture, haloTexture } from './surface.js'
 export { canvasTexture, haloTexture }
+import { beds, roundBeds } from './grove-plan.js'
 import { hallPoint, atriumYaw, planters } from './steel-plan.js'
 import { furnishCourt } from './glass-court.js'
 import { furnishSquare } from './square.js'
@@ -480,7 +481,11 @@ export function buildCity(scene, seam = null) {
   const tree = avenueTrees(item, canvasTexture)
   for (const p of parks)
     for (let i = 0; i < p.length; i += 2)
-      if (Math.abs(p[i][0] - center(p[i][1])) > 22) tree(...p[i], 1, false)
+      if (
+        Math.abs(p[i][0] - center(p[i][1])) > 22 &&
+        !(p[i][0] > 70 && p[i][0] < 121 && p[i][1] > 520 && p[i][1] < 532)
+      )
+        tree(...p[i], 1, false)
   for (const { x, z, side: s, lamp } of avenueProps) {
     if (lamp) {
       item(x, 4.86, z, 0.14, 9.7, 0.14, 0x34314b)
@@ -494,6 +499,19 @@ export function buildCity(scene, seam = null) {
   }
   furnishSquare({ item, bright, glow, tree, chunk, canvasTexture })
   furnishCourt({ item, bright, glow, tree })
+  for (const [x, z] of roundBeds) tree(x, z, 0.779 + 0.119 * hash(x), false)
+  for (const [x, z, w, d] of beds) {
+    const count = Math.floor(Math.max(w, d) / 4.2)
+    for (let i = 0; i < count; i++) {
+      const shift = (i + 0.5) / count - 0.5
+      tree(
+        x + (w > d ? shift * w : 2 * hash(i + z) - 1),
+        z + (w > d ? 2 * hash(i + x) - 1 : shift * d),
+        1.01 + 0.36 * hash(z + i * 7),
+        false
+      )
+    }
+  }
   // Keep every planter and the base of its tree in the same place even
   // with the detailed hall module still in flight.
   for (const [u, d, w, l] of planters) {
@@ -643,6 +661,10 @@ export function buildCity(scene, seam = null) {
     }
   }
   draw.steel = steel
+  draw.shrubs = (plant) => {
+    plant(tree.shrub)
+    for (const c of chunks.values()) if (c.props.size && c.z < 730) commit(c)
+  }
   draw.extend = function* () {
     if (seam == null) return
     // Start nearest the camera and stop only between complete storefront

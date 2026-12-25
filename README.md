@@ -6,6 +6,10 @@
 
 게임에서 오른쪽 위 일시정지 또는 Esc → **링크 복사**를 누르면 공개 플레이 주소가 복사됩니다. 게임 진행 상황은 각자 쓰는 브라우저에 남습니다. 복사 권한이 없으면 나타나는 주소를 직접 선택할 수 있습니다.
 
+**[물시계 정원에서 시작](https://shko241125.github.io/teheran-road/play/?visit=grove)** · [산책 지도와 사진](https://shko241125.github.io/teheran-road/gallery/v34/garden.html) · [광장 전후 비교](https://shko241125.github.io/teheran-road/#build-34) · [지도 출처 및 검증](docs/GARDEN.md)
+
+역삼 센터필드의 두 탑 사이에 해솔과 별의 작은 이야기를 만들었습니다. **금빛 2, 1, 9**를 모두 밟은 뒤 테라스에서 **바늘 돌리기**를 누르세요. 24번째 배지를 얻은 뒤 **차량 안내**를 켜고 앞쪽으로 걸으면 주차한 차까지 돌아갑니다.
+
 **[아홉 시와 세 시 · 핸들 돌려보기](https://shko241125.github.io/teheran-road/play/?studio=helm)** · [33판 전후 비교](https://shko241125.github.io/teheran-road/#build-33) · [손가락과 손목, 하차 속도 검증](docs/HELM.md)
 
 차고의 **핸들**을 누르고 옆으로 끌면 해솔이 핸들을 돌립니다. A와 D는 좌우 조향, S는 중앙 정렬입니다. 양쪽 화살표로 차종을 고르고 P로 자동 움직임을 켜세요. 도로에서는 카메라 버튼이나 V로 운전석으로 옮길 수 있습니다.

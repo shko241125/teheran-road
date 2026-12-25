@@ -149,7 +149,8 @@ const stagePaths = Object.entries(web.metafile.outputs).filter(
   ([k]) => k.startsWith('dist/stages/') && k.endsWith('.js')
 )
 const kitPath = stagePaths.find(([, info]) => info.entryPoint === 'src/crew-kit.js')?.[0].slice(5)
-if (!kitPath) throw Error('Missing character module')
+const grovePath = stagePaths.find(([, info]) => info.entryPoint === 'src/grove-scene.js')?.[0].slice(5)
+if (!kitPath || !grovePath) throw Error('Missing character or garden module')
 const eager = new Set([engine.path])
 function visit(path) {
   for (const item of web.metafile.outputs[path].imports) {
@@ -193,15 +194,23 @@ const instantCSS = webCSS.replace(/@font-face\s*\{[^{}]*\}/g, (face) => {
 })
 if (faces.length !== 3 || instantCSS.includes('woff2')) throw Error('Unexpected web font layout')
 const preloadKit =
-  '<script>if(new URLSearchParams(location.search).has("studio")||/[?&](?:mission=(?:paper|summer)|visit=plaza|visit=glass|visit=steel)(?:&|$)/.test(location.search)){const link=document.createElement("link");link.rel="modulepreload";link.href="' +
+  '<script>if(new URLSearchParams(location.search).has("studio")||/[?&](?:mission=(?:paper|summer)|visit=plaza|visit=glass|visit=steel|visit=grove)(?:&|$)/.test(location.search)){const link=document.createElement("link");link.rel="modulepreload";link.href="' +
   kitPath +
-  '";document.head.append(link)}</script>'
+  '";document.head.append(link);if(new URLSearchParams(location.search).get("visit")==="grove"){const g=link.cloneNode(false);g.href="' +
+  grovePath +
+  '";document.head.append(g)}}</script>'
 const webHTML = html
   .replace(/>\s*\n\s*</g, '><')
   .replace(/<link rel="preload" href="game\.js"[^>]*>/, () => preload(engine.path) + preloadKit)
   .replace(
     '<script id="runtime"',
-    () => driveScripts + '<script id="runtime" type="module" data-crew="' + kitPath + '"'
+    () =>
+      driveScripts +
+      '<script id="runtime" type="module" data-crew="' +
+      kitPath +
+      '" data-grove="' +
+      grovePath +
+      '"'
   )
   .replaceAll('"game.js"', '"game.js?v=' + version + '"')
   .replace(
@@ -225,7 +234,7 @@ for (const dir of ['dist', 'play']) {
   // intermediate bundles outside the distribution.
   for (const file of readdirSync(dir + '/stages')) {
     if (
-      !/^(?:(?:crew-kit|chunk)-[A-Z0-9]{8}|engine-[a-f0-9]{12})\.js$/.test(file) ||
+      !/^(?:(?:crew-kit|grove-scene|chunk)-[A-Z0-9]{8}|engine-[a-f0-9]{12})\.js$/.test(file) ||
       (dir === 'play' && previous['stages/' + file]) ||
       releases.linked.has('stages/' + file) ||
       'stages/' + file === engine.path
@@ -239,7 +248,15 @@ for (const dir of ['dist', 'play']) {
   for (const name of ['licenses', 'audio']) cpSync('public/' + name, dir + '/' + name, { recursive: true })
   for (const font of ['speed', 'initial', 'extra'])
     copyFileSync('public/fonts/' + font + '.woff2', dir + '/fonts/' + font + '.woff2')
-  for (const name of ['corridor', 'district', 'footpaths', 'drive-grid', 'details', 'register'])
+  for (const name of [
+    'corridor',
+    'district',
+    'footpaths',
+    'drive-grid',
+    'details',
+    'register',
+    'centerfield',
+  ])
     copyFileSync('data/' + name + '.json', dir + '/data/' + name + '.json')
   writeFileSync(dir + '/data/skyline.json', background)
   writeFileSync(dir + '/data/west.json', zone.extra)
@@ -297,6 +314,10 @@ cpSync('gallery', 'dist/showcase/gallery', { recursive: true })
 writeFileSync(
   'dist/showcase/gallery/invite.html',
   readFileSync('gallery/invite.html', 'utf8').replaceAll('href="../play/', 'href="../../index.html')
+)
+writeFileSync(
+  'dist/showcase/gallery/v34/garden.html',
+  readFileSync('gallery/v34/garden.html', 'utf8').replaceAll('href="../../play/', 'href="../../../')
 )
 mkdirSync('dist/showcase/public/fonts', { recursive: true })
 writeFileSync(

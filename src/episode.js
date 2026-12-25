@@ -1,4 +1,5 @@
 // Authored positions are metres along the projected Teheran corridor.
+import { atGrove } from './grove-plan.js'
 import { atSteel, inAtrium, hallSpace } from './steel-plan.js'
 import { inCourt } from './glass-plan.js'
 import { center, bearing } from './world.js'
@@ -43,6 +44,7 @@ export const badges = [
   '물빛 엽서',
   '필름 세 컷',
   '은빛 초점',
+  '두 시 십구 분',
 ]
 export const badgeDetails = [
   '선릉역 도착',
@@ -68,6 +70,7 @@ export const badgeDetails = [
   '유리홀에서 세 장의 기억을 엽서에 담기',
   '촬영 세 번으로 엽서 완성',
   '세 장 모두 정밀 초점으로 촬영',
+  '물시계 정원 발판 세 곳을 켜고 테라스에서 시계 맞추기',
 ]
 const beacon = (z, lane, r = 3.05) => ({ x: center(z) + lane, z, lane, r, a: bearing(z) })
 export const trace = [
@@ -203,6 +206,7 @@ export function narrative(g) {
   if (g.guide) return ['B1   ·   삼성역', '지상 광장으로', '전진을 누르세요  ·  방향 전환 시 해제']
   if (g.walk && g.prompt === '계단 안내')
     return ['B1   ·   삼성역', '밀레니엄광장', '계단 안내를 누르면 출구를 찾습니다']
+  if (g.stage === 4 && g.walk && !g.pin && atGrove(g.x, g.z) && g.gardenRules) return g.gardenRules.words(g)
   if (g.stage === 4 && g.walk && !g.pin && inAtrium(g.x, g.z, 0)) {
     const d = hallSpace(g.x, g.z)[1]
     return [

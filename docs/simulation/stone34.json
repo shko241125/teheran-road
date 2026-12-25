@@ -1,0 +1,1802 @@
+[
+  {
+    "file": "profile-now-1350-square",
+    "width": 1350,
+    "height": 829,
+    "name": "square",
+    "variant": "now",
+    "pos": [
+      58.01,
+      535
+    ],
+    "camera": [
+      54.5500000717652,
+      1.88,
+      534.9992952907152
+    ],
+    "info": {
+      "fps": 45.342533268152295,
+      "quality": 2,
+      "paused": false,
+      "draws": 299,
+      "triangles": 1092281
+    },
+    "passes": [
+      [
+        "reflect",
+        106,
+        447636
+      ],
+      [
+        "main",
+        193,
+        644645
+      ]
+    ],
+    "top": [
+      [
+        "main hero ",
+        98286
+      ],
+      [
+        "reflect saloon close 8104v",
+        36352
+      ],
+      [
+        "main saloon close 8104v",
+        36352
+      ],
+      [
+        "main Teheran • Water Clock 24v",
+        33216
+      ],
+      [
+        "reflect taxi close 8992v",
+        28596
+      ],
+      [
+        "main taxi close 8992v",
+        28596
+      ],
+      [
+        "reflect estate close 8152v",
+        27336
+      ],
+      [
+        "main estate close 8152v",
+        27336
+      ],
+      [
+        "reflect Teheran • Water Clock 24v",
+        26496
+      ],
+      [
+        "reflect street 200 840v",
+        24360
+      ],
+      [
+        "reflect street 300 840v",
+        24360
+      ]
+    ],
+    "submission": 2.1,
+    "p95": 16.7,
+    "control": {
+      "mask": [
+        true,
+        true,
+        true
+      ],
+      "before": 539934,
+      "after": 442050,
+      "total": 1119150,
+      "sum": 0,
+      "max": 0,
+      "different": 0,
+      "above": 0,
+      "samples": [],
+      "repeat": 0,
+      "peak": 0
+    }
+  },
+  {
+    "file": "profile-now-1350-clock",
+    "width": 1350,
+    "height": 829,
+    "name": "clock",
+    "variant": "now",
+    "pos": [
+      67.8,
+      539
+    ],
+    "camera": [
+      64.77895989090399,
+      1.88,
+      537.3133119259231
+    ],
+    "info": {
+      "fps": 45.342533268152295,
+      "quality": 2,
+      "paused": false,
+      "draws": 300,
+      "triangles": 1055404
+    },
+    "passes": [
+      [
+        "reflect",
+        107,
+        429343
+      ],
+      [
+        "main",
+        193,
+        626061
+      ]
+    ],
+    "top": [
+      [
+        "main hero ",
+        98286
+      ],
+      [
+        "reflect saloon close 8104v",
+        36352
+      ],
+      [
+        "main saloon close 8104v",
+        36352
+      ],
+      [
+        "main Teheran • Water Clock 24v",
+        33216
+      ],
+      [
+        "reflect taxi close 8992v",
+        28596
+      ],
+      [
+        "main taxi close 8992v",
+        28596
+      ],
+      [
+        "reflect Teheran • Water Clock 24v",
+        26496
+      ],
+      [
+        "reflect street 200 840v",
+        24360
+      ],
+      [
+        "reflect street 300 840v",
+        24360
+      ],
+      [
+        "main street 200 840v",
+        24360
+      ],
+      [
+        "main street 300 840v",
+        24360
+      ]
+    ],
+    "submission": 2.2,
+    "p95": 16.7,
+    "control": {
+      "mask": [
+        true,
+        true,
+        true
+      ],
+      "before": 527225,
+      "after": 429341,
+      "total": 1119150,
+      "sum": 0,
+      "max": 0,
+      "different": 0,
+      "above": 0,
+      "samples": [],
+      "repeat": 0,
+      "peak": 0
+    }
+  },
+  {
+    "file": "profile-now-1350-landing",
+    "width": 1350,
+    "height": 829,
+    "name": "landing",
+    "variant": "now",
+    "pos": [
+      91.26,
+      537.32
+    ],
+    "camera": [
+      87.8063924451585,
+      2.853735322623079,
+      537.5302257290191
+    ],
+    "info": {
+      "fps": 56.074766355140156,
+      "quality": 2,
+      "paused": false,
+      "draws": 261,
+      "triangles": 967447
+    },
+    "passes": [
+      [
+        "reflect",
+        96,
+        391966
+      ],
+      [
+        "main",
+        165,
+        575481
+      ]
+    ],
+    "top": [
+      [
+        "main hero ",
+        98286
+      ],
+      [
+        "main Teheran • Water Clock 24v",
+        32448
+      ],
+      [
+        "reflect taxi close 8992v",
+        28596
+      ],
+      [
+        "main taxi close 8992v",
+        28596
+      ],
+      [
+        "reflect saloon close 8104v",
+        27264
+      ],
+      [
+        "main saloon close 8104v",
+        27264
+      ],
+      [
+        "reflect Teheran • Water Clock 24v",
+        26496
+      ],
+      [
+        "reflect street 200 840v",
+        24360
+      ],
+      [
+        "reflect street 300 840v",
+        24360
+      ],
+      [
+        "main street 200 840v",
+        24360
+      ],
+      [
+        "main street 300 840v",
+        24360
+      ]
+    ],
+    "submission": 2.2,
+    "p95": 16.7,
+    "control": {
+      "mask": [
+        true,
+        true,
+        true
+      ],
+      "before": 434710,
+      "after": 391966,
+      "total": 1119150,
+      "sum": 0,
+      "max": 0,
+      "different": 0,
+      "above": 0,
+      "samples": [],
+      "repeat": 0,
+      "peak": 0
+    }
+  },
+  {
+    "file": "profile-now-1350-terrace",
+    "width": 1350,
+    "height": 829,
+    "name": "terrace",
+    "variant": "now",
+    "pos": [
+      111,
+      535
+    ],
+    "camera": [
+      114.45133265365003,
+      6.68,
+      535.2447507177702
+    ],
+    "info": {
+      "fps": 57.99999999999997,
+      "quality": 2,
+      "paused": false,
+      "draws": 358,
+      "triangles": 1153313
+    },
+    "passes": [
+      [
+        "reflect",
+        112,
+        361227
+      ],
+      [
+        "main",
+        246,
+        792086
+      ]
+    ],
+    "top": [
+      [
+        "main parked ",
+        187819
+      ],
+      [
+        "main hero ",
+        98286
+      ],
+      [
+        "main parked wheel",
+        44832
+      ],
+      [
+        "main Teheran • Water Clock 24v",
+        33216
+      ],
+      [
+        "reflect Teheran • Water Clock 24v",
+        26496
+      ],
+      [
+        "reflect street 300 840v",
+        24360
+      ],
+      [
+        "reflect street 200 840v",
+        24360
+      ],
+      [
+        "main street 300 840v",
+        24360
+      ],
+      [
+        "main street 200 840v",
+        24360
+      ],
+      [
+        "reflect street 200 64v",
+        20320
+      ],
+      [
+        "main street 200 64v",
+        20320
+      ]
+    ],
+    "submission": 2.7,
+    "p95": 16.8,
+    "control": {
+      "mask": [
+        true,
+        true,
+        true
+      ],
+      "before": 651278,
+      "after": 360529,
+      "total": 1119150,
+      "sum": 0,
+      "max": 0,
+      "different": 0,
+      "above": 0,
+      "samples": [],
+      "repeat": 0,
+      "peak": 0
+    }
+  },
+  {
+    "file": "profile-now-1350-doors",
+    "width": 1350,
+    "height": 829,
+    "name": "doors",
+    "variant": "now",
+    "pos": [
+      55,
+      490
+    ],
+    "camera": [
+      51.54446290184448,
+      1.88,
+      490.1756797178702
+    ],
+    "info": {
+      "fps": 58.99999999999997,
+      "quality": 2,
+      "paused": false,
+      "draws": 280,
+      "triangles": 1042433
+    },
+    "passes": [
+      [
+        "reflect",
+        113,
+        440056
+      ],
+      [
+        "main",
+        167,
+        602377
+      ]
+    ],
+    "top": [
+      [
+        "main hero ",
+        98286
+      ],
+      [
+        "reflect Teheran • Water Clock 24v",
+        32448
+      ],
+      [
+        "main Teheran • Water Clock 24v",
+        32448
+      ],
+      [
+        "reflect saloon close 8104v",
+        27264
+      ],
+      [
+        "main saloon close 8104v",
+        27264
+      ],
+      [
+        "reflect street 200 840v",
+        24360
+      ],
+      [
+        "reflect street 300 840v",
+        24360
+      ],
+      [
+        "main street 200 840v",
+        24360
+      ],
+      [
+        "main street 300 840v",
+        24360
+      ],
+      [
+        "reflect street 200 64v",
+        20320
+      ],
+      [
+        "main street 200 64v",
+        20320
+      ]
+    ],
+    "submission": 2.4,
+    "p95": 16.7,
+    "control": {
+      "mask": [
+        true,
+        false,
+        false
+      ],
+      "before": 509858,
+      "after": 440094,
+      "total": 1119150,
+      "sum": 0,
+      "max": 0,
+      "different": 0,
+      "above": 0,
+      "samples": [],
+      "repeat": 0,
+      "peak": 0
+    }
+  },
+  {
+    "file": "profile-now-1350-west-street",
+    "width": 1350,
+    "height": 829,
+    "name": "west-street",
+    "variant": "now",
+    "pos": [
+      48,
+      557
+    ],
+    "camera": [
+      49.31545191632614,
+      1.88,
+      560.2001853471063
+    ],
+    "info": {
+      "fps": 56.999999999999986,
+      "quality": 2,
+      "paused": false,
+      "draws": 442,
+      "triangles": 1614406
+    },
+    "passes": [
+      [
+        "reflect",
+        208,
+        758429
+      ],
+      [
+        "main",
+        234,
+        855977
+      ]
+    ],
+    "top": [
+      [
+        "reflect parked ",
+        187819
+      ],
+      [
+        "main parked ",
+        187819
+      ],
+      [
+        "main hero ",
+        98286
+      ],
+      [
+        "reflect saloon close 8104v",
+        45440
+      ],
+      [
+        "main saloon close 8104v",
+        45440
+      ],
+      [
+        "reflect parked wheel",
+        44832
+      ],
+      [
+        "main parked wheel",
+        44832
+      ],
+      [
+        "reflect taxi close 8992v",
+        28596
+      ],
+      [
+        "main taxi close 8992v",
+        28596
+      ],
+      [
+        "reflect street 300 840v",
+        24360
+      ],
+      [
+        "reflect street 200 840v",
+        24360
+      ]
+    ],
+    "submission": 3.2,
+    "p95": 16.7,
+    "control": {
+      "mask": [
+        false,
+        false,
+        false
+      ],
+      "before": 748933,
+      "after": 748933,
+      "total": 1119150,
+      "sum": 0,
+      "max": 0,
+      "different": 0,
+      "above": 0,
+      "samples": [],
+      "repeat": 0,
+      "peak": 0
+    }
+  },
+  {
+    "file": "profile-now-390-square",
+    "width": 390,
+    "height": 844,
+    "name": "square",
+    "variant": "now",
+    "pos": [
+      58.01,
+      535
+    ],
+    "camera": [
+      53.78880008755354,
+      1.88,
+      534.9991402546725
+    ],
+    "info": {
+      "fps": 47.32327713471699,
+      "quality": 1,
+      "paused": false,
+      "draws": 261,
+      "triangles": 883329
+    },
+    "passes": [
+      [
+        "reflect",
+        89,
+        343210
+      ],
+      [
+        "main",
+        172,
+        540119
+      ]
+    ],
+    "top": [
+      [
+        "main hero ",
+        98286
+      ],
+      [
+        "main Teheran • Water Clock 24v",
+        33180
+      ],
+      [
+        "reflect saloon close 8104v",
+        27264
+      ],
+      [
+        "main saloon close 8104v",
+        27264
+      ],
+      [
+        "reflect Teheran • Water Clock 24v",
+        26496
+      ],
+      [
+        "reflect street 200 840v",
+        24360
+      ],
+      [
+        "reflect street 300 840v",
+        24360
+      ],
+      [
+        "main street 200 840v",
+        24360
+      ],
+      [
+        "main street 300 840v",
+        24360
+      ],
+      [
+        "reflect street 200 64v",
+        20320
+      ],
+      [
+        "main street 200 64v",
+        20320
+      ]
+    ],
+    "submission": 2.5,
+    "p95": 16.7,
+    "control": {
+      "mask": [
+        true,
+        true,
+        true
+      ],
+      "before": 539488,
+      "after": 342586,
+      "total": 329160,
+      "sum": 0,
+      "max": 0,
+      "different": 0,
+      "above": 0,
+      "samples": [],
+      "repeat": 0,
+      "peak": 0
+    }
+  },
+  {
+    "file": "profile-now-390-clock",
+    "width": 390,
+    "height": 844,
+    "name": "clock",
+    "variant": "now",
+    "pos": [
+      67.8,
+      539
+    ],
+    "camera": [
+      64.11433106690286,
+      1.88,
+      536.9422405496261
+    ],
+    "info": {
+      "fps": 47.32327713471699,
+      "quality": 1,
+      "paused": false,
+      "draws": 240,
+      "triangles": 852361
+    },
+    "passes": [
+      [
+        "reflect",
+        81,
+        328762
+      ],
+      [
+        "main",
+        159,
+        523599
+      ]
+    ],
+    "top": [
+      [
+        "main hero ",
+        98286
+      ],
+      [
+        "main Teheran • Water Clock 24v",
+        33216
+      ],
+      [
+        "reflect Teheran • Water Clock 24v",
+        26496
+      ],
+      [
+        "reflect street 200 840v",
+        24360
+      ],
+      [
+        "reflect street 300 840v",
+        24360
+      ],
+      [
+        "main street 200 840v",
+        24360
+      ],
+      [
+        "main street 300 840v",
+        24360
+      ],
+      [
+        "reflect street 200 64v",
+        20320
+      ],
+      [
+        "main street 200 64v",
+        20320
+      ],
+      [
+        "reflect saloon close 8104v",
+        18176
+      ],
+      [
+        "main saloon close 8104v",
+        18176
+      ]
+    ],
+    "submission": 2.1,
+    "p95": 16.8,
+    "control": {
+      "mask": [
+        true,
+        true,
+        true
+      ],
+      "before": 520850,
+      "after": 326032,
+      "total": 329160,
+      "sum": 0,
+      "max": 0,
+      "different": 0,
+      "above": 0,
+      "samples": [],
+      "repeat": 0,
+      "peak": 0
+    }
+  },
+  {
+    "file": "profile-now-390-landing",
+    "width": 390,
+    "height": 844,
+    "name": "landing",
+    "variant": "now",
+    "pos": [
+      91.26,
+      537.32
+    ],
+    "camera": [
+      87.04659878309336,
+      2.644037259564489,
+      537.5764753894033
+    ],
+    "info": {
+      "fps": 55.085579382254565,
+      "quality": 1,
+      "paused": false,
+      "draws": 219,
+      "triangles": 758043
+    },
+    "passes": [
+      [
+        "reflect",
+        75,
+        287264
+      ],
+      [
+        "main",
+        144,
+        470779
+      ]
+    ],
+    "top": [
+      [
+        "main hero ",
+        98286
+      ],
+      [
+        "main Teheran • Water Clock 24v",
+        32448
+      ],
+      [
+        "reflect Teheran • Water Clock 24v",
+        26496
+      ],
+      [
+        "reflect street 200 840v",
+        24360
+      ],
+      [
+        "reflect street 300 840v",
+        24360
+      ],
+      [
+        "main street 200 840v",
+        24360
+      ],
+      [
+        "main street 300 840v",
+        24360
+      ],
+      [
+        "reflect saloon distant 1644v",
+        20496
+      ],
+      [
+        "main saloon distant 1644v",
+        20496
+      ],
+      [
+        "reflect street 200 64v",
+        20320
+      ],
+      [
+        "main street 200 64v",
+        20320
+      ]
+    ],
+    "submission": 2,
+    "p95": 16.8,
+    "control": {
+      "mask": [
+        true,
+        true,
+        true
+      ],
+      "before": 330732,
+      "after": 287264,
+      "total": 329160,
+      "sum": 0,
+      "max": 0,
+      "different": 0,
+      "above": 0,
+      "samples": [],
+      "repeat": 0,
+      "peak": 0
+    }
+  },
+  {
+    "file": "profile-now-390-terrace",
+    "width": 390,
+    "height": 844,
+    "name": "terrace",
+    "variant": "now",
+    "pos": [
+      111,
+      535
+    ],
+    "camera": [
+      115.21062583745304,
+      6.68,
+      535.2985958756797
+    ],
+    "info": {
+      "fps": 60.00393468424153,
+      "quality": 1,
+      "paused": false,
+      "draws": 291,
+      "triangles": 967713
+    },
+    "passes": [
+      [
+        "reflect",
+        78,
+        268377
+      ],
+      [
+        "main",
+        213,
+        699336
+      ]
+    ],
+    "top": [
+      [
+        "main parked ",
+        187819
+      ],
+      [
+        "main hero ",
+        98286
+      ],
+      [
+        "main parked wheel",
+        44832
+      ],
+      [
+        "main Teheran • Water Clock 24v",
+        33216
+      ],
+      [
+        "reflect Teheran • Water Clock 24v",
+        26496
+      ],
+      [
+        "reflect street 300 840v",
+        24360
+      ],
+      [
+        "reflect street 200 840v",
+        24360
+      ],
+      [
+        "main street 300 840v",
+        24360
+      ],
+      [
+        "main street 200 840v",
+        24360
+      ],
+      [
+        "reflect saloon distant 1644v",
+        20496
+      ],
+      [
+        "main saloon distant 1644v",
+        20496
+      ]
+    ],
+    "submission": 2.6,
+    "p95": 16.7,
+    "control": {
+      "mask": [
+        true,
+        true,
+        true
+      ],
+      "before": 566312,
+      "after": 275563,
+      "total": 329160,
+      "sum": 0,
+      "max": 0,
+      "different": 0,
+      "above": 0,
+      "samples": [],
+      "repeat": 0,
+      "peak": 0
+    }
+  },
+  {
+    "file": "profile-now-390-doors",
+    "width": 390,
+    "height": 844,
+    "name": "doors",
+    "variant": "now",
+    "pos": [
+      55,
+      490
+    ],
+    "camera": [
+      50.78424474025027,
+      1.88,
+      490.2143292558016
+    ],
+    "info": {
+      "fps": 59.99999999999997,
+      "quality": 1,
+      "paused": false,
+      "draws": 224,
+      "triangles": 856552
+    },
+    "passes": [
+      [
+        "reflect",
+        85,
+        343922
+      ],
+      [
+        "main",
+        139,
+        512630
+      ]
+    ],
+    "top": [
+      [
+        "main hero ",
+        98286
+      ],
+      [
+        "reflect Teheran • Water Clock 24v",
+        31716
+      ],
+      [
+        "main Teheran • Water Clock 24v",
+        31716
+      ],
+      [
+        "reflect street 200 840v",
+        24360
+      ],
+      [
+        "reflect street 300 840v",
+        24360
+      ],
+      [
+        "main street 200 840v",
+        24360
+      ],
+      [
+        "main street 300 840v",
+        24360
+      ],
+      [
+        "reflect street 200 64v",
+        20320
+      ],
+      [
+        "main street 200 64v",
+        20320
+      ],
+      [
+        "reflect estate close 8152v",
+        18224
+      ],
+      [
+        "main estate close 8152v",
+        18224
+      ]
+    ],
+    "submission": 1.9,
+    "p95": 16.8,
+    "control": {
+      "mask": [
+        true,
+        false,
+        false
+      ],
+      "before": 505388,
+      "after": 336518,
+      "total": 329160,
+      "sum": 0,
+      "max": 0,
+      "different": 0,
+      "above": 0,
+      "samples": [],
+      "repeat": 0,
+      "peak": 0
+    }
+  },
+  {
+    "file": "profile-now-390-west-street",
+    "width": 390,
+    "height": 844,
+    "name": "west-street",
+    "variant": "now",
+    "pos": [
+      48,
+      557
+    ],
+    "camera": [
+      49.604851337917886,
+      1.88,
+      560.9042261234697
+    ],
+    "info": {
+      "fps": 60.00393468424159,
+      "quality": 1,
+      "paused": false,
+      "draws": 330,
+      "triangles": 1055619
+    },
+    "passes": [
+      [
+        "reflect",
+        166,
+        528191
+      ],
+      [
+        "main",
+        164,
+        527428
+      ]
+    ],
+    "top": [
+      [
+        "reflect hero ",
+        98286
+      ],
+      [
+        "main hero ",
+        98286
+      ],
+      [
+        "reflect saloon close 8104v",
+        27264
+      ],
+      [
+        "main saloon close 8104v",
+        27264
+      ],
+      [
+        "reflect street 300 840v",
+        24360
+      ],
+      [
+        "reflect street 200 840v",
+        24360
+      ],
+      [
+        "main street 300 840v",
+        24360
+      ],
+      [
+        "main street 200 840v",
+        24360
+      ],
+      [
+        "reflect Teheran • Water Clock 24v",
+        20712
+      ],
+      [
+        "main Teheran • Water Clock 24v",
+        20712
+      ],
+      [
+        "reflect street 200 64v",
+        20320
+      ]
+    ],
+    "submission": 2.6,
+    "p95": 16.7,
+    "control": {
+      "mask": [
+        false,
+        false,
+        false
+      ],
+      "before": 523709,
+      "after": 523709,
+      "total": 329160,
+      "sum": 0,
+      "max": 0,
+      "different": 0,
+      "above": 0,
+      "samples": [],
+      "repeat": 0,
+      "peak": 0
+    }
+  },
+  {
+    "file": "profile-now-844-square",
+    "width": 844,
+    "height": 390,
+    "name": "square",
+    "variant": "now",
+    "pos": [
+      58.01,
+      535
+    ],
+    "camera": [
+      54.5500000717652,
+      1.88,
+      534.9992952907152
+    ],
+    "info": {
+      "fps": 46.26895058082299,
+      "quality": 1,
+      "paused": false,
+      "draws": 310,
+      "triangles": 1079602
+    },
+    "passes": [
+      [
+        "reflect",
+        104,
+        378534
+      ],
+      [
+        "main",
+        206,
+        701068
+      ]
+    ],
+    "top": [
+      [
+        "main parked ",
+        129629
+      ],
+      [
+        "main hero ",
+        98286
+      ],
+      [
+        "main Teheran • Water Clock 24v",
+        33216
+      ],
+      [
+        "reflect saloon close 8104v",
+        27264
+      ],
+      [
+        "main saloon close 8104v",
+        27264
+      ],
+      [
+        "reflect Teheran • Water Clock 24v",
+        26496
+      ],
+      [
+        "reflect street 200 840v",
+        24360
+      ],
+      [
+        "reflect street 300 840v",
+        24360
+      ],
+      [
+        "main street 200 840v",
+        24360
+      ],
+      [
+        "main street 300 840v",
+        24360
+      ],
+      [
+        "reflect street 200 64v",
+        20320
+      ]
+    ],
+    "submission": 2.6,
+    "p95": 16.7,
+    "control": {
+      "mask": [
+        true,
+        true,
+        true
+      ],
+      "before": 609151,
+      "after": 370122,
+      "total": 329160,
+      "sum": 0,
+      "max": 0,
+      "different": 0,
+      "above": 0,
+      "samples": [],
+      "repeat": 0,
+      "peak": 0
+    }
+  },
+  {
+    "file": "profile-now-844-clock",
+    "width": 844,
+    "height": 390,
+    "name": "clock",
+    "variant": "now",
+    "pos": [
+      67.8,
+      539
+    ],
+    "camera": [
+      64.77895989090399,
+      1.88,
+      537.3133119259231
+    ],
+    "info": {
+      "fps": 46.26895058082299,
+      "quality": 1,
+      "paused": false,
+      "draws": 299,
+      "triangles": 886099
+    },
+    "passes": [
+      [
+        "reflect",
+        106,
+        344545
+      ],
+      [
+        "main",
+        193,
+        541554
+      ]
+    ],
+    "top": [
+      [
+        "main hero ",
+        98286
+      ],
+      [
+        "main Teheran • Water Clock 24v",
+        33216
+      ],
+      [
+        "reflect Teheran • Water Clock 24v",
+        26496
+      ],
+      [
+        "reflect street 200 840v",
+        24360
+      ],
+      [
+        "reflect street 300 840v",
+        24360
+      ],
+      [
+        "main street 200 840v",
+        24360
+      ],
+      [
+        "main street 300 840v",
+        24360
+      ],
+      [
+        "reflect street 200 64v",
+        20320
+      ],
+      [
+        "main street 200 64v",
+        20320
+      ],
+      [
+        "reflect saloon close 8104v",
+        18176
+      ],
+      [
+        "main saloon close 8104v",
+        18176
+      ]
+    ],
+    "submission": 2,
+    "p95": 16.7,
+    "control": {
+      "mask": [
+        true,
+        true,
+        true
+      ],
+      "before": 439699,
+      "after": 341815,
+      "total": 329160,
+      "sum": 0,
+      "max": 0,
+      "different": 0,
+      "above": 0,
+      "samples": [],
+      "repeat": 0,
+      "peak": 0
+    }
+  },
+  {
+    "file": "profile-now-844-landing",
+    "width": 844,
+    "height": 390,
+    "name": "landing",
+    "variant": "now",
+    "pos": [
+      91.26,
+      537.32
+    ],
+    "camera": [
+      87.8063924451585,
+      2.853735322623079,
+      537.5302257290191
+    ],
+    "info": {
+      "fps": 56.99430056994297,
+      "quality": 1,
+      "paused": false,
+      "draws": 257,
+      "triangles": 819691
+    },
+    "passes": [
+      [
+        "reflect",
+        94,
+        318088
+      ],
+      [
+        "main",
+        163,
+        501603
+      ]
+    ],
+    "top": [
+      [
+        "main hero ",
+        98286
+      ],
+      [
+        "main Teheran • Water Clock 24v",
+        32448
+      ],
+      [
+        "reflect Teheran • Water Clock 24v",
+        26496
+      ],
+      [
+        "reflect street 200 840v",
+        24360
+      ],
+      [
+        "reflect street 300 840v",
+        24360
+      ],
+      [
+        "main street 200 840v",
+        24360
+      ],
+      [
+        "main street 300 840v",
+        24360
+      ],
+      [
+        "reflect saloon distant 1644v",
+        20496
+      ],
+      [
+        "main saloon distant 1644v",
+        20496
+      ],
+      [
+        "reflect street 200 64v",
+        20320
+      ],
+      [
+        "main street 200 64v",
+        20320
+      ]
+    ],
+    "submission": 2.4,
+    "p95": 16.8,
+    "control": {
+      "mask": [
+        true,
+        true,
+        true
+      ],
+      "before": 360832,
+      "after": 318088,
+      "total": 329160,
+      "sum": 0,
+      "max": 0,
+      "different": 0,
+      "above": 0,
+      "samples": [],
+      "repeat": 0,
+      "peak": 0
+    }
+  },
+  {
+    "file": "profile-now-844-terrace",
+    "width": 844,
+    "height": 390,
+    "name": "terrace",
+    "variant": "now",
+    "pos": [
+      111,
+      535
+    ],
+    "camera": [
+      114.45133265365003,
+      6.68,
+      535.2447507177702
+    ],
+    "info": {
+      "fps": 60.009837678307896,
+      "quality": 1,
+      "paused": false,
+      "draws": 377,
+      "triangles": 1054889
+    },
+    "passes": [
+      [
+        "reflect",
+        124,
+        315310
+      ],
+      [
+        "main",
+        253,
+        739579
+      ]
+    ],
+    "top": [
+      [
+        "main parked ",
+        187819
+      ],
+      [
+        "main hero ",
+        98286
+      ],
+      [
+        "main parked wheel",
+        44832
+      ],
+      [
+        "main Teheran • Water Clock 24v",
+        33216
+      ],
+      [
+        "reflect Teheran • Water Clock 24v",
+        26496
+      ],
+      [
+        "reflect street 300 840v",
+        24360
+      ],
+      [
+        "reflect street 200 840v",
+        24360
+      ],
+      [
+        "main street 300 840v",
+        24360
+      ],
+      [
+        "main street 200 840v",
+        24360
+      ],
+      [
+        "reflect saloon distant 1644v",
+        20496
+      ],
+      [
+        "main saloon distant 1644v",
+        20496
+      ]
+    ],
+    "submission": 2.9,
+    "p95": 16.7,
+    "control": {
+      "mask": [
+        true,
+        true,
+        true
+      ],
+      "before": 613245,
+      "after": 322496,
+      "total": 329160,
+      "sum": 0,
+      "max": 0,
+      "different": 0,
+      "above": 0,
+      "samples": [],
+      "repeat": 0,
+      "peak": 0
+    }
+  },
+  {
+    "file": "profile-now-844-doors",
+    "width": 844,
+    "height": 390,
+    "name": "doors",
+    "variant": "now",
+    "pos": [
+      55,
+      490
+    ],
+    "camera": [
+      51.54446290184448,
+      1.88,
+      490.1756797178702
+    ],
+    "info": {
+      "fps": 59,
+      "quality": 1,
+      "paused": false,
+      "draws": 285,
+      "triangles": 925701
+    },
+    "passes": [
+      [
+        "reflect",
+        115,
+        380458
+      ],
+      [
+        "main",
+        170,
+        545243
+      ]
+    ],
+    "top": [
+      [
+        "main hero ",
+        98286
+      ],
+      [
+        "reflect Teheran • Water Clock 24v",
+        32448
+      ],
+      [
+        "main Teheran • Water Clock 24v",
+        32448
+      ],
+      [
+        "reflect street 200 840v",
+        24360
+      ],
+      [
+        "reflect street 300 840v",
+        24360
+      ],
+      [
+        "main street 200 840v",
+        24360
+      ],
+      [
+        "main street 300 840v",
+        24360
+      ],
+      [
+        "reflect street 200 64v",
+        20320
+      ],
+      [
+        "main street 200 64v",
+        20320
+      ],
+      [
+        "reflect estate close 8152v",
+        18224
+      ],
+      [
+        "main estate close 8152v",
+        18224
+      ]
+    ],
+    "submission": 2.5,
+    "p95": 16.8,
+    "control": {
+      "mask": [
+        true,
+        false,
+        false
+      ],
+      "before": 442818,
+      "after": 373054,
+      "total": 329160,
+      "sum": 0,
+      "max": 0,
+      "different": 0,
+      "above": 0,
+      "samples": [],
+      "repeat": 0,
+      "peak": 0
+    }
+  },
+  {
+    "file": "profile-now-844-west-street",
+    "width": 844,
+    "height": 390,
+    "name": "west-street",
+    "variant": "now",
+    "pos": [
+      48,
+      557
+    ],
+    "camera": [
+      49.31545191632614,
+      1.88,
+      560.2001853471063
+    ],
+    "info": {
+      "fps": 59.99999999999996,
+      "quality": 1,
+      "paused": false,
+      "draws": 450,
+      "triangles": 1470104
+    },
+    "passes": [
+      [
+        "reflect",
+        211,
+        685571
+      ],
+      [
+        "main",
+        239,
+        784533
+      ]
+    ],
+    "top": [
+      [
+        "reflect parked ",
+        187819
+      ],
+      [
+        "main parked ",
+        187819
+      ],
+      [
+        "main hero ",
+        98286
+      ],
+      [
+        "reflect parked wheel",
+        44832
+      ],
+      [
+        "main parked wheel",
+        44832
+      ],
+      [
+        "reflect saloon close 8104v",
+        27264
+      ],
+      [
+        "main saloon close 8104v",
+        27264
+      ],
+      [
+        "reflect Teheran • Water Clock 24v",
+        26316
+      ],
+      [
+        "main Teheran • Water Clock 24v",
+        26316
+      ],
+      [
+        "reflect street 300 840v",
+        24360
+      ],
+      [
+        "reflect street 200 840v",
+        24360
+      ]
+    ],
+    "submission": 3.1,
+    "p95": 16.7,
+    "control": {
+      "mask": [
+        false,
+        false,
+        false
+      ],
+      "before": 685569,
+      "after": 685569,
+      "total": 329160,
+      "sum": 0,
+      "max": 0,
+      "different": 0,
+      "above": 0,
+      "samples": [],
+      "repeat": 0,
+      "peak": 0
+    }
+  }
+]

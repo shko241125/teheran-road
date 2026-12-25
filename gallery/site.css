@@ -715,11 +715,16 @@ dialog .compare img {
   object-fit: contain;
 }
 
+#gardenGuide[hidden],
 #sceneLink[hidden] {
   display: none;
 }
-#sceneLink {
-  margin-top: 12px;
+#sceneLink,
+#gardenGuide {
+  margin: 12px 16px 0 0;
+}
+#gardenGuide {
+  color: var(--blue);
 }
 
 .enter .invite {

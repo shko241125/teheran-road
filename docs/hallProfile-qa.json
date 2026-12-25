@@ -1,0 +1,10 @@
+{
+  "version": "159.0.8154.113",
+  "timing": [],
+  "checks": [
+    "Profile the stair, pool and entrances in the main and reflection passes"
+  ],
+  "result": [],
+  "errors": [],
+  "slowBrowserCleanupMs": 26272
+}

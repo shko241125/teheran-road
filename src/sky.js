@@ -291,12 +291,14 @@ export function atmosphere(scene) {
       renderer.setRenderTarget(target)
       // The line from the mirrored camera to the actor only intersects
       // dry stone if both are in the hall. Stone uses its own reflection.
-      const show = room?.actor.visible
+      const show = room?.actor?.visible
+      if (room?.omit) for (const body of room.omit) body.visible = false
       if (show) room.actor.visible = false
       try {
         renderer.render(scene, reflected)
       } finally {
         if (show) room.actor.visible = true
+        if (room?.omit) for (const body of room.omit) body.visible = true
       }
       renderer.setRenderTarget(null)
       road.visible = true

@@ -1,0 +1,9 @@
+{
+  "version": "159.0.8154.113",
+  "timing": [],
+  "checks": [
+    "Switch between mapped and authored layers, scrub the measured walk and verify all six views"
+  ],
+  "result": [],
+  "errors": []
+}

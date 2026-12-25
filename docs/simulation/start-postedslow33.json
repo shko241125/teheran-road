@@ -1,0 +1,1526 @@
+[
+  {
+    "kind": "slow",
+    "cached": false,
+    "rateMbps": 1,
+    "latencyMs": 150,
+    "cpuThrottle": 4,
+    "run": 0,
+    "reference08": false,
+    "active": 4944,
+    "painted": 4995,
+    "fcp": 388,
+    "net": {
+      "path": "",
+      "duration": 4563,
+      "start": 0,
+      "finish": 442,
+      "transferred": 28317,
+      "encoded": 28017
+    },
+    "requests": [
+      {
+        "path": "engine-0729ff409292.js",
+        "duration": 3215,
+        "start": 189,
+        "finish": 3404,
+        "transferred": 140890,
+        "encoded": 140590
+      },
+      {
+        "path": "chunk-3JE74UUO.js",
+        "duration": 467,
+        "start": 452,
+        "finish": 919,
+        "transferred": 8116,
+        "encoded": 7816
+      },
+      {
+        "path": "chunk-MT3F77AR.js",
+        "duration": 1535,
+        "start": 452,
+        "finish": 1988,
+        "transferred": 41012,
+        "encoded": 40712
+      },
+      {
+        "path": "game.js",
+        "duration": 2243,
+        "start": 452,
+        "finish": 2695,
+        "transferred": 69616,
+        "encoded": 69316
+      },
+      {
+        "path": "chunk-AYRAZOP3.js",
+        "duration": 3250,
+        "start": 452,
+        "finish": 3702,
+        "transferred": 150088,
+        "encoded": 149788
+      }
+    ],
+    "critical": 428,
+    "long": [
+      [
+        3410,
+        356
+      ],
+      [
+        3788,
+        775
+      ],
+      [
+        4563,
+        391
+      ]
+    ],
+    "marks": [
+      [
+        "body-start",
+        3427
+      ],
+      [
+        "body-ready",
+        3766
+      ],
+      [
+        "nightline-2",
+        3934
+      ],
+      [
+        "context",
+        3963
+      ],
+      [
+        "nightline-3",
+        4272
+      ],
+      [
+        "prime-begin",
+        4273
+      ],
+      [
+        "prime-sent",
+        4332
+      ],
+      [
+        "traffic",
+        4483
+      ],
+      [
+        "body-used",
+        4486
+      ],
+      [
+        "vehicle",
+        4487
+      ],
+      [
+        "paint-begin",
+        4487
+      ],
+      [
+        "paint-sent",
+        4537
+      ],
+      [
+        "nightline-4",
+        4552
+      ],
+      [
+        "nightline-5",
+        4943
+      ]
+    ]
+  },
+  {
+    "kind": "slow",
+    "cached": true,
+    "rateMbps": 1,
+    "latencyMs": 150,
+    "cpuThrottle": 4,
+    "run": 0,
+    "reference08": false,
+    "active": 1372,
+    "painted": 1448,
+    "fcp": 268,
+    "net": {
+      "path": "",
+      "duration": 1450,
+      "start": 0,
+      "finish": 188,
+      "transferred": 300,
+      "encoded": 28017
+    },
+    "requests": [
+      {
+        "path": "engine-0729ff409292.js",
+        "duration": 0,
+        "start": 228,
+        "finish": 228,
+        "transferred": 0,
+        "encoded": 140590
+      },
+      {
+        "path": "chunk-3JE74UUO.js",
+        "duration": 0,
+        "start": 229,
+        "finish": 229,
+        "transferred": 0,
+        "encoded": 7816
+      },
+      {
+        "path": "chunk-MT3F77AR.js",
+        "duration": 0,
+        "start": 229,
+        "finish": 229,
+        "transferred": 0,
+        "encoded": 40712
+      },
+      {
+        "path": "chunk-AYRAZOP3.js",
+        "duration": 0,
+        "start": 229,
+        "finish": 229,
+        "transferred": 0,
+        "encoded": 149788
+      },
+      {
+        "path": "game.js",
+        "duration": 0,
+        "start": 229,
+        "finish": 229,
+        "transferred": 0,
+        "encoded": 69316
+      }
+    ],
+    "critical": 0,
+    "long": [
+      [
+        260,
+        847
+      ],
+      [
+        1151,
+        228
+      ]
+    ],
+    "marks": [
+      [
+        "nightline-2",
+        403
+      ],
+      [
+        "context",
+        421
+      ],
+      [
+        "nightline-3",
+        603
+      ],
+      [
+        "prime-begin",
+        604
+      ],
+      [
+        "prime-sent",
+        653
+      ],
+      [
+        "traffic",
+        803
+      ],
+      [
+        "vehicle",
+        1047
+      ],
+      [
+        "paint-begin",
+        1048
+      ],
+      [
+        "paint-sent",
+        1091
+      ],
+      [
+        "nightline-4",
+        1102
+      ],
+      [
+        "nightline-5",
+        1371
+      ]
+    ]
+  },
+  {
+    "kind": "slow-lite",
+    "cached": false,
+    "rateMbps": 1,
+    "latencyMs": 150,
+    "cpuThrottle": 4,
+    "run": 0,
+    "reference08": false,
+    "active": 4829,
+    "painted": 4867,
+    "fcp": 384,
+    "net": {
+      "path": "",
+      "duration": 4533,
+      "start": 0,
+      "finish": 449,
+      "transferred": 28317,
+      "encoded": 28017
+    },
+    "requests": [
+      {
+        "path": "engine-0729ff409292.js",
+        "duration": 3211,
+        "start": 202,
+        "finish": 3413,
+        "transferred": 140890,
+        "encoded": 140590
+      },
+      {
+        "path": "chunk-3JE74UUO.js",
+        "duration": 510,
+        "start": 459,
+        "finish": 969,
+        "transferred": 8116,
+        "encoded": 7816
+      },
+      {
+        "path": "chunk-MT3F77AR.js",
+        "duration": 1553,
+        "start": 459,
+        "finish": 2013,
+        "transferred": 41012,
+        "encoded": 40712
+      },
+      {
+        "path": "chunk-AYRAZOP3.js",
+        "duration": 3243,
+        "start": 459,
+        "finish": 3702,
+        "transferred": 150088,
+        "encoded": 149788
+      },
+      {
+        "path": "game.js",
+        "duration": 2248,
+        "start": 460,
+        "finish": 2708,
+        "transferred": 69616,
+        "encoded": 69316
+      }
+    ],
+    "critical": 428,
+    "long": [
+      [
+        3418,
+        354
+      ],
+      [
+        3795,
+        738
+      ],
+      [
+        4649,
+        190
+      ]
+    ],
+    "marks": [
+      [
+        "body-start",
+        3434
+      ],
+      [
+        "body-ready",
+        3772
+      ],
+      [
+        "nightline-2",
+        3953
+      ],
+      [
+        "context",
+        3981
+      ],
+      [
+        "nightline-3",
+        4287
+      ],
+      [
+        "prime-begin",
+        4289
+      ],
+      [
+        "prime-sent",
+        4324
+      ],
+      [
+        "traffic",
+        4473
+      ],
+      [
+        "body-used",
+        4475
+      ],
+      [
+        "vehicle",
+        4475
+      ],
+      [
+        "paint-begin",
+        4477
+      ],
+      [
+        "paint-sent",
+        4505
+      ],
+      [
+        "nightline-4",
+        4523
+      ],
+      [
+        "nightline-5",
+        4828
+      ]
+    ]
+  },
+  {
+    "kind": "slow-lite",
+    "cached": true,
+    "rateMbps": 1,
+    "latencyMs": 150,
+    "cpuThrottle": 4,
+    "run": 0,
+    "reference08": false,
+    "active": 1274,
+    "painted": 1342,
+    "fcp": 1296,
+    "net": {
+      "path": "",
+      "duration": 1343,
+      "start": 0,
+      "finish": 188,
+      "transferred": 300,
+      "encoded": 28017
+    },
+    "requests": [
+      {
+        "path": "engine-0729ff409292.js",
+        "duration": 0,
+        "start": 227,
+        "finish": 227,
+        "transferred": 0,
+        "encoded": 140590
+      },
+      {
+        "path": "chunk-3JE74UUO.js",
+        "duration": 0,
+        "start": 227,
+        "finish": 227,
+        "transferred": 0,
+        "encoded": 7816
+      },
+      {
+        "path": "chunk-MT3F77AR.js",
+        "duration": 0,
+        "start": 228,
+        "finish": 228,
+        "transferred": 0,
+        "encoded": 40712
+      },
+      {
+        "path": "chunk-AYRAZOP3.js",
+        "duration": 0,
+        "start": 228,
+        "finish": 228,
+        "transferred": 0,
+        "encoded": 149788
+      },
+      {
+        "path": "game.js",
+        "duration": 0,
+        "start": 228,
+        "finish": 228,
+        "transferred": 0,
+        "encoded": 69316
+      }
+    ],
+    "critical": 0,
+    "long": [
+      [
+        249,
+        822
+      ],
+      [
+        1115,
+        166
+      ]
+    ],
+    "marks": [
+      [
+        "nightline-2",
+        392
+      ],
+      [
+        "context",
+        410
+      ],
+      [
+        "nightline-3",
+        596
+      ],
+      [
+        "prime-begin",
+        597
+      ],
+      [
+        "prime-sent",
+        620
+      ],
+      [
+        "traffic",
+        769
+      ],
+      [
+        "vehicle",
+        1025
+      ],
+      [
+        "paint-begin",
+        1025
+      ],
+      [
+        "paint-sent",
+        1048
+      ],
+      [
+        "nightline-4",
+        1065
+      ],
+      [
+        "nightline-5",
+        1273
+      ]
+    ]
+  },
+  {
+    "kind": "slow-lite",
+    "cached": false,
+    "rateMbps": 1,
+    "latencyMs": 150,
+    "cpuThrottle": 4,
+    "run": 1,
+    "reference08": false,
+    "active": 4960,
+    "painted": 5000,
+    "fcp": 492,
+    "net": {
+      "path": "",
+      "duration": 4660,
+      "start": 0,
+      "finish": 558,
+      "transferred": 28317,
+      "encoded": 28017
+    },
+    "requests": [
+      {
+        "path": "engine-0729ff409292.js",
+        "duration": 3220,
+        "start": 307,
+        "finish": 3526,
+        "transferred": 140890,
+        "encoded": 140590
+      },
+      {
+        "path": "chunk-3JE74UUO.js",
+        "duration": 497,
+        "start": 564,
+        "finish": 1062,
+        "transferred": 8116,
+        "encoded": 7816
+      },
+      {
+        "path": "chunk-MT3F77AR.js",
+        "duration": 1532,
+        "start": 564,
+        "finish": 2096,
+        "transferred": 41012,
+        "encoded": 40712
+      },
+      {
+        "path": "game.js",
+        "duration": 2273,
+        "start": 565,
+        "finish": 2837,
+        "transferred": 69616,
+        "encoded": 69316
+      },
+      {
+        "path": "chunk-AYRAZOP3.js",
+        "duration": 3260,
+        "start": 565,
+        "finish": 3824,
+        "transferred": 150088,
+        "encoded": 149788
+      }
+    ],
+    "critical": 428,
+    "long": [
+      [
+        3533,
+        355
+      ],
+      [
+        3910,
+        750
+      ],
+      [
+        4777,
+        193
+      ]
+    ],
+    "marks": [
+      [
+        "body-start",
+        3548
+      ],
+      [
+        "body-ready",
+        3888
+      ],
+      [
+        "nightline-2",
+        4070
+      ],
+      [
+        "context",
+        4097
+      ],
+      [
+        "nightline-3",
+        4409
+      ],
+      [
+        "prime-begin",
+        4410
+      ],
+      [
+        "prime-sent",
+        4446
+      ],
+      [
+        "traffic",
+        4598
+      ],
+      [
+        "body-used",
+        4602
+      ],
+      [
+        "vehicle",
+        4602
+      ],
+      [
+        "paint-begin",
+        4603
+      ],
+      [
+        "paint-sent",
+        4631
+      ],
+      [
+        "nightline-4",
+        4649
+      ],
+      [
+        "nightline-5",
+        4960
+      ]
+    ]
+  },
+  {
+    "kind": "slow-lite",
+    "cached": true,
+    "rateMbps": 1,
+    "latencyMs": 150,
+    "cpuThrottle": 4,
+    "run": 1,
+    "reference08": false,
+    "active": 1263,
+    "painted": 1330,
+    "fcp": 1280,
+    "net": {
+      "path": "",
+      "duration": 1333,
+      "start": 0,
+      "finish": 183,
+      "transferred": 300,
+      "encoded": 28017
+    },
+    "requests": [
+      {
+        "path": "engine-0729ff409292.js",
+        "duration": 0,
+        "start": 220,
+        "finish": 220,
+        "transferred": 0,
+        "encoded": 140590
+      },
+      {
+        "path": "chunk-3JE74UUO.js",
+        "duration": 0,
+        "start": 221,
+        "finish": 221,
+        "transferred": 0,
+        "encoded": 7816
+      },
+      {
+        "path": "chunk-MT3F77AR.js",
+        "duration": 0,
+        "start": 221,
+        "finish": 221,
+        "transferred": 0,
+        "encoded": 40712
+      },
+      {
+        "path": "chunk-AYRAZOP3.js",
+        "duration": 0,
+        "start": 221,
+        "finish": 221,
+        "transferred": 0,
+        "encoded": 149788
+      },
+      {
+        "path": "game.js",
+        "duration": 0,
+        "start": 221,
+        "finish": 221,
+        "transferred": 0,
+        "encoded": 69316
+      }
+    ],
+    "critical": 0,
+    "long": [
+      [
+        242,
+        819
+      ],
+      [
+        1061,
+        211
+      ]
+    ],
+    "marks": [
+      [
+        "nightline-2",
+        389
+      ],
+      [
+        "context",
+        408
+      ],
+      [
+        "nightline-3",
+        593
+      ],
+      [
+        "prime-begin",
+        594
+      ],
+      [
+        "prime-sent",
+        615
+      ],
+      [
+        "traffic",
+        765
+      ],
+      [
+        "vehicle",
+        1014
+      ],
+      [
+        "paint-begin",
+        1014
+      ],
+      [
+        "paint-sent",
+        1036
+      ],
+      [
+        "nightline-4",
+        1054
+      ],
+      [
+        "nightline-5",
+        1262
+      ]
+    ]
+  },
+  {
+    "kind": "slow",
+    "cached": false,
+    "rateMbps": 1,
+    "latencyMs": 150,
+    "cpuThrottle": 4,
+    "run": 1,
+    "reference08": false,
+    "active": 4944,
+    "painted": 4992,
+    "fcp": 372,
+    "net": {
+      "path": "",
+      "duration": 4574,
+      "start": 0,
+      "finish": 439,
+      "transferred": 28317,
+      "encoded": 28017
+    },
+    "requests": [
+      {
+        "path": "engine-0729ff409292.js",
+        "duration": 3219,
+        "start": 184,
+        "finish": 3403,
+        "transferred": 140890,
+        "encoded": 140590
+      },
+      {
+        "path": "chunk-3JE74UUO.js",
+        "duration": 470,
+        "start": 446,
+        "finish": 916,
+        "transferred": 8116,
+        "encoded": 7816
+      },
+      {
+        "path": "chunk-MT3F77AR.js",
+        "duration": 1564,
+        "start": 446,
+        "finish": 2009,
+        "transferred": 41012,
+        "encoded": 40712
+      },
+      {
+        "path": "chunk-AYRAZOP3.js",
+        "duration": 3245,
+        "start": 446,
+        "finish": 3691,
+        "transferred": 150088,
+        "encoded": 149788
+      },
+      {
+        "path": "game.js",
+        "duration": 2246,
+        "start": 446,
+        "finish": 2692,
+        "transferred": 69616,
+        "encoded": 69316
+      }
+    ],
+    "critical": 428,
+    "long": [
+      [
+        3409,
+        355
+      ],
+      [
+        3786,
+        788
+      ],
+      [
+        4690,
+        265
+      ]
+    ],
+    "marks": [
+      [
+        "body-start",
+        3425
+      ],
+      [
+        "body-ready",
+        3764
+      ],
+      [
+        "nightline-2",
+        3932
+      ],
+      [
+        "context",
+        3960
+      ],
+      [
+        "nightline-3",
+        4281
+      ],
+      [
+        "prime-begin",
+        4282
+      ],
+      [
+        "prime-sent",
+        4344
+      ],
+      [
+        "traffic",
+        4503
+      ],
+      [
+        "body-used",
+        4507
+      ],
+      [
+        "vehicle",
+        4507
+      ],
+      [
+        "paint-begin",
+        4507
+      ],
+      [
+        "paint-sent",
+        4549
+      ],
+      [
+        "nightline-4",
+        4564
+      ],
+      [
+        "nightline-5",
+        4943
+      ]
+    ]
+  },
+  {
+    "kind": "slow",
+    "cached": true,
+    "rateMbps": 1,
+    "latencyMs": 150,
+    "cpuThrottle": 4,
+    "run": 1,
+    "reference08": false,
+    "active": 1599,
+    "painted": 1676,
+    "fcp": 412,
+    "net": {
+      "path": "",
+      "duration": 1678,
+      "start": 0,
+      "finish": 459,
+      "transferred": 28317,
+      "encoded": 28017
+    },
+    "requests": [
+      {
+        "path": "engine-0729ff409292.js",
+        "duration": 0,
+        "start": 260,
+        "finish": 260,
+        "transferred": 0,
+        "encoded": 140590
+      },
+      {
+        "path": "chunk-3JE74UUO.js",
+        "duration": 0,
+        "start": 463,
+        "finish": 463,
+        "transferred": 0,
+        "encoded": 7816
+      },
+      {
+        "path": "chunk-MT3F77AR.js",
+        "duration": 0,
+        "start": 463,
+        "finish": 463,
+        "transferred": 0,
+        "encoded": 40712
+      },
+      {
+        "path": "chunk-AYRAZOP3.js",
+        "duration": 0,
+        "start": 463,
+        "finish": 463,
+        "transferred": 0,
+        "encoded": 149788
+      },
+      {
+        "path": "game.js",
+        "duration": 0,
+        "start": 464,
+        "finish": 464,
+        "transferred": 0,
+        "encoded": 69316
+      }
+    ],
+    "critical": 28,
+    "long": [
+      [
+        471,
+        850
+      ],
+      [
+        1365,
+        241
+      ]
+    ],
+    "marks": [
+      [
+        "nightline-2",
+        609
+      ],
+      [
+        "context",
+        628
+      ],
+      [
+        "nightline-3",
+        808
+      ],
+      [
+        "prime-begin",
+        808
+      ],
+      [
+        "prime-sent",
+        854
+      ],
+      [
+        "traffic",
+        1001
+      ],
+      [
+        "vehicle",
+        1262
+      ],
+      [
+        "paint-begin",
+        1262
+      ],
+      [
+        "paint-sent",
+        1304
+      ],
+      [
+        "nightline-4",
+        1316
+      ],
+      [
+        "nightline-5",
+        1598
+      ]
+    ]
+  },
+  {
+    "kind": "slow",
+    "cached": false,
+    "rateMbps": 1,
+    "latencyMs": 150,
+    "cpuThrottle": 4,
+    "run": 2,
+    "reference08": false,
+    "active": 5156,
+    "painted": 5207,
+    "fcp": 376,
+    "net": {
+      "path": "",
+      "duration": 4766,
+      "start": 0,
+      "finish": 396,
+      "transferred": 28317,
+      "encoded": 28017
+    },
+    "requests": [
+      {
+        "path": "engine-0729ff409292.js",
+        "duration": 3404,
+        "start": 191,
+        "finish": 3596,
+        "transferred": 140890,
+        "encoded": 140590
+      },
+      {
+        "path": "chunk-3JE74UUO.js",
+        "duration": 548,
+        "start": 423,
+        "finish": 971,
+        "transferred": 8116,
+        "encoded": 7816
+      },
+      {
+        "path": "chunk-MT3F77AR.js",
+        "duration": 1397,
+        "start": 423,
+        "finish": 1820,
+        "transferred": 41012,
+        "encoded": 40712
+      },
+      {
+        "path": "game.js",
+        "duration": 2261,
+        "start": 423,
+        "finish": 2684,
+        "transferred": 69616,
+        "encoded": 69316
+      },
+      {
+        "path": "chunk-AYRAZOP3.js",
+        "duration": 3392,
+        "start": 423,
+        "finish": 3815,
+        "transferred": 150088,
+        "encoded": 149788
+      }
+    ],
+    "critical": 428,
+    "long": [
+      [
+        3604,
+        355
+      ],
+      [
+        3980,
+        786
+      ],
+      [
+        4881,
+        287
+      ]
+    ],
+    "marks": [
+      [
+        "body-start",
+        3621
+      ],
+      [
+        "body-ready",
+        3960
+      ],
+      [
+        "nightline-2",
+        4130
+      ],
+      [
+        "context",
+        4158
+      ],
+      [
+        "nightline-3",
+        4468
+      ],
+      [
+        "prime-begin",
+        4469
+      ],
+      [
+        "prime-sent",
+        4530
+      ],
+      [
+        "traffic",
+        4693
+      ],
+      [
+        "body-used",
+        4697
+      ],
+      [
+        "vehicle",
+        4697
+      ],
+      [
+        "paint-begin",
+        4697
+      ],
+      [
+        "paint-sent",
+        4741
+      ],
+      [
+        "nightline-4",
+        4756
+      ],
+      [
+        "nightline-5",
+        5156
+      ]
+    ]
+  },
+  {
+    "kind": "slow",
+    "cached": true,
+    "rateMbps": 1,
+    "latencyMs": 150,
+    "cpuThrottle": 4,
+    "run": 2,
+    "reference08": false,
+    "active": 1375,
+    "painted": 1451,
+    "fcp": 264,
+    "net": {
+      "path": "",
+      "duration": 1454,
+      "start": 0,
+      "finish": 186,
+      "transferred": 300,
+      "encoded": 28017
+    },
+    "requests": [
+      {
+        "path": "engine-0729ff409292.js",
+        "duration": 0,
+        "start": 224,
+        "finish": 224,
+        "transferred": 0,
+        "encoded": 140590
+      },
+      {
+        "path": "chunk-3JE74UUO.js",
+        "duration": 0,
+        "start": 224,
+        "finish": 224,
+        "transferred": 0,
+        "encoded": 7816
+      },
+      {
+        "path": "chunk-MT3F77AR.js",
+        "duration": 0,
+        "start": 225,
+        "finish": 225,
+        "transferred": 0,
+        "encoded": 40712
+      },
+      {
+        "path": "chunk-AYRAZOP3.js",
+        "duration": 0,
+        "start": 225,
+        "finish": 225,
+        "transferred": 0,
+        "encoded": 149788
+      },
+      {
+        "path": "game.js",
+        "duration": 0,
+        "start": 225,
+        "finish": 225,
+        "transferred": 0,
+        "encoded": 69316
+      }
+    ],
+    "critical": 0,
+    "long": [
+      [
+        256,
+        841
+      ],
+      [
+        1142,
+        240
+      ]
+    ],
+    "marks": [
+      [
+        "nightline-2",
+        396
+      ],
+      [
+        "context",
+        415
+      ],
+      [
+        "nightline-3",
+        595
+      ],
+      [
+        "prime-begin",
+        596
+      ],
+      [
+        "prime-sent",
+        644
+      ],
+      [
+        "traffic",
+        788
+      ],
+      [
+        "vehicle",
+        1036
+      ],
+      [
+        "paint-begin",
+        1036
+      ],
+      [
+        "paint-sent",
+        1080
+      ],
+      [
+        "nightline-4",
+        1092
+      ],
+      [
+        "nightline-5",
+        1375
+      ]
+    ]
+  },
+  {
+    "kind": "slow-lite",
+    "cached": false,
+    "rateMbps": 1,
+    "latencyMs": 150,
+    "cpuThrottle": 4,
+    "run": 2,
+    "reference08": false,
+    "active": 4853,
+    "painted": 4893,
+    "fcp": 388,
+    "net": {
+      "path": "",
+      "duration": 4549,
+      "start": 0,
+      "finish": 452,
+      "transferred": 28317,
+      "encoded": 28017
+    },
+    "requests": [
+      {
+        "path": "engine-0729ff409292.js",
+        "duration": 3224,
+        "start": 204,
+        "finish": 3428,
+        "transferred": 140890,
+        "encoded": 140590
+      },
+      {
+        "path": "chunk-3JE74UUO.js",
+        "duration": 478,
+        "start": 458,
+        "finish": 936,
+        "transferred": 8116,
+        "encoded": 7816
+      },
+      {
+        "path": "chunk-MT3F77AR.js",
+        "duration": 1534,
+        "start": 459,
+        "finish": 1993,
+        "transferred": 41012,
+        "encoded": 40712
+      },
+      {
+        "path": "game.js",
+        "duration": 2228,
+        "start": 459,
+        "finish": 2686,
+        "transferred": 69616,
+        "encoded": 69316
+      },
+      {
+        "path": "chunk-AYRAZOP3.js",
+        "duration": 3245,
+        "start": 459,
+        "finish": 3703,
+        "transferred": 150088,
+        "encoded": 149788
+      }
+    ],
+    "critical": 428,
+    "long": [
+      [
+        3434,
+        357
+      ],
+      [
+        3814,
+        735
+      ],
+      [
+        4666,
+        197
+      ]
+    ],
+    "marks": [
+      [
+        "body-start",
+        3449
+      ],
+      [
+        "body-ready",
+        3791
+      ],
+      [
+        "nightline-2",
+        3973
+      ],
+      [
+        "context",
+        4002
+      ],
+      [
+        "nightline-3",
+        4305
+      ],
+      [
+        "prime-begin",
+        4307
+      ],
+      [
+        "prime-sent",
+        4338
+      ],
+      [
+        "traffic",
+        4491
+      ],
+      [
+        "body-used",
+        4494
+      ],
+      [
+        "vehicle",
+        4494
+      ],
+      [
+        "paint-begin",
+        4495
+      ],
+      [
+        "paint-sent",
+        4520
+      ],
+      [
+        "nightline-4",
+        4538
+      ],
+      [
+        "nightline-5",
+        4852
+      ]
+    ]
+  },
+  {
+    "kind": "slow-lite",
+    "cached": true,
+    "rateMbps": 1,
+    "latencyMs": 150,
+    "cpuThrottle": 4,
+    "run": 2,
+    "reference08": false,
+    "active": 1271,
+    "painted": 1339,
+    "fcp": 1288,
+    "net": {
+      "path": "",
+      "duration": 1341,
+      "start": 0,
+      "finish": 177,
+      "transferred": 300,
+      "encoded": 28017
+    },
+    "requests": [
+      {
+        "path": "engine-0729ff409292.js",
+        "duration": 0,
+        "start": 213,
+        "finish": 213,
+        "transferred": 0,
+        "encoded": 140590
+      },
+      {
+        "path": "chunk-3JE74UUO.js",
+        "duration": 0,
+        "start": 214,
+        "finish": 214,
+        "transferred": 0,
+        "encoded": 7816
+      },
+      {
+        "path": "chunk-MT3F77AR.js",
+        "duration": 0,
+        "start": 214,
+        "finish": 214,
+        "transferred": 0,
+        "encoded": 40712
+      },
+      {
+        "path": "chunk-AYRAZOP3.js",
+        "duration": 0,
+        "start": 214,
+        "finish": 214,
+        "transferred": 0,
+        "encoded": 149788
+      },
+      {
+        "path": "game.js",
+        "duration": 0,
+        "start": 214,
+        "finish": 214,
+        "transferred": 0,
+        "encoded": 69316
+      }
+    ],
+    "critical": 0,
+    "long": [
+      [
+        236,
+        837
+      ],
+      [
+        1116,
+        163
+      ]
+    ],
+    "marks": [
+      [
+        "nightline-2",
+        385
+      ],
+      [
+        "context",
+        406
+      ],
+      [
+        "nightline-3",
+        591
+      ],
+      [
+        "prime-begin",
+        592
+      ],
+      [
+        "prime-sent",
+        614
+      ],
+      [
+        "traffic",
+        762
+      ],
+      [
+        "vehicle",
+        1027
+      ],
+      [
+        "paint-begin",
+        1028
+      ],
+      [
+        "paint-sent",
+        1050
+      ],
+      [
+        "nightline-4",
+        1067
+      ],
+      [
+        "nightline-5",
+        1271
+      ]
+    ]
+  }
+]

@@ -1,5 +1,6 @@
 import { solid } from './clearance.js'
 import { downstairs } from './square-plan.js'
+import { atGrove, axis } from './grove-plan.js'
 import { angleDelta } from './world.js'
 import { clamp } from './sim.js'
 
@@ -25,6 +26,21 @@ export function byCar(g) {
 // 2.5 m road grid. Use A* only when an unobstructed line isn't available.
 // Collapse visible waypoints before walking. No path search in the frame loop.
 export function walkBack(x, z, car) {
+  const direct = localWalk(x, z, car)
+  if (direct || !atGrove(x, z) || car.x > 55 || x <= 60) return direct
+  // The terrace can be over 100 m from a car left on Teheran-ro.
+  // Split at the mapped pedestrian approach, keeping each search local.
+  const entrance = { x: 59, z: axis }
+  const street = localWalk(entrance.x, entrance.z, car)
+  if (!street) return null
+  const inside = localWalk(x, z, entrance)
+  if (!inside) return null
+  let end = inside
+  while (end.next) end = end.next
+  end.next = street
+  return inside
+}
+function localWalk(x, z, car) {
   const start = [x, z],
     goal = [car.x, car.z],
     distance = ([u, v]) => Math.hypot(car.x - u, car.z - v)

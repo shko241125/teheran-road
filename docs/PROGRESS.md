@@ -372,3 +372,19 @@
 - [처음 5.2초 동안 가속 유지](simulation/first-held33.json) 시 8Mbps에서는 30ms 이상 벌어진 프레임이 양쪽 모두 없었다. [1Mbps에서는](simulation/first-heldslow33.json) 두 판 모두 세 번이며 최대 간격은 36→40ms였다. [일반 실행 검사](simulation/qa33.json)는 19항목·151장, 평균 60fps이고 테스트 PC에서 기록한 값이다.
 - 단위 테스트 196개 통과. 빌드는 `13412c4ed6e1`, 단일 HTML은 8,533,196바이트다. 다음 구간은 두 개의 실제 보행로가 닿는 역삼 센터필드다. 외벽, 계단과 조경을 만들고 광장에서 테라스까지 걷기, 차량 복귀와 저속 통신 상태를 검증한다.
 - [32판에서 기다리던 하차](simulation/transition-local33.json), [진입 주소와 수동 복사](simulation/share-local33.json), [설치 경로에서 질감 네 개](simulation/mounted-media33.json), [갤러리와 비교 화면](showcase-qa.json)도 최종판으로 다시 검사했다.
+
+### 33판 공개 서버 확인
+
+- [1ba6242 배포](https://github.com/shko241125/teheran-road/actions/runs/51779733187)가 완료됐다. [게임](https://shko241125.github.io/teheran-road/play/), [핸들](https://shko241125.github.io/teheran-road/play/?studio=helm), [갤러리](https://shko241125.github.io/teheran-road/) HTML은 모두 HTTP 200이며 로컬 배포본과 일치한다. [공개 차고](simulation/helm-live33.json)를 1,450·390·568px에서 조작하고 옆을 볼 때 속도계가 돌아오는지 확인했다.
+- [QR 이미지](simulation/invite-public33.json), [링크 공유와 복사](simulation/share-public33.json), [32판에서 열어 뒀던 탭으로 하차](simulation/transition-public33.json), [네 가지 질감](simulation/pages-media33.json), [다운로드한 파일의 오프라인 플레이와 공개판의 빗길, 편지 수거](simulation/online33.json) 모두 통과했다.
+- 공개 서버에 접속한 Chrome 모바일 에뮬레이션 세 번의 중앙값은 [8Mbps·60ms](simulation/start-posted33.json) 첫 실행 1.059초, 재실행 0.477초다. [1Mbps·150ms와 CPU 4배 감속](simulation/start-postedslow33.json)은 4.944초와 1.375초, 저사양 설정은 4.853초와 1.271초다.
+
+## 34판 · 두 시 십구 분
+
+- [역삼 센터필드의 물시계 정원](https://shko241125.github.io/teheran-road/play/?visit=grove)에 24번째 배지를 추가했다. 2·1·9 세 발판을 밟고 테라스에서 **바늘 돌리기**를 선택하면 해솔과 별의 대화가 열린다. [산책 지도](https://shko241125.github.io/teheran-road/gallery/v34/garden.html)에서는 실제 지도와 게임 시설을 겹쳐 보고 휴대폰으로 플레이한 103.5m의 평면 경로를 따라가 볼 수 있다. [33판과 같은 자리에서 비교](https://shko241125.github.io/teheran-road/#build-34).
+- [지도와 건축 자료, 제작 과정](GARDEN.md)에서 운영사와 설계사 자료를 정리했다. [공개 지도 가공본](../data/centerfield.json)의 경로 29개와 다중 폴리곤 4개에서 건물 사이 보행 구역을 만들고 녹지 13곳을 뚫었다. 높이와 외곽은 기존 자료를 쓴다. 시계와 계단, 상점과 자매 이야기는 창작했다.
+- [키보드와 원형 스틱 두 손가락 입력](simulation/clock34.json)으로 여섯 환경에서 정원 도착부터 차량으로 돌아올 때까지 9,530프레임을 기록했다. 계단 역행 0회, 최대 높이 변화 29.4mm. [경로 연결 실험](../tests/grove.test.mjs)에서 가장 먼 차량까지 직선거리 124.1m로, 108쌍 모두 주차한 차에 탑승했다. [중단·다시 받기 등 일곱 조건](simulation/entries34.json)도 확인했다.
+- [정지 화면과 반사 비교](simulation/stone34.json)에서 수면과 유리 너머 천장에 생긴 미세한 밝기 떨림을 찾아 고쳤다. 18개 장면의 최종 RGB 10,664,820픽셀이 일치하고, 노면 반사에 쓰인 삼각형 합계는 9,549,731개에서 7,315,729개로 23.4% 줄었다.
+- 33판과 비교한 첫 조작 시간은 [8Mbps·60ms](simulation/start-normal34.json) 1.029→1.036초, [1Mbps·150ms와 CPU 4배 감속](simulation/start-slow34.json) 4.953→5.078초다. 내려받은 양은 429→433KiB였다. [첫 5.2초 가속 유지](simulation/first-held34.json)의 후진과 30ms 초과 간격이 두 판 모두 0건이고, [저속 회선](simulation/first-heldslow34.json)에서는 후진 0건에 30ms 초과 간격은 4→3건이었다. 휴대폰 환경은 Chrome 에뮬레이션이다. 다음은 차량과 거리에 필요한 형상 계산을 WebGL 초기화와 분리해 느린 회선에서 작업이 겹치는 시간을 늘리는 실험이다.
+- 빌드 `d257156f0edb`, 단일 HTML 8,585,071바이트. 단위 테스트 206개, [게임 19항목 151장](simulation/qa34.json), [교통 회전과 추격](simulation/turns34.json), [터치](simulation/stick34.json), [하차와 재접속](simulation/arrival34.json), [보행자와 교통](simulation/street34.json), [단일 파일과 지도 수신 두 조건에서 충돌 판정 88,836곳](simulation/heldmap34.json)을 검사했다.
+- [작은 화면 66조합](simulation/narrow-qa34.json), [갤러리 25항목](showcase-qa.json), [33판에서 기다리던 하차](simulation/transition-local34.json), [복사한 공개 주소](simulation/share-local34.json)와 [배포 경로의 질감](simulation/mounted-media34.json)까지 같은 빌드로 통과했다.

@@ -35,6 +35,7 @@ import { atmosphere } from './sky.js'
 import { crewGate } from './crew-gate.js'
 import { traffic } from './motorpool.js'
 import { pedestrians } from './crowd.js'
+import { gardenY, gardenFrame, atGrove, upstairs } from './grove-plan.js'
 import { plazaY, stairFrame } from './square-plan.js'
 import { curbY } from './footpaths.js'
 import { shuttle } from './models.js'
@@ -71,6 +72,14 @@ $('credits').ontoggle = () => {
       $('download').href = URL.createObjectURL(
         new Blob([JSON.stringify(mapData)], { type: 'application/json' })
       )
+    // The online survey loses its west marker after installation.
+    // Only a self-contained HTML file needs the JSON from the 3D module.
+    if (!$('runtime').dataset.grove)
+      kit.garden.request().then(({ survey }) => {
+        $('groveFile').href = URL.createObjectURL(
+          new Blob([JSON.stringify(survey)], { type: 'application/json' })
+        )
+      })
     $('gridFile').href =
       driveGrid.url ||
       URL.createObjectURL(new Blob([JSON.stringify(driveGrid)], { type: 'application/json' }))
@@ -269,6 +278,7 @@ const kit = crewGate({
 })
 // Consult the loader only when an optional story is active. A late or
 // failed import cannot replace the module the player actually resumed.
+Object.defineProperty(game, 'gardenRules', { get: () => kit.garden.current?.rules })
 Object.defineProperty(game, 'stories', { get: () => kit.current?.stories })
 const walkers = new Map()
 function ensureWalker() {
@@ -297,7 +307,8 @@ let cabinDetail = null
 let player = getVehicle(game.vehicleId)
 performance.mark('vehicle')
 prime(renderer, scene, camera, quality, player.root)
-let drawCourtyard, drawEcho, drawPaper, drawSteel, drawSummer
+const stepHeight = (x, z) => (z < 610 ? gardenY(x, z) : plazaY(x, z))
+let drawGarden, drawCourtyard, drawEcho, drawPaper, drawSteel, drawSummer
 let garage
 function getGarage() {
   if (!kit.current) return null
@@ -655,6 +666,7 @@ $('restart').onclick = () => {
 for (const [id, visit] of [
   ['squareVisit', 'visitPlaza'],
   ['steelVisit', 'visitSteel'],
+  ['groveVisit', 'visitGrove'],
   ['glassVisit', 'visitGlass'],
 ]) {
   $(id).onclick = () => {
@@ -671,6 +683,7 @@ $('free').onclick = () => {
 for (const id of [
   'squareVisit',
   'steelVisit',
+  'groveVisit',
   'glassVisit',
   'summerMission',
   'paperMission',
@@ -683,6 +696,7 @@ for (const id of [
   const action = $(id).onclick
   $(id).onclick = () => {
     if (['paperMission', 'squareVisit', 'summerMission'].includes(id)) kit.run(action)
+    else if (id === 'groveVisit') kit.run(action, undefined, 'garden')
     else kit.run(() => kit.run(action), undefined, true)
   }
 }
@@ -743,14 +757,14 @@ function operate() {
   tapTurn(0, 0)
   evade = 0
   game.action()
-  if (before !== game.interaction) clearInput()
+  if (before !== game.interaction || game.grove?.film) clearInput()
 }
 function selectRoute(route) {
   game.choose(route)
   clearInput()
 }
 $('skipCall').onclick = () => {
-  if (endingShot(game.echo) && !paused) operate()
+  if ((endingShot(game.echo) || game.grove?.film) && !paused) operate()
 }
 $('escort').onclick = () => selectRoute('escort')
 $('decoy').onclick = () => selectRoute('decoy')
@@ -771,6 +785,10 @@ function command(k, when = performance.now(), pending = pressed) {
   if (!activeFrame || kit.busy) return
   if (garage?.open) {
     garage.command(k)
+    return
+  }
+  if (!paused && game.grove?.film && !['Escape', 'KeyP', 'KeyM'].includes(k)) {
+    if (k === 'KeyE' || k === 'Enter') operate()
     return
   }
   if (!paused && game.interaction) {
@@ -941,6 +959,7 @@ function hud(dt) {
   episodeHUD(game, motion, touch)
   if (game.stage === 9 || drawSummer) kit.current.summerHUD(game, touch, motion)
   document.body.classList.toggle('onFoot', walk)
+  document.body.classList.toggle('atClock', walk && game.stage === 4 && atGrove(game.x, game.z))
   text(
     'pace',
     game.dodge
@@ -965,9 +984,13 @@ function hud(dt) {
       ? '밀레니엄광장 B1'
       : game.stage === 8
         ? '삼성역 광장'
-        : walk && inAtrium(game.x, game.z, 0)
-          ? '유리홀 1층'
-          : r?.next?.from || currentStreet(game.x, game.z)
+        : walk && atGrove(game.x, game.z)
+          ? upstairs(game.x, game.z)
+            ? '센터필드 계단'
+            : '센터필드'
+          : walk && inAtrium(game.x, game.z, 0)
+            ? '유리홀 1층'
+            : r?.next?.from || currentStreet(game.x, game.z)
   )
   text('count', badges.filter((_, i) => game.earned & (1 << i)).length + ' / ' + badges.length)
   text('action', game.prompt)
@@ -1009,7 +1032,14 @@ function hud(dt) {
     $('target').querySelector('svg').style.transform = 'rotate(' + (a - Math.PI / 4) + 'rad)'
   }
   if ((mapTimer -= dt) <= 0) {
-    drawMap($('mini'), game, false, walk && game.stage === 4 ? kit.current?.hallMap(game.x, game.z) : null)
+    drawMap(
+      $('mini'),
+      game,
+      false,
+      walk && game.stage === 4
+        ? kit.current?.hallMap(game.x, game.z) || kit.garden.current?.groveMap(game.x, game.z)
+        : null
+    )
     mapTimer = 0.066
     const n = -game.a + Math.PI / 2 - 0.334
     const el = $('north')
@@ -1075,6 +1105,17 @@ function frame(now) {
       true
     )
     return
+  }
+  if (!kit.garden.current && game.z < 1230) {
+    if (Math.abs(game.z - 508) < 68 && game.x > 45 && game.x < 200) {
+      kit.run(
+        () => {},
+        () => panel(),
+        'garden'
+      )
+      return
+    }
+    if (kit.garden.status() === 'cold') kit.garden.request().catch(() => {})
   }
   const controls = input()
   t += dt
@@ -1145,7 +1186,7 @@ function frame(now) {
     ensureWalker()
   }
   if (walker) walker.root.visible = walk
-  const ground = walk ? plazaY(x, z) : 0
+  const ground = walk ? stepHeight(x, z) : 0
   if (walk) {
     walker.root.position.set(x, ground + Math.max(rescue?.phase ? 0.048 : 0, curbY(x, z)), z)
     walker.root.rotation.y = -a
@@ -1171,7 +1212,7 @@ function frame(now) {
         jump: game.jump,
         dodge: game.dodge,
         reset: reframe,
-        stair: stairFrame(x, z, a),
+        stair: stairFrame(x, z, a) || gardenFrame(x, z, a),
         voice: kit.current.lineMotion(game.radio),
       }
     )
@@ -1200,6 +1241,9 @@ function frame(now) {
   updateBeacons(game, t)
   updatePeds(game, t, quality)
   updateCity(x, z, quality, game.stage, dt)
+  if (!drawGarden && kit.garden.current && Math.abs(z - 507) < 600)
+    drawGarden = kit.garden.current.groveScene(scene, updateCity.shrubs)
+  if (drawGarden) drawGarden(x, z, quality, t, motion, game)
   if (!drawSteel && kit.current && Math.abs(z - 1834) < 505)
     drawSteel = kit.current.steelScene(updateCity.steel, buildings, renderer, scene, camera)
   if (drawSteel) drawSteel(x, z, quality, t, motion)
@@ -1260,7 +1304,9 @@ function frame(now) {
   // Keep the camera up the slope when descending, and lower it on ascent.
   // On level ground across a rail the ordinary obstruction test still wins.
   const slope =
-    walk && ground < 0 ? clamp((plazaY(x - sx * range, z + cz * range) - ground) / range, -0.24, 0.31) : 0
+    walk && ground !== 0
+      ? clamp((stepHeight(x - sx * range, z + cz * range) - ground) / range, -0.24, 0.31)
+      : 0
   const pitch =
     Math.atan(slope) +
     (eyeView ? 0.041 : walk ? [0.192, 0.31, 0.138][viewIndex] : [0.17, 0.245, 0.098][viewIndex]) +
@@ -1335,7 +1381,8 @@ function frame(now) {
   else if (camera.view?.enabled) camera.clearViewOffset()
   if (game.stage === 8 && drag === null && Math.abs(orbit) < 0.06)
     kit.current.paperCamera(camera, game, portrait, motion)
-  if (endingShot(game.echo)) kit.current.callCamera(camera, game, motion)
+  if (game.grove?.film && drawGarden) drawGarden.view(camera, game.grove.film, motion)
+  else if (endingShot(game.echo)) kit.current.callCamera(camera, game, motion)
   else if (inside) {
     camera.position.fromArray(eyePoint(game.vehicleId))
     player.cabin.localToWorld(camera.position)
@@ -1371,7 +1418,9 @@ function frame(now) {
     t,
     game,
     controls.brake,
-    walk && drawSteel ? drawSteel.view(camera, walker.root) : null
+    walk
+      ? drawGarden?.mirror(camera, walker.root, player.root) || drawSteel?.view(camera, walker.root)
+      : null
   )
   if (game.stage === 9) drawSummer.expose(game.summer, camera)
   hud(dt)
@@ -1461,17 +1510,24 @@ if (!directEpisode) {
   if (visit === 'plaza') game.visitPlaza()
   else if (visit === 'glass') game.visitGlass()
   else if (visit === 'steel') game.visitSteel()
+  else if (visit === 'grove') game.visitGrove()
 }
 if (directEpisode || game.walk || launchParams.has('studio')) {
   boot(4, '해솔과 현장 장비를 준비하는 중')
-  kit.request().then(
+  const gardenVisit = launchParams.get('visit') === 'grove' && game.walk
+  const ready = gardenVisit ? kit.grove.request() : kit.request()
+  ready.then(
     () => {
       if (launchSummer) kit.current.openSummer(game)
       else if (launchPaper) game.startPaper()
       last = performance.now()
       requestAnimationFrame(frame)
     },
-    () => window.startupIssue('장비 파일을 받지 못했습니다. 연결을 확인한 뒤 다시 열어 주세요.')
+    () =>
+      window.startupIssue(
+        (gardenVisit ? '정원 지도 또는 ' : '') +
+          '장비 파일을 받지 못했습니다. 연결을 확인한 뒤 다시 열어 주세요.'
+      )
   )
 } else {
   boot(4, '첫 화면을 그리는 중')

@@ -883,7 +883,7 @@ Sources and attribution: https://www.openstreetmap.org/copyright
 Licensed under the Open Database License (ODbL) 1.0
 https://opendatacommons.org/licenses/odbl/1-0/
 Geofabrik South Korea, 23 December 2026 extract. The corridor was selected,
-rotated and simplified. Download all six derived datasets from the in-game menu.
+rotated and simplified. Download all seven derived datasets from the in-game menu.
 drive-grid.json contains the costs and connectivity of a 2.5 m grid
 derived from projected roads and obstacle footprints. Rebuild with
 scripts/drive-grid.mjs. Each base64 pair is a byte value and a run length.
@@ -916,6 +916,12 @@ furniture and footways from the same OSM extract. It can be regenerated with
 scripts/details.py. The OSM data and this adapted database are available
 under ODbL 1.0. Decorative lighting, architectural interpretation and the
 fictional signs are separate from the database.
+
+centerfield.json contains the OSM footprint, green space and pedestrian
+geometry at Teheran-ro 231. Rebuild with scripts/field-survey.py using
+the same Geofabrik extract. The geometry and the survey field in the
+walking guide are available under ODbL 1.0. The water clock, terraces,
+fountains and recorded game walk are original elements of this game.
 
 -->
   </head>
@@ -1036,6 +1042,6 @@ fictional signs are separate from the database.
       }
       window.addEventListener('error', fail)
     </script>
-    <script defer src="observer.js?v=f3834ea67e4c" onerror="fail()"></script>
+    <script defer src="observer.js?v=f4645859144b" onerror="fail()"></script>
   </body>
 </html>

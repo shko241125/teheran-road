@@ -14,12 +14,30 @@ export function crewGate({ hold, restore, west }) {
     if (path && attempt) return import(new URL(path + '?retry=' + attempt, document.baseURI).href)
     return import('./crew-kit.js')
   })
+  const site = by('runtime').dataset.grove
+  const garden = arrival((attempt) => {
+    if (site && attempt) return import(new URL(site + '?retry=' + attempt, document.baseURI).href)
+    return import('./grove-scene.js')
+  })
+  // A single cancellable request for the entire walk. Each dependency
+  // coalesces with its own warm-up and retries only the missing asset.
+  const grove = {
+    get current() {
+      return garden.current && west.current && kit.current
+    },
+    request: () => Promise.all([garden.request(), west.request(), kit.request()]),
+  }
+  const bundle = (area) => (area === 'garden' ? grove : area ? west : kit)
   let command, timer, token
   function show() {
-    by('kitName').textContent = command.west ? '선릉역 · 역삼역' : '해솔의 장비'
-    line.textContent = command.west
-      ? '다음 구간의 건물과 골목을 준비하고 있습니다.'
-      : '해솔과 현장 장비를 불러오고 있습니다. 준비가 끝나면 바로 이어집니다.'
+    by('kitName').textContent =
+      command.area === 'garden' ? '역삼역 · 물시계 정원' : command.area ? '선릉역 · 역삼역' : '해솔의 장비'
+    line.textContent =
+      command.area === 'garden'
+        ? '정원의 계단과 물길을 준비하고 있습니다.'
+        : command.area
+          ? '다음 구간의 건물과 골목을 준비하고 있습니다.'
+          : '해솔과 현장 장비를 불러오고 있습니다. 준비가 끝나면 바로 이어집니다.'
     retry.hidden = true
     if (!dialog.open) dialog.showModal()
   }
@@ -35,21 +53,22 @@ export function crewGate({ hold, restore, west }) {
   }
   function launch() {
     const expected = command
-    const request = expected.west ? west : kit
-    request.request().then(
-      () => {
-        if (expected === command) finish(true)
-      },
-      () => {
-        if (expected !== command) return
-        clearTimeout(timer)
-        show()
-        line.textContent =
-          (expected.west ? '지도' : '장비') + ' 파일을 받지 못했습니다. 연결을 확인하고 다시 받아 주세요.'
-        retry.hidden = false
-        retry.focus()
-      }
-    )
+    bundle(expected.area)
+      .request()
+      .then(
+        () => {
+          if (expected === command) finish(true)
+        },
+        () => {
+          if (expected !== command) return
+          clearTimeout(timer)
+          show()
+          line.textContent =
+            (expected.area ? '지도' : '장비') + ' 파일을 받지 못했습니다. 연결을 확인하고 다시 받아 주세요.'
+          retry.hidden = false
+          retry.focus()
+        }
+      )
   }
   retry.onclick = () => {
     if (!command || retry.hidden) return
@@ -71,13 +90,15 @@ export function crewGate({ hold, restore, west }) {
     get current() {
       return kit.current
     },
+    garden,
+    grove,
     status: kit.status,
     request: kit.request,
     cancel,
-    run(action, onCancel, needsWest = false) {
+    run(action, onCancel, area = false) {
       if (command) return
-      if (needsWest ? west.current : kit.current) return action()
-      command = { run: action, cancel: onCancel, west: needsWest }
+      if (bundle(area).current) return action()
+      command = { run: action, cancel: onCancel, area }
       token = hold()
       timer = setTimeout(show, 120)
       launch()

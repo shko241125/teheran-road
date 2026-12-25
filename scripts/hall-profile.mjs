@@ -1,3 +1,4 @@
+import { mirrorProof } from './stone-proof.mjs'
 import { createFileServer } from './http.mjs'
 import { once } from 'node:events'
 import { hallPoint, atriumYaw } from '../src/steel-plan.js'
@@ -18,12 +19,18 @@ const shots = [
   ['up', -6, 18, 0.41],
 ]
 export async function hallProfile({ browser, checks }) {
+  const field = process.argv.includes('--field')
   const compare = process.argv.includes('--compare')
   const tag = process.argv.find((s) => /^--tag=\w+$/.test(s))?.slice(6) ?? 'hall29'
   const brief = process.argv.includes('--quick')
   const out = []
   for (const variant of compare ? ['before', 'now'] : ['now']) {
-    const server = createFileServer(resolve(root, variant === 'before' ? '.tools/unculled/play' : 'play'))
+    const server = createFileServer(
+      resolve(
+        root,
+        variant === 'before' ? (field ? '.tools/first34/play' : '.tools/unculled/play') : 'play'
+      )
+    )
     server.listen(0, '127.0.0.1')
     await once(server, 'listening')
     try {
@@ -46,7 +53,9 @@ export async function hallProfile({ browser, checks }) {
         p.on('console', (m) => {
           if (m.type() === 'error') issues.push(m.text().slice(0, 1250))
         })
-        await p.goto('http://127.0.0.1:' + server.address().port + '/?qa&visit=steel')
+        await p.goto(
+          'http://127.0.0.1:' + server.address().port + '/?qa&visit=' + (field ? 'grove' : 'steel')
+        )
         await p.waitForFunction(
           () =>
             window.nightline?.walker?.root &&
@@ -55,21 +64,36 @@ export async function hallProfile({ browser, checks }) {
         )
         await p.evaluate(() => document.fonts.ready)
         await p.waitForTimeout(630)
-        for (const [name, u, d, yaw] of shots) {
+        for (const [name, u, d, yaw] of field
+          ? [
+              ['square', 58.01, 535, 1.571],
+              ['clock', 67.8, 539, 2.08],
+              ['landing', 91.26, 537.32, 1.51],
+              ['terrace', 111, 535, -1.5],
+              ['doors', 55, 490, 1.52],
+              ['west-street', 48, 557, -0.39],
+            ]
+          : shots) {
           const file = ['profile', variant, width, name].join('-')
           await p.evaluate(
-            ({ spot, angle }) => {
+            ({ spot, angle, field }) => {
               const g = nightline.game
-              g.visitSteel()
+              if (field) g.visitGrove()
+              else g.visitSteel()
               g.s.set([...spot, angle, 0, 0])
               g.resetCamera = true
               g.lighting = 2
               g.precip = 3
             },
-            { spot: hallPoint(u, d), angle: -Math.PI - atriumYaw + yaw }
+            {
+              spot: field ? [u, d] : hallPoint(u, d),
+              angle: field ? yaw : -Math.PI - atriumYaw + yaw,
+              field,
+            }
           )
           await p.waitForTimeout(246)
           const data = await p.evaluate(async () => {
+            const fieldProfile = nightline.game.z < 600
             const b = nightline,
               r = b.renderer
             const old = r.render,
@@ -112,7 +136,13 @@ export async function hallProfile({ browser, checks }) {
                   geometry.attributes.position.count,
                 ])
               }
-              const key = stage + ' ' + kind
+              const key =
+                stage +
+                ' ' +
+                kind +
+                (fieldProfile
+                  ? ' ' + (obj.isInstancedMesh ? geometry.attributes.position.count + 'v' : obj.name || '')
+                  : '')
               parts.set(key, (parts.get(key) ?? 0) + r.info.render.triangles - old)
             }
             await next()
@@ -148,6 +178,17 @@ export async function hallProfile({ browser, checks }) {
               p95: pct(intervals, 0.95),
             }
           })
+          if (field && process.argv.includes('--proof')) {
+            data.control = await mirrorProof(p)
+            if (data.control.repeat || data.control.different) console.log(name, width, data.control)
+            console.log(
+              'control',
+              name,
+              data.control.different,
+              data.control.max,
+              data.control.before - data.control.after
+            )
+          }
           if (name !== 'in' || width !== 1350) delete data.rig
           console.log(name, data.info.triangles, data.info.draws, data.submission, data.p95)
           await p.screenshot({ path: 'docs/screens/' + file + '.jpg', type: 'jpeg', quality: 93 })
@@ -162,7 +203,15 @@ export async function hallProfile({ browser, checks }) {
     }
   }
   writeFileSync('docs/simulation/' + tag + '.json', JSON.stringify(out, null, 2) + '\n')
+  for (const { name, width, control } of out) {
+    if (!control) continue
+    assert.equal(control.repeat, 0, 'Repeated image differs ' + name + ' ' + width)
+    assert.equal(control.different, 0, 'Mirror omissions changed the image ' + name + ' ' + width)
+    assert.ok(control.before >= control.after)
+  }
   checks.push(
-    'Inspect both sides of the glass door, sample camera and reflection passes and time render submissions'
+    field
+      ? 'Profile the stair, pool and entrances in the main and reflection passes'
+      : 'Inspect both sides of the glass door, sample camera and reflection passes and time render submissions'
   )
 }

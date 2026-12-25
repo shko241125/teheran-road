@@ -1,5 +1,6 @@
 import { walkBack, faceCar, byCar } from './walk-back.js'
 import { courtYaw } from './glass-layout.js'
+import { atGrove } from './grove-plan.js'
 import { steelPoint, steelAngle, inAtrium } from './steel-plan.js'
 import { glassPoint } from './glass-plan.js'
 import { approach, atBay, halt } from './station-stop.js'
@@ -82,7 +83,8 @@ export class Session {
     if (this.stage === 6) return this.stories.rescueTarget(this)
     if (this.guide) return { x: this.guide.p[0], z: this.guide.p[1], stairs: !this.guide.car, foot: true }
     if (this.stage === 4 && this.pin) return this.pin
-    if (this.stage === 4 && this.walk && inAtrium(this.x, this.z, 0)) return null
+    if (this.stage === 4 && this.walk && (inAtrium(this.x, this.z, 0) || atGrove(this.x, this.z)))
+      return null
     if (this.walk && this.stage !== 1) return this.car
     if (this.stage === 0) return trace[m.next] || stationBay
     if (this.stage === 1) return relay
@@ -101,6 +103,10 @@ export class Session {
     if (this.stage === 8) return this.stories.paperPrompt(this.paper)
     if (this.stage === 7) return this.stories.echoPrompt(this)
     if (this.stage === 6) return this.stories.rescuePrompt(this)
+    if (this.walk && this.stage === 4 && this.grove) {
+      const cue = this.gardenRules?.prompt(this)
+      if (cue) return cue
+    }
     if (this.walk && downstairs(this.x, this.z)) return this.guide ? '안내 끄기' : '계단 안내'
     if (this.stage === 4 && this.walk && !byCar(this)) return this.guide?.car ? '안내 끄기' : '차량 안내'
     if (this.stage === 1 && this.walk && distance(this, relay) < 3.15) return '조율 시작'
@@ -119,6 +125,13 @@ export class Session {
   signal(type, point) {
     this.flash = { point, type, left: 0.68 }
     this.effect(type)
+  }
+  visitGrove() {
+    this.newRun(true)
+    this.s.set([58.01, 535, Math.PI / 2, 0, 0])
+    this.car = { x: 57.9, z: 527.2, a: -Math.PI / 2 }
+    this.walk = true
+    this.resetCamera = true
   }
   visitSteel() {
     this.newRun(true)
@@ -181,6 +194,7 @@ export class Session {
     this.completed = false
     this.mission = newSession()
     this.newBadges = []
+    this.grove = null
     this.summer = null
     this.paper = null
     this.echo = null
@@ -343,6 +357,7 @@ export class Session {
   action() {
     if (this.stage === 9) return this.summer.action()
     if (this.stage === 8) return this.stories.paperAction(this)
+    if (this.walk && this.stage === 4 && this.grove?.film) return this.gardenRules.startClock(this)
     if (this.walk && this.dodge?.tick < 26) return
     this.dodge = null
     if (this.walk && this.jump && (this.jump.air || this.jump.launch > 0)) return
@@ -365,6 +380,8 @@ export class Session {
       return
     }
     if (this.walk) {
+      if (this.stage === 4 && this.grove && this.gardenRules?.prompt(this))
+        return this.gardenRules.startClock(this)
       if (downstairs(this.x, this.z)) {
         this.guide = this.guide ? null : plazaGuide(this.x, this.z)
         turnToExit(this, true)
@@ -463,6 +480,11 @@ export class Session {
     if (this.moving && this.stage !== 4 && this.rescue?.phase !== 'reunion') this.time += dt
     if (this.radio && (this.radio.left -= dt) <= 0) this.radio = null
     if (this.flash && (this.flash.left -= dt) <= 0) this.flash = null
+    if (this.grove?.film && this.stage === 4 && this.walk) {
+      controlJunctions(this)
+      this.gardenRules.advanceFilm(this)
+      return
+    }
     const m = this.mission
     if (
       this.stage === 0 &&
@@ -489,6 +511,7 @@ export class Session {
     controlJunctions(this)
     drive(this, controls)
     if (this.guide && (this.guide.car ? byCar(this) : !downstairs(this.x, this.z))) this.guide = null
+    if (this.stage === 4 && this.walk && this.z < 565) this.gardenRules?.stepClock(this)
     if (this.stage === 0) this.scan()
     else if (this.stage === 3) updatePursuit(this)
     else if (

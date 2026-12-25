@@ -13,7 +13,8 @@ export function reuseStages(web, engine, previous) {
     outputs.set(name, engine.link(file))
   }
   for (const [name, text] of outputs) {
-    if (!name.startsWith('stages/chunk-') || /"(?:\.\/|\.\.\/)(?:crew-kit|chunk)-/.test(text)) continue
+    if (!name.startsWith('stages/chunk-') || /"(?:\.\/|\.\.\/)(?:crew-kit|grove-scene|chunk)-/.test(text))
+      continue
     const hash = fingerprint(text)
     const same = Object.keys(previous).find((k) => k.startsWith('stages/chunk-') && previous[k] === hash)
     if (same && same !== name && !outputs.has(same)) rename.set(name, same)
