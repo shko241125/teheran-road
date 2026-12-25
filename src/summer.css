@@ -1,0 +1,478 @@
+body.summerWalk #hud :is(#cluster, #coach, #minibtn, #viewBtn, #dodge, #turbo, #leapHelp),
+body.summerWalk #hud #touch :is([data-key='KeyR'], [data-key='KeyS'], [data-key='KeyW']),
+body.summerWalk #hud #help span:last-child,
+body.summerWalk #hud #help span:first-child :is(kbd:nth-child(1), kbd:nth-child(3)) {
+  display: none !important;
+}
+body.summerWalk #hud #mapblock .location {
+  display: none;
+}
+body.summerWalk #hud #mapblock {
+  width: auto;
+  bottom: 14px;
+}
+body.summerWalk #mission {
+  border-color: #ffd58d;
+}
+body.summerWalk #chapter {
+  color: #ffd58d;
+}
+#focusHUD {
+  --photo: #ffdda0;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  color: var(--photo);
+}
+#focusHUD.centred {
+  --photo: #71ffe2;
+}
+#focusHUD.precise {
+  --photo: #f9ffff;
+}
+#lens {
+  position: absolute;
+  width: var(--printWidth, min(85.96vw, 95.985vh));
+  aspect-ratio: 2.504;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+#lens i {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border: 0 solid currentColor;
+  filter: drop-shadow(0 1px 1px #0d2636);
+}
+#lens i:first-child {
+  top: 0;
+  left: 0;
+  border-width: 2px 0 0 2px;
+}
+#lens i:nth-child(2) {
+  top: 0;
+  right: 0;
+  border-width: 2px 2px 0 0;
+}
+#lens i:nth-child(3) {
+  left: 0;
+  bottom: 0;
+  border-width: 0 0 2px 2px;
+}
+#lens i:last-child {
+  right: 0;
+  bottom: 0;
+  border-width: 0 2px 2px 0;
+}
+#lens.blink {
+  box-shadow: inset 0 0 30px #e3fff861;
+}
+#focusStrip {
+  position: absolute;
+  top: 72%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(110deg, #06192eea, #0a2534ee);
+  box-shadow: 0 8px 35px #0003;
+  border: 1px solid #b6f7f635;
+  border-radius: 18px;
+  min-width: 248px;
+  text-align: center;
+  padding: 13px 20px 14px;
+  backdrop-filter: blur(8px);
+}
+#focusDots {
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+  height: 4px;
+  margin: 0 0 8px;
+}
+#focusDots i {
+  width: 28px;
+  background: #fff3;
+  border-radius: 4px;
+}
+#focusDots .active {
+  background: var(--photo);
+}
+#focusDots .lit {
+  background: #75f8da;
+}
+#focusHint {
+  display: block;
+  font-size: 19px;
+  letter-spacing: -0.55px;
+  font-weight: 820;
+}
+#focusBar {
+  margin: 10px 2px 10px;
+  height: 5px;
+  background: #ffffff30;
+  position: relative;
+  border-radius: 4px;
+}
+#focusBar::before,
+#focusBar i {
+  content: '';
+  display: block;
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 41.65%;
+  right: 41.65%;
+  background: #3ca88f;
+  border-radius: 5px;
+}
+#focusBar i {
+  left: 47.88%;
+  right: 47.88%;
+  background: #d0fcf4;
+}
+#focusBar b {
+  position: absolute;
+  inset: -4px auto -4px var(--aim);
+  width: 4px;
+  background: var(--photo);
+  transform: translateX(-50%);
+  box-shadow: 0 0 6px #091524b3;
+  border-radius: 9px;
+}
+#focusCue {
+  font-size: 13px;
+  color: #d2e2e8;
+  font-weight: 620;
+  white-space: nowrap;
+}
+#retake {
+  display: block;
+  pointer-events: auto;
+  cursor: pointer;
+  border: 1px solid #e7fff638;
+  background: #31636d60;
+  color: #d9fff2;
+  padding: 10px 12px;
+  border-radius: 10px;
+  margin: 9px auto 0;
+  font:
+    700 14px ui,
+    sans-serif;
+}
+#focusHUD.review #focusBar {
+  display: none;
+}
+#focusHUD.review #focusHint {
+  margin-bottom: 4px;
+}
+body.summerWalk #hud #touch #use.framed {
+  color: #082b3b;
+  background: #85ffe4;
+  border-color: white;
+  box-shadow: 0 3px 20px #65ebd255;
+}
+#summerCard {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 15px;
+  border: 1px solid #ffc87a42;
+  background: #102637;
+  border-radius: 15px;
+  margin: 12px 0 0;
+}
+#viewPrint {
+  display: block;
+  flex: 0 0 32%;
+  padding: 0;
+  color: #ffda91;
+  background: none;
+  border: 0;
+  min-width: 0;
+}
+#viewPrint span {
+  display: block;
+  margin-top: 8px;
+  font-size: 12px;
+}
+#summerCard img {
+  display: block;
+  width: 100%;
+  box-shadow: 0 4px 12px #040f1f9c;
+  transform: rotate(-3deg);
+  height: auto;
+  -webkit-touch-callout: default;
+  user-select: auto;
+}
+#summerCard strong {
+  color: #ffda91;
+  font-size: 20px;
+}
+#summerCard p {
+  font-size: 14px;
+  color: #b7d4e5;
+  margin: 6px 0 11px;
+  word-break: keep-all;
+  line-height: 1.4;
+}
+.summerLinks {
+  display:flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+#copyMission, #savePrint {
+  display: flex;
+  align-items:center;
+  min-height: 44px;
+  justify-content:center;
+  line-height: 1.15;
+  white-space: nowrap;
+  font-size: 14px;
+  text-decoration: none;
+  color: #0b2c33;
+  border-radius: 9px;
+  font-weight: 800;
+  background: #aaffdd;
+  padding: 8px 12px;
+}
+#copyMission {
+  color: #d9fff2;
+  background: #234457;
+  border: 1px solid #edfff63d;
+}
+#copyMission:hover {
+  background: #315a68;
+}
+#savePrint:hover {
+  background: #fff3bd;
+}
+@media (pointer: coarse), (max-width: 820px) {
+  body.summerWalk #hud #touch .right,
+  body.summerWalk #hud #touch .side {
+    display: contents;
+  }
+  body.summerWalk #hud #touch #use,
+  body.summerWalk #hud #touch #hand {
+    position: fixed;
+    right: max(env(safe-area-inset-right), var(--edge));
+    left: auto;
+    top: auto;
+    transform: none;
+    height: clamp(50px, 13.5vw, 65px);
+    width: clamp(80px, 21vw, 105px);
+    grid-area: auto;
+    bottom: max(20px, env(safe-area-inset-bottom));
+    border-radius: 18px;
+    font-size: 17px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  body.summerWalk #hud #touch #hand {
+    height: clamp(43px, 11vw, 50px);
+    bottom: calc(max(20px, env(safe-area-inset-bottom)) + clamp(50px, 13.5vw, 65px) + 8px);
+    font-size: 14px;
+  }
+  body.summerWalk #hud #mapblock {
+    left: 50% !important;
+    bottom: calc(3px + env(safe-area-inset-bottom)) !important;
+    transform: translateX(-50%);
+    width: 136px !important;
+    text-align: center;
+    font-size: 8px;
+  }
+  body.summerWalk #hud #mapblock a {
+    white-space: nowrap;
+  }
+  #focusStrip {
+    top: 65%;
+    min-width: 218px;
+    padding: 11px 14px;
+  }
+  #focusHint {
+    font-size: 17px;
+  }
+  #focusCue {
+    font-size: 12px;
+  }
+  #retake {
+    padding: 8px 14px;
+    margin: 5px auto 0;
+  }
+  #summerCard {
+    gap: 14px;
+    padding: 11px;
+  }
+  #summerCard strong {
+    font-size: 17px;
+  }
+  #summerCard p {
+    font-size: 12px;
+  }
+  #copyMission, #savePrint {
+    font-size: 13px;
+    padding: 7px 8px;
+  }
+}
+@media (max-width: 468px) {
+  #copyMission, #savePrint {
+    flex: auto;
+  }
+}
+@media (orientation: portrait) and (max-width: 649px) {
+  body.summerWalk #hud #radio {
+    left: var(--edge);
+    right: var(--edge);
+    top: calc(max(env(safe-area-inset-top), 10px) + 143px);
+    max-width: none;
+  }
+  body.summerWalk #hud #mission {
+    top: calc(max(env(safe-area-inset-top), 10px) + 60px);
+    padding: 8px 10px;
+  }
+  body.summerWalk #hud #line {
+    font-size: 14px;
+    line-height: 1.4;
+  }
+  body.summerWalk #hud #speakerPic {
+    width: 46px;
+    height: 46px;
+  }
+  #focusStrip {
+    top: 62%;
+    left: auto;
+    right: var(--edge);
+    transform: none;
+    width: min(240px, 63vw);
+    min-width: 0;
+  }
+}
+@media (orientation: portrait) and (max-height: 710px) {
+  body.summerWalk #hud #radio {
+    top: 119px;
+    padding: 8px;
+  }
+  body.summerWalk #hud #line {
+    font-size: 12px;
+  }
+  body.summerWalk #hud #mission {
+    top: 58px;
+  }
+  body.summerWalk #hud #sub {
+    display: none;
+  }
+  #focusStrip {
+    padding: 7px 6px;
+    border-radius: 11px;
+    top: 61%;
+  }
+  #focusDots {
+    margin-bottom: 4px;
+  }
+  #focusHint {
+    font-size: 15px;
+  }
+  #focusBar {
+    margin: 7px 0;
+  }
+  #focusCue {
+    font-size: 11px;
+  }
+}
+@media (orientation: landscape) and (max-height: 600px) {
+  body.summerWalk #hud #radio {
+    top: max(12px, env(safe-area-inset-top));
+    bottom: auto !important;
+    right: auto;
+    transform: translateX(-50%) !important;
+    max-width: min(45vw, 352px) !important;
+    left: 50% !important;
+    width: min(45vw, 352px) !important;
+    padding: 6px 10px;
+    gap: 7px;
+  }
+  body.summerWalk #hud #radio #speakerPic {
+    height: 37px;
+    width: 37px;
+  }
+  body.summerWalk #hud #radio #line {
+    font-size: 12px;
+    line-height: 1.32;
+  }
+  body.summerWalk #hud #radio #speakerRole {
+    display: none;
+  }
+  body.summerWalk #mission {
+    top: max(66px, calc(var(--edge) + 52px));
+    min-width: 0;
+    padding: 6px 12px;
+  }
+  body.summerWalk #sub {
+    display: none;
+  }
+  body.summerWalk #goal {
+    font-size: 15px;
+  }
+  #focusStrip {
+    top: auto;
+    bottom: calc(17px + env(safe-area-inset-bottom));
+    padding: 8px 13px;
+    min-width: 206px;
+    border-radius: 12px;
+  }
+  #focusDots {
+    margin-bottom: 5px;
+  }
+  #focusHint {
+    font-size: 15px;
+  }
+  #focusCue {
+    font-size: 11px;
+  }
+  #focusHUD.review #focusCue {
+    display: none;
+  }
+  #retake {
+    padding: 6px 13px;
+    font-size: 13px;
+  }
+}
+
+@media (max-height: 814px) {
+  body.summerWalk #hud #help {
+    display: none;
+  }
+}
+@media (orientation: portrait) and (max-height: 715px) {
+  #focusHUD.review #focusCue {
+    display: none;
+  }
+  #focusHUD.review #focusStrip {
+    padding: 6px;
+  }
+  #focusHUD.review #retake {
+    padding: 8px 14px;
+  }
+}
+@media (orientation: landscape) and (max-height: 600px) and (max-width: 940px) {
+  body.summerWalk #hud header .identity div,
+  body.summerWalk #hud header #medals {
+    display: none;
+  }
+  body.summerWalk #hud header .identity {
+    width: auto;
+  }
+}
+@media (orientation: landscape) and (max-height: 600px) and (max-width: 630px) {
+  body.summerWalk #hud header #fullscreen {
+    display: none;
+  }
+  body.summerWalk #hud #radio {
+    padding: 5px 7px;
+  }
+}
+@media (min-aspect-ratio: 9/10) and (max-aspect-ratio: 3/2) and (min-height: 601px) and (pointer: coarse) {
+  #focusStrip {
+    top: 68%;
+  }
+}

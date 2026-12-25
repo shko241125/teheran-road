@@ -66,6 +66,7 @@ function select(i) {
   const launch = by('sceneLink')
   const studio = chapter.id === '14' && document.documentElement.dataset.studio
   const extra = {
+    30: ['유리홀에서 사진 찍기', '?mission=summer'],
     29: ['유리홀 산책하기', '?visit=steel'],
     28: ['도약 장면 촬영', '?studio=motion'],
     27: ['QR 초대장 열기', ''],

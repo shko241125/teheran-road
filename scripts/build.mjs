@@ -33,7 +33,7 @@ const shared = {
   write: false,
   logLevel: 'warning',
 }
-const loaders = { '.wasm': 'binary', '.txt': 'text', '.webp': 'dataurl' }
+const loaders = { '.css': 'text', '.wasm': 'binary', '.txt': 'text', '.webp': 'dataurl' }
 // Free-roam routing is requested from the atlas. Keep the graph in the
 // offline build, and keep its small coordinate header in the web entry.
 const splitGrid = {
@@ -178,7 +178,7 @@ const instantCSS = webCSS.replace(/@font-face\s*\{[^{}]*\}/g, (face) => {
 })
 if (faces.length !== 3 || instantCSS.includes('woff2')) throw Error('Unexpected web font layout')
 const preloadKit =
-  '<script>if(new URLSearchParams(location.search).has("studio")||/[?&](?:mission=paper|visit=plaza|visit=glass|visit=steel)(?:&|$)/.test(location.search)){const link=document.createElement("link");link.rel="modulepreload";link.href="' +
+  '<script>if(new URLSearchParams(location.search).has("studio")||/[?&](?:mission=(?:paper|summer)|visit=plaza|visit=glass|visit=steel)(?:&|$)/.test(location.search)){const link=document.createElement("link");link.rel="modulepreload";link.href="' +
   kitPath +
   '";document.head.append(link)}</script>'
 const webHTML = html

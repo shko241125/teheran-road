@@ -66,6 +66,7 @@ export class Game {
     this.save = save
     this.notify = notify
     this.effect = effect
+    this.summerBest = 0
     this.paperBest = 0
     this.paperReplies = 0
     this.echoScore = 0
@@ -99,7 +100,7 @@ export class Game {
   }
   get objective() {
     const m = this.mission
-    if (this.stage === 8) return null
+    if (this.stage === 9 || this.stage === 8) return null
     if (this.stage === 7) return echoDestination(this)
     if (this.stage === 6) return rescueTarget(this)
     if (this.guide) return { x: this.guide.p[0], z: this.guide.p[1], stairs: !this.guide.car, foot: true }
@@ -119,6 +120,7 @@ export class Game {
     return this.pin
   }
   get prompt() {
+    if (this.stage === 9) return this.summer.prompt
     if (this.stage === 8) return paperPrompt(this.paper)
     if (this.stage === 7) return echoPrompt(this)
     if (this.stage === 6) return rescuePrompt(this)
@@ -129,6 +131,7 @@ export class Game {
     return this.walk ? '탑승' : '하차'
   }
   get goal() {
+    if (this.stage === 9) return this.summer.words[1]
     if (this.stage === 8) return paperText(this)[1]
     return (this.stage === 6 ? rescueText(this) : narrative(this))[1]
   }
@@ -201,6 +204,7 @@ export class Game {
     this.completed = false
     this.mission = newSession()
     this.newBadges = []
+    this.summer = null
     this.paper = null
     this.echo = null
     this.rescue = null
@@ -234,6 +238,7 @@ export class Game {
     }
   }
   recover(failed = false) {
+    if (this.stage === 9) return this.summer.recover()
     if (this.stage === 8) return openPaper(this)
     if (this.stage === 7) return endingShot(this.echo) ? undefined : restartEcho(this)
     if (this.stage === 6) {
@@ -358,6 +363,7 @@ export class Game {
     this.remember()
   }
   action() {
+    if (this.stage === 9) return this.summer.action()
     if (this.stage === 8) return paperAction(this)
     if (this.walk && this.dodge?.tick < 26) return
     this.dodge = null
@@ -446,6 +452,12 @@ export class Game {
   }
   update(controls = {}) {
     if (this.completed) return
+    if (this.stage === 9) {
+      if (this.radio && (this.radio.left -= dt) <= 0) this.radio = null
+      controlJunctions(this)
+      this.summer.advance(controls)
+      return
+    }
     if (this.stage === 8) {
       if (this.radio && (this.radio.left -= dt) <= 0) this.radio = null
       const command = paperControls(this, controls)

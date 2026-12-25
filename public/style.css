@@ -2047,7 +2047,7 @@ html:not(.portraits) .portrait {
     padding: 10px;
   }
 }
-:is(#sideMission, #echoMission, #paperMission),
+:is(#sideMission, #echoMission, #paperMission, #summerMission),
 :is(#continueSide, #continueEcho) {
   width: 100%;
   display: flex;
@@ -2060,20 +2060,20 @@ html:not(.portraits) .portrait {
   background: linear-gradient(115deg, #533332, #302535);
   color: #ffe4a7;
 }
-:is(#sideMission, #echoMission, #paperMission) b {
+:is(#sideMission, #echoMission, #paperMission, #summerMission) b {
   font-size: 16px;
   color: #fff;
 }
-:is(#sideMission, #echoMission, #paperMission) span {
+:is(#sideMission, #echoMission, #paperMission, #summerMission) span {
   font-size: 12px;
   letter-spacing: 1px;
   color: #ffe18a;
 }
-:is(#sideMission, #echoMission, #paperMission) small {
+:is(#sideMission, #echoMission, #paperMission, #summerMission) small {
   font-size: 13px;
   font-weight: 600;
 }
-:is(#sideMission, #echoMission, #paperMission) i {
+:is(#sideMission, #echoMission, #paperMission, #summerMission) i {
   margin-left: auto;
   font-size: 21px;
   font-style: normal;
@@ -2212,14 +2212,14 @@ html:not(.portraits) .portrait {
   #turnNeedle {
     height: 11px;
   }
-  #panel.ending :is(#sideMission, #echoMission, #paperMission) {
+  #panel.ending :is(#sideMission, #echoMission, #paperMission, #summerMission) {
     grid-column: 2;
     padding: 8px;
   }
-  #panel.ending :is(#sideMission, #echoMission, #paperMission) b {
+  #panel.ending :is(#sideMission, #echoMission, #paperMission, #summerMission) b {
     font-size: 13px;
   }
-  #panel.ending :is(#sideMission, #echoMission, #paperMission) small {
+  #panel.ending :is(#sideMission, #echoMission, #paperMission, #summerMission) small {
     font-size: 11px;
   }
 }
@@ -4078,4 +4078,13 @@ html:not(.portraits) .portrait {
     font-size: 12px;
     padding-left: 0;
   }
+}
+
+/* Glass Hall photo walk */
+#settings #summerMission {
+  border-color: #9ce5d440;
+  background: linear-gradient(100deg, #16423f, #172334);
+}
+#settings #summerMission span {
+  color: #a2f7e1;
 }

@@ -53,6 +53,8 @@ import { shareQA } from './share-qa.mjs'
 import { textureQA } from './texture-qa.mjs'
 import { hostedQA } from './hosted-qa.mjs'
 const suites = {
+  summerLayout: async (s) => (await import('./summer-layout.mjs')).summerLayout(s),
+  summer: async (s) => (await import('./summer-qa.mjs')).summerQA(s),
   sparks: async (s) => (await import('./sparks-qa.mjs')).sparksQA(s),
   frontage: async (s) => (await import('./frontage-qa.mjs')).frontageQA(s),
   hallWalk: async (s) => (await import('./hall-walk.mjs')).hallWalk(s),
@@ -523,7 +525,14 @@ try {
   errors.push(e.message)
   throw e
 } finally {
+  // Do not leave a hung browser shutdown waiting silently beyond the suite.
+  const closing = setTimeout(() => {
+    console.error('Browser failed to close within 25 seconds')
+    process.exit(1)
+  }, 25000)
+  closing.unref()
   await browser.close()
+  clearTimeout(closing)
   console.log('Errors', errors.length)
   fs.writeFileSync(
     reportFile ? 'docs/' + reportFile + '.json' : '.tools/online.json',

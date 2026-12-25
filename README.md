@@ -10,6 +10,16 @@
 
 ## 새로 추가한 장면
 
+**[05 유리 속의 여름 촬영](https://shko241125.github.io/teheran-road/play/?mission=summer)** · [카메라와 엽서 보기](https://shko241125.github.io/teheran-road/#build-30) · [조작과 점수, 촬영 실험](docs/SUMMER.md)
+
+일시정지 메뉴에서 **유리 속의 여름**을 고릅니다. 왼쪽 원을 좌우로 밀거나 A와 D를 눌러 수조 옆을 걸으세요. 두 그림이 겹치면 오른쪽 **촬영** 또는 E로 찍습니다. **정밀**이나 스페이스를 누르고 움직이면 천천히 맞출 수 있습니다. **다시 찍기**나 R로 마지막 컷을 바꿀 수 있습니다.
+
+세 장을 모으면 엽서가 완성됩니다. 사진을 누르면 크게 볼 수 있고 **엽서 저장**으로 기기에 JPEG를 남길 수 있습니다. **촬영 링크 복사**와 엽서 속 QR은 친구가 직접 촬영할 수 있는 시작 화면을 엽니다. 사진 파일은 새 임무를 시작하거나 새로고침하기 전에 저장해 주세요.
+
+![수조 위에 떠오른 종이배](gallery/v30/summer30-1352-take1.jpg)
+
+### 유리홀 산책
+
 **[테헤란로 440 유리홀 산책](https://shko241125.github.io/teheran-road/play/?visit=steel)** · [이전 외관과 비교](https://shko241125.github.io/teheran-road/#build-29) · [지도 출처와 실내 제작 과정](docs/STEEL.md)
 
 일시정지에서 **440 유리홀**을 선택하세요. 두 줄의 불빛을 따라 들어가면 56마리의 물고기가 도는 수조가 보입니다. 화면을 위로 끌면 유리 천장을 볼 수 있습니다. 돌아갈 때는 E나 **차량 안내**를 누르고 전진하세요. 주차한 차 옆에서 한 번 더 누르면 탑승합니다.
@@ -161,6 +171,7 @@ npm run lan
 - `npm test`는 물리 엔진 일치, 큰길 충돌, 승하차, 교통 흐름 10가지의 두 결말, 추격 실패, 기록 도전, 단계별 저장과 복원, 이면도로 경로를 검사합니다. `npm run bench`는 동일한 계산을 두 구현으로 비교합니다.
 - `npm start` 후 별도 터미널에서 `npm run qa`를 실행합니다. 설치된 Chrome의 격리된 프로필로 웹 빌드와 오프라인 HTML을 열고 조작을 검사합니다. 임무의 긴 직선 구간은 고정 시간 단위의 시뮬레이션을 빨리 진행합니다. 테스트 결과는 [qa.json](docs/qa.json), 화면은 [screens](docs/screens)에 저장합니다.
 - `npm run balance`는 타이머를 가속해 900회 주행합니다. `npm run playtest`는 서버를 켜 둔 상태에서 실제 시간으로 가속·제동·차선 변경·주파수 조율·경로 선택을 검사합니다. 키보드와 모바일 에뮬레이션은 서로 다른 브라우저 세션을 사용합니다. [설계와 실험 결과](docs/SEASON.md) 참조.
+- `npm run summer`는 유리홀에서 576가지 촬영 입력을 시험합니다. `npm run qa -- --summer`로 촬영과 JPEG 저장, `npm run qa -- --summerLayout`으로 화면 가림을 확인합니다.
 - `npm run alley`는 두 차량에서 보리 찾기를 다섯 방식으로 비교합니다. `npm run playtest -- touch-rescue keyboard-rescue`로 두 입력 방식을 실제 시간으로 재생합니다. [골목 임무 설계](docs/NIGHT.md) 참조.
 - `npm run echo`는 두 차량과 두 결말에 대해 48가지 입력 조건을 대조합니다. `npm run qa -- --echo`와 `npm run qa -- --sky`는 해당 임무와 하늘, 조작 배치를 검사합니다.
 - [차량과 보행자 검증](docs/TRAFFIC.md) · [지도와 길찾기 검증](docs/MAP.md)

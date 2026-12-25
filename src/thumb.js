@@ -51,9 +51,10 @@ export function throttle(v, power, vehicle) {
   return dir * clamp((drag + error * 3.8) / accel, 0, 0.35 + 0.65 * p)
 }
 export function thumbCamera(g) {
-  return g.walk && g.stage !== 8 && !g.guide && !g.rescue?.footAssist
+  return g.walk && g.stage !== 9 && g.stage !== 8 && !g.guide && !g.rescue?.footAssist
 }
 export function thumbMode(g) {
+  if (g.stage === 9) return 'summer'
   if (g.stage === 8) return 'paper'
   if (g.walk) return thumbCamera(g) ? 'walk' : 'trail'
   if (g.stage === 6 && g.steeringAssist && !g.rescue?.manual) return 'guide'

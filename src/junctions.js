@@ -120,7 +120,7 @@ export function makeJunctions() {
   return { window: 1400, items, cars: items.flatMap((j) => j.movements.flatMap((r) => r.convoy)) }
 }
 function wantsPriority(g, j) {
-  if (g.stage === 4) return false
+  if (g.stage === 9 || g.stage === 4) return false
   const d = g.z - j.k
   if (g.stage === 6) {
     if (!g.rescue.leg) return j.k === 46 && g.x < 110

@@ -165,13 +165,15 @@ export function episodeHUD(g, motion, touch) {
     text('line', r.line)
   }
   const [chapter, goal, sub] =
-    g.stage === 8
-      ? paperText(g)
-      : g.stage === 7
-        ? echoText(g)
-        : g.stage === 6
-          ? rescueText(g)
-          : narrative(g)
+    g.stage === 9
+      ? g.summer.words
+      : g.stage === 8
+        ? paperText(g)
+        : g.stage === 7
+          ? echoText(g)
+          : g.stage === 6
+            ? rescueText(g)
+            : narrative(g)
   text('chapter', chapter)
   text('goal', goal)
   text('sub', sub)
@@ -246,6 +248,7 @@ export function updatePanel(g, mode) {
     bests.push(
       '유령 주파수 ' + g.echoScore + '점' + (g.echoBest ? ' · ' + g.echoBest.toFixed(1) + '초' : '')
     )
+  if (g.summerBest) bests.push('유리 속의 여름 ' + g.summerBest + '점')
   if (g.paperBest) bests.push('별의 답장 ' + g.paperBest + '점')
   if (g.record) bests.push('기록 도전 ' + g.record.toFixed(1) + '초')
   text('episodeBest', bests.join('   /   '))

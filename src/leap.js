@@ -19,7 +19,7 @@ export function flightFrame(tick = 0) {
   return { height, air, launch, land, s, tuck }
 }
 export function mayJump(g) {
-  return g.walk && !g.interaction && g.rescue?.phase !== 'comfort' && g.stun <= 0
+  return g.stage !== 9 && g.walk && !g.interaction && g.rescue?.phase !== 'comfort' && g.stun <= 0
 }
 export function stepLeap(g, trigger) {
   if (!mayJump(g)) {

@@ -116,7 +116,7 @@ const toast = (msg) => {
 }
 function save(g) {
   try {
-    localStorage.setItem('nightline-paper', JSON.stringify([g.paperBest, g.paperReplies]))
+    localStorage.setItem('nightline-paper', JSON.stringify([g.paperBest, g.paperReplies, g.summerBest]))
     localStorage.setItem(
       'nightline-echo',
       JSON.stringify({ best: g.echoBest, score: g.echoScore, point: g.echoSave })
@@ -145,7 +145,8 @@ const game = new Game(binary, save, toast, mix.event)
 game.lighting = 0
 game.precip = 0
 try {
-  const [score, answers] = JSON.parse(localStorage.getItem('nightline-paper') || '[]')
+  const [score, answers, album] = JSON.parse(localStorage.getItem('nightline-paper') || '[]')
+  if (Number.isInteger(album) && album >= 0 && album <= 1000) game.summerBest = album
   if (Number.isInteger(score) && score >= 0 && score <= 1000) game.paperBest = score
   if (Number.isInteger(answers) && answers >= 0 && answers <= 3) game.paperReplies = answers
 } catch {}
@@ -293,7 +294,7 @@ function getVehicle(id, build = true) {
 let player = getVehicle(game.vehicleId)
 performance.mark('vehicle')
 prime(renderer, scene, camera, quality, player.root)
-let drawCourtyard, drawEcho, drawPaper, drawSteel
+let drawCourtyard, drawEcho, drawPaper, drawSteel, drawSummer
 let garage
 function getGarage() {
   if (!kit.current) return null
@@ -424,20 +425,23 @@ function resetShare() {
   clearTimeout(shareTimer)
   $('copyManually').hidden = true
   shareLabel.textContent = '링크 복사'
+  $('copyMission').textContent = '촬영 링크 복사'
 }
-shareGame.onclick = async () => {
+shareGame.onclick = () => copyAddress(address, shareLabel)
+$('copyMission').onclick = (e) => copyAddress(e.currentTarget.dataset.link, e.currentTarget)
+async function copyAddress(url, target) {
   resetShare()
   const request = shareRequest
   try {
-    await navigator.clipboard.writeText(address)
+    await navigator.clipboard.writeText(url)
     if (shareRequest !== request) return
-    shareLabel.textContent = '복사 완료'
+    target.textContent = '복사 완료'
     shareTimer = setTimeout(resetShare, 2200)
   } catch {
     if (shareRequest !== request) return
     const field = $('publicAddress')
     $('copyManually').hidden = false
-    field.value = address
+    field.value = url
     field.focus()
     field.select()
   }
@@ -507,6 +511,14 @@ function panel(mode = 'pause', heightMode = false) {
   text('precip', '비 · ' + rainNames[game.precip])
   text('assist', '조향 보조 ' + (game.steeringAssist ? '켜짐' : '꺼짐'))
   text('lowmotion', motion ? '화면 효과 켜짐' : '화면 효과 줄임')
+  $('summerMission').hidden = mode === 'badges' || mode === 'map'
+  $('summerMission').querySelector('small').textContent =
+    game.summer?.phase === 'done' ? '다시 촬영' : '유리홀 촬영'
+  if (mode === 'pause' && game.stage === 9)
+    text(
+      'story',
+      '수조를 따라 좌우로 걸으며 두 빛을 겹치세요. 천천히 움직이려면 정밀이나 Space를 누르세요. 초점이 맞으면 촬영이나 E로 찍습니다. 사진이 마음에 들지 않으면 다시 찍을 수 있어요.'
+    )
   $('paperMission').hidden = mode === 'badges' || mode === 'map'
   $('paperMission').querySelector('small').textContent =
     game.paper?.phase === 'done' ? '다시 도전' : '광장 달리기'
@@ -537,20 +549,24 @@ function panel(mode = 'pause', heightMode = false) {
   $('continueRun').hidden = mode !== 'pause' || !game.resumeData
   if (game.resumeData) text('continueRun', '저장 지점에서 시작　' + whereSaved(game.resumeData))
   updatePanel(game, mode)
+  $('cam').hidden = game.stage === 9
+  kit.current?.summerPanel(game, mode)
   if (map) {
     text(
       'maphint',
       game.stage === 4
         ? '길이나 역 이름을 누르면 안내합니다. 두 손가락이나 휠로 확대하고 드래그해 둘러보세요.'
-        : game.stage === 8
-          ? '삼성역 광장에 흩어진 별의 편지를 모으세요.'
-          : game.stage === 7
-            ? '역삼역에서 삼성역으로 이동 중입니다. 보라색 발신차를 추월해 기록 3개를 복구하세요.'
-            : game.stage === 6
-              ? '역삼역에서 출발해 사진관 골목을 찾은 뒤 언주로를 돌아 정류장에 도착합니다.'
-              : game.stage === 5
-                ? '역삼역에서 삼성역까지 연두색 게이트 10개를 통과하세요.'
-                : '삼성역에서 선릉역을 거쳐 역삼역까지 이동합니다. 아래 역 이름으로 지도를 확대하세요.'
+        : game.stage === 9
+          ? '포스코사거리 유리홀에서 수조를 따라 걸어 보세요.'
+          : game.stage === 8
+            ? '삼성역 광장에 흩어진 별의 편지를 모으세요.'
+            : game.stage === 7
+              ? '역삼역에서 삼성역으로 이동 중입니다. 보라색 발신차를 추월해 기록 3개를 복구하세요.'
+              : game.stage === 6
+                ? '역삼역에서 출발해 사진관 골목을 찾은 뒤 언주로를 돌아 정류장에 도착합니다.'
+                : game.stage === 5
+                  ? '역삼역에서 삼성역까지 연두색 게이트 10개를 통과하세요.'
+                  : '삼성역에서 선릉역을 거쳐 역삼역까지 이동합니다. 아래 역 이름으로 지도를 확대하세요.'
     )
   }
   if (!$('panel').open) $('panel').showModal()
@@ -589,6 +605,13 @@ for (const [i, button] of [...$('paperChoices').children].entries()) {
   button.onclick = () => {
     if (!paused && game.stage === 8 && game.paper.phase === 'choice') game.paper.choice = i ? 1 : -1
   }
+}
+$('summerMission').onclick = () => {
+  kit.current.openSummer(game)
+  resume()
+}
+$('retake').onclick = () => {
+  if (!paused && game.stage === 9) game.recover()
 }
 $('paperMission').onclick = () => {
   game.startPaper()
@@ -640,6 +663,7 @@ for (const id of [
   'squareVisit',
   'steelVisit',
   'glassVisit',
+  'summerMission',
   'paperMission',
   'echoMission',
   'continueEcho',
@@ -789,15 +813,16 @@ function command(k, when = performance.now(), pending = pressed) {
     pending.add(k)
   if (k === 'KeyR') {
     clearInput()
+    if (game.stage === 9) return game.recover()
     game.recover()
     toast(game.stage === 8 ? '광장 출발선으로 돌아왔습니다' : '도로에 복귀했습니다')
   }
-  if (k === 'KeyC') changeView()
+  if (k === 'KeyC' && game.stage !== 9) changeView()
   if (k === 'KeyV' && !game.walk) changeView(true)
   if (k === 'KeyM') $('sound').click()
 }
 addEventListener('keydown', (e) => {
-  if (garage?.open && $('photoSheet').open) return
+  if ($('photoSheet').open) return
   if (
     garage?.open &&
     (e.code === 'Tab' || (e.code === 'Enter' && e.target.closest?.('#motionRack button')))
@@ -899,6 +924,7 @@ function hud(dt) {
   if (game.stage === 4 && game.pin && (mapTimer <= dt || game.directions?.pin !== game.pin))
     updateTrip(game)
   episodeHUD(game, motion, touch)
+  if (game.stage === 9 || drawSummer) kit.current.summerHUD(game, touch, motion)
   document.body.classList.toggle('onFoot', walk)
   text(
     'pace',
@@ -931,9 +957,9 @@ function hud(dt) {
   text('count', badges.filter((_, i) => game.earned & (1 << i)).length + ' / ' + badges.length)
   text('action', game.prompt)
   text('use', game.prompt)
-  text('hand', walk ? '달리기' : '제동')
-  text('move', game.stage === 8 ? '좌우 이동' : walk ? '이동' : '운전')
-  text('brake', game.stage === 8 ? '도약' : walk ? '달리기' : '브레이크')
+  text('hand', game.stage === 9 ? '정밀' : walk ? '달리기' : '제동')
+  text('move', game.stage === 9 || game.stage === 8 ? '좌우 이동' : walk ? '이동' : '운전')
+  text('brake', game.stage === 9 ? '정밀' : game.stage === 8 ? '도약' : walk ? '달리기' : '브레이크')
   if (v !== oldSpeed) {
     const str = String(v)
     $('speed').innerHTML = '<span class="dim">' + '0'.repeat(Math.max(0, 3 - str.length)) + '</span>' + str
@@ -1182,7 +1208,8 @@ function frame(now) {
   if (walk) {
     const sweep = followWalker(x, z, sx, cz, range, Math.max(1.09, height + lift * range), dt, reframe)
     range = sweep.range
-    eyeView = sweep.near && !game.interaction && rescue?.phase !== 'comfort' && game.stage !== 8
+    eyeView =
+      sweep.near && !game.interaction && rescue?.phase !== 'comfort' && game.stage !== 8 && game.stage !== 9
     if (eyeView) {
       height = 1.583 + curbY(x, z) + (game.jump?.height || 0)
       walker.root.visible = false
@@ -1279,6 +1306,9 @@ function frame(now) {
     )
     camera.fov = portrait ? 78 : clamp((Math.atan(1.074 / camera.aspect) * 360) / Math.PI, 61, 77)
   }
+  if (game.stage === 9 && !drawSummer)
+    drawSummer = kit.current.summerScene(updateCity.steel, scene, renderer)
+  if (drawSummer) drawSummer.frame(camera, game, framePose, walker, dt, motion)
   camera.updateProjectionMatrix()
   camera.updateMatrixWorld()
   if (walk) walker.street(camera, renderer.domElement.height)
@@ -1302,6 +1332,7 @@ function frame(now) {
     controls.brake,
     walk && drawSteel ? drawSteel.view(camera, walker.root) : null
   )
+  if (game.stage === 9) drawSummer.expose(game.summer, camera)
   hud(dt)
   if (!activeFrame) {
     activeFrame = true
@@ -1376,7 +1407,9 @@ if (location.search.includes('qa'))
       return getGarage() || { open: false }
     },
   }
-if (new URLSearchParams(location.search).get('mission') === 'paper') game.startPaper()
+const launchSummer = new URLSearchParams(location.search).get('mission') === 'summer'
+if (launchSummer) game.visitSteel()
+else if (new URLSearchParams(location.search).get('mission') === 'paper') game.startPaper()
 else if (new URLSearchParams(location.search).get('visit') === 'plaza') game.visitPlaza()
 else if (new URLSearchParams(location.search).get('visit') === 'glass') game.visitGlass()
 else if (new URLSearchParams(location.search).get('visit') === 'steel') game.visitSteel()
@@ -1384,6 +1417,7 @@ if (game.walk || new URLSearchParams(location.search).has('studio')) {
   boot(4, '해솔과 현장 장비를 준비하는 중')
   kit.request().then(
     () => {
+      if (launchSummer) kit.current.openSummer(game)
       last = performance.now()
       requestAnimationFrame(frame)
     },

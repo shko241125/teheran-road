@@ -3,6 +3,12 @@
   "prefix": "/teheran-road/play/",
   "photos": [
     {
+      "name": "asphalt.jpg",
+      "bytes": 731707,
+      "status": 200,
+      "path": "/teheran-road/play/media/asphalt.jpg"
+    },
+    {
       "name": "haesol-gear.jpg",
       "bytes": 373719,
       "status": 200,
@@ -19,12 +25,6 @@
       "bytes": 779558,
       "status": 200,
       "path": "/teheran-road/play/media/cast.jpg"
-    },
-    {
-      "name": "asphalt.jpg",
-      "bytes": 731707,
-      "status": 200,
-      "path": "/teheran-road/play/media/asphalt.jpg"
     }
   ],
   "decoded": {
@@ -37,6 +37,6 @@
       1263
     ]
   },
-  "runtime": "game.js?v=238fd6dfebb5",
+  "runtime": "game.js?v=da681c1e81a6",
   "errors": []
 }

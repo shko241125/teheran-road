@@ -70,7 +70,7 @@
         </div>
         <nav>
           <button id="medals" title="배지" aria-label="획득 배지">
-            <svg><use href="#trophy" /></svg><b id="count">0 / 20</b>
+            <svg><use href="#trophy" /></svg><b id="count">0 / 23</b>
           </button>
           <button id="viewBtn" aria-label="시점 변경" title="시점 변경 (C) · 운전석 (V)">
             <svg viewBox="0 0 24 24">
@@ -110,6 +110,16 @@
           <p id="line"></p>
         </div>
       </aside>
+      <section id="focusHUD" aria-label="유리홀 카메라" hidden>
+        <div id="lens"><i></i><i></i><i></i><i></i></div>
+        <div id="focusStrip">
+          <div id="focusDots" aria-hidden="true"><i></i><i></i><i></i></div>
+          <strong id="focusHint" role="status"></strong>
+          <div id="focusBar"><i></i><b></b></div>
+          <span id="focusCue"></span>
+          <button type="button" id="retake" hidden>다시 찍기</button>
+        </div>
+      </section>
       <div id="paperHUD" hidden>
         <div id="paperChain" aria-hidden="true"></div>
         <b id="paperHint"></b>
@@ -403,6 +413,20 @@
         ><button id="continueSide" hidden>보리 찾기 이어하기</button>
         <button id="continueEcho" hidden>유령 주파수 이어하기</button>
         <div id="outcome" hidden></div>
+        <section id="summerCard" hidden>
+          <button type="button" id="viewPrint" aria-label="엽서 크게 보기" aria-haspopup="dialog">
+            <img id="keepsake" alt="유리 속의 여름에서 촬영한 세 장의 수조 사진과 임무 QR 코드" />
+            <span>크게 보기</span>
+          </button>
+          <div>
+            <strong>세 장의 여름</strong>
+            <p>친구에게 엽서의 QR이나 촬영 링크를 보내면 이 미션이 열려요.</p>
+            <div class="summerLinks">
+              <a download="nightline-summer.jpg" id="savePrint">엽서 저장 ↓</a>
+              <button type="button" id="copyMission" aria-live="polite">촬영 링크 복사</button>
+            </div>
+          </div>
+        </section>
         <div id="awards"></div>
         <div id="episodeBest"></div>
         <div class="options" id="replayOptions" hidden>
@@ -413,6 +437,9 @@
           <span>03</span><b>유령 주파수</b><small>발신차 추적</small><i>›</i>
         </button>
         <button id="paperMission"><span>04</span><b>별의 답장</b><small>광장 달리기</small><i>›</i></button>
+        <button id="summerMission">
+          <span>05</span><b>유리 속의 여름</b><small>유리홀 촬영</small><i>›</i>
+        </button>
         <div class="options tuningSettings">
           <button id="garageBtn">차고</button><button id="operatorBtn">윤해솔</button
           ><button id="quality"></button><button id="cam">시점 변경</button

@@ -307,3 +307,20 @@
 - [전환 중 하차](simulation/transition-local29.json)와 [장비 모듈 재시도](simulation/arrival29.json), [경로별 이미지](simulation/mounted-media29.json), [공유](simulation/share-local29.json), [바퀴 조향과 추적](simulation/turns29.json), [스틱과 기능키](simulation/stick29.json), [도로](simulation/street29.json)를 재검사했다. [지도 구역 로딩](simulation/heldmap29.json)은 끊김과 손상 뒤 재시도를 거쳐 장애물 88,836곳을 오프라인과 비교했고 불일치는 없었다.
 - 단위 시험 178개 통과. [Chrome 전체 검사](simulation/qa29.json) 19항목 151장면에서 페이지 및 콘솔 오류가 없었다. 키보드 가속, 후방 카메라가 켜진 추격, 모바일 크기 단일 파일에서 각 150프레임 평균은 60fps, 화면 간격 95백분위는 각각 16.7ms, 16.7ms, 16.8ms였다. 실기기에서의 수치는 미검증이다.
 - 다음은 두 자매가 유리홀에서 추억을 찾는 사진 임무다. 수조 속 두 그림이 시점에 따라 겹치게 배치하고, 키보드와 터치로 찍은 사진 세 장을 기기에 엽서로 저장할 수 있게 한다.
+
+### 29판 공개 서버 확인
+
+- [96e9117](https://github.com/shko241125/teheran-road/commit/96e9117) 배포 후 [공개 게임](https://shko241125.github.io/teheran-road/play/)과 [440 유리홀](https://shko241125.github.io/teheran-road/play/?visit=steel) 양쪽이 `da681c1e81a6`을 반환했다. [키보드와 세로·가로 터치](simulation/hall-live29.json)로 로비를 지나 수조에 다가갔다가 해태로 돌아와 운전했다. 실내 1,249프레임에서 카메라가 수조를 관통한 경우는 0회였다.
+- [QR 초대장](simulation/invite-public29.json), [실제 주소 주행](simulation/share-public29.json), [28판에서 연 탭으로 하차](simulation/transition-public29.json), [네 질감](simulation/pages-media29.json), [다운로드한 단일 파일의 오프라인 운전석·공개 소나기·편지 조각](simulation/online29.json) 모두 통과했다.
+- Chrome 휴대폰 에뮬레이션에서 공개 서버를 세 번씩 측정했다. [8 Mbps·지연 60ms](simulation/start-posted29.json)에서 주행 조작까지 첫 방문 중앙값 1.070초, 재방문 0.508초였다. [1 Mbps·지연 150ms·CPU 처리 4배 감속](simulation/start-postedslow29.json)에서는 일반 5.337초와 1.405초, 경량 5.197초와 1.238초였다. 개별 기기의 실제 첫 방문은 회선과 그래픽 성능에 따라 달라진다.
+
+## 30판 · 유리 속의 여름
+
+- [미션 바로가기](https://shko241125.github.io/teheran-road/play/?mission=summer)와 [촬영 장면 열 장](https://shko241125.github.io/teheran-road/#build-30)을 추가했다. 자매가 주고받는 세 통의 기억을 수조 옆에서 촬영한다. 왼쪽 스틱·좌우 키로 둘레를 걷고 오른쪽 정밀·촬영 또는 스페이스와 E를 쓴다. 촬영 후 R이나 다시 찍기로 직전 사진을 교체한다. 완료하면 배지 3종과 1,000점에 도전할 수 있고 기존 본편 저장 지점은 유지된다.
+- [촬영과 유리의 깊이](SUMMER.md)를 따로 기록했다. 몸이 그림 앞을 가릴 때 어깨에 빛이 묻던 현상을 유리와 광선이 처음 만나는 거리로 고쳤다. 조끼·작업복과 헬멧 유무를 바꿔 측정한 인물 내부 색 변화는 41,342→1픽셀이었다. [초기](simulation/summer-layout-first30.json) 36개 구도 중 23개가 안내·인물과 겹쳤다. [수정 후](simulation/summer-layout30.json) 36개에서 겹침과 입력 방해 0개를 확인했다.
+- [키보드와 스틱 입력 모의 시험](simulation/summer-study30.json) 576회, 601,608틱에서 전부 완주했다. 536회는 다시 시도하지 않았다. 330점이 은빛 구간 밖에서도 반올림으로 붙던 문제를 찾아 양쪽 경계 시험을 추가했다. 중앙을 노린 192회 중 97회가 세 컷 모두 은빛이었다.
+- [실제 Chrome 조작](simulation/summer30.json)으로 웹 1352·390·844·320·568px와 단일 파일 1120px에서 미션을 끝냈다. 18개 사진 모두 별도 GPU 이미지 읽기에 성공했다. 엽서 확대·닫기, 두 위치에서 다운로드, 미리보기와 저장 파일의 동일성, QR 판독, 기본·미션 링크 복사와 권한 거부 시 대체 입력란, 다시 하기와 새로고침 후 기록을 확인했다. 사진은 로컬 메모리에서만 처리한다. 모바일은 터치 에뮬레이션이다.
+- [29판에서 이미 열었던 탭](simulation/transition-local30.json), [설치 경로와 이미지](simulation/mounted-media30.json), [공유 링크](simulation/share-local30.json), [갤러리 22항목](showcase-qa.json)을 검사했다. 29판 모듈을 한 세대 유지했다. 30판 웹 실행 버전은 `07581abd08ca`이고 단일 HTML은 8,503,765바이트다.
+- [처음 열기](simulation/start-normal30.json)와 [느린 회선](simulation/start-slow30.json)을 직전 공개판과 세 번씩 번갈아 측정했다. 첫 조작 중앙값은 8 Mbps·60ms에서 1.075→1.043초, 1 Mbps·150ms·CPU 4배 감속에서 5.289→5.298초, 같은 환경의 저사양은 5.180→5.186초였다. 첫 조작까지 수신량은 439→440KiB였다. 초기 주행과 관계없는 촬영용 스타일·QR·모델은 인물 파일에 묶었다.
+- 첫 화면 직후 5.2초 가속에서 [일반](simulation/first-held30.json)은 313프레임, [저속](simulation/first-heldslow30.json)은 303프레임으로 후진은 모두 0회였다. 저속에서 캐릭터 파일을 받는 시각이 첫 조작 후 2.003→2.482초로 밀렸다. 다음 단계에서 첫 조작과 하차 시각을 함께 측정해 준비 순서를 조절한다.
+- 단위 시험 185개, [본편과 보조 임무 19항목·151장면](simulation/qa30.json)을 오류 없이 마쳤다. 키보드 가속·추격·터치 단일 파일에서 150프레임씩 평균 60fps, 간격 95백분위 16.7·16.8·16.7ms였다. [조향](simulation/turns30.json), [스틱](simulation/stick30.json), [하차 및 연결 복구](simulation/arrival30.json), [시내 신호](simulation/street30.json), [구간별 수신과 충돌 88,836점](simulation/heldmap30.json)도 통과했다.

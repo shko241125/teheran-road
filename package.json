@@ -20,6 +20,7 @@
     "format": "prettier --write 'src/*.js' 'scripts/*.mjs' 'tests/*.mjs' public/index.html public/style.css studio/*",
     "release": "node scripts/package.mjs",
     "playtest": "node scripts/realtime.mjs",
+    "summer": "node scripts/summer-study.mjs --report",
     "paper": "node scripts/paper-runs.mjs --report",
     "echo": "node scripts/echo-runs.mjs docs/simulation/echo-repeat.json",
     "alley": "node scripts/side-test.mjs --report",
