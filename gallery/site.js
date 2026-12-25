@@ -63,6 +63,13 @@ function select(i) {
   by('stageTitle').textContent = chapter.title
   by('blurb').textContent = chapter.description
   by('test').textContent = chapter.verified
+  const launch = by('sceneLink')
+  launch.hidden = chapter.id !== '08'
+  if (!launch.hidden)
+    launch.href =
+      (location.protocol === 'file:'
+        ? 'Nightline.html'
+        : document.querySelector('.play').getAttribute('href')) + '?mission=paper'
   by('items').replaceChildren(
     ...chapter.notes.map((note) => {
       const node = document.createElement('li')

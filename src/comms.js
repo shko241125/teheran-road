@@ -1,3 +1,4 @@
+import { paperText, route as paperRoute } from './paper.js'
 import { mayJump } from './leap.js'
 import { echoHUD, echoEnding } from './echo-hud.js'
 import { echoText } from './echo-cues.js'
@@ -80,6 +81,54 @@ function coach(g, touch) {
     if (tip?.code) document.querySelector('[data-key=' + tip.code + ']')?.classList.add('suggest')
     lastTip = tip?.code
   }
+  const paper = g.stage === 8 && g.paper
+  $('paperHUD').hidden = !paper
+  document.body.classList.toggle('paperRun', !!paper)
+  if (paper) {
+    const p = paper,
+      options = $('paperChoices'),
+      gate = paperRoute[p.index],
+      chain = $('paperChain')
+    if (!chain.childElementCount)
+      for (const item of paperRoute) chain.appendChild(document.createElement('i'))
+    for (let i = 0; i < paperRoute.length; i++) {
+      const status = i < p.index ? (p.mask & (1 << i) ? 'good' : 'lost') : i === p.index ? 'now' : ''
+      if (chain.children[i].className !== status) chain.children[i].className = status
+    }
+    options.hidden = p.phase !== 'choice'
+    if (!options.hidden) {
+      for (const [i, button] of [...options.children].entries()) {
+        const active = p.choice === (i ? 1 : -1)
+        button.classList.toggle('selected', active)
+        if (button.getAttribute('aria-pressed') !== String(active))
+          button.setAttribute('aria-pressed', String(active))
+      }
+    }
+    $('paperHUD').dataset.tone = tip?.urgency ? 'jump' : ''
+    text('paperHint', tip?.msg || (p.phase === 'sent' ? '별에게 날아가는 중' : '편지 열기'))
+    const distance = gate ? Math.max(0, Math.ceil(gate.x - g.x)) : 0
+    const plan =
+      p.phase === 'ready'
+        ? touch
+          ? '← → 이동  ·  감속 버튼으로 천천히'
+          : 'A D 이동   ·   S 감속   ·   Shift 도약'
+        : p.phase === 'miss'
+          ? '감속하면 타이밍이 더 여유로워요'
+          : p.phase === 'choice'
+            ? touch
+              ? '답장을 고른 후 보내기'
+              : 'A 또는 D로 고른 후 E'
+            : p.phase === 'sent'
+              ? touch
+                ? '버튼으로 건너뛰기'
+                : 'E로 건너뛰기'
+              : p.blink > 0
+                ? p.message
+                : gate
+                  ? (gate.jump ? '도약선' : '비행기') + '까지  ' + distance + ' m'
+                  : '결승선까지 직진'
+    text('paperCue', plan)
+  }
   $('coach').hidden = !tip
   if (tip) {
     text('coach', tip.msg)
@@ -101,7 +150,14 @@ export function episodeHUD(g, motion, touch) {
     text('speakerRole', who.role)
     text('line', r.line)
   }
-  const [chapter, goal, sub] = g.stage === 7 ? echoText(g) : g.stage === 6 ? rescueText(g) : narrative(g)
+  const [chapter, goal, sub] =
+    g.stage === 8
+      ? paperText(g)
+      : g.stage === 7
+        ? echoText(g)
+        : g.stage === 6
+          ? rescueText(g)
+          : narrative(g)
   text('chapter', chapter)
   text('goal', goal)
   text('sub', sub)
@@ -176,6 +232,7 @@ export function updatePanel(g, mode) {
     bests.push(
       '유령 주파수 ' + g.echoScore + '점' + (g.echoBest ? ' · ' + g.echoBest.toFixed(1) + '초' : '')
     )
+  if (g.paperBest) bests.push('별의 답장 ' + g.paperBest + '점')
   if (g.record) bests.push('기록 도전 ' + g.record.toFixed(1) + '초')
   text('episodeBest', bests.join('   /   '))
   if (mode === 'badges') {
@@ -206,6 +263,24 @@ export function updatePanel(g, mode) {
   const awards = g.newBadges.length
     ? '<div class="reward">새 배지　' + g.newBadges.map((i) => badges[i]).join(' · ') + '</div>'
     : ''
+  if (g.paper?.phase === 'done') {
+    const p = g.paper
+    $('panel').querySelector('h2').textContent = p.choice < 0 ? '집으로 가는 두 사람' : '한 바퀴만 더'
+    text(
+      'story',
+      p.choice < 0
+        ? '두 사람의 종이비행기가 나란히 광장에 내려앉았다. 오늘 저녁은 별이 만든 계란말이다.'
+        : '별이가 지도를 반으로 접었다. “다음 모퉁이에서 왼쪽이야.” 차창에 두 사람의 웃는 얼굴이 겹쳤다.'
+    )
+    $('outcome').innerHTML =
+      showScore([
+        ['회수', p.hits + '/10'],
+        ['최장 연속', p.combo + '개'],
+        ['달리기', g.time.toFixed(1) + '초'],
+        ['점수', p.score],
+      ]) + awards
+    return
+  }
   if (g.echo?.phase === 'done') return echoEnding(g, awards, showScore)
   if (narrativeEnd) {
     $('panel').querySelector('h2').textContent = m.route === 'decoy' ? '미끼 작전 성공' : '219번 도착'

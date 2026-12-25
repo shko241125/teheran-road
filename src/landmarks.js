@@ -1,5 +1,5 @@
 import * as T from 'three'
-import { night, weather, feeder, airShader } from './weather.js'
+import { night, weather, feeder, airShader, letterLights } from './weather.js'
 import { finish, noise } from './glsl.js'
 import { names, stacks } from './tower-plan.js'
 import { hash } from './world.js'
@@ -9,7 +9,7 @@ import { hash } from './world.js'
 function towerMaterial(restored) {
   return new T.ShaderMaterial({
     side: T.DoubleSide,
-    uniforms: { night, weather, feeder, restored },
+    uniforms: { night, weather, feeder, restored, letterLights },
     vertexShader: `
    attribute vec4 layoutInfo;
    attribute vec2 extent;
@@ -27,6 +27,7 @@ function towerMaterial(restored) {
       `
    uniform vec4 weather;
    uniform vec3 feeder;
+   uniform vec3 letterLights;
    uniform float restored;
    varying vec4 F;
    varying vec3 P;
@@ -51,6 +52,23 @@ function towerMaterial(restored) {
        vec3 tint=mix(vec3(.045,.82,1.13),vec3(1.18,.164,.52),smoothstep(1.,5.8,k));
        col+=tint*(.147*exp(-10.*d)+.811*exp(-101.*d))*(.47+.72*exp(-6.5*travel));
        col+=vec3(1.44,1.31,1.22)*exp(-31.*d-171.*travel);
+     }
+     if(letterLights.x>.5){
+       // Each recovered fragment adds one light on the real corner display.
+       float count=letterLights.x-1.;
+       vec2 bit=vec2(10.*p.x,p.y);
+       float index=floor(bit.x);
+       float side=letterLights.y<0.?-1.:1.;
+       float flight=letterLights.z;
+       vec2 d=vec2((fract(bit.x)-.5)*.46,p.y-.54-.16*sin(.79*index+t*1.7+flight));
+       d.x*=side;
+       float wedge=max(max(-.16-d.x,d.x-.188),abs(d.y)-(.188-d.x)*.341);
+       float creased=max(wedge,.005-abs(d.y));
+       float plane=(1.-smoothstep(-.004,.004,creased))*step(index+.5,count);
+       vec3 paper=mix(vec3(.34,.71,.98),vec3(1.,.91,.55),step(.0,side));
+       float trail=exp(-83.*abs(d.y))*(1.-smoothstep(-.16,.14,d.x))*.22;
+       col=col*.52+plane*paper*(.85+.31*step(.0,d.y))+trail*paper;
+       col+=vec3(.33,.73,.97)*(1.-smoothstep(.006,.014,abs(p.y-.091)))*step(bit.x,count)*step(.09,fract(bit.x));
      }
      col+=.063*noise2(uv*1.13+vec2(-.85*t,0.));
      return col*(1.-.123*stripe(uv.y*5.8,.107));

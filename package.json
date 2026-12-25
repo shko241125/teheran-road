@@ -19,6 +19,7 @@
     "format": "prettier --write 'src/*.js' 'scripts/*.mjs' 'tests/*.mjs' public/index.html public/style.css",
     "release": "node scripts/package.mjs",
     "playtest": "node scripts/realtime.mjs",
+    "paper": "node scripts/paper-runs.mjs --report",
     "echo": "node scripts/echo-runs.mjs docs/simulation/echo-repeat.json",
     "alley": "node scripts/side-test.mjs --report",
     "balance": "node scripts/balance.mjs 100 --report"

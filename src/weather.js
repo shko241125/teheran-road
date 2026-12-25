@@ -3,6 +3,7 @@ import * as T from 'three'
 import { clamp } from './sim.js'
 export const night = { value: 0 }
 export const weather = { value: new T.Vector4(0, 0, 0, 0) }
+export const letterLights = { value: new T.Vector3() }
 export const feeder = { value: new T.Vector3(0, 1, 1) }
 export const timeNames = ['이야기', '노을', '저녁', '심야']
 export const rainNames = ['이야기', '그침', '이슬비', '소나기']
@@ -15,6 +16,9 @@ export function climate(g) {
 }
 export function updateEnvironment(g, t, dt, motion) {
   const { time, rain } = climate(g)
+  const p = g.stage === 8 && g.paper
+  if (p) letterLights.value.set(1 + p.hits, p.choice, motion ? p.elapsed : 0)
+  else letterLights.value.set(0, 0, 0)
   night.value = time
   const v = g.walk ? 0 : g.s[3]
   weather.value.set(motion ? t : 0, rain, Math.sin(g.a) * v, -Math.cos(g.a) * v)

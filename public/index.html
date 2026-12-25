@@ -92,6 +92,15 @@
           <p id="line"></p>
         </div>
       </aside>
+      <div id="paperHUD" hidden>
+        <div id="paperChain" aria-hidden="true"></div>
+        <b id="paperHint"></b>
+        <div id="paperChoices" hidden>
+          <button aria-pressed="false">← 집에 가자</button
+          ><button aria-pressed="false">한 바퀴 더 →</button>
+        </div>
+        <small id="paperCue"></small>
+      </div>
       <div id="echoHUD" hidden>
         <div class="echoTop">
           <span id="packets"><i></i><i></i><i></i></span>
@@ -300,6 +309,7 @@
         <button id="echoMission">
           <span>03</span><b>유령 주파수</b><small>발신차 추적</small><i>›</i>
         </button>
+        <button id="paperMission"><span>04</span><b>별의 답장</b><small>광장 달리기</small><i>›</i></button>
         <div class="options tuningSettings">
           <button id="garageBtn">차고</button><button id="operatorBtn">윤해솔</button
           ><button id="quality"></button><button id="cam">시점 변경</button

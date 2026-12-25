@@ -1,3 +1,4 @@
+import { openPaper, paperAction, paperText, paperPrompt, paperControls, updatePaper } from './paper.js'
 import {
   startEcho,
   endingShot,
@@ -58,6 +59,8 @@ export class Game {
     this.save = save
     this.notify = notify
     this.effect = effect
+    this.paperBest = 0
+    this.paperReplies = 0
     this.echoScore = 0
     this.echoBest = 0
     this.echoSave = null
@@ -89,6 +92,7 @@ export class Game {
   }
   get objective() {
     const m = this.mission
+    if (this.stage === 8) return null
     if (this.stage === 7) return echoDestination(this)
     if (this.stage === 6) return rescueTarget(this)
     if (this.stage === 4 && this.pin) return this.pin
@@ -106,6 +110,7 @@ export class Game {
     return this.pin
   }
   get prompt() {
+    if (this.stage === 8) return paperPrompt(this.paper)
     if (this.stage === 7) return echoPrompt(this)
     if (this.stage === 6) return rescuePrompt(this)
     if (this.stage === 1 && this.walk && distance(this, relay) < 3.15) return '조율 시작'
@@ -113,6 +118,7 @@ export class Game {
     return this.walk ? '탑승' : '하차'
   }
   get goal() {
+    if (this.stage === 8) return paperText(this)[1]
     return (this.stage === 6 ? rescueText(this) : narrative(this))[1]
   }
   say(who, line, time = 4.6) {
@@ -122,6 +128,9 @@ export class Game {
   signal(type, point) {
     this.flash = { point, type, left: 0.68 }
     this.effect(type)
+  }
+  startPaper() {
+    openPaper(this)
   }
   startEcho(data) {
     startEcho(this, data)
@@ -157,6 +166,7 @@ export class Game {
     this.completed = false
     this.mission = newSession()
     this.newBadges = []
+    this.paper = null
     this.echo = null
     this.rescue = null
     this.evaluation = null
@@ -188,6 +198,7 @@ export class Game {
     }
   }
   recover(failed = false) {
+    if (this.stage === 8) return openPaper(this)
     if (this.stage === 7) return endingShot(this.echo) ? undefined : restartEcho(this)
     if (this.stage === 6) {
       resetRescue(this)
@@ -311,6 +322,7 @@ export class Game {
     this.remember()
   }
   action() {
+    if (this.stage === 8) return paperAction(this)
     if (this.walk && this.dodge?.tick < 26) return
     this.dodge = null
     if (this.walk && this.jump && (this.jump.air || this.jump.launch > 0)) return
@@ -378,6 +390,14 @@ export class Game {
   }
   update(controls = {}) {
     if (this.completed) return
+    if (this.stage === 8) {
+      if (this.radio && (this.radio.left -= dt) <= 0) this.radio = null
+      const command = paperControls(this, controls)
+      controlJunctions(this)
+      drive(this, command)
+      updatePaper(this)
+      return
+    }
     if (this.stage === 7 && endingShot(this.echo)) {
       controlJunctions(this)
       rollCredits(this)

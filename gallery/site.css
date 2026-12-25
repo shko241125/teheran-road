@@ -712,3 +712,10 @@ dialog .compare img {
   max-height: 70vh;
   object-fit: contain;
 }
+
+#sceneLink[hidden] {
+  display: none;
+}
+#sceneLink {
+  margin-top: 12px;
+}

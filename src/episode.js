@@ -35,6 +35,9 @@ export const badges = [
   '막차는 간다',
   '두 갈래 빛',
   '주파수 장인',
+  '별의 답장',
+  '바람을 앞질러',
+  '두 장의 편지',
 ]
 export const badgeDetails = [
   '선릉역 도착',
@@ -54,6 +57,9 @@ export const badgeDetails = [
   '막차에 먼저 전력 공급',
   '한 번의 운행으로 두 회선 복구',
   '세 번 모두 정밀 복사 · 무사고 무재시도',
+  '조각 7개 이상 모으고 답장 보내기',
+  '23초 안에 조각 10개 모두 회수',
+  '별에게 두 종류의 답장 보내기',
 ]
 const beacon = (z, lane, r = 3.05) => ({ x: center(z) + lane, z, lane, r, a: bearing(z) })
 export const trace = [

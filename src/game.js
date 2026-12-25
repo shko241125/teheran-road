@@ -1,4 +1,5 @@
 import { doubleTurn } from './sidestep.js'
+import { paperScene, paperCamera } from './paper-scene.js'
 import { updateEnvironment, timeNames, rainNames } from './weather.js'
 import { callHUD, callCamera, poseLastCall } from './last-call.js'
 import { readEcho, endingShot } from './echo.js'
@@ -96,6 +97,7 @@ const toast = (msg) => {
 }
 function save(g) {
   try {
+    localStorage.setItem('nightline-paper', JSON.stringify([g.paperBest, g.paperReplies]))
     localStorage.setItem(
       'nightline-echo',
       JSON.stringify({ best: g.echoBest, score: g.echoScore, point: g.echoSave })
@@ -122,6 +124,11 @@ const mix = mixer(toast)
 const game = new Game(binary, save, toast, mix.event)
 game.lighting = 0
 game.precip = 0
+try {
+  const [score, answers] = JSON.parse(localStorage.getItem('nightline-paper') || '[]')
+  if (Number.isInteger(score) && score >= 0 && score <= 1000) game.paperBest = score
+  if (Number.isInteger(answers) && answers >= 0 && answers <= 3) game.paperReplies = answers
+} catch {}
 try {
   const echoData = JSON.parse(localStorage.getItem('nightline-echo') || '{}')
   if (Number.isFinite(echoData.best) && echoData.best > 0) game.echoBest = echoData.best
@@ -215,7 +222,7 @@ function getVehicle(id) {
 }
 let player = getVehicle(game.vehicleId)
 performance.mark('vehicle')
-let drawCourtyard, drawEcho
+let drawCourtyard, drawEcho, drawPaper
 const garage = createGarage(renderer, game, getVehicle, (commit, crew) => {
   player.root.visible = false
   player = getVehicle(game.vehicleId)
@@ -367,6 +374,14 @@ function panel(mode = 'pause') {
   text('precip', '비 · ' + rainNames[game.precip])
   text('assist', '조향 보조 ' + (game.steeringAssist ? '켜짐' : '꺼짐'))
   text('lowmotion', motion ? '화면 효과 켜짐' : '화면 효과 줄임')
+  $('paperMission').hidden = mode === 'badges' || mode === 'map'
+  $('paperMission').querySelector('small').textContent =
+    game.paper?.phase === 'done' ? '다시 도전' : '광장 달리기'
+  if (mode === 'pause' && game.stage === 8)
+    text(
+      'story',
+      '광장에서 자동으로 달립니다. 좌우를 한 번 눌러 이동하고 노란 선 앞에서 도약하세요. 아래 방향이나 S를 누르면 느려집니다. 열 조각 중 일곱 개를 모으면 편지를 읽을 수 있습니다.'
+    )
   $('echoMission').hidden = mode === 'badges' || mode === 'map'
   $('echoMission').querySelector('small').textContent =
     game.echo?.phase === 'done' ? '다시 도전' : '발신차 추적'
@@ -394,13 +409,15 @@ function panel(mode = 'pause') {
       'maphint',
       game.stage === 4
         ? '길이나 역 이름을 누르면 안내합니다. 두 손가락이나 휠로 확대하고 드래그해 둘러보세요.'
-        : game.stage === 7
-          ? '역삼역에서 삼성역으로 이동 중입니다. 보라색 발신차를 추월해 기록 3개를 복구하세요.'
-          : game.stage === 6
-            ? '역삼역에서 출발해 사진관 골목을 찾은 뒤 언주로를 돌아 정류장에 도착합니다.'
-            : game.stage === 5
-              ? '역삼역에서 삼성역까지 연두색 게이트 10개를 통과하세요.'
-              : '삼성역에서 선릉역을 거쳐 역삼역까지 이동합니다. 아래 역 이름으로 지도를 확대하세요.'
+        : game.stage === 8
+          ? '삼성역 광장에 흩어진 별의 편지를 모으세요.'
+          : game.stage === 7
+            ? '역삼역에서 삼성역으로 이동 중입니다. 보라색 발신차를 추월해 기록 3개를 복구하세요.'
+            : game.stage === 6
+              ? '역삼역에서 출발해 사진관 골목을 찾은 뒤 언주로를 돌아 정류장에 도착합니다.'
+              : game.stage === 5
+                ? '역삼역에서 삼성역까지 연두색 게이트 10개를 통과하세요.'
+                : '삼성역에서 선릉역을 거쳐 역삼역까지 이동합니다. 아래 역 이름으로 지도를 확대하세요.'
     )
   }
   if (!$('panel').open) $('panel').showModal()
@@ -423,6 +440,15 @@ $('menu').onclick = () => panel()
 $('medals').onclick = () => panel('badges')
 $('trial').onclick = () => {
   game.startTrial()
+  resume()
+}
+for (const [i, button] of [...$('paperChoices').children].entries()) {
+  button.onclick = () => {
+    if (!paused && game.stage === 8 && game.paper.phase === 'choice') game.paper.choice = i ? 1 : -1
+  }
+}
+$('paperMission').onclick = () => {
+  game.startPaper()
   resume()
 }
 $('echoMission').onclick = () => {
@@ -586,7 +612,7 @@ function command(k, when = performance.now()) {
     pressed.add(k)
   if (k === 'KeyR') {
     game.recover()
-    toast('도로에 복귀했습니다')
+    toast(game.stage === 8 ? '광장 출발선으로 돌아왔습니다' : '도로에 복귀했습니다')
   }
   if (k === 'KeyC') changeView()
   if (k === 'KeyV' && !game.walk) changeView(true)
@@ -677,13 +703,13 @@ function hud(dt) {
   )
   text('place', area(game.z))
   const r = game.stage === 6 ? game.rescue : null
-  text('roadName', r?.next?.from || currentStreet(game.x, game.z))
+  text('roadName', game.stage === 8 ? '삼성역 광장' : r?.next?.from || currentStreet(game.x, game.z))
   text('count', badges.filter((_, i) => game.earned & (1 << i)).length + ' / ' + badges.length)
   text('action', game.prompt)
   text('use', game.prompt)
   text('hand', walk ? '달리기' : '제동')
-  text('move', walk ? '이동' : '운전')
-  text('brake', walk ? '달리기' : '브레이크')
+  text('move', game.stage === 8 ? '좌우 이동' : walk ? '이동' : '운전')
+  text('brake', game.stage === 8 ? '도약' : walk ? '달리기' : '브레이크')
   if (v !== oldSpeed) {
     const str = String(v)
     $('speed').innerHTML = '<span class="dim">' + '0'.repeat(Math.max(0, 3 - str.length)) + '</span>' + str
@@ -826,6 +852,8 @@ function frame(now) {
   )
   if (game.stage === 7 && !drawEcho) drawEcho = echoScene(scene)
   if (drawEcho) drawEcho(game, t, motion)
+  if (game.stage === 8 && !drawPaper) drawPaper = paperScene(scene)
+  if (drawPaper) drawPaper(game, t, motion)
   updateLights(x, z, game.traffic, quality)
   updateBus(bus)
   if (rescue && !drawCourtyard) drawCourtyard = alleyDecor(scene)
@@ -932,6 +960,8 @@ function frame(now) {
     (portrait ? 76 : 59) + (motion ? Math.min(8, game.speed * 0.046) + Math.min(5, game.boostTime * 8) : 0)
   if (game.interaction && walk) terminalShot(camera, game, t, motion)
   else if (camera.view?.enabled) camera.clearViewOffset()
+  if (game.stage === 8 && drag === null && Math.abs(orbit) < 0.06)
+    paperCamera(camera, game, portrait, motion)
   if (endingShot(game.echo)) callCamera(camera, game, motion)
   else if (inside) {
     camera.position.fromArray(eyePoint(game.vehicleId))
@@ -1009,5 +1039,6 @@ if (location.search.includes('qa'))
     },
     garage,
   }
+if (new URLSearchParams(location.search).get('mission') === 'paper') game.startPaper()
 boot(4, '첫 화면을 그리는 중')
 requestAnimationFrame(frame)

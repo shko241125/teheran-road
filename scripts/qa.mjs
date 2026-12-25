@@ -1,3 +1,4 @@
+import { paperQA } from './paper-qa.mjs'
 import { landmarkQA } from './landmark-qa.mjs'
 import { occupantQA } from './occupant-qa.mjs'
 import { dodgeQA } from './dodge-qa.mjs'
@@ -13,6 +14,7 @@ import { stillQA } from './stills.mjs'
 import { showcaseQA, onlineQA } from './showcase-qa.mjs'
 import { startQA } from './start-qa.mjs'
 const suites = {
+  paper: paperQA,
   landmarks: landmarkQA,
   occupant: occupantQA,
   dodge: dodgeQA,
@@ -33,17 +35,19 @@ const suites = {
 }
 const testName = Object.keys(suites).find((k) => process.argv.includes('--' + k))
 const reportFile =
-  testName === 'online'
-    ? null
-    : testName === 'landmarks' && process.argv.includes('--paving')
-      ? 'paving-qa'
-      : testName === 'alley'
-        ? 'side-qa'
-        : testName === 'profile'
-          ? 'profile'
-          : testName
-            ? testName + '-qa'
-            : 'qa'
+  testName === 'paper' && process.argv.includes('--sample')
+    ? 'paper-layout'
+    : testName === 'online'
+      ? null
+      : testName === 'landmarks' && process.argv.includes('--paving')
+        ? 'paving-qa'
+        : testName === 'alley'
+          ? 'side-qa'
+          : testName === 'profile'
+            ? 'profile'
+            : testName
+              ? testName + '-qa'
+              : 'qa'
 import { streetQA } from './street-qa.mjs'
 import { sideQA } from './side-qa.mjs'
 import { chromium } from 'playwright-core'

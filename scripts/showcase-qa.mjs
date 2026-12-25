@@ -49,7 +49,17 @@ export async function showcaseQA({ open, checks }) {
       return fail
     })
     assert.deepEqual(all, [])
-    if (w !== 320) {
+    if (w === 320) {
+      await p.getByRole('button', { name: '별의 답장', exact: true }).click()
+      await p.locator('#sceneLink').click()
+      await p.waitForFunction(
+        () =>
+          document.querySelector('#loading')?.hidden === true &&
+          document.body.classList.contains('paperRun')
+      )
+      assert.equal(await p.locator('#use').innerText(), '출발')
+      await p.screenshot({ path: '.tools/paper-small-direct.jpg', quality: 90 })
+    } else {
       await p.locator('.play').click()
       await p.waitForFunction(() => document.querySelector('#loading')?.hidden === true, null, {
         timeout: 23000,

@@ -1,0 +1,24 @@
+[
+  {
+    "w": 1450,
+    "h": 940,
+    "touch": false,
+    "time": 20.983333333333423,
+    "phase": "done",
+    "hits": 10,
+    "score": 1000,
+    "reply": -1,
+    "earned": 393216
+  },
+  {
+    "w": 390,
+    "h": 844,
+    "touch": true,
+    "time": 20.983333333333423,
+    "phase": "done",
+    "hits": 10,
+    "score": 1000,
+    "reply": 1,
+    "earned": 393216
+  }
+]

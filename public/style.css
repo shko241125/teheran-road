@@ -1984,7 +1984,7 @@ dialog p,
     padding: 10px;
   }
 }
-:is(#sideMission, #echoMission),
+:is(#sideMission, #echoMission, #paperMission),
 :is(#continueSide, #continueEcho) {
   width: 100%;
   display: flex;
@@ -1997,20 +1997,20 @@ dialog p,
   background: linear-gradient(115deg, #533332, #302535);
   color: #ffe4a7;
 }
-:is(#sideMission, #echoMission) b {
+:is(#sideMission, #echoMission, #paperMission) b {
   font-size: 16px;
   color: #fff;
 }
-:is(#sideMission, #echoMission) span {
+:is(#sideMission, #echoMission, #paperMission) span {
   font-size: 12px;
   letter-spacing: 1px;
   color: #ffe18a;
 }
-:is(#sideMission, #echoMission) small {
+:is(#sideMission, #echoMission, #paperMission) small {
   font-size: 13px;
   font-weight: 600;
 }
-:is(#sideMission, #echoMission) i {
+:is(#sideMission, #echoMission, #paperMission) i {
   margin-left: auto;
   font-size: 21px;
   font-style: normal;
@@ -2149,14 +2149,14 @@ dialog p,
   #turnNeedle {
     height: 11px;
   }
-  #panel.ending :is(#sideMission, #echoMission) {
+  #panel.ending :is(#sideMission, #echoMission, #paperMission) {
     grid-column: 2;
     padding: 8px;
   }
-  #panel.ending :is(#sideMission, #echoMission) b {
+  #panel.ending :is(#sideMission, #echoMission, #paperMission) b {
     font-size: 13px;
   }
-  #panel.ending :is(#sideMission, #echoMission) small {
+  #panel.ending :is(#sideMission, #echoMission, #paperMission) small {
     font-size: 11px;
   }
 }
@@ -2907,4 +2907,259 @@ dialog p,
 }
 #loading a {
   color: var(--accent);
+}
+
+#settings #paperMission {
+  background: linear-gradient(105deg, #123e51, #172b45);
+  border-color: #69deec82;
+  color: #aff9ff;
+}
+#settings #paperMission span {
+  color: #84ebff;
+}
+#paperHUD {
+  position: absolute;
+  top: calc(var(--edge) + env(safe-area-inset-top));
+  left: 50%;
+  transform: translateX(-50%);
+  width: 274px;
+  background: linear-gradient(110deg, #0e1f37ee, #091622f2);
+  color: #effbff;
+  padding: 11px 15px;
+  text-align: center;
+  border: 1px solid #76d3f280;
+  border-radius: 13px;
+  box-shadow: 0 9px 31px #07071b55;
+  pointer-events: none;
+  line-height: 1.38;
+}
+#paperHUD[data-tone='jump'] {
+  border-color: #ffe188;
+  color: #ffdb80;
+}
+#paperChain {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  margin: 0 1px 7px;
+  transform: skewX(-18deg);
+}
+#paperChain i {
+  height: 6px;
+  flex: 1;
+  background: #4a5c74;
+  border-radius: 1px;
+}
+#paperChain i.now {
+  background: white;
+  box-shadow: 0 0 8px #b2ebf6;
+}
+#paperChain i.good {
+  background: #72f6f7;
+}
+#paperChain i.lost {
+  background: #d16978;
+}
+#paperChain i:nth-child(7) {
+  margin-right: 6px;
+}
+#paperHint {
+  font-size: 18px;
+  font-weight: 810;
+}
+#paperChoices {
+  display: flex;
+  gap: 5px;
+  justify-content: center;
+  margin: 5px 0;
+  font-size: 13px;
+}
+#paperChoices button {
+  color: #abdae5;
+  border: 1px solid #93dfff50;
+  background: #1c3f56;
+  padding: 6px 9px;
+  border-radius: 7px;
+}
+#paperChoices button.selected {
+  color: #131c32;
+  background: #85f1ff;
+}
+#paperCue {
+  display: block;
+  font-size: 13px;
+  font-weight: 650;
+  color: #9cdbe9;
+  margin: 3px 0 0;
+}
+.paperRun #leapHelp,
+.paperRun #touch .right button:not([data-key='KeyS']),
+.paperRun #touch .side #turbo {
+  display: none;
+}
+.paperRun #touch .right {
+  right: var(--edge);
+}
+.paperRun #touch .side {
+  right: calc(var(--edge) + 76px);
+}
+.paperRun #touch #use {
+  border: 2px solid var(--ice);
+  color: #0b192b;
+  background: #8df4ff;
+}
+.paperRun #touch [data-key='KeyS'] {
+  font-size: 0;
+}
+.paperRun #touch [data-key='KeyS'] svg {
+  display: none;
+}
+.paperRun #touch [data-key='KeyS']:after {
+  content: '감속';
+  font-size: 15px;
+  color: #f0f4ff;
+}
+@media (max-width: 980px) {
+  #paperHUD {
+    top: calc(113px + env(safe-area-inset-top));
+    width: 235px;
+    padding: 8px 9px;
+  }
+  #paperHint {
+    font-size: 16px;
+  }
+  #paperCue {
+    font-size: 12px;
+  }
+  #paperChain {
+    margin-bottom: 4px;
+  }
+}
+@media (max-height: 550px) and (min-width: 560px) {
+  #paperHUD {
+    width: 216px;
+    top: calc(var(--edge) + env(safe-area-inset-top));
+    padding: 7px 9px;
+  }
+  #paperChoices button {
+    font-size: 11px;
+    padding: 4px;
+  }
+  #paperHint {
+    font-size: 14px;
+  }
+  #paperCue {
+    font-size: 11px;
+  }
+}
+@media (max-width: 390px) {
+  .paperRun #touch .side {
+    right: calc(var(--edge) + 67px);
+  }
+}
+
+@media (max-width: 760px) and (orientation: portrait) {
+  .paperRun #minibtn,
+  .paperRun #mapblock .location,
+  .paperRun #cluster,
+  .paperRun #sub {
+    display: none;
+  }
+  .paperRun #mapblock {
+    width: 100%;
+    left: 0;
+    bottom: calc(4px + env(safe-area-inset-bottom));
+    text-align: center;
+  }
+  .paperRun #mapblock a {
+    display: inline-block;
+  }
+  .paperRun #radio {
+    bottom: calc(100px + env(safe-area-inset-bottom));
+    top: auto;
+    left: var(--edge);
+    width: calc(100vw - 2 * var(--edge) - 60px);
+    transform: none;
+  }
+  .paperRun #mission {
+    width: calc(100vw - 2 * var(--edge));
+    top: calc(61px + env(safe-area-inset-top));
+    padding: 5px 10px;
+  }
+  .paperRun #paperHUD {
+    top: calc(119px + env(safe-area-inset-top));
+    width: min(262px, 94vw);
+  }
+  .paperRun #touch .side {
+    right: var(--edge);
+    bottom: calc(22px + env(safe-area-inset-bottom));
+  }
+  .paperRun #touch .side [data-key='KeyR'] {
+    position: absolute;
+    right: 0;
+    bottom: 83px;
+    height: 47px;
+    width: 46px;
+  }
+  .paperRun #touch button,
+  .paperRun #touch .side #use {
+    height: clamp(53px, 16vw, 68px);
+    width: clamp(52px, 16.4vw, 68px);
+    border-radius: 18px;
+  }
+  .paperRun #touch .side #use {
+    width: clamp(74px, 21vw, 95px);
+    font-size: 14px;
+  }
+  .paperRun #touch .right {
+    right: calc(var(--edge) + clamp(74px, 21vw, 95px) + 8px);
+  }
+}
+@media (max-height: 640px) and (orientation: portrait) {
+  .paperRun #paperHUD {
+    padding: 5px 7px;
+    top: calc(109px + env(safe-area-inset-top));
+  }
+  .paperRun #mission {
+    top: calc(53px + env(safe-area-inset-top));
+  }
+  .paperRun #paperHint {
+    font-size: 14px;
+  }
+  .paperRun #paperCue {
+    font-size: 11px;
+  }
+  .paperRun #radio {
+    bottom: calc(87px + env(safe-area-inset-bottom));
+  }
+  .paperRun #touch .side [data-key='KeyR'] {
+    bottom: 67px;
+  }
+}
+
+#paperChoices button {
+  pointer-events: auto;
+  font-weight: 750;
+  font-size: 13px;
+  min-height: 40px;
+  cursor: pointer;
+  white-space: nowrap;
+  line-height: 1.1;
+}
+#paperChoices button:focus-visible {
+  outline: 2px solid #ffda84;
+}
+#paperChoices button:hover {
+  border-color: var(--ice);
+}
+.paperRun #touch #use.suggest:not(.held) {
+  background: #ffdb79;
+  border-color: #fff8bc;
+  box-shadow: 0 0 21px #f9c9698c;
+}
+@media (max-height: 550px) and (orientation: landscape) {
+  #paperChoices button {
+    font-size: 11px;
+    min-height: 31px;
+  }
 }
