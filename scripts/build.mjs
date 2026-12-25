@@ -1,3 +1,4 @@
+import { makeStudio } from './studio-build.mjs'
 import { packMap } from './pack-map.mjs'
 import { build } from 'esbuild'
 import { cpSync, mkdirSync, copyFileSync, readFileSync, writeFileSync } from 'node:fs'
@@ -113,3 +114,4 @@ console.log(
   Buffer.byteLength(standalone),
   'bytes.'
 )
+await makeStudio()

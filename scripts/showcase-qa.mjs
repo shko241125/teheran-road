@@ -50,6 +50,11 @@ export async function showcaseQA({ open, checks }) {
       return fail
     })
     assert.deepEqual(all, [])
+    if (await p.evaluate(() => !!document.documentElement.dataset.studio)) {
+      await p.getByRole('button', { name: '3D 전시실', exact: true }).click()
+      assert.equal(await p.locator('#sceneLink').getAttribute('href'), '../studio/')
+      assert.equal(await p.locator('#sceneLink').innerText(), '3D 전시실 열기')
+    }
     if (w === 320) {
       await p.getByRole('button', { name: '별의 답장', exact: true }).click()
       await p.locator('#sceneLink').click()

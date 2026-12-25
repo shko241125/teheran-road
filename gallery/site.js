@@ -64,7 +64,9 @@ function select(i) {
   by('blurb').textContent = chapter.description
   by('test').textContent = chapter.verified
   const launch = by('sceneLink')
+  const studio = chapter.id === '14' && document.documentElement.dataset.studio
   const extra = {
+    14: studio ? ['3D 전시실 열기', ''] : ['게임에서 두 모델 보기', '?studio=pair'],
     13: ['해솔과 설호 S 보기', '?studio=pair'],
     12: ['등강복 보기', '?studio=ascent'],
     '08': ['별의 답장 플레이', '?mission=paper'],
@@ -75,6 +77,7 @@ function select(i) {
   if (extra) {
     launch.firstChild.textContent = extra[0] + ' '
     launch.href =
+      studio ||
       (location.protocol === 'file:'
         ? 'Nightline.html'
         : document.querySelector('.play').getAttribute('href')) + extra[1]

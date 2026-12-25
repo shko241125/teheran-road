@@ -1,5 +1,31 @@
 const builds = [
   {
+    id: '14',
+    label: '3D 전시실',
+    title: '손끝으로 확인하는 두 모델',
+    description:
+      '주행을 잠시 멈추고 해솔의 표정과 설호의 움직이는 부품을 살펴보세요. 원하는 순간에 멈춰 직접 돌려 볼 수 있습니다.',
+    notes: [
+      '전신과 얼굴, 등판을 고르고 걷기와 질주를 ¼배속까지 늦춰 보세요.',
+      '치수 버튼을 누르면 실제 3D 파일에서 읽은 해솔의 관절 높이와 차량 축거가 표시됩니다.',
+      '카메라 버튼은 현재 화면을 PNG로, GLB 저장 버튼은 편집용 모델을 저장합니다.',
+    ],
+    verified: 'PC와 390px·320px 화면에서 자세와 치수 비교\n오프라인 전시실의 외부 요청 0건',
+    shots: [
+      ['studio-web-face', '무전에 집중하는 해솔'],
+      ['studio-web-size', '측면의 길이와 높이, 축거'],
+      ['studio-web-heights', '양쪽 관절의 평균 높이'],
+      ['studio-web-back', '통신 장비와 등강용 로프'],
+      ['studio-web-belt', '장비 고리와 벨트'],
+      ['studio-web-sport', '질주 중 정지'],
+      ['studio-web-profile', '옥빛 도장과 펜더'],
+      ['studio-web-wheel', '통풍 디스크와 브레이크'],
+      ['studio-web-backlight', '가속과 함께 펼쳐진 날개'],
+      ['studio-offline-face', '휴대폰에서 표정 변경'],
+      ['studio-small-size', '작은 화면에서 거리 측정'],
+    ],
+  },
+  {
     id: '13',
     label: '설호 S',
     title: '설호 S와 해솔의 첫 주행',

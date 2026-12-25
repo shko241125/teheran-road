@@ -10,6 +10,7 @@ const types = {
   '.woff2': 'font/woff2',
   '.mp3': 'audio/mpeg',
   '.jpg': 'image/jpeg',
+  '.glb': 'model/gltf-binary',
   '.json': 'application/json',
   '.txt': 'text/plain; charset=utf-8',
 }
@@ -38,7 +39,7 @@ export function createFileServer(dir) {
         return
       }
       const compress =
-        /\.(js|html|css|json|txt)$/.test(file) && /\bgzip\b/.test(req.headers['accept-encoding'] || '')
+        /\.(js|html|css|json|txt|glb)$/.test(file) && /\bgzip\b/.test(req.headers['accept-encoding'] || '')
       if (compress) res.setHeader('Content-Encoding', 'gzip')
       else res.setHeader('Content-Length', stat.size)
       if (req.method === 'HEAD') {

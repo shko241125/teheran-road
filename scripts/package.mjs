@@ -1,5 +1,6 @@
+import { makeStudio } from './studio-build.mjs'
 import { execFileSync } from 'node:child_process'
-import { mkdirSync, renameSync, mkdtempSync, existsSync } from 'node:fs'
+import { mkdirSync, renameSync, mkdtempSync } from 'node:fs'
 import { resolve } from 'node:path'
 mkdirSync('.tools', { recursive: true })
 const temp = mkdtempSync('.tools/release-')
@@ -15,6 +16,7 @@ const paths = [
   'sim',
   'public',
   'scripts',
+  'studio',
   'tests',
   'data',
   'dist',
@@ -24,12 +26,19 @@ const paths = [
   '.gitignore',
 ]
 const models = ['models/Haesol-Ascent.glb', 'models/Seolho-S.glb']
-const modelRelease = models.every((p) => existsSync(p))
+const modelRelease = (await makeStudio())
   ? [
       [
         'Nightline-models.zip',
         [
           ...models,
+          'models/Studio.html',
+          'docs/STUDIO.md',
+          'docs/simulation/studio14.json',
+          'docs/screens/studio-web-size.jpg',
+          'docs/screens/studio-web-face.jpg',
+          'docs/screens/studio-web-backlight.jpg',
+          'docs/screens/studio-offline-heights.jpg',
           'docs/ASCENT.md',
           'docs/SEOLHO.md',
           'data/model-proportions.json',

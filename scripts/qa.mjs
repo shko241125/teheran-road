@@ -1,3 +1,4 @@
+import { studioQA } from './studio-qa.mjs'
 import { wardrobeQA } from './wardrobe-qa.mjs'
 import { seolhoQA } from './seolho-qa.mjs'
 import { modelQA } from './model-qa.mjs'
@@ -22,6 +23,7 @@ import { stillQA } from './stills.mjs'
 import { showcaseQA, onlineQA } from './showcase-qa.mjs'
 import { startQA } from './start-qa.mjs'
 const suites = {
+  studio: studioQA,
   wardrobe: wardrobeQA,
   seolho: seolhoQA,
   asset: modelQA,

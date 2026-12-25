@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#11151e" />
+    <link rel="icon" href="data:," />
+    <title>테헤란로 심야선 · 3D 전시실</title>
+    <style>
+      /*STUDIO_CSS*/
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>
+        <svg viewBox="0 0 40 40" aria-hidden="true">
+          <path d="M13 2h25L21 17h12L7 39l9-17H2z M4 8h4M1 14h4" fill="currentColor" /></svg
+        ><strong>테헤란로 <em>심야선</em></strong
+        ><span>3D 전시실</span>
+      </h1>
+      <nav aria-label="전시 모델">
+        <button id="pilot" aria-pressed="true">윤해솔</button
+        ><button id="coupe" aria-pressed="false">설호 S</button>
+      </nav>
+      <a id="playGame" href="../?studio=pair" aria-label="게임에서 보기"
+        ><span>게임에서 보기</span> <b>↗</b></a
+      >
+    </header>
+    <main>
+      <section id="set" aria-label="둘러보기">
+        <canvas
+          id="window"
+          tabindex="0"
+          aria-label="모델을 돌리려면 드래그하거나 방향키를 누르세요. 휠이나 두 손가락 또는 더하기와 빼기 키로 확대합니다."
+        ></canvas>
+        <canvas id="scale" role="img" hidden></canvas>
+        <div class="frame tl"></div>
+        <div class="frame tr"></div>
+        <div class="frame bl"></div>
+        <div class="frame br"></div>
+        <div class="index"><b id="num">01</b><span>/ 02</span></div>
+        <div class="tools">
+          <button id="capture" title="현재 화면 PNG로 저장" aria-label="현재 화면 PNG로 저장">
+            <svg viewBox="0 0 24 24">
+              <path d="M3 6h4l2-3h6l2 3h4v14H3Z" />
+              <circle cx="12" cy="13" r="4" />
+            </svg></button
+          ><button id="auto" aria-pressed="false" title="자동 회전" aria-label="자동 회전">
+            <svg viewBox="0 0 24 24">
+              <path d="M14 17c5-.5 8-2.3 8-5s-4.5-5-10-5-10 2.25-10 5 3 4.6 8 5m-3-4 4 4-4 4M12 3v8" />
+            </svg></button
+          ><button id="home" title="시점 초기화" aria-label="시점 초기화">
+            <svg viewBox="0 0 24 24">
+              <path d="M3 9V3m0 0h6M3 20v-6m0 6h6M21 9V3m0 0h-6M21 20v-6m0 6h-6" />
+              <circle cx="12" cy="11.5" r="3.5" />
+            </svg>
+          </button>
+        </div>
+        <p id="help">드래그해서 회전 · 휠 또는 두 손가락으로 확대</p>
+        <div id="loading" role="status">
+          <span id="status">전시실을 여는 중</span><progress></progress
+          ><button id="retry" hidden>다시 열기</button>
+        </div>
+      </section>
+      <aside>
+        <div class="name">
+          <small id="tag">FIELD ENGINEER</small>
+          <h2 id="name">윤해솔</h2>
+          <p id="story"></p>
+        </div>
+        <div id="panel">
+          <section>
+            <h3>시점</h3>
+            <div id="camera" class="choices"></div>
+          </section>
+          <section>
+            <h3 id="detail">표정</h3>
+            <div id="looks" class="choices"></div>
+          </section>
+          <section>
+            <h3>동작</h3>
+            <div id="motion" class="choices"></div>
+            <div id="transport">
+              <button id="toggle" aria-label="재생">
+                <svg viewBox="0 0 20 20"><path id="icon" d="M5 3l12 7-12 7Z" /></svg></button
+              ><input aria-label="동작 시간" type="range" min="0" max="1000" value="0" id="phase" /><button
+                id="tempo"
+                title="재생 속도"
+                aria-label="재생 속도"
+              >
+                1×
+              </button>
+            </div>
+          </section>
+        </div>
+        <footer>
+          <div id="stats"></div>
+          <a href="#" id="get" download>GLB 저장 <b>↓</b></a>
+        </footer>
+      </aside>
+    </main>
+    <noscript>이 전시실은 자바스크립트와 WebGL 2가 필요합니다.</noscript>
+    <!--THREE_LICENSE-->
+    <!--GLB_DATA-->
+    <script>
+      /*STUDIO_SCRIPT*/
+    </script>
+  </body>
+</html>

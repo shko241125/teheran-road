@@ -10,3 +10,4 @@ docs/REVIEWS.md
 *.log
 
 models/*.glb
+models/Studio.html
