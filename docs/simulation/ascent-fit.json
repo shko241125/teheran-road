@@ -1,0 +1,12 @@
+{
+  "heights": {
+    "headPivot": 1563,
+    "hip": 919,
+    "shoulder": 1328,
+    "knee": 492
+  },
+  "meshHeight": 1700,
+  "strapCount": 4,
+  "min": 61,
+  "max": 270
+}

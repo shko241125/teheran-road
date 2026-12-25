@@ -195,20 +195,27 @@ export function cockpit(parent, id) {
   bake(wheel)
   // The cabin display and wheel remain separate from the static tub.
   bake(g)
-  let streetDriver
+  let streetDriver, outerKit
+  const outfits = []
   let last = -1,
     lastMap = '',
     elapsed = 0
   return (v, turn, dt, boost, inside, charge = 50, state) => {
     const occupied = !!state && !state.walk
-    if (occupied && !inside && !streetDriver) streetDriver = seatedDriver(g, drivingPosition(id))
+    const climb = !!state?.climb
+    if (occupied && !inside && outerKit !== climb) {
+      streetDriver?.torso.removeFromParent()
+      outerKit = climb
+      streetDriver = outfits[+climb] ??= seatedDriver(g, drivingPosition(id), false, climb)
+      if (!streetDriver.torso.parent) g.add(streetDriver.torso)
+    }
     if (streetDriver) {
       streetDriver.torso.visible = occupied && !inside
       if (streetDriver.torso.visible) streetDriver.update(dt, turn, v, state.helmet !== false)
     }
     hands.visible = inside || occupied
     wheel.rotation.z += (-clamp(turn, -1, 1) * 1.204 - wheel.rotation.z) * (1 - Math.exp(-dt * 18))
-    sleeves(inside || occupied)
+    sleeves(inside || occupied, climb)
     elapsed += dt
     if (inside && state && elapsed >= 1 / 8) {
       elapsed = 0
@@ -248,13 +255,13 @@ function drivingPosition(id) {
 }
 // The showroom is an independent copy. Its steering and gear preview
 // must not steer the parked car, nor leave the player's camera inside it.
-export function withDriver(preview, id) {
+export function withDriver(preview, id, climb = false) {
   const g = preview.getObjectByName('cabin')
   const wheel = g.getObjectByName('steering')
   const grip = g.getObjectByName('grip')
   g.getObjectByName('driver arms')?.removeFromParent()
   g.getObjectByName('driver street')?.removeFromParent()
-  const driver = seatedDriver(g, drivingPosition(id), true)
+  const driver = seatedDriver(g, drivingPosition(id), true, climb)
   const sleeves = dressedSleeves(driver.arms, driver.torso, wheel.parent, wheel)
   const links = new T.Group()
   links.name = 'driver arms'

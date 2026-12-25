@@ -6,6 +6,7 @@ let albedo
 // under all three morphs, including the mobile shader path.
 const signature = `
  uniform float cover;
+ uniform float field;
  uniform vec2 expression;
  varying vec3 outline;
  varying vec3 mm;
@@ -66,6 +67,18 @@ const tint = `
  float height=(cells*.0185+grain*.0235)*(1.-eye)*(.62+.56*mouth+.28*nose);
  diffuseColor.rgb*=1.+(.079*cells+.046*grain)*fine*skinOnly;
  diffuseColor.rgb*=vec3(1.021,.988,.961)+vec3(.096,-.013,-.016)*warmth*skinOnly;
+ if(field>.5){
+    float residue=pore(uvDetail*.29+grain*.43);
+    float freckles=smoothstep(.72,.94,pore(uvDetail*1.04+residue*.62))*fine;
+    float tan=cheekHigh*(.34+.66*residue)+nose*.32;
+    diffuseColor.rgb*=1.-vec3(.056,.127,.13)*tan;
+    diffuseColor.rgb*=1.-vec3(.38,.41,.32)*freckles*(.47*forehead+.78*cheekHigh+.36*nose);
+    float abrasion=patchAt(vec2((mm.x+41.+.05*(h-748.))/7.,(h-740.)/78.));
+    float dust=abrasion*mix(.21,.61,smoothstep(.27,.71,residue+.28*grain))*fine;
+    diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.137,.066,.052),dust);
+    float shadow=patchAt(vec2((ax-33.)/18.,(h-543.)/29.));
+    diffuseColor.rgb*=1.-shadow*.16;
+ }
  float smile=max(expression.x,0.);
  float focus=max(-expression.x,0.);
  diffuseColor.rgb*=1.-socket*(browOcclusion*(.075+.185*focus)+nostrils*.67+dimple*(.18+.38*smile));
@@ -134,7 +147,7 @@ const scatter = `
       +spark*vec3(.033,.032,.032)*(.28+.72*oil+.6*lower)*(1.+cells*1.03*fine));
  #include <opaque_fragment>
 `
-export function skinSurface() {
+export function skinSurface(field = false) {
   if (!albedo) {
     albedo = new T.TextureLoader().load(surfaceMap)
     albedo.colorSpace = T.SRGBColorSpace
@@ -146,6 +159,7 @@ export function skinSurface() {
   m.userData = { helmet, expression }
   m.onBeforeCompile = (s) => {
     s.uniforms.cover = helmet
+    s.uniforms.field = { value: field ? 1 : 0 }
     s.uniforms.expression = expression
     s.vertexShader =
       'attribute vec3 land; varying vec3 outline; varying vec3 mm;\n' +

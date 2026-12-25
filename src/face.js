@@ -427,9 +427,9 @@ function brows(parent, skin) {
   m.morphTargetInfluences = skin.morphTargetInfluences
   parent.add(m)
 }
-export function face(parent) {
+export function face(parent, field = false) {
   geometry ??= construct()
-  const mat = skinSurface()
+  const mat = skinSurface(field)
   const skin = new T.Mesh(geometry, mat)
   skin.name = 'Haesol • face'
   parent.add(skin)

@@ -8,3 +8,5 @@ docs/REVIEWS.md
 .env
 .env.local
 *.log
+
+models/*.glb

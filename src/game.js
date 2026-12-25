@@ -116,6 +116,7 @@ function save(g) {
         lighting: seasonal.lighting ?? g.lighting,
         precip: seasonal.precip ?? g.precip,
         helmet: g.helmet !== false,
+        climb: !!g.climb,
         car: g.vehicleId,
         paint: g.paint,
       })
@@ -156,7 +157,8 @@ try {
   if (Number.isInteger(prefs.lighting) && timeNames[prefs.lighting]) game.lighting = prefs.lighting
   if (Number.isInteger(prefs.precip) && rainNames[prefs.precip]) game.precip = prefs.precip
   installVehicle(game, prefs.car)
-  game.helmet = prefs.helmet !== false
+  game.climb = prefs.climb === true
+  game.helmet = !game.climb && prefs.helmet !== false
   for (let i = 0; i < fleet.length; i++) {
     const color = prefs.paint?.[i]
     if (Number.isInteger(color) && fleet[i].colors[color]) game.paint[i] = color
@@ -210,9 +212,13 @@ canvas.addEventListener('webglcontextrestored', () => {
   if (activeFrame) $('loading').hidden = true
   last = performance.now()
 })
+const walkers = new Map()
 function ensureWalker() {
-  if (!walker) {
-    walker = runner()
+  const climb = !!game.climb
+  if (!walker || walker.climb !== climb) {
+    if (walker) walker.root.visible = false
+    if (!walkers.has(climb)) walkers.set(climb, runner(climb))
+    walker = walkers.get(climb)
     walker.root.visible = false
     scene.add(walker.root)
   }
@@ -235,7 +241,8 @@ const garage = createGarage(renderer, game, getVehicle, (commit, crew) => {
   player.root.visible = false
   player = getVehicle(game.vehicleId)
   resume()
-  if (commit && crew) toast('윤해솔  ·  ' + (game.helmet ? '현장 헬멧' : '무전 이어셋'))
+  if (commit && crew)
+    toast('윤해솔  ·  ' + (game.climb ? '등강복' : game.helmet ? '현장 헬멧' : '무전 이어셋'))
   else if (commit) toast(game.vehicle.name + '  ·  ' + game.vehicle.colors[game.paint[game.vehicleId]][0])
 })
 function openGarage(crew = false) {
@@ -1008,6 +1015,10 @@ function frame(now) {
   if (!activeFrame) {
     activeFrame = true
     boot(5, '출발 준비 완료')
+    if (new URLSearchParams(location.search).get('studio') === 'ascent') {
+      openGarage(true)
+      garage.previewAscent()
+    }
   }
   frameTime += elapsed
   frameCount++

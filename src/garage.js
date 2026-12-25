@@ -192,17 +192,29 @@ export function createGarage(renderer, game, getVehicle, onFinish) {
   let crew = false,
     inspect,
     helmet = true,
+    climb = false,
     pace = 0,
     expression = 0,
     previewT = 0,
     frameIndex = 1
+  const loaded = new Map()
+  function fit(active) {
+    climb = active
+    if (!loaded.has(climb)) loaded.set(climb, runner(climb))
+    inspect = loaded.get(climb)
+    room.turntable.clear()
+    room.turntable.add(inspect.root)
+    $('profession').textContent = climb
+      ? '심야선 복구반　·　고층 구조 장비'
+      : '심야선 통신 복구반　·　현장 기사'
+  }
   const racks = ['frameRack', 'paceRack', 'gearRack', 'moodRack']
   function mark() {
     for (const [i, rack] of racks.entries())
       for (const [j, button] of [...$(rack).children].entries()) {
         button.setAttribute(
           'aria-pressed',
-          j === [frameIndex, pace, helmet ? 0 : 1, expression][i] ? 'true' : 'false'
+          j === [frameIndex, pace, climb ? 2 : helmet ? 0 : 1, expression][i] ? 'true' : 'false'
         )
       }
   }
@@ -215,7 +227,15 @@ export function createGarage(renderer, game, getVehicle, onFinish) {
           previewT = 0
           if (j) frameIndex = 0
         }
-        if (i === 2) helmet = j === 0
+        if (i === 2) {
+          helmet = j === 0
+          if (climb !== (j === 2)) {
+            fit(j === 2)
+            frameIndex = 0
+            pace = 0
+            previewT = 0
+          }
+        }
         if (i === 3) {
           expression = j
           previewT = 0
@@ -235,7 +255,7 @@ export function createGarage(renderer, game, getVehicle, onFinish) {
     $('dragText').textContent = crew ? '드래그해서 둘러보기' : '드래그해서 차량 둘러보기'
     start = performance.now()
     if (crew) {
-      if (!inspect) inspect = runner()
+      fit(climb)
       spin = Math.PI + 0.281
       height = 0.016
       room.turntable.clear()
@@ -322,6 +342,7 @@ export function createGarage(renderer, game, getVehicle, onFinish) {
     document.body.classList.add('inGarage')
     $('hud').inert = true
     helmet = game.helmet !== false
+    climb = !!game.climb
     pace = 0
     expression = 0
     frameIndex = 1
@@ -330,8 +351,10 @@ export function createGarage(renderer, game, getVehicle, onFinish) {
   function finish(commit) {
     if ($('showroom').hidden) return
     if (commit) {
-      if (crew) game.helmet = helmet
-      else {
+      if (crew) {
+        game.helmet = helmet
+        game.climb = climb
+      } else {
         installVehicle(game, selected)
         game.paint = colors
       }
@@ -400,7 +423,7 @@ export function createGarage(renderer, game, getVehicle, onFinish) {
     camera.aspect = aspect
     const focus = !crew && carView === 5
     room.scene.userData.occupant = focus
-    if (focus && !driving) driving = withDriver(turntable.children[0], selected)
+    if (focus && !driving) driving = withDriver(turntable.children[0], selected, climb)
     if (!crew && driving) driving(focus, dt, helmet, motion)
     if (crew) {
       const d = [3.67, 1.589, 0.884, 1.143, 1.204][frameIndex],
@@ -484,16 +507,17 @@ export function createGarage(renderer, game, getVehicle, onFinish) {
       camera.position.set(0, 0.78 + Math.sin(height) * d, Math.cos(height) * d)
       camera.lookAt(0, selected ? 0.88 : 0.74, 0)
     }
-    const close = crew && frameIndex >= 2
+    const close = crew && (frameIndex >= 1 || climb)
     room.shell.visible = !close
     room.sweep.visible = close
-    room.shadow.visible = !close
+    room.shadow.visible = !close || (crew && frameIndex === 0)
     if (close) {
-      const edge = Math.tan((Math.PI * camera.fov) / 360) * 4
+      const distance = frameIndex === 0 ? 5.6 : 4
+      const edge = Math.tan((Math.PI * camera.fov) / 360) * distance
       room.sweep.quaternion.copy(camera.quaternion)
       room.sweep.position
         .copy(camera.position)
-        .addScaledVector(camera.getWorldDirection(new T.Vector3()), 4)
+        .addScaledVector(camera.getWorldDirection(new T.Vector3()), distance)
       room.sweep.scale.set(edge * Math.max(1, aspect) * 1.001, edge * 1.001, 1)
     }
     const [key, rim, fill] = room.lamps
@@ -513,6 +537,13 @@ export function createGarage(renderer, game, getVehicle, onFinish) {
     enter,
     command,
     draw,
+    previewAscent() {
+      if (!crew) return
+      helmet = false
+      fit(true)
+      frameIndex = 0
+      mark()
+    },
     get display() {
       return room?.turntable.children[0]
     },

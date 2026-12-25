@@ -3,7 +3,9 @@ import { gait, footPose, hipHeight, upper, lower } from '../src/stride.js'
 
 const mm = (n) => Math.round(n * 1e5) / 100
 const rows = []
-for (const speed of [2.35, 6.35]) {
+for (const speed of process.argv.includes('--range')
+  ? [2.35, 2.4, 2.5, 3, 3.5, 4, 4.5, 5, 5.5, 6, 6.35]
+  : [2.35, 6.35]) {
   const g = gait(speed),
     steps = 2400
   let min = 1e8,

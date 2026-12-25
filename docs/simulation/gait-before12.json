@@ -1,0 +1,106 @@
+{
+  "source": "Fukuchi et al. https://doi.org/10.6084/m9.figshare.4543435.v5",
+  "sample": "RBDS004 through RBDS015, right side. Mean cycle per record. Median across records.",
+  "format": "[minimum degrees, maximum degrees, peak phase %, minimum phase %]. Game thigh is measured from vertical. Its hip reference is approximate.",
+  "experiment": [
+    {
+      "speed": 2.5,
+      "hip": {
+        "records": 12,
+        "median": [
+          -2.88,
+          42.81,
+          82.5,
+          41.5
+        ],
+        "game": [
+          -25.83,
+          46.53,
+          86,
+          53
+        ]
+      },
+      "knee": {
+        "records": 12,
+        "median": [
+          6.88,
+          92.04,
+          69,
+          98
+        ],
+        "game": [
+          8.05,
+          65.3,
+          75,
+          51
+        ]
+      }
+    },
+    {
+      "speed": 3.5,
+      "hip": {
+        "records": 12,
+        "median": [
+          -6.47,
+          51.33,
+          83,
+          40
+        ],
+        "game": [
+          -31.42,
+          54.01,
+          81,
+          48
+        ]
+      },
+      "knee": {
+        "records": 12,
+        "median": [
+          6.09,
+          107,
+          68.5,
+          97
+        ],
+        "game": [
+          8.05,
+          88,
+          69,
+          38
+        ]
+      }
+    },
+    {
+      "speed": 4.5,
+      "hip": {
+        "records": 12,
+        "median": [
+          -10.33,
+          60.63,
+          84.5,
+          36.5
+        ],
+        "game": [
+          -35.58,
+          64.26,
+          76,
+          44
+        ]
+      },
+      "knee": {
+        "records": 12,
+        "median": [
+          5.99,
+          119.23,
+          67,
+          67
+        ],
+        "game": [
+          8.05,
+          108.24,
+          66,
+          30
+        ]
+      }
+    }
+  ]
+}

@@ -65,6 +65,7 @@ function select(i) {
   by('test').textContent = chapter.verified
   const launch = by('sceneLink')
   const extra = {
+    12: ['등강복 보기', '?studio=ascent'],
     '08': ['별의 답장 플레이', '?mission=paper'],
     '09': ['저사양 모드로 플레이', '?lite=1'],
     10: ['소나기 속 주행', '?weather=shower'],

@@ -1,0 +1,118 @@
+{
+  "source": "Fukuchi et al. https://doi.org/10.6084/m9.figshare.4543435.v5",
+  "sample": "RBDS004 through RBDS015, fitting, right side. Mean cycle per record. Median across records. Vertical force window is an approximate endpoint, not a threshold-based contact measurement.",
+  "format": "[minimum degrees, maximum degrees, peak phase %, minimum phase %]. Game thigh is measured from vertical. Its hip reference is approximate.",
+  "experiment": [
+    {
+      "speed": 2.5,
+      "finalFiniteVerticalForcePhase": 40,
+      "supportEnd": 40,
+      "hip": {
+        "records": 12,
+        "medianMeanAbsoluteError": 6.33,
+        "median": [
+          -2.88,
+          42.81,
+          82.5,
+          41.5
+        ],
+        "game": [
+          -22.22,
+          47.6,
+          85,
+          42
+        ]
+      },
+      "knee": {
+        "records": 12,
+        "medianMeanAbsoluteError": 10.4,
+        "median": [
+          6.88,
+          92.04,
+          69,
+          98
+        ],
+        "game": [
+          8.05,
+          91.99,
+          69,
+          98
+        ]
+      }
+    },
+    {
+      "speed": 3.5,
+      "finalFiniteVerticalForcePhase": 36,
+      "supportEnd": 36,
+      "hip": {
+        "records": 12,
+        "medianMeanAbsoluteError": 6.76,
+        "median": [
+          -6.47,
+          51.33,
+          83,
+          40
+        ],
+        "game": [
+          -23.26,
+          52.33,
+          84,
+          38
+        ]
+      },
+      "knee": {
+        "records": 12,
+        "medianMeanAbsoluteError": 11.44,
+        "median": [
+          6.09,
+          107,
+          68.5,
+          97
+        ],
+        "game": [
+          8.05,
+          105.5,
+          68,
+          95
+        ]
+      }
+    },
+    {
+      "speed": 4.5,
+      "finalFiniteVerticalForcePhase": 33,
+      "supportEnd": 33,
+      "hip": {
+        "records": 12,
+        "medianMeanAbsoluteError": 8.39,
+        "median": [
+          -10.33,
+          60.63,
+          84.5,
+          36.5
+        ],
+        "game": [
+          -25.25,
+          61.8,
+          83,
+          35
+        ]
+      },
+      "knee": {
+        "records": 12,
+        "medianMeanAbsoluteError": 12.39,
+        "median": [
+          5.99,
+          119.23,
+          67,
+          67
+        ],
+        "game": [
+          8.05,
+          119,
+          67,
+          94
+        ]
+      }
+    }
+  ]
+}

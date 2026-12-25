@@ -1,3 +1,5 @@
+import { modelQA } from './model-qa.mjs'
+import { ascentQA } from './ascent-qa.mjs'
 import { wetQA, rainQA } from './wet-qa.mjs'
 import { launchQA } from './launch-qa.mjs'
 import { meshQA } from './mesh-qa.mjs'
@@ -18,6 +20,8 @@ import { stillQA } from './stills.mjs'
 import { showcaseQA, onlineQA } from './showcase-qa.mjs'
 import { startQA } from './start-qa.mjs'
 const suites = {
+  asset: modelQA,
+  ascent: ascentQA,
   wet: wetQA,
   rain: rainQA,
   launch: launchQA,

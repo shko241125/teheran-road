@@ -2,6 +2,7 @@ import * as T from 'three'
 import { box, oval, mesh, bar, bake, unlit } from './models.js'
 import { cord } from './coachwork.js'
 import { createHead } from './headgear.js'
+import { seatedAscent } from './ascent.js'
 import { drivingSuit } from './workwear.js'
 import { skinPoint } from './face.js'
 
@@ -30,8 +31,8 @@ function shell(parent, rows, n = 18) {
   g.computeVertexNormals()
   mesh(parent, g, new T.MeshPhongMaterial({ vertexColors: true, side: T.DoubleSide, specular: 0x231b13 }))
 }
-function jacket(parent) {
-  const orange = 0xde6328,
+function jacket(parent, climb = false) {
+  const orange = climb ? 0x24516a : 0xde6328,
     ink = 0x212336
   shell(
     parent,
@@ -39,14 +40,14 @@ function jacket(parent) {
       [-0.595, 0.128, 0.096, -0.008, ink],
       [-0.552, 0.155, 0.126, -0.008, ink],
       [-0.5, 0.158, 0.102, -0.012, ink],
-      [-0.456, 0.152, 0.102, -0.012, 0x8a432c],
+      [-0.456, 0.152, 0.102, -0.012, climb ? 0x1c3046 : 0x8a432c],
       [-0.398, 0.139, 0.099, -0.004, orange],
       [-0.315, 0.157, 0.117, -0.014, orange],
-      [-0.274, 0.165, 0.127, -0.006, 0xc95528],
+      [-0.274, 0.165, 0.127, -0.006, climb ? 0x27485a : 0xc95528],
       [-0.241, 0.18, 0.112, 0.003, orange],
       [-0.22, 0.195, 0.097, 0.009, orange],
-      [-0.195, 0.189, 0.091, 0.012, 0xf07e37],
-      [-0.177, 0.143, 0.088, 0.015, 0xc74a22],
+      [-0.195, 0.189, 0.091, 0.012, climb ? 0x152b41 : 0xf07e37],
+      [-0.177, 0.143, 0.088, 0.015, climb ? 0x172d43 : 0xc74a22],
       [-0.156, 0.073, 0.064, 0.011, ink],
       [-0.135, 0.066, 0.056, 0.009, 0x2e3044],
       [-0.127, 0.061, 0.052, 0.007, ink],
@@ -56,7 +57,7 @@ function jacket(parent) {
     18
   )
   for (const s of [-1, 1]) {
-    oval(parent, 0.18 * s, -0.209, 0.015, 0.071, 0.069, 0.081, 0xc35326)
+    oval(parent, 0.18 * s, -0.209, 0.015, 0.071, 0.069, 0.081, climb ? 0x193049 : 0xc35326)
     box(parent, 0.119 * s, -0.269, -0.079, 0.045, 0.185, 0.018, ink, 0.007).rotation.z = s * 0.223
     box(parent, 0.119 * s, -0.264, -0.089, 0.046, 0.016, 0.005, 0xb3caab)
   }
@@ -149,18 +150,18 @@ function smallHead(parent) {
     },
   }
 }
-export function seatedDriver(cabin, seat, high = false) {
+export function seatedDriver(cabin, seat, high = false, climb = false) {
   const torso = new T.Group(),
     head = new T.Group()
   torso.name = high ? 'driver close' : 'driver street'
   torso.position.copy(seat)
   cabin.add(torso)
-  const arms = high ? drivingSuit(torso) : null
+  const arms = high ? (climb ? seatedAscent(torso) : drivingSuit(torso)) : null
   if (high) restraint(torso)
-  else jacket(torso)
+  else jacket(torso, climb)
   torso.add(head)
   head.position.z = -0.016
-  const rig = high ? createHead(head) : smallHead(head)
+  const rig = high ? createHead(head, climb) : smallHead(head)
   let t = 0,
     yaw = 0
   return {

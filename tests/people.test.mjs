@@ -60,3 +60,42 @@ test('Flat-ground foot support follows the ground at both walking and sprint spe
       }
   }
 })
+
+test('Fixed-speed support remains reachable between walk and sprint, including the gait transition', () => {
+  for (let k = 235; k <= 635; k += 2) {
+    const g = gait(k / 100)
+    for (const side of [-1, 1]) {
+      let prev = null
+      for (let i = 0; i <= 500; i++) {
+        const t = i / 500,
+          h = hipHeight(t, g.sprint, 1),
+          yaw = (0.104 + 0.083 * g.sprint) * Math.cos(t * Math.PI * 2)
+        const f = footPose(g, t, side, 1, h, yaw)
+        const y = h - 0.031 - upper * Math.cos(f.thigh) - lower * Math.cos(f.thigh + f.knee)
+        const toe = y - 0.099 * Math.cos(f.pitch) + 0.209 * Math.sin(f.pitch)
+        assert.ok(toe > -1e-6)
+        if (f.support)
+          assert.ok(Math.abs(toe) < 1e-6, 'support at ' + g.speed + ' / ' + t + ' off by ' + toe)
+        if (prev) assert.ok(Math.abs(f.knee - prev.knee) < 0.17, 'knee discontinuity at ' + g.speed)
+        prev = f
+      }
+    }
+  }
+})
+test('Knee recovery and approximate contact windows follow the running reference at three speeds', () => {
+  for (const [speed, angle, phase, last] of [
+    [2.5, 92.04, 69, 40],
+    [3.5, 107, 68.5, 36],
+    [4.5, 119.23, 67, 33],
+  ]) {
+    const g = gait(speed)
+    const flex = Array.from(
+      { length: 101 },
+      (_, i) => (-footPose(g, i / 100, 1, 1, hipHeight(i / 100, g.sprint, 1)).knee * 180) / Math.PI
+    )
+    const peak = Math.max(...flex)
+    assert.ok(Math.abs(peak - angle) < 2)
+    assert.ok(Math.abs(flex.indexOf(peak) - phase) <= 1)
+    assert.ok(Math.abs(g.contact * 100 - last) < 0.1)
+  }
+})

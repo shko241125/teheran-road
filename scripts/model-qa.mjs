@@ -1,0 +1,92 @@
+import { validateBytes } from 'gltf-validator'
+import { build } from 'esbuild'
+import { fileURLToPath } from 'node:url'
+import { resolve } from 'node:path'
+import fs from 'node:fs'
+import assert from 'node:assert/strict'
+
+export async function modelQA({ open, checks }) {
+  const vehicle = process.argv.includes('--coupe')
+  const location = vehicle ? 'seolho' : 'ascent'
+  const workspace = fileURLToPath(new URL('..', import.meta.url))
+  const out = await build({
+    entryPoints: [resolve(workspace, 'scripts/export-glb.js')],
+    bundle: true,
+    write: false,
+    format: 'iife',
+    target: 'es2020',
+    minify: true,
+  })
+  const p = await open(1080, 840)
+  await p.goto('http://127.0.0.1:4173/?qa&studio=' + location)
+  await p.waitForFunction(
+    (car) =>
+      car
+        ? window.nightline?.garage?.display?.name === 'Seolho'
+        : window.nightline?.garage?.inspecting?.climb,
+    vehicle,
+    { timeout: 12000 }
+  )
+  await p.waitForTimeout(410)
+  p.on('console', (msg) => {
+    if (msg.type() === 'warning' && !msg.text().includes('Multiple instances'))
+      console.log(msg.text().slice(0, 160))
+  })
+  await p.addScriptTag({ content: out.outputFiles[0].text })
+  const download = p.waitForEvent('download')
+  const data = await p.evaluate((car) => window.packageMesh(car), vehicle)
+  console.log(data)
+  const file = await download
+  const name = vehicle ? 'Seolho-S.glb' : 'Haesol-Ascent.glb'
+  assert.equal(file.suggestedFilename(), name)
+  assert.deepEqual(data.original, data.restored)
+  assert.ok(data.original.triangles > 20000)
+  if (!vehicle) {
+    assert.equal(data.channels.length, 2)
+    assert.equal(data.original.morphs, 6)
+    assert.equal(data.original.skins, 2)
+    assert.ok(data.channels.every((c) => c.moving > 16 && c.tracks > 15))
+  }
+  const target = resolve(workspace, 'models', name)
+  const binary = fs.readFileSync(await file.path())
+  assert.equal(binary.length, data.bytes)
+  assert.equal(binary.toString('ascii', 0, 4), 'glTF')
+  assert.equal(binary.readUint32LE(4), 2)
+  assert.equal(binary.readUint32LE(8), data.bytes)
+  const report = await validateBytes(binary, { maxIssues: 5000 })
+  const { numErrors, numWarnings, numInfos } = report.issues
+  const problems = report.issues.messages.filter((m) => m.severity < 2)
+  console.log('Khronos GLB validation', numErrors, numWarnings, numInfos, problems.slice(0, 2))
+  assert.equal(numErrors + numWarnings, 0)
+  const json = JSON.parse(binary.toString('utf8', 20, 20 + binary.readUInt32LE(12)))
+  assert.ok((json.images || []).every((image) => !image.uri && image.bufferView != null))
+  assert.ok(json.buffers.every((b) => !b.uri))
+  const views = vehicle
+    ? { 'coupe-asset': [4.6, 2.3, -8.27, 0.61], 'coupe-asset-back': [-5.7, 2.7, 7.95, 0.66] }
+    : {
+        'climb-asset': [1.41, 1.22, -3.57, 0.879],
+        'climb-asset-face': [0.216, 1.559, -0.733, 1.536],
+        'climb-asset-step': [3.65, 1.54, -1.62, 0.875, 0, 0.27],
+        'climb-asset-sprint': [-3.7, 1.1, -1.59, 0.875, 1, 0.35],
+      }
+  for (const [key, view] of Object.entries(views)) {
+    const jpg = await p.evaluate((v) => window.inspectMesh(v), view)
+    fs.writeFileSync('docs/screens/' + key + '.jpg', Buffer.from(jpg.split(',')[1], 'base64'))
+  }
+  fs.mkdirSync(resolve(workspace, 'models'), { recursive: true })
+  fs.writeFileSync(target, binary)
+  fs.writeFileSync(
+    'docs/simulation/' + location + '-asset.json',
+    JSON.stringify(
+      {
+        ...data,
+        validation: { version: report.validatorVersion, numErrors, numWarnings, numInfos },
+        embeddedImages: json.images?.length || 0,
+      },
+      null,
+      2
+    ) + '\n'
+  )
+  checks.push(name + ' GLB 2.0, complete embedded round-trip ' + data.restored.triangles + ' triangles')
+  await p.close()
+}

@@ -1,0 +1,48 @@
+{
+  "bytes": 16357556,
+  "original": {
+    "meshes": 62,
+    "vertices": 230379,
+    "triangles": 403922,
+    "morphs": 6,
+    "skins": 2,
+    "mm": [
+      558,
+      1700,
+      701
+    ]
+  },
+  "restored": {
+    "meshes": 62,
+    "vertices": 230379,
+    "triangles": 403922,
+    "morphs": 6,
+    "skins": 2,
+    "mm": [
+      558,
+      1700,
+      701
+    ]
+  },
+  "channels": [
+    {
+      "name": "Walk",
+      "duration": 0.6072340607643127,
+      "tracks": 31,
+      "moving": 89
+    },
+    {
+      "name": "Sprint",
+      "duration": 0.4913385808467865,
+      "tracks": 31,
+      "moving": 89
+    }
+  ],
+  "validation": {
+    "version": "2.0.0-dev.3.10",
+    "numErrors": 0,
+    "numWarnings": 0,
+    "numInfos": 3
+  },
+  "embeddedImages": 3
+}

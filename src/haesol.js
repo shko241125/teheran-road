@@ -1,4 +1,5 @@
 import * as T from 'three'
+import { ascentSuit } from './ascent.js'
 import { createHead } from './headgear.js'
 import { mesh } from './models.js'
 import { canvasTexture } from './city.js'
@@ -7,13 +8,13 @@ import { gait, hipHeight, footPose } from './stride.js'
 import { weightShift } from './balance.js'
 import { clamp } from './sim.js'
 
-export function runner() {
+export function runner(climb = false) {
   const root = new T.Group(),
     hips = pivot(root, 0, 0.935),
     body = pivot(hips)
   const head = pivot(body, 0, 0.644, -0.014)
-  const portrait = createHead(head),
-    sides = suit(body, hips)
+  const portrait = createHead(head, climb),
+    sides = climb ? ascentSuit(body, hips) : suit(body, hips)
   const shadeMap = canvasTexture(96, 96, (c) => {
     const gradient = c.createRadialGradient(48, 48, 6, 48, 48, 48)
     gradient.addColorStop(0, '#030511c0')
@@ -42,6 +43,7 @@ export function runner() {
     exertion = 0
   return {
     root,
+    climb,
     head,
     body,
     hips,
@@ -86,9 +88,16 @@ export function runner() {
         step = motion * Math.sin(beat),
         reach = motion * Math.cos(beat)
       const active = motion * (1 - crouch) * (1 - 0.5 * j.tuck)
-      const height = hipHeight(cycle, pace, active) - 0.346 * crouch - weight.sink
+      const relaxed =
+        climb && !weight.dodge && !j.air
+          ? (1 - motion) ** 3 * (1 - crouch) ** 3 * (1 - j.land) * (1 - j.launch)
+          : 0
+      const rest = relaxed * (0.86 + 0.14 * Math.sin(t * 1.36))
+      weight.ready = relaxed
+      weight.rest = rest
+      const height = hipHeight(cycle, pace, active) - 0.346 * crouch - weight.sink - 0.016 * relaxed
       hips.position.set(
-        0.016 * step + 0.024 * weight.bank + weight.shift,
+        0.016 * step + 0.024 * weight.bank + weight.shift + 0.027 * rest,
         height + j.height,
         0.076 * crouch + 0.048 * j.land + 0.034 * j.launch
       )
@@ -100,8 +109,8 @@ export function runner() {
           0.566 * crouch +
           0.009 * Math.sin(t * 2.96) +
           weight.pitch,
-        -(0.221 + pace * 0.164) * reach - 0.117 * crouch + weight.twist,
-        0.04 * step - 0.027 * crouch + weight.roll
+        -(0.221 + pace * 0.164) * reach - 0.117 * crouch + weight.twist - 0.124 * relaxed,
+        0.04 * step - 0.027 * crouch + weight.roll + 0.036 * rest
       )
       head.rotation.set(
         0.079 * active +
@@ -109,8 +118,8 @@ export function runner() {
           0.149 * crouch +
           0.014 * Math.cos(t * 3.03) -
           weight.pitch * 0.61,
-        0.111 * reach + 0.058 * Math.sin(t * 1.334) + weight.headTurn,
-        -0.019 * step - weight.roll * 0.55
+        0.111 * reach + 0.058 * Math.sin(t * 1.334) + weight.headTurn + 0.108 * relaxed,
+        -0.019 * step - weight.roll * 0.55 - 0.083 * rest
       )
       const hard = Math.max(0, (Math.abs(v) - 2.35) * 0.25)
       exertion += (hard - exertion) * (1 - Math.exp(-dt * (hard > exertion ? 1.88 : 0.49)))
@@ -132,10 +141,10 @@ export function runner() {
         const { s, thigh, shin, foot, shoulder, elbow, hand, contact } = limb
         const pose = footPose(walk, cycle, s, active, height, hips.rotation.y, crouch, weight)
         limb.pose = pose
-        if (weight.dodge) thigh.rotation.set(pose.thigh, 0, pose.spread, 'ZXY')
+        if (weight.dodge || relaxed > 0.001) thigh.rotation.set(pose.thigh, 0, pose.spread, 'ZXY')
         else thigh.rotation.set(pose.thigh, 0, s * (0.094 * active * pose.lift + 0.161 * crouch), 'XYZ')
         shin.rotation.x = pose.knee
-        setFoot.set(pose.pitch, 0.053 * s + pose.turning, -0.038 * s * crouch, 'YXZ')
+        setFoot.set(pose.pitch, 0.053 * s + pose.turning - s * 0.126 * relaxed, -0.038 * s * crouch, 'YXZ')
         footOrient.setFromEuler(setFoot)
         foot.quaternion
           .copy(hips.quaternion)
@@ -160,7 +169,8 @@ export function runner() {
             s * j.lead * j.tuck * 0.673 -
             0.481 * j.launch +
             0.119 * j.land +
-            counter,
+            counter +
+            (s === 1 ? -0.19 : 0.089) * rest,
           -0.076 * s * active,
           s *
             (0.137 +
@@ -172,6 +182,7 @@ export function runner() {
         )
         elbow.rotation.set(
           0.198 +
+            (s === 1 ? 0.436 : 0.103) * rest +
             active * (0.356 + 0.799 * pace + 0.107 * reverse) +
             pet * 0.653 +
             0.295 * j.launch +
@@ -185,6 +196,7 @@ export function runner() {
         contact.position.set(s * 0.091 + hips.position.x + pose.lateral, 0.032, pose.z - 0.052)
         contact.scale.setScalar(1 - 0.61 * pose.plantar)
       }
+      sides.tick?.(dt, t, beat, active, weight.bank, j.land)
     },
   }
 }

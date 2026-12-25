@@ -91,16 +91,48 @@ function strands() {
   }
   return { line, make }
 }
-function hair(parent) {
+function hair(parent, field = false) {
   const hair = group(parent)
   const roots = strands(),
     tail = strands()
   coiffure(hair, roots)
+  // Short flyaways from two separate temple anchors. The asymmetric forelock
+  // leaves the radio on her right clear and follows the head even on a dive.
+  if (field) {
+    for (const side of [-1, 1]) {
+      for (let j = 0; j < 68; j++) {
+        const travel = hash(j * 319 + side),
+          a = hash(138 + j * 0.442 + side),
+          loose = j > 48
+        const l = side < 0 ? 0.081 : 0.039
+        const sweep = loose ? 0.009 + 0.018 * travel : 0.009 * travel
+        const line = [
+          [side * (0.019 + 0.016 * a), 0.094 + a * 0.003, -0.022 - 0.009 * travel],
+          [side * (0.038 + 0.012 * a), 0.086 + travel * 0.008, -0.061],
+          [side * (0.051 + 0.009 * a), 0.066 + travel * 0.007, -0.078 - 0.003 * a],
+          [side * (0.06 + 0.006 * a + sweep * 0.34), 0.043 + travel * 0.005, -0.079 + 0.008 * a],
+          [side * (0.061 + 0.009 * a + sweep * 0.64), 0.012 - 0.005 * a, -0.073 + 0.009 * a],
+          [side * (0.062 + 0.006 * a + sweep * 0.67), -0.011 - l * 0.28, -0.066 + 0.008 * a],
+          [side * (0.056 + 0.008 * a + sweep), -0.008 - l * (0.79 + 0.27 * a), -0.064 + 0.016 * travel],
+        ]
+        roots.line(
+          line,
+          loose ? 0.000155 : 0.00044 + 0.00046 * travel,
+          0.23,
+          0.007,
+          j % 8 === 0 ? 0x49302c : null,
+          1.39,
+          19,
+          4
+        )
+      }
+    }
+  }
   roots.make(hair)
   // A flexible, asymmetric tied ponytail. The lower third follows a spring
   // with the head as its rest frame. Separate strands taper into flyaways.
   const pony = group(parent)
-  pony.position.set(0, -0.033, 0.111)
+  pony.position.set(0, field ? -0.012 : -0.033, 0.111)
   for (let i = 0; i < 62; i++) {
     const a = i * 2.39995,
       cs = Math.cos(a),
@@ -145,6 +177,41 @@ function hair(parent) {
       18,
       4
     )
+  }
+  if (field) {
+    for (let i = 0; i < 68; i++) {
+      const drift = hash(721 + i),
+        offset = drift - 0.5,
+        long = hash(i * 7 + 231)
+      tail.line(
+        [
+          [0, 0, 0.011],
+          [0.017 + offset * 0.063, 0.042 - long * 0.024, 0.061],
+          [0.068 + offset * 0.088, -0.023, 0.136 + long * 0.032],
+          [0.089 + offset * 0.121, -0.111, 0.225 + long * 0.013],
+          [0.034 + offset * 0.086, -0.232, 0.204 + 0.071 * long],
+          [offset * 0.081, -0.316 - long * 0.067, 0.156 + 0.052 * long],
+        ],
+        0.00064 + long * 0.00166,
+        0.16,
+        0.009,
+        i % 8 ? null : 0x553327,
+        1.32,
+        22,
+        5
+      )
+    }
+    for (let i = 0; i < 5; i++) {
+      const t = mesh(
+        pony,
+        new T.TorusGeometry(0.022 + 0.001 * i, 0.003, 7, 27),
+        material(i % 2 ? 0x442b29 : 0xc46932),
+        0.004 + i * 0.001,
+        0.002 + i * 0.001,
+        0.013 + 0.004 * i
+      )
+      t.rotation.y = 0.16
+    }
   }
   tail.make(pony)
   oval(pony, 0, 0.001, 0.013, 0.029, 0.027, 0.016, 0x603d31)
@@ -290,10 +357,10 @@ function helmet(parent) {
   bake(helmet)
   return helmet
 }
-export function createHead(parent) {
+export function createHead(parent, field = false) {
   const skin = group(parent)
-  const faceUpdate = face(skin),
-    hairUpdate = hair(parent),
+  const faceUpdate = face(skin, field),
+    hairUpdate = hair(parent, field),
     cap = helmet(parent)
   const ears = group(parent),
     radio = group(parent)

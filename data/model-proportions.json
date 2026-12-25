@@ -1,0 +1,57 @@
+{
+  "unit": "millimetres except where indicated",
+  "fit": {
+    "reference": "https://sizekorea.kr/human-info/body-shape-class/age-gender-body?age=20&gender=F",
+    "definition": "Ranges of four published body-type group means, Korean women aged 20–29. Not population percentiles or an individual scan.",
+    "stature": [
+      1587,
+      1613
+    ],
+    "eyeHeight": [
+      1476,
+      1502
+    ],
+    "shoulderHeight": [
+      1271,
+      1309
+    ],
+    "waistHeight": [
+      987,
+      1005
+    ],
+    "kneeHeight": [
+      405,
+      412
+    ],
+    "harness": "https://www.petzl.com/en/Sport/Harnesses/CORAX-LT-WOMEN"
+  },
+  "coupe": {
+    "reference": "https://newsroom.porsche.com/dam/jcr%3A86fc9a9b-ece1-4cca-9930-39a78e89baf3/992.2%20911%20Carrera%20and%20Carrera%20Cabriolet%20Technical%20Specifications.pdf.PDF",
+    "model": "911 Carrera Coupe 992.2, standard equipment",
+    "length": 4542,
+    "width": 1852,
+    "height": 1298,
+    "widthWithMirrors": 2033,
+    "wheelbase": 2450,
+    "front": {
+      "track": 1591,
+      "tyreWidth": 235,
+      "aspectPercent": 40,
+      "rimInches": 19,
+      "rimWidthInches": 8.5,
+      "rotorDiameter": 350,
+      "rotorDepth": 34,
+      "pistons": 6
+    },
+    "rear": {
+      "track": 1557,
+      "tyreWidth": 295,
+      "aspectPercent": 35,
+      "rimInches": 20,
+      "rimWidthInches": 11.5,
+      "rotorDiameter": 350,
+      "rotorDepth": 28,
+      "pistons": 4
+    }
+  }
+}

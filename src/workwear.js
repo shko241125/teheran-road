@@ -95,6 +95,7 @@ function pattern(
     panels,
     warp,
     lining = null,
+    surface = null,
     nu = 24,
     nv = 28,
   } = {}
@@ -136,6 +137,7 @@ function pattern(
         positions.push(x, y, z)
         uv.push((v.x || 354) / 1246, 1 - (v.y ?? h) / 1263)
         tone.setHex(v.color ?? color)
+        if (v.shade !== undefined) tone.multiplyScalar(v.shade)
         const alpha = (v.opacity ?? (panels ? 0.956 : 0)) * clamp((Math.abs(co) - 0.065) / 0.31, 0, 1)
         tags.push(tone.r, tone.g, tone.b, alpha)
         const k = positions.length / 3 - 1
@@ -219,10 +221,18 @@ function pattern(
   const geo = new T.BufferGeometry()
   geo.setAttribute('position', new T.Float32BufferAttribute(positions, 3))
   geo.setAttribute('uv', new T.Float32BufferAttribute(uv, 2))
-  geo.setAttribute('panel', new T.Float32BufferAttribute(tags, 4))
+  if (surface) {
+    const rgb = new Float32Array((tags.length / 4) * 3)
+    for (let k = 0, i = 0; k < tags.length; k += 4) {
+      rgb[i++] = tags[k]
+      rgb[i++] = tags[k + 1]
+      rgb[i++] = tags[k + 2]
+    }
+    geo.setAttribute('color', new T.BufferAttribute(rgb, 3))
+  } else geo.setAttribute('panel', new T.Float32BufferAttribute(tags, 4))
   geo.setIndex(index)
   geo.computeVertexNormals()
-  mesh(parent, geo, fabricMaterial())
+  mesh(parent, geo, surface || fabricMaterial())
   // Return attachment points for recessed pockets and straps.
   return (h, x, dist = 0.0018, rear = false) => {
     const [r, , , mid] = interpolate(rows, h)
@@ -929,3 +939,5 @@ export function drivingSuit(parent) {
   bake(body)
   return arms
 }
+
+export { pattern, braid, loop, gloved, shoes }

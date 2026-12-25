@@ -1,16 +1,17 @@
 import fs from 'node:fs'
+import { gait } from '../src/stride.js'
 import assert from 'node:assert/strict'
 export async function rigCheck(p) {
-  const rows = await p.evaluate(() => {
+  const speeds = process.argv.includes('--range')
+    ? [2.35, 2.4, 2.5, 3, 3.5, 4, 4.5, 5, 5.5, 6, 6.35]
+    : [2.35, 6.35]
+  const rows = await p.evaluate((paces) => {
     const subject = nightline.garage.inspecting
     const rows = []
     const round = (x) => Math.round(x * 1e5) / 100
     const vertex = subject.root.position.clone(),
       relative = subject.root.matrixWorld.clone()
-    for (const [speed, length] of [
-      [2.35, 1.427],
-      [6.35, 3.12],
-    ]) {
+    for (const { speed, stride: length, contact } of paces) {
       const dt = length / speed / 180
       for (let i = 0; i < 540; i++) subject.update(dt, speed, 0, false)
       const samples = []
@@ -42,7 +43,7 @@ export async function rigCheck(p) {
           min = Math.min(min, y)
           max = Math.max(max, y)
           vertex.setFromMatrixPosition(foot.matrixWorld).applyMatrix4(relative)
-          const expected = (pose.phase - (speed < 3 ? 0.515 : 0.243) / 2) * length
+          const expected = (pose.phase - contact / 2) * length
           drift = Math.max(drift, Math.abs(vertex.z - expected))
         }
       }
@@ -62,7 +63,7 @@ export async function rigCheck(p) {
       })
     }
     return rows
-  })
+  }, speeds.map(gait))
   console.log('Boot measurements:', JSON.stringify(rows))
   const tag = process.argv.find((v) => v.startsWith('--boots='))?.slice(8) || 'latest'
   if (!/^[a-z0-9-]+$/.test(tag)) throw new Error('Invalid boot test label')
