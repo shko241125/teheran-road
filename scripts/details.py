@@ -23,7 +23,7 @@ def fields(t,keys):
 out={
  'attribution':source['attribution'],
  'axes':'x north of Teheran, z east, metres',
- 'facades':{},'parts':[], 'furniture':[], 'walkways':[],
+ 'facades':{},'parts':[], 'furniture':[], 'walkways':[], 'squares':[],
 }
 facadeKeys=['building:material','building:colour','roof:material','roof:shape','roof:colour',
            'roof:levels','roof:height','building:min_level','min_height','material','colour','start_date','building:use']
@@ -53,7 +53,9 @@ class Details(osmium.SimpleHandler):
         if w.id in buildings:
             data=fields(tags,facadeKeys)
             if data:out['facades'][str(w.id)]=data
-        if 'building:part' in tags and tags.get('building:part')!='no':
+        if w.id in (74056399,838309246,838309247,838309248):
+            group='squares'; attrs=fields(tags,['layer','place','area','barrier'])
+        elif 'building:part' in tags and tags.get('building:part')!='no':
             group='parts'; attrs=fields(tags,partKeys)
         elif tags.get('highway') in ('footway','pedestrian','steps','cycleway','path') and tags.get('tunnel')!='yes' and tags.get('indoor')!='yes' and tags.get('access') not in ('private','no') and not tags.get('layer','').startswith('-'):
             group='walkways'; attrs=fields(tags,['highway','footway','sidewalk','surface','width','crossing','tactile_paving','bridge','layer','lit'])
@@ -63,7 +65,7 @@ class Details(osmium.SimpleHandler):
         out[group].append([w.id,attrs,pts])
 
 Details().apply_file(sys.argv[1],locations=True,idx='sparse_mem_array')
-for k in ('facades','parts','furniture','walkways'):print(k,len(out[k]))
+for k in ('facades','parts','furniture','walkways','squares'):print(k,len(out[k]))
 print(Counter(k for a in out['facades'].values() for k in a))
 print(Counter(a[1] for a in out['furniture']))
 print(Counter(a[1]['building:part'] for a in out['parts']))

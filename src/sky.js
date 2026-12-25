@@ -1,6 +1,7 @@
 import { wheelSpray } from './spray.js'
 import { night, weather, airShader, drizzle } from './weather.js'
 import * as T from 'three'
+import { streetPlane } from './square-ground.js'
 import { coverage } from './ground.js'
 import asphalt from './asphalt.jpg'
 import { vert, finish, noise } from './glsl.js'
@@ -82,7 +83,7 @@ export function atmosphere(scene) {
     car: { value: new T.Vector3() },
   }
   const road = new T.Mesh(
-    new T.PlaneGeometry(2900, 5800),
+    streetPlane(),
     new T.ShaderMaterial({
       uniforms,
       vertexShader: vert,
@@ -147,9 +148,18 @@ export function atmosphere(scene) {
       float seam=smoothstep(.482,.497,abs(fract(slab.x*.092)-.5));
       tile+=vec3(.13,.128,.123)*seam;
       tile=mix(tile,reflection,.19+.29*wet);
-      float d=length(p);
-      float ring=smoothstep(.945,.995,cos(d*1.627))*smoothstep(10.,13.,d)*(1.-smoothstep(23.,25.,d));
-      tile+=ring*vec3(.088,.179,.21);
+      vec2 dial=(P.xz-vec2(149.27,2440.08))*vec2(1.23,1.);
+      float d=length(dial);
+      if(d<16.225){
+        float spoke=abs(fract(atan(dial.y,dial.x)*5.09296)-.5);
+        float edge=abs(fract((d-1.)*.328)-.5);
+        float border=smoothstep(.428,.46,edge)+smoothstep(.464,.499,spoke);
+        float rim=smoothstep(14.98,15.18,d);
+        tile=mix(tile,vec3(.56,.535,.47)+grit*.48-.126*border-.123*rim,.84);
+        tile+=vec3(.32,.22,.1)*(1.-smoothstep(.062,.105,abs(d-15.78)));
+      }
+      tile*=1.-.6*(1.-smoothstep(4.62,5.9,length(P.xz-vec2(151.24,2439.27))));
+      tile*=1.-.31*(1.-smoothstep(1.26,2.3,length(vec2(mod(p.x+3.88-1.16,7.76)-3.88,slab.y+21.18))))*step(171.,P.x)*step(P.x,216.);
       tile*=mix(vec3(1.),vec3(.328,.39,.647),night);
       float light=seam*step(.943,fract(slab.y*.287));
       tile+=vec3(.87,.74,.68)*light;
@@ -210,6 +220,9 @@ export function atmosphere(scene) {
     sun.color.copy(warm).lerp(cold, night.value)
     scene.fog.color.copy(dawn).lerp(dark, night.value)
     scene.fog.density = 0.00235 + weather.value.y * 0.00048
+    // Lights, windows, treads and seating below the road cannot be reflected
+    // in its top face. Keep the main view separate from the planar mirror.
+    camera.layers.enable(2)
     sky.position.copy(camera.position)
     uniforms.car.value.set(x, z, a)
     renderer.getDrawingBufferSize(uniforms.resolution.value)
@@ -218,6 +231,7 @@ export function atmosphere(scene) {
       const w = Math.max(1, Math.round(uniforms.resolution.value.x * (level === 2 ? 0.5 : 0.3)))
       target.setSize(w, Math.max(1, Math.round(w / camera.aspect)))
       reflected.copy(camera)
+      reflected.layers.disable(2)
       reflected.position.y *= -1
       camera.getWorldDirection(dir)
       dir.y *= -1

@@ -1,3 +1,4 @@
+import { stairFrame } from './square-plan.js'
 import { sidestep } from './sidestep.js'
 import { stepLeap } from './leap.js'
 import { crossContact } from './junctions.js'
@@ -132,6 +133,15 @@ export function drive(g, controls) {
   }
   const west = Math.cos(g.a) >= 0 ? 1 : -1
   const oldSpeed = s[3]
+  if (g.walk && gas && x > 141 && x < 167 && z > 2409 && z < 2429) {
+    const f = stairFrame(x, z, g.a)
+    if (f) {
+      // Approach the flight at a shorter stride. Scale the target, leaving
+      // acceleration, airborne momentum and steering to the same core.
+      const uphill = f.back * gas > 0
+      gas *= gas < 0 ? 0.715 : brake ? (uphill ? 3.67 : 4.08) / 6.35 : 1.68 / 2.35
+    }
+  }
   g.sim.run(gas, actualTurn, brake, g.walk, lateral, g.jump?.air)
   if (g.dodge) {
     s[0] += Math.cos(g.a) * g.dodge.delta

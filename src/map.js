@@ -1,3 +1,4 @@
+import { atriumPit, stairLine, forecourt, dais } from './square-plan.js'
 import { anchor, gridReady, loadGrid } from './wayfinding.js'
 import { updateTrip } from './trip.js'
 import { streetSites } from './transit-layout.js'
@@ -42,6 +43,24 @@ for (const { p, t } of roads) {
   brush.strokeStyle = width > 6 ? '#5b6a82' : '#414f67'
   brush.stroke()
 }
+for (const [p, fill] of [
+  [forecourt, '#415264'],
+  [dais, '#917c60'],
+  [atriumPit, '#244952'],
+]) {
+  path(brush, p)
+  brush.fillStyle = fill
+  brush.fill()
+  brush.lineWidth = 0.92
+  brush.strokeStyle = '#6d969e'
+  brush.stroke()
+}
+path(brush, stairLine)
+brush.strokeStyle = '#bce2d2'
+brush.lineWidth = 2.15
+brush.setLineDash([0.62, 0.82])
+brush.stroke()
+brush.setLineDash([])
 const route = []
 for (let z = -330; z <= 3000; z += 12) route.push([center(z), z])
 path(brush, route)

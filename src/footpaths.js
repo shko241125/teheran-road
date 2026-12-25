@@ -1,4 +1,5 @@
 import plan from '../data/footpaths.json' with { type: 'json' }
+import { plazaY } from './square-plan.js'
 import { hash, center, crossings } from './world.js'
 import { clamp } from './sim.js'
 const tau = Math.PI * 2
@@ -58,6 +59,11 @@ function walker(id, flat, main, fixed) {
 export function population() {
   const people = plan.paths.map(([main, flat], i) => walker(i, flat, main))
   for (const [x, z, bearing] of plan.wait) people.push(walker(people.length, [x, z], 0, bearing))
+  for (const flat of plan.square) {
+    const w = walker(people.length, flat, 0)
+    w.y += plazaY(w.x, w.z)
+    people.push(w)
+  }
   return people
 }
 function locate(a, d) {

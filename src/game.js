@@ -34,6 +34,7 @@ import { atmosphere } from './sky.js'
 import { runner } from './haesol.js'
 import { traffic } from './motorpool.js'
 import { pedestrians } from './crowd.js'
+import { plazaY, stairFrame } from './square-plan.js'
 import { curbY } from './footpaths.js'
 import { coupe, shuttle } from './models.js'
 import { missionScenery } from './signals.js'
@@ -518,6 +519,10 @@ $('restart').onclick = () => {
   game.newRun()
   resume()
 }
+$('squareVisit').onclick = () => {
+  game.visitPlaza()
+  resume()
+}
 $('free').onclick = () => {
   game.newRun(true)
   resume()
@@ -745,7 +750,14 @@ function hud(dt) {
   )
   text('place', area(game.z))
   const r = game.stage === 6 ? game.rescue : null
-  text('roadName', game.stage === 8 ? '삼성역 광장' : r?.next?.from || currentStreet(game.x, game.z))
+  text(
+    'roadName',
+    game.stage === 4 && walk && plazaY(game.x, game.z) < -0.01
+      ? '밀레니엄광장 B1'
+      : game.stage === 8
+        ? '삼성역 광장'
+        : r?.next?.from || currentStreet(game.x, game.z)
+  )
   text('count', badges.filter((_, i) => game.earned & (1 << i)).length + ' / ' + badges.length)
   text('action', game.prompt)
   text('use', game.prompt)
@@ -769,11 +781,11 @@ function hud(dt) {
   )
   $('target').hidden = !goal || r?.phase === 'comfort'
   if (goal) {
-    const trip = game.stage === 4 && game.pin ? game.directions : null
+    const trip = game.stage === 4 && game.pin && !game.guide ? game.directions : null
     const point = trip?.arrow || goal
     const dist = trip?.total || distance(game, goal)
     text('meters', format(dist))
-    target.set(point.x, 1.44, point.z).project(camera)
+    target.set(point.x, 1.44 + (point.stairs ? plazaY(point.x, point.z) : 0), point.z).project(camera)
     const a = angleDelta(heading + orbit, Math.atan2(point.x - game.x, game.z - point.z))
     const behind = Math.abs(a) > 1.45
     const tx = behind ? (a > 0 ? 0.89 : 0.11) : clamp(target.x * 0.5 + 0.5, 0.1, 0.9)
@@ -858,8 +870,9 @@ function frame(now) {
   )
   if (walk || game.echo?.phase === 'call') ensureWalker()
   if (walker) walker.root.visible = walk
+  const ground = walk ? plazaY(x, z) : 0
   if (walk) {
-    walker.root.position.set(x, Math.max(rescue?.phase ? 0.048 : 0, curbY(x, z)), z)
+    walker.root.position.set(x, ground + Math.max(rescue?.phase ? 0.048 : 0, curbY(x, z)), z)
     walker.root.rotation.y = -a
     walker.update(
       dt,
@@ -878,7 +891,7 @@ function frame(now) {
       game.interaction?.kind === 'choice' ? 0.68 : game.interaction?.kind === 'tuning' ? -0.22 : 0,
       0,
       0,
-      { heading: a, jump: game.jump, dodge: game.dodge, reset: reframe }
+      { heading: a, jump: game.jump, dodge: game.dodge, reset: reframe, stair: stairFrame(x, z, a) }
     )
   }
   if (game.echo?.phase === 'call') poseLastCall(walker, game, dt)
@@ -923,8 +936,10 @@ function frame(now) {
     !o?.gate &&
     distance(game, o) < 155
   if (ring.visible) {
-    ring.position.set(o.x, 0.23, o.z)
-    ring.scale.setScalar((game.stage === 0 || game.stage === 3 ? 5 : 1.98) + 0.12 * Math.sin(t * 3))
+    ring.position.set(o.x, 0.23 + (o.stairs ? plazaY(o.x, o.z) : 0), o.z)
+    ring.scale.setScalar(
+      (game.stage === 0 || game.stage === 3 ? 5 : o.stairs ? 0.68 : 1.98) + 0.12 * Math.sin(t * 3)
+    )
   }
   const portrait = camera.aspect < 1,
     az = heading + orbit
@@ -944,7 +959,14 @@ function frame(now) {
       break
     }
   }
-  const pitch = (walk ? [0.192, 0.31, 0.138][viewIndex] : [0.17, 0.245, 0.098][viewIndex]) + tilt * 0.55
+  // Keep the camera up the slope when descending, and lower it on ascent.
+  // On level ground across a rail the ordinary obstruction test still wins.
+  const slope =
+    walk && ground < 0 ? clamp((plazaY(x - sx * range, z + cz * range) - ground) / range, -0.24, 0.31) : 0
+  const pitch =
+    Math.atan(slope) +
+    (walk ? [0.192, 0.31, 0.138][viewIndex] : [0.17, 0.245, 0.098][viewIndex]) +
+    tilt * 0.55
   const camDX = car.x - x,
     camDZ = car.z - z
   player.root.visible =
@@ -956,7 +978,10 @@ function frame(now) {
     )
   camera.position.set(
     x - sx * range,
-    Math.max(1.09, height + tilt * range) + (motion ? game.hit * 0.14 * Math.sin(t * 58) : 0),
+    ground +
+      range * slope +
+      Math.max(1.09, height + tilt * range) +
+      (motion ? game.hit * 0.14 * Math.sin(t * 58) : 0),
     z + cz * range
   )
   if (walk && cameraMode === 2) {
@@ -1098,5 +1123,6 @@ if (location.search.includes('qa'))
     garage,
   }
 if (new URLSearchParams(location.search).get('mission') === 'paper') game.startPaper()
+else if (new URLSearchParams(location.search).get('visit') === 'plaza') game.visitPlaza()
 boot(4, '첫 화면을 그리는 중')
 requestAnimationFrame(frame)

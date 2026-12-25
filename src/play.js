@@ -10,6 +10,8 @@ import {
   updateEcho,
   restartEcho,
 } from './echo.js'
+import { plazaGuide, turnToExit } from './plaza-route.js'
+import { downstairs, stepPoint, stairHeading } from './square-plan.js'
 import { clearSegment } from './wayfinding.js'
 import { solid as blocked } from './clearance.js'
 import { N, clamp, makeSim, stepTime as dt } from './sim.js'
@@ -95,6 +97,7 @@ export class Game {
     if (this.stage === 8) return null
     if (this.stage === 7) return echoDestination(this)
     if (this.stage === 6) return rescueTarget(this)
+    if (this.guide) return { x: this.guide.p[0], z: this.guide.p[1], stairs: true }
     if (this.stage === 4 && this.pin) return this.pin
     if (this.walk && this.stage !== 1) return this.car
     if (this.stage === 0) return trace[m.next] || stationBay
@@ -113,6 +116,8 @@ export class Game {
     if (this.stage === 8) return paperPrompt(this.paper)
     if (this.stage === 7) return echoPrompt(this)
     if (this.stage === 6) return rescuePrompt(this)
+    if (this.walk && downstairs(this.x, this.z)) return this.guide ? '안내 끄기' : '계단 안내'
+    if (this.stage === 4 && this.walk && distance(this, this.car) > 4.8) return '차량 안내'
     if (this.stage === 1 && this.walk && distance(this, relay) < 3.15) return '조율 시작'
     if (this.stage === 1 && this.walk && distance(this, this.car) > 4.8) return '중계기 안내'
     return this.walk ? '탑승' : '하차'
@@ -128,6 +133,14 @@ export class Game {
   signal(type, point) {
     this.flash = { point, type, left: 0.68 }
     this.effect(type)
+  }
+  visitPlaza() {
+    this.newRun(true)
+    const [x, z] = stepPoint(-5.65)
+    this.s.set([x, z, stairHeading, 0, 0])
+    this.walk = true
+    this.car = { x: x - 4.7, z: z + 4.4, a: stairHeading }
+    this.resetCamera = true
   }
   startPaper() {
     openPaper(this)
@@ -185,6 +198,7 @@ export class Game {
   place(z, lane = 5.75, angle = bearing(z)) {
     this.s.set([center(z) + lane, z, angle, 0, 0])
     this.walk = false
+    this.guide = null
     this.car = null
     this.heat = 0
     this.chaser = null
@@ -345,6 +359,12 @@ export class Game {
       return
     }
     if (this.walk) {
+      if (downstairs(this.x, this.z)) {
+        this.guide = this.guide ? null : plazaGuide(this.x, this.z)
+        turnToExit(this, true)
+        if (this.guide) this.notify('전진하면 계단을 따라 올라갑니다')
+        return
+      }
       if (distance(this, this.car) > 4.8) {
         const to = this.stage === 1 ? relay : this.car
         this.s[2] = Math.atan2(to.x - this.x, this.z - to.z)
@@ -372,7 +392,7 @@ export class Game {
       for (let sign of [side, -side]) {
         let x = this.x + Math.cos(this.a) * 1.81 * sign,
           z = this.z + Math.sin(this.a) * 1.81 * sign
-        if (!blocked(x, z, 0.36)) {
+        if (!blocked(x, z, 0.36) && !downstairs(x, z)) {
           this.stun = 0
           this.boostTime = 0
           this.s.set([x, z, this.stage === 1 ? Math.atan2(relay.x - x, z - relay.z) : this.a, 0, 0])
@@ -433,8 +453,13 @@ export class Game {
       controls = { ...controls, gas: 0 }
     if (this.stage === 7) controls = echoControls(this, controls)
     if (this.stage === 6) controls = rescueControls(this, controls)
+    if (this.guide) {
+      if (controls.turn || controls.dodge || controls.gas < 0 || controls.boost) this.guide = null
+      else turnToExit(this)
+    }
     controlJunctions(this)
     drive(this, controls)
+    if (this.guide && !downstairs(this.x, this.z)) this.guide = null
     if (this.stage === 0) this.scan()
     else if (this.stage === 3) updatePursuit(this)
     else if (

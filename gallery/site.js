@@ -66,6 +66,7 @@ function select(i) {
   const launch = by('sceneLink')
   const studio = chapter.id === '14' && document.documentElement.dataset.studio
   const extra = {
+    16: ['광장 산책하기', '?visit=plaza'],
     15: ['가볍게 출발하기', '?lite=1'],
     14: studio ? ['3D 전시실 열기', ''] : ['게임에서 두 모델 보기', '?studio=pair'],
     13: ['해솔과 설호 S 보기', '?studio=pair'],

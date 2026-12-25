@@ -187,6 +187,9 @@ export function narrative(g) {
       '삼성역 게이트 ' + (g.gate + 1) + ' / ' + gates.length,
       g.time.toFixed(1) + '초  ·  벌점 +' + g.penalties + '초',
     ]
+  if (g.guide) return ['B1   ·   삼성역', '지상 광장으로', '전진을 누르세요  ·  방향 전환 시 해제']
+  if (g.walk && g.prompt === '계단 안내')
+    return ['B1   ·   삼성역', '밀레니엄광장', '계단 안내를 누르면 출구를 찾습니다']
   return [
     'FREE DRIVE',
     g.pin ? g.directions?.tip || '경로 계산 중' : '자유 주행',

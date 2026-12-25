@@ -4,6 +4,12 @@
 
 ![삼성역 출발 화면](docs/screens/desktop.jpg)
 
+## 작업 폴더 최신판
+
+[삼성역 두 광장](docs/SQUARE.md) · [해솔의 등강복](docs/ASCENT.md) · [설호 S](docs/SEOLHO.md) · [3D 전시실](docs/STUDIO.md) · [초기 로딩 개선](docs/STARTUP.md)
+
+`npm start` 실행 후 [광장 산책](http://127.0.0.1:4173/?visit=plaza)이나 [단계별 비교](http://127.0.0.1:4173/showcase/index.html#build-16)를 열어 보세요. 최신 개발판은 로컬에 있습니다. 아래 공개 웹 주소에서는 10판이 열립니다.
+
 ## 바로 플레이
 
 [웹에서 실행](https://shko241125.github.io/teheran-road/play/) · [단계별 게임 화면](https://shko241125.github.io/teheran-road/) · [로컬 개발 기록](index.html)

@@ -4,6 +4,7 @@ import { createHead } from './headgear.js'
 import { mesh } from './models.js'
 import { canvasTexture } from './city.js'
 import { pivot, suit } from './workwear.js'
+import { fitTreads, matchStairs, stairPosture } from './stair-pose.js'
 import { gait, hipHeight, footPose } from './stride.js'
 import { weightShift } from './balance.js'
 import { clamp } from './sim.js'
@@ -84,6 +85,9 @@ export function runner(climb = false) {
       const walk = gait(speed),
         pace = walk.sprint
       cycle = (cycle + 1 + ((dt * v) / walk.stride) * (1 - j.tuck)) % 1
+      const stairs = travel?.stair
+      if (stairs && Math.abs(v) > 0.21 && !j.air && !weight.dodge)
+        cycle = matchStairs(walk, cycle, stairs, dt, speed)
       const beat = cycle * 2 * Math.PI,
         step = motion * Math.sin(beat),
         reach = motion * Math.cos(beat)
@@ -95,7 +99,12 @@ export function runner(climb = false) {
       const rest = relaxed * (0.86 + 0.14 * Math.sin(t * 1.36))
       weight.ready = relaxed
       weight.rest = rest
-      const height = hipHeight(cycle, pace, active) - 0.346 * crouch - weight.sink - 0.016 * relaxed
+      const height =
+        hipHeight(cycle, pace, active) -
+        0.346 * crouch -
+        weight.sink -
+        0.016 * relaxed -
+        (stairs ? stairPosture(stairs, active) : 0)
       hips.position.set(
         0.016 * step + 0.024 * weight.bank + weight.shift + 0.027 * rest,
         height + j.height,
@@ -141,7 +150,8 @@ export function runner(climb = false) {
         const { s, thigh, shin, foot, shoulder, elbow, hand, contact } = limb
         const pose = footPose(walk, cycle, s, active, height, hips.rotation.y, crouch, weight)
         limb.pose = pose
-        if (weight.dodge || relaxed > 0.001) thigh.rotation.set(pose.thigh, 0, pose.spread, 'ZXY')
+        if (weight.dodge || relaxed > 0.001 || travel?.stair)
+          thigh.rotation.set(pose.thigh, 0, pose.spread, 'ZXY')
         else thigh.rotation.set(pose.thigh, 0, s * (0.094 * active * pose.lift + 0.161 * crouch), 'XYZ')
         shin.rotation.x = pose.knee
         setFoot.set(pose.pitch, 0.053 * s + pose.turning - s * 0.126 * relaxed, -0.038 * s * crouch, 'YXZ')
@@ -196,6 +206,8 @@ export function runner(climb = false) {
         contact.position.set(s * 0.091 + hips.position.x + pose.lateral, 0.032, pose.z - 0.052)
         contact.scale.setScalar(1 - 0.61 * pose.plantar)
       }
+      if (travel?.stair) fitTreads(hips, sides, shadow, travel.stair, j)
+      else shadow.position.y = 0.035
       sides.tick?.(dt, t, beat, active, weight.bank, j.land)
     },
   }

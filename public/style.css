@@ -3365,3 +3365,8 @@ dialog p,
     bottom: calc(var(--mini-space, 224px) + 67px);
   }
 }
+@media (max-width: 580px) {
+  .options.tuningSettings.walkOptions button:nth-child(n) {
+    grid-column: span 2;
+  }
+}

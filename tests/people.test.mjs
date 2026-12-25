@@ -7,7 +7,7 @@ import { forbidden } from '../src/transit-layout.js'
 import { gait, footPose, hipHeight, upper, lower } from '../src/stride.js'
 test('Check the entire baked population against buildings, furniture, active routes and road edges', () => {
   const crowd = population()
-  assert.equal(crowd.length, 1725)
+  assert.equal(crowd.length, 1745)
   let steps = 0
   for (const a of crowd) {
     a.start = 0

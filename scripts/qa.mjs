@@ -1,3 +1,6 @@
+import { squareShots } from './square-shots.mjs'
+import { treadQA } from './tread-qa.mjs'
+import { plazaQA } from './plaza-qa.mjs'
 import { narrowQA } from './narrow-qa.mjs'
 import { perimeterQA } from './perimeter-qa.mjs'
 import { studioQA } from './studio-qa.mjs'
@@ -25,6 +28,9 @@ import { stillQA } from './stills.mjs'
 import { showcaseQA, onlineQA } from './showcase-qa.mjs'
 import { startQA } from './start-qa.mjs'
 const suites = {
+  plazaShots: squareShots,
+  tread: treadQA,
+  plaza: plazaQA,
   narrow: narrowQA,
   perimeter: perimeterQA,
   studio: studioQA,

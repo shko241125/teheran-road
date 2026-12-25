@@ -1,3 +1,4 @@
+import { furnishSquare } from './square.js'
 import { avenueTrees } from './canopy.js'
 import { districts } from './landmarks.js'
 import { names, facadeSeed } from './tower-plan.js'
@@ -298,8 +299,9 @@ export function buildCity(scene) {
     dummy.scale.set(w, h, d)
     dummy.updateMatrix()
     let props = chunk(x, z).props,
-      k = geo.id * 100000 + mat.id
-    if (!props.has(k)) props.set(k, { geo, mat, objects: [] })
+      below = y < 0 && y + h * 0.5 < 0.018 && x > 142 && x < 220 && z > 2410 && z < 2451,
+      k = (geo.id * 100000 + mat.id) * 2 + Number(below)
+    if (!props.has(k)) props.set(k, { geo, mat, below, objects: [] })
     props.get(k).objects.push([dummy.matrix.clone(), color])
   }
   const bright = (x, y, z, w, h, d, c, r = 0) => item(x, y, z, w, h, d, c, r, cube, basic)
@@ -466,6 +468,7 @@ export function buildCity(scene) {
       bright(x - s * 0.2, 4.32, z, 1.03, 0.15, 0.16, 0xfffbce)
     } else tree(x, z)
   }
+  furnishSquare({ item, bright, glow, tree, chunk, canvasTexture })
   furnishTransit({ item, bright, glow, chunk, chunks, canvasTexture })
   // Original street furniture and shop blades along the two main sidewalks.
   const blades = ['약국', '사진', '라멘', '카페', '의원', '서점'].map((word, i) =>
@@ -546,8 +549,9 @@ export function buildCity(scene) {
       c.large.add(new T.Mesh(geo, facade))
       c.wall = null
     }
-    for (const { geo, mat, objects } of c.props.values()) {
+    for (const { geo, mat, below, objects } of c.props.values()) {
       const inst = new T.InstancedMesh(geo, mat, objects.length)
+      if (below) inst.layers.set(2)
       objects.forEach(([m, color], i) => {
         inst.setMatrixAt(i, m)
         inst.setColorAt(i, new T.Color(color))
