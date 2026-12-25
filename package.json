@@ -27,6 +27,9 @@
   },
   "devDependencies": {
     "gltf-validator": "^2.0.0-dev.3.10",
-    "prettier": "^3.6.2"
+    "jsqr": "1.4.0",
+    "pngjs": "7.0.0",
+    "prettier": "^3.6.2",
+    "qrcode-generator": "1.4.4"
   }
 }

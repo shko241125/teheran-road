@@ -253,3 +253,19 @@
 
 - [26판을 공개한 커밋](https://github.com/shko241125/teheran-road/commit/24ceffdda4b7f45a230428c1f11d63fe52000b81)에서 [공개 링크와 터치·키보드 입력](simulation/share-public.json), 오프라인 다운로드와 빗길·광장 미션을 열었다. 주행은 됐지만 서버 루트와 다른 하위 경로에서 추가로 불러온 모듈이 얼굴, 작업복, 아스팔트 3장을 한 단계 위에서 찾아 7회 404가 발생했다. [이미지 경로 생성](../scripts/page-images.mjs)을 HTML 기준으로 통일하고 파일 내용으로 버전을 표시한다. [같은 하위 경로에서 재검사](simulation/mounted-media.json)해 원본 4장과 일치하고 두 인물 표면이 모델에 적용된 것을 확인했다.
 - 25판과 26판을 교대로 3회씩 열어 첫 조작 시점 중앙값을 쟀다. [8Mbps](simulation/start-normal26.json)에서 1.074 → 1.099초, [1Mbps와 CPU 4배 지연](simulation/start-slow26.json)에서 5.360 → 5.472초로 늘었다. 첫 화면 전송량은 454 → 459 KiB였다. [첫 5.2초 가속](simulation/first-held26.json)에서 30 ms 초과 간격은 없었고, [감속 환경](simulation/first-heldslow26.json)에서는 7회, 최장 40.4 ms였다. [최초 공개 직후 8Mbps](simulation/start-public26.json)의 3회 중앙값은 1.085초, 새로고침은 0.473초였다. 이 측정은 첫 화면 뒤에 받는 이미지 경로를 고치기 전 결과다.
+
+### 26판 공개 수정 확인
+
+- [1b66ddb](https://github.com/shko241125/teheran-road/commit/1b66ddbb24bcb0a88a8e1a0a787962c6c87d2874) 공개 후 [실제 서버의 네 파일](simulation/pages-media26.json)을 다시 받았다. 얼굴은 1,254 × 1,254, 재킷은 1,246 × 1,263으로 해석됐으며 네 파일 모두 200으로 내려와 저장소 원본과 바이트가 일치했다. [공개판 얼굴](screens/online26-face.jpg), [모바일 세로](screens/online26-mobile.jpg), [왜건 앞바퀴](screens/online26-wheel.jpg).
+- [공개 주소의 키보드와 터치 입력](simulation/share-public26.json)으로 최소 시속 22 km까지 주행했다. [다운로드 파일의 오프라인 재실행과 차고, 빗길, 별의 답장](simulation/online26.json)에서 콘솔·페이지 오류는 0건이었다. 브라우저의 실제 클립보드는 바꾸지 않고 쓰기 동작을 대체해 성공과 실패를 검사했다.
+- Chrome 터치 에뮬레이션에서 매 조건 3회씩 측정했다. [8Mbps, 지연 60 ms](simulation/start-posted26.json)는 첫 진입 1.115초, 새로고침 0.485초였다. [1Mbps, 지연 150 ms, CPU 4배 감속](simulation/start-postedslow26.json)은 각각 5.475초와 1.383초, 저사양 모드에서 5.378초와 1.236초였다. 물리 기기의 발열과 실제 이동통신망의 변동은 포함하지 않는다.
+
+## 2026-12-25 17시 17분 KST · 27판 초대장과 출발 대기
+
+- [게임용 QR 초대장](../gallery/invite.html)과 [이미지](../gallery/nightline-pass.jpg)를 만들었다. 320~1,280픽셀 [여섯 화면](simulation/invite-local.json)에서 QR 영역과 전체 화면을 읽고, 다운로드한 JPEG도 판독했다. 공개 플레이 링크가 같았다. 실제 휴대폰 카메라와 메신저의 압축은 미검증이다.
+- [삼성역 지도](simulation/heldmap27.json)를 더 줄이자 출발 쪽 장애물 비교에서 56개 비트 묶음이 달라졌다. 원래의 초기 건물 1,221건을 유지했다. 전송 지연과 손상 후 재시도에서 전체 판정 88,836곳과 구역별 메시가 오프라인과 일치했다.
+- [측정과 구현](SHARE.md)에서 렌더러를 분리하고 차고, 후반 장면, 원본 자료 중 중복 목록을 출발 시점의 요청에서 덜어 냈다. 첫 전송 459 → 436 KiB. 26판과 교대해 각 3회 실행한 첫 조작 시점 중앙값은 8 Mbps 1.085 → 1.065초, 1 Mbps와 CPU 4배 지연 5.461 → 5.286초였다. 일반 데스크톱과 단일 파일은 비슷했다.
+- [해솔의 얼굴과 옷](simulation/mip27.json)은 낮은 해상도로 먼저 표시한 뒤 원본을 연결한다. 원본 전송을 멈춘 차고에서 화면 중앙과 완성 화면의 채널당 절대 오차 평균이 106.73에서 2.50으로 줄었다. 연결이 끊겼을 때의 재시도와 원본 도착 뒤 GPU 질감 수를 확인했다.
+- [조향 여섯 장면](simulation/turns27.json), [스틱과 기능키](simulation/stick27.json), [장비 지연과 모듈 재시도](simulation/arrival27.json), 도로 카메라와 전시실을 다시 조작했다. 다음 과제는 차고에서 걷거나 도약한 상태로 얼굴과 눈을 확대했을 때 인물이 프레임을 벗어나는 문제다.
+
+- [배포 전후의 탭 비교](simulation/transition-local.json)에서 오래된 첫 실행 파일이 새 서버에서 404를 만나는 상황을 재현했다. 직전 판 파일을 보관한 서버에서는 26판과 27판 모두 하차에 성공했고, 새 탭의 26판 전용 파일 요청은 없었다. [전체 회귀 실행](simulation/qa27.json)은 검증 항목 19개와 151장면, 오류 0건이었다. 150프레임씩 측정한 데스크톱 직진, 추격 후방 카메라, 모바일 모의 화면은 각각 평균 60 FPS였다. Node 테스트는 165개 통과했다.

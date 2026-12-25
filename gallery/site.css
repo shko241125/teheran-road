@@ -721,3 +721,75 @@ dialog .compare img {
 #sceneLink {
   margin-top: 12px;
 }
+
+.enter .invite {
+  padding: 0 17px;
+  min-height: 56px;
+  gap: 10px;
+  font-weight: 765;
+  font-size: 17px;
+  border-radius: 6px;
+  background: #10192eb0;
+  backdrop-filter: blur(7px);
+  border: 1px solid #ffffff78;
+  display: inline-flex;
+  align-items: center;
+}
+.enter .invite svg {
+  height: 20px;
+  width: 20px;
+  color: var(--lime);
+}
+.enter .down {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  border: 0;
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+.enter {
+  gap: 16px;
+}
+.enter .down {
+  margin-left: 7px;
+}
+@media (max-width: 735px) {
+  .enter {
+    flex-wrap: wrap;
+    gap: 6px 13px;
+    margin-bottom: 4px;
+  }
+  .enter .invite {
+    font-size: 16px;
+    min-height: 53px;
+    padding-inline: 15px;
+    gap: 8px;
+  }
+  .enter .down {
+    margin-left: 0;
+  }
+}
+@media (max-width: 499px) {
+  .enter .down {
+    flex-basis: 100%;
+  }
+}
+@media (max-width: 369px) {
+  .enter {
+    gap: 2px 9px;
+  }
+  .enter .invite {
+    font-size: 15px;
+    gap: 7px;
+    padding: 0 10px;
+  }
+  .enter .invite svg {
+    width: 17px;
+    height: 17px;
+  }
+  .enter .play {
+    padding-inline: 13px;
+    gap: 16px;
+  }
+}

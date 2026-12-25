@@ -1,3 +1,5 @@
+import { createFileServer } from './http.mjs'
+import { once } from 'node:events'
 import { writeFileSync } from 'node:fs'
 import assert from 'node:assert/strict'
 import { resolve } from 'node:path'
@@ -10,6 +12,10 @@ import { loadingShot } from './loading-shot.mjs'
 // Compare an actual streamed web scene to the same renderer with the
 // complete survey, then compare collision outcomes to the source data.
 export async function zoneQA({ browser, checks }) {
+  const server = createFileServer(fileURLToPath(new URL('../play', import.meta.url)))
+  server.listen(0, '127.0.0.1')
+  await once(server, 'listening')
+  server.unref()
   const west = /\/data\/west\.json(?:\?|$)/
   const rows = []
   const id = process.argv.find((k) => /^--tag=[a-z0-9-]+$/.test(k))?.slice(6) || 'zone22'
@@ -101,7 +107,7 @@ export async function zoneQA({ browser, checks }) {
         },
         { times: 1 }
       )
-      await p.goto('http://127.0.0.1:4173/?qa', { waitUntil: 'commit' })
+      await p.goto('http://127.0.0.1:' + server.address().port + '/?qa', { waitUntil: 'commit' })
     }
     await p.waitForFunction(() => window.nightline && document.getElementById('loading').hidden)
     const initial = await p.evaluate(() => nightline.survey())
@@ -215,6 +221,7 @@ export async function zoneQA({ browser, checks }) {
     })
     await p.close()
   }
+  server.close()
   writeFileSync('docs/simulation/' + id + '.json', JSON.stringify(rows, null, 2) + '\n')
   checks.push(
     'Held and damaged west map payloads. Compare collision, street fixture and per-cell mesh counts with a standalone scene.'

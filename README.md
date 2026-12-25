@@ -2,13 +2,15 @@
 
 퇴근길 정전, 야간 셔틀 219번이 관제 화면에서 사라졌습니다. 복구 기사 윤해솔이 되어 해태 GT, 모아 R, 설호 S 중 한 대를 몰고 동생 별을 찾으세요. 실제 도로 자료를 바탕으로 만든 웹 3D 게임입니다. WebGL 2가 필요합니다.
 
-**[바로 플레이](https://shko241125.github.io/teheran-road/play/)** · [저사양 플레이](https://shko241125.github.io/teheran-road/play/?lite=1) · [개발 기록과 화면 비교](https://shko241125.github.io/teheran-road/)
+**[바로 플레이](https://shko241125.github.io/teheran-road/play/)** · [QR 초대장](https://shko241125.github.io/teheran-road/gallery/invite.html) · [초대장 이미지](gallery/nightline-pass.jpg) · [저사양 플레이](https://shko241125.github.io/teheran-road/play/?lite=1) · [개발 기록과 화면 비교](https://shko241125.github.io/teheran-road/)
 
 게임에서 오른쪽 위 일시정지 또는 Esc → **링크 복사**를 누르면 공개 플레이 주소가 복사됩니다. 게임 진행 상황은 각자 쓰는 브라우저에 남습니다. 복사 권한이 없으면 나타나는 주소를 직접 선택할 수 있습니다.
 
 ![삼성역 출발 화면](docs/screens/gt19-road.jpg)
 
 ## 새로 추가한 장면
+
+[초대장과 해솔의 얼굴 비교](https://shko241125.github.io/teheran-road/#build-27) · [휴대폰으로 찍는 QR](gallery/play-qr.png) · [공유와 저속 연결 검사](docs/SHARE.md)
 
 [선릉로 3D 도로 카메라](https://shko241125.github.io/teheran-road/gallery/v26/road.html) · [택시와 주변 차량 전후 비교](https://shko241125.github.io/teheran-road/#build-26) · [바퀴 궤적과 차체 검사](docs/FLEET.md)
 
@@ -18,7 +20,7 @@
 
 [걷는 해솔과 장비](https://shko241125.github.io/teheran-road/play/?studio=gear) · [작업복과 장갑 제작 과정](docs/WORKWEAR.md) · [해솔 얼굴](https://shko241125.github.io/teheran-road/play/?studio=haesol) · [눈과 시선](https://shko241125.github.io/teheran-road/play/?studio=eyes) · [얼굴과 머리 제작 과정](docs/PORTRAIT.md) · [새 해태 GT](https://shko241125.github.io/teheran-road/play/?studio=haetae) · [모델과 실측](docs/HAETAE.md) · [주행 떨림과 조향 개선](docs/RIDE.md) · [왼손 원형 스틱](#모바일-조작) · [삼성역 두 광장](docs/SQUARE.md) · [해솔의 등강복](docs/ASCENT.md) · [설호 S](docs/SEOLHO.md) · [3D 전시실](docs/STUDIO.md) · [초기 로딩 개선](docs/STARTUP.md)
 
-로컬에서는 `npm start` 실행 후 [게임](http://127.0.0.1:4173/)이나 [단계별 비교](http://127.0.0.1:4173/showcase/index.html#build-26)를 엽니다.
+로컬에서는 `npm start` 실행 후 [게임](http://127.0.0.1:4173/)이나 [단계별 비교](http://127.0.0.1:4173/showcase/index.html#build-27)를 엽니다.
 
 ## 실행 방법
 

@@ -51,8 +51,21 @@ function buildBody(model, detail) {
   const list = [],
     tool = new T.Object3D()
   function part(shape, color, code = 0, x = 0, y = 0, z = 0, w = 1, h = 1, d = 1, rx = 0, ry = 0, rz = 0) {
-    const geom = shape.clone()
-    geom.deleteAttribute('uv')
+    // The grids are unique final-position meshes. Only stamps such as
+    // mirrors, lamps and tyres reuse a geometry with a local transform.
+    const ready =
+      !shape.attributes.uv &&
+      x === 0 &&
+      y === 0 &&
+      z === 0 &&
+      w === 1 &&
+      h === 1 &&
+      d === 1 &&
+      rx === 0 &&
+      ry === 0 &&
+      rz === 0
+    const geom = ready ? shape : new T.BufferGeometry().copy(shape)
+    if (!ready) geom.deleteAttribute('uv')
     const attr = geom.attributes.position
     const data = new Float32Array(attr.count * 4)
     for (let i = 0; i < attr.count; i++) {
@@ -63,11 +76,13 @@ function buildBody(model, detail) {
     }
     geom.setAttribute('surface', new T.BufferAttribute(data, 4))
     geom.setAttribute('wheelZ', new T.BufferAttribute(new Float32Array(attr.count).fill(wheelZ), 1))
-    tool.position.set(x, y, z)
-    tool.rotation.set(rx, ry, rz, 'YXZ')
-    tool.scale.set(w, h, d)
-    tool.updateMatrix()
-    geom.applyMatrix4(tool.matrix)
+    if (!ready) {
+      tool.position.set(x, y, z)
+      tool.rotation.set(rx, ry, rz, 'YXZ')
+      tool.scale.set(w, h, d)
+      tool.updateMatrix()
+      geom.applyMatrix4(tool.matrix)
+    }
     list.push(geom)
   }
   const b = (x, y, z, w, h, d, color, code = 0, a = 0, yaw = 0, roll = 0) =>

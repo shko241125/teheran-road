@@ -1,6 +1,7 @@
+import { previousRelease } from './pin-stages.mjs'
 import { pageImages } from './page-images.mjs'
-const pictures = pageImages()
 import { makeObserver } from './observer-build.mjs'
+import { renderModule } from './render-module.mjs'
 import { startZone } from './start-zone.mjs'
 import { makeStudio } from './studio-build.mjs'
 import { roofFor } from '../src/roof-book.js'
@@ -8,7 +9,7 @@ import { packMap, encodeMap, elevations } from './pack-map.mjs'
 import { splitSurroundings, unpackSurroundings } from '../src/perimeter.js'
 import { deepStrictEqual } from 'node:assert'
 import { resolve } from 'node:path'
-import { build } from 'esbuild'
+import { build, transform } from 'esbuild'
 import {
   cpSync,
   mkdirSync,
@@ -32,7 +33,7 @@ const shared = {
   write: false,
   logLevel: 'warning',
 }
-const loaders = { '.wasm': 'binary', '.txt': 'text' }
+const loaders = { '.wasm': 'binary', '.txt': 'text', '.webp': 'dataurl' }
 // Free-roam routing is requested from the atlas. Keep the graph in the
 // offline build, and keep its small coordinate header in the web entry.
 const splitGrid = {
@@ -64,6 +65,21 @@ deepStrictEqual(
   { ...seed, context: unpackSurroundings(seed.context, layer, JSON.parse(background)) },
   district
 )
+// The street inventory is part of the source-data download. The
+// scene draws surveyed walkways, façades, plazas and building parts.
+const splitDetails = {
+  name: 'public-inventory',
+  setup(builder) {
+    builder.onLoad({ filter: /[/\\]details\.json$/ }, ({ path }) => {
+      const file = readFileSync(path)
+      const { furniture, ...used } = JSON.parse(file)
+      return {
+        loader: 'json',
+        contents: JSON.stringify({ ...used, url: 'data/details.json?v=' + id(file) }),
+      }
+    })
+  },
+}
 const webBook = {
   name: 'public-register',
   setup(builder) {
@@ -91,12 +107,25 @@ const splitPerimeter = {
     })
   },
 }
+const pictures = pageImages()
+const engine = await renderModule()
 const [embedded, web] = await Promise.all([
   build({ ...shared, loader: { ...loaders, '.jpg': 'dataurl' }, plugins: [packMap] }),
   build({
     ...shared,
     loader: loaders,
-    plugins: [pictures.plugin, zone.plugin, splitPerimeter, packMap, splitGrid, webBook],
+    logOverride: { 'import-is-undefined': 'error' },
+    charset: 'utf8',
+    plugins: [
+      pictures.plugin,
+      engine.plugin,
+      zone.plugin,
+      splitPerimeter,
+      packMap,
+      splitGrid,
+      webBook,
+      splitDetails,
+    ],
     outdir: 'dist',
     entryNames: 'game',
     format: 'esm',
@@ -108,18 +137,27 @@ const [embedded, web] = await Promise.all([
 const entry = web.outputFiles.find((f) => f.path.endsWith('/game.js'))
 if (!entry || entry.contents.length > 3500000)
   throw Error('Web entry size budget exceeded, check for inline assets')
-const version = id(entry.contents)
-const entryInfo = web.metafile.outputs['dist/game.js']
+const version = id(engine.link(entry))
 const stagePaths = Object.entries(web.metafile.outputs).filter(
   ([k]) => k.startsWith('dist/stages/') && k.endsWith('.js')
 )
 const kitPath = stagePaths.find(([, info]) => info.entryPoint === 'src/crew-kit.js')?.[0].slice(5)
 if (!kitPath) throw Error('Missing character module')
-const preloads = entryInfo.imports
-  .filter((i) => i.kind === 'import-statement')
-  .map((i) => '<link rel="modulepreload" href="' + i.path.slice(5) + '" fetchpriority="high">')
+const eager = new Set([engine.path])
+function visit(path) {
+  for (const item of web.metafile.outputs[path].imports) {
+    if (item.kind !== 'import-statement' || item.external) continue
+    const relative = item.path.slice(5)
+    if (eager.has(relative)) continue
+    eager.add(relative)
+    visit(item.path)
+  }
+}
+visit('dist/game.js')
+const preloads = [...eager]
+  .map((path) => '<link rel="modulepreload" href="' + path + '" fetchpriority="high">')
   .join('')
-const webCSS = css.replace(
+const originalCSS = css.replace(
   'src: url(fonts/lean.woff2);',
   `src:url(fonts/initial.woff2); font-display:swap; }
 @font-face{font-family:ui;src:url(fonts/extra.woff2);unicode-range:${readFileSync('public/fonts/ranges.txt', 'utf8').trim()};`
@@ -127,6 +165,9 @@ const webCSS = css.replace(
 // Keep the two typefaces out of the transfer queue while the 3D game downloads.
 // The inert template activates after the first frame and the character module
 // (or the short grace period). System fonts keep controls usable meanwhile.
+const webCSS = (
+  await transform(originalCSS, { loader: 'css', charset: 'utf8', minify: true, target: 'es2020' })
+).code
 const faces = []
 const instantCSS = webCSS.replace(/@font-face\s*\{[^{}]*\}/g, (face) => {
   faces.push(face)
@@ -138,6 +179,7 @@ const preloadKit =
   kitPath +
   '";document.head.append(link)}</script>'
 const webHTML = html
+  .replace(/>\s*\n\s*</g, '><')
   .replace(
     /<link rel="preload" href="game\.js"[^>]*>/,
     () => preloads + '<link rel="modulepreload" href="game.js" fetchpriority="high">' + preloadKit
@@ -153,17 +195,27 @@ const webHTML = html
       faces.join('') +
       '</style></template>'
   )
+const previous = previousRelease()
 for (const dir of ['dist', 'play']) {
   mkdirSync(dir + '/stages', { recursive: true })
   mkdirSync(dir + '/data', { recursive: true })
   mkdirSync(dir + '/media', { recursive: true })
   for (const [path, bytes] of pictures.files) writeFileSync(dir + '/' + path, bytes)
   mkdirSync(dir + '/fonts', { recursive: true })
-  for (const f of web.outputFiles) writeFileSync(dir + '/' + relative('dist', f.path), f.contents)
-  // Old content-addressed bundles are no longer referenced by this
-  // build. Preserve them outside the web packages for local rollback.
+  for (const f of web.outputFiles) {
+    const name = relative('dist', f.path)
+    writeFileSync(dir + '/' + name, engine.link(f))
+  }
+  writeFileSync(dir + '/' + engine.path, engine.data)
+  // Only Pages needs the previous release. Retire older assets and all
+  // intermediate bundles outside the distribution.
   for (const file of readdirSync(dir + '/stages')) {
-    if (!/^(?:crew-kit|chunk)-[A-Z0-9]{8}\.js$/.test(file) || web.metafile.outputs['dist/stages/' + file])
+    if (
+      !/^(?:(?:crew-kit|chunk)-[A-Z0-9]{8}|engine-[a-f0-9]{12})\.js$/.test(file) ||
+      (dir === 'play' && previous['stages/' + file]) ||
+      web.metafile.outputs['dist/stages/' + file] ||
+      'stages/' + file === engine.path
+    )
       continue
     const old = dir + '/stages/' + file
     const archive = '.tools/previous-modules/' + dir + '/' + id(readFileSync(old))
@@ -211,6 +263,10 @@ if (
 writeFileSync('Nightline.html', standalone)
 await makeObserver()
 cpSync('gallery', 'dist/showcase/gallery', { recursive: true })
+writeFileSync(
+  'dist/showcase/gallery/invite.html',
+  readFileSync('gallery/invite.html', 'utf8').replaceAll('href="../play/', 'href="../../index.html')
+)
 mkdirSync('dist/showcase/public/fonts', { recursive: true })
 writeFileSync(
   'dist/showcase/index.html',

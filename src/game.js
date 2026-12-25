@@ -3,20 +3,15 @@ import { prime } from './prime.js'
 import { westSurvey } from './west.js'
 import { roadView } from './road-view.js'
 import { doubleTurn } from './sidestep.js'
-import { paperScene, paperCamera } from './paper-scene.js'
 import { updateEnvironment, timeNames, rainNames } from './weather.js'
-import { callHUD, callCamera, poseLastCall } from './last-call.js'
 import { readEcho, endingShot } from './echo.js'
-import { echoScene } from './echo-scene.js'
 import { operateRadio, terminalShot } from './field.js'
 import { trafficLights } from './traffic-lights.js'
 import { walkCamera } from './foot-camera.js'
 import { solid as blocked } from './clearance.js'
 import * as T from 'three'
-import { alleyDecor } from './courtyard.js'
 import { loadSide, shelter, onWheels, owner } from './rescue.js'
 import { eyePoint } from './cockpit.js'
-import { createGarage } from './garage.js'
 import { fleet, installVehicle, selectPaint } from './vehicles.js'
 import { seolho } from './seolho.js'
 import { moa } from './moa.js'
@@ -85,9 +80,8 @@ $('credits').ontoggle = () => {
     $('registerFile').href =
       register.url ||
       URL.createObjectURL(new Blob([JSON.stringify(register)], { type: 'application/json' }))
-    $('detailsFile').href = URL.createObjectURL(
-      new Blob([JSON.stringify(details)], { type: 'application/json' })
-    )
+    $('detailsFile').href =
+      details.url || URL.createObjectURL(new Blob([JSON.stringify(details)], { type: 'application/json' }))
   }
   prepareDistrict()
 }
@@ -297,33 +291,37 @@ let player = getVehicle(game.vehicleId)
 performance.mark('vehicle')
 prime(renderer, scene, camera, quality, player.root)
 let drawCourtyard, drawEcho, drawPaper
-const garage = createGarage(
-  renderer,
-  game,
-  getVehicle,
-  () => kit.current,
-  (commit, crew, gear) => {
-    player.root.visible = false
-    player = getVehicle(game.vehicleId)
-    resume()
-    if (commit && crew)
-      toast('윤해솔  ·  ' + (game.climb ? '등강복' : game.helmet ? '현장 헬멧' : '무전 이어셋'))
-    else if (commit)
-      toast(
-        game.vehicle.name +
-          '  ·  ' +
-          game.vehicle.colors[game.paint[game.vehicleId]][0] +
-          (gear ? '　/　' + gear : '')
-      )
-  }
-)
+let garage
+function getGarage() {
+  if (!kit.current) return null
+  return (garage ??= kit.current.createGarage(
+    renderer,
+    game,
+    getVehicle,
+    () => kit.current,
+    (commit, crew, gear) => {
+      player.root.visible = false
+      player = getVehicle(game.vehicleId)
+      resume()
+      if (commit && crew)
+        toast('윤해솔  ·  ' + (game.climb ? '등강복' : game.helmet ? '현장 헬멧' : '무전 이어셋'))
+      else if (commit)
+        toast(
+          game.vehicle.name +
+            '  ·  ' +
+            game.vehicle.colors[game.paint[game.vehicleId]][0] +
+            (gear ? '　/　' + gear : '')
+        )
+    }
+  ))
+}
 function openGarage(crew = false, showId, pair = false) {
   if (!kit.current) return kit.run(() => openGarage(crew, showId, pair))
   clearInput()
   if ($('panel').open) $('panel').close()
   paused = true
   audioState()
-  garage.enter(crew, showId, pair)
+  getGarage().enter(crew, showId, pair)
 }
 $('garageBtn').onclick = () => openGarage()
 $('operatorBtn').onclick = () => openGarage(true)
@@ -391,7 +389,7 @@ let evade = 0
 const stick = thumbPad({
   game,
   heading: () => heading + orbit,
-  ready: () => activeFrame && !paused && !game.interaction && !garage.open,
+  ready: () => activeFrame && !paused && !game.interaction && !garage?.open,
   pulse: (k) => touchPressed.add(k),
   reset: clearTouch,
 })
@@ -721,7 +719,7 @@ $('other').onclick = () => replay(true)
 $('replay').onclick = () => replay(false)
 function command(k, when = performance.now(), pending = pressed) {
   if (!activeFrame || kit.busy) return
-  if (garage.open) {
+  if (garage?.open) {
     garage.command(k)
     return
   }
@@ -796,7 +794,7 @@ addEventListener('keydown', (e) => {
     return
   }
   if (
-    (garage.open && ['Enter', 'ArrowLeft', 'ArrowRight'].includes(e.code)) ||
+    (garage?.open && ['Enter', 'ArrowLeft', 'ArrowRight'].includes(e.code)) ||
     e.code === 'Tab' ||
     e.code === 'Escape' ||
     (!paused && ['Space', 'ArrowUp', 'ArrowDown', 'ArrowRight', 'ArrowLeft'].includes(e.code))
@@ -978,11 +976,18 @@ function frame(now) {
     dt = clamp(elapsed, 0.0001, 0.12)
   last = now
   if (renderer.getContext().isContextLost()) return
-  if (garage.open) {
+  if (garage?.open) {
     garage.draw(now, dt, motion)
     return
   }
   if (paused) return
+  if (!kit.current && game.stage >= 6) {
+    kit.run(
+      () => {},
+      () => panel()
+    )
+    return
+  }
   if (!west.current && game.z < 1950) {
     kit.run(
       () => {},
@@ -1002,7 +1007,7 @@ function frame(now) {
     touchPressed.clear()
     acc -= stepTime
   }
-  callHUD(game)
+  kit.current?.callHUD(game)
   if (game.completed) {
     game.completed = false
     panel('end')
@@ -1076,7 +1081,7 @@ function frame(now) {
       { heading: a, jump: game.jump, dodge: game.dodge, reset: reframe, stair: stairFrame(x, z, a) }
     )
   }
-  if (game.echo?.phase === 'call') poseLastCall(walker, game, dt)
+  if (game.echo?.phase === 'call') kit.current.poseLastCall(walker, game, dt)
   if (game.interaction && walk) operateRadio(walker, game, t)
   const bus = framePose.bus || (rescue && Math.hypot(x - shelter.x, z - shelter.z) < 220 ? shelter : null)
   updateTraffic(
@@ -1089,13 +1094,13 @@ function frame(now) {
     framePose.cross,
     game.stage === 7
   )
-  if (game.stage === 7 && !drawEcho) drawEcho = echoScene(scene)
+  if (game.stage === 7 && !drawEcho) drawEcho = kit.current.echoScene(scene)
   if (drawEcho) drawEcho(game, t, motion, framePose.truck)
-  if (game.stage === 8 && !drawPaper) drawPaper = paperScene(scene)
+  if (game.stage === 8 && !drawPaper) drawPaper = kit.current.paperScene(scene)
   if (drawPaper) drawPaper(game, t, motion)
   updateLights(x, z, game.traffic, quality)
   updateBus(bus)
-  if (rescue && !drawCourtyard) drawCourtyard = alleyDecor(scene)
+  if (rescue && !drawCourtyard) drawCourtyard = kit.current.alleyDecor(scene)
   if (drawCourtyard) drawCourtyard(game, t, dt)
   updateBeacons(game, t)
   updatePeds(game, t, quality)
@@ -1223,8 +1228,8 @@ function frame(now) {
   if (game.interaction && walk) terminalShot(camera, game, t, motion)
   else if (camera.view?.enabled) camera.clearViewOffset()
   if (game.stage === 8 && drag === null && Math.abs(orbit) < 0.06)
-    paperCamera(camera, game, portrait, motion)
-  if (endingShot(game.echo)) callCamera(camera, game, motion)
+    kit.current.paperCamera(camera, game, portrait, motion)
+  if (endingShot(game.echo)) kit.current.callCamera(camera, game, motion)
   else if (inside) {
     camera.position.fromArray(eyePoint(game.vehicleId))
     player.cabin.localToWorld(camera.position)
@@ -1321,7 +1326,9 @@ if (location.search.includes('qa'))
     get walker() {
       return kit.current ? ensureWalker() : null
     },
-    garage,
+    get garage() {
+      return getGarage() || { open: false }
+    },
   }
 if (new URLSearchParams(location.search).get('mission') === 'paper') game.startPaper()
 else if (new URLSearchParams(location.search).get('visit') === 'plaza') game.visitPlaza()

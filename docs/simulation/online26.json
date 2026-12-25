@@ -1,0 +1,12 @@
+{
+  "version": "159.0.8154.113",
+  "timing": [],
+  "checks": [
+    "Downloaded standalone matches release bytes and opens without network, including cabin view",
+    "Public rain comparison link to evening shower drive",
+    "Direct link into public paper mission, first pickup",
+    "Public gallery opens BUILD 26 with a loaded scene, cockpit and character preview"
+  ],
+  "result": [],
+  "errors": []
+}

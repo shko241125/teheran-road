@@ -50,8 +50,12 @@ import { arrivalQA } from './arrival-qa.mjs'
 import { zoneQA } from './zone-qa.mjs'
 import { firstRoad } from './first-road.mjs'
 import { shareQA } from './share-qa.mjs'
+import { textureQA } from './texture-qa.mjs'
 import { hostedQA } from './hosted-qa.mjs'
 const suites = {
+  transition: async (suite) => (await import('./transition-qa.mjs')).transitionQA(suite),
+  invite: async (suite) => (await import('./invite-qa.mjs')).inviteQA(suite),
+  tex: textureQA,
   hosted: hostedQA,
   share: shareQA,
   observer: observerQA,

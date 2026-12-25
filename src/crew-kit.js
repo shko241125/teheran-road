@@ -4,3 +4,10 @@ export { runner } from './haesol.js'
 export { createHead } from './headgear.js'
 export { seatedAscent } from './ascent.js'
 export { drivingSuit } from './workwear.js'
+
+// All these actions already wait for the on-foot rig. Share its request.
+export { createGarage } from './garage.js'
+export { callHUD, callCamera, poseLastCall } from './last-call.js'
+export { paperScene, paperCamera } from './paper-scene.js'
+export { echoScene } from './echo-scene.js'
+export { alleyDecor } from './courtyard.js'

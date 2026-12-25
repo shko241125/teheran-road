@@ -3,16 +3,16 @@
   "prefix": "/teheran-road/play/",
   "photos": [
     {
-      "name": "haesol-face.jpg",
-      "bytes": 446303,
-      "status": 200,
-      "path": "/teheran-road/play/media/haesol-face.jpg"
-    },
-    {
       "name": "haesol-gear.jpg",
       "bytes": 373719,
       "status": 200,
       "path": "/teheran-road/play/media/haesol-gear.jpg"
+    },
+    {
+      "name": "haesol-face.jpg",
+      "bytes": 446303,
+      "status": 200,
+      "path": "/teheran-road/play/media/haesol-face.jpg"
     },
     {
       "name": "asphalt.jpg",
@@ -37,6 +37,6 @@
       1263
     ]
   },
-  "runtime": "game.js?v=36327e7eb0ad",
+  "runtime": "game.js?v=8ebb6762a650",
   "errors": []
 }

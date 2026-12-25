@@ -1,0 +1,9 @@
+{
+  "version": "159.0.8154.113",
+  "timing": [],
+  "checks": [
+    "Cached and fresh mobile pages can leave the car after a deployment, fresh clients skip previous-release assets"
+  ],
+  "result": [],
+  "errors": []
+}

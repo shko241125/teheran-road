@@ -66,6 +66,7 @@ function select(i) {
   const launch = by('sceneLink')
   const studio = chapter.id === '14' && document.documentElement.dataset.studio
   const extra = {
+    27: ['QR 초대장 열기', ''],
     26: ['3D 도로 카메라', ''],
     25: ['두 주행 비교', ''],
     24: ['글라스타워 걷기', '?visit=glass'],
@@ -89,6 +90,7 @@ function select(i) {
   if (extra) {
     launch.firstChild.textContent = extra[0] + ' '
     const replay = {
+      27: 'gallery/invite.html',
       26: 'gallery/v26/road.html',
       25: 'gallery/v25/signal.html',
       22: 'gallery/v22/start.html',

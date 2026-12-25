@@ -33,7 +33,7 @@ export function createFileServer(dir, mount = '/') {
       res.setHeader(
         'Cache-Control',
         /^[0-9a-f]{12}$/.test(u.searchParams.get('v')) ||
-          /\/stages\/(?:crew-kit|chunk)-[A-Z0-9]{8}\.js$/.test(route)
+          /\/stages\/(?:(?:crew-kit|chunk)-[A-Z0-9]{8}|engine-[a-f0-9]{12})\.js$/.test(route)
           ? 'public,max-age=3600,immutable'
           : 'no-cache'
       )

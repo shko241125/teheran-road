@@ -39,6 +39,7 @@ export async function headStudy({ open, checks }) {
       await p.goto('http://127.0.0.1:' + server.address().port + '/?qa')
       await p.waitForFunction(() => window.nightline && document.querySelector('#loading')?.hidden)
     }
+    await p.waitForFunction(() => window.nightline?.kit?.current || window.nightline?.garage?.draw)
     // Freeze automatic character ticks before the garage's first frame.
     // Otherwise texture loading and unrelated browser frames can leave a
     // natural blink or radio syllable in only one side of the comparison.
@@ -55,7 +56,8 @@ export async function headStudy({ open, checks }) {
       .click()
     await p.locator('#frameRack button').nth(3).click()
     await p.waitForFunction(
-      () => nightline.garage.inspecting?.head.getObjectByName('Haesol • face').material.map.image?.width > 0
+      () =>
+        nightline.garage.inspecting?.head.getObjectByName('Haesol • face').material.map.image?.width > 1200
     )
     const frames = []
     for (const spec of shots) {

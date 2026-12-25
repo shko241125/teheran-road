@@ -1,3 +1,5 @@
+import { previousRelease } from './pin-stages.mjs'
+import { existsSync } from 'node:fs'
 import { makeStudio } from './studio-build.mjs'
 import { execFileSync } from 'node:child_process'
 import { mkdirSync, renameSync, mkdtempSync } from 'node:fs'
@@ -86,7 +88,10 @@ for (const [name, files, dir] of [
   ['Nightline-play.zip', ['.'], 'play'],
 ]) {
   const file = resolve(temp, name)
-  execFileSync('zip', ['-q', '-r', file, ...files, '-x', '*.DS_Store', 'docs/REVIEWS.md'], { cwd: dir })
+  const skip = dir === 'play' ? Object.keys(previousRelease()).filter((n) => !existsSync('dist/' + n)) : []
+  execFileSync('zip', ['-q', '-r', file, ...files, '-x', '*.DS_Store', 'docs/REVIEWS.md', ...skip], {
+    cwd: dir,
+  })
   execFileSync('unzip', ['-tq', file])
   renameSync(file, name)
   console.log('Verified ' + name)

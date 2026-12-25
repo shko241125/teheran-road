@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#080e19" />
+    <title>테헤란로 심야선 · QR 초대장</title>
+    <meta
+      name="description"
+      content="사라진 219번 셔틀을 찾아 삼성역에서 출발하세요. 링크를 복사하거나 QR 초대장을 저장할 수 있습니다."
+    />
+    <meta property="og:title" content="테헤란로 심야선 · 삼성역에서 출발하세요" />
+    <meta
+      property="og:description"
+      content="설치 없이 즐기는 서울의 3D 드라이빙 게임. 링크나 QR로 친구에게 건네세요."
+    />
+    <meta
+      property="og:image"
+      content="https://shko241125.github.io/teheran-road/gallery/nightline-pass.jpg"
+    />
+    <meta property="og:image:width" content="1080" />
+    <meta property="og:image:height" content="1350" />
+    <meta property="og:image:alt" content="해태 GT와 삼성역 출발 QR이 담긴 테헤란로 심야선 초대장" />
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="invite.css?v=1" />
+  </head>
+  <body>
+    <main>
+      <a id="back" href="../index.html#top"><span aria-hidden="true">←</span> 게임 소개</a>
+      <a id="ticket" href="../play/" aria-label="테헤란로 심야선 게임 시작">
+        <div id="pass">
+          <div class="upper">
+            <div class="ribbon">
+              <svg viewBox="0 0 40 40" aria-hidden="true">
+                <path d="M13 2h25L21 17h12L7 39l9-17H2z" fill="currentColor" />
+                <path d="M4 8h4M1 14h4" stroke="currentColor" stroke-width="3" />
+              </svg>
+              <span>TEHERAN &nbsp;/&nbsp; NIGHTLINE</span><span class="serial">№ 219</span>
+            </div>
+            <h1>테헤란로 <em>심야선</em></h1>
+            <div class="tag">사라진 219번 셔틀의 마지막 신호를 쫓으세요.</div>
+          </div>
+          <img
+            id="ride"
+            src="v19/gt19-street-0.jpg"
+            alt="비가 그친 삼성역 앞의 해태 GT"
+            fetchpriority="high"
+          />
+          <div class="stub">
+            <div class="stubLeft">
+              <div class="rail"><i></i>삼성역<b></b><i></i>선릉역<b></b><i></i>역삼역</div>
+              <strong>QR로 바로 출발</strong>
+              <div class="devices">모바일 터치 &nbsp; · &nbsp; PC 키보드</div>
+              <span class="address">shko241125.github.io/teheran-road/play/</span>
+            </div>
+            <img
+              src="play-qr.png"
+              id="matrix"
+              width="540"
+              height="540"
+              alt="테헤란로 심야선 게임 실행 QR 코드"
+            />
+          </div>
+        </div>
+      </a>
+      <section aria-labelledby="heading">
+        <div class="over">SEOUL &nbsp; / &nbsp; 3D DRIVING</div>
+        <h2 id="heading">친구에게 초대장 보내기</h2>
+        <p>친구가 옆에 있다면 휴대폰 카메라로 QR을 비춰 보세요. 링크를 열면 바로 삼성역에서 시작합니다.</p>
+        <a class="go" id="startRide" href="../play/">게임 시작 <span aria-hidden="true">→</span></a>
+        <div class="actions">
+          <button id="copy" type="button">링크 복사</button>
+          <button id="send" type="button" hidden>공유하기</button>
+          <a download="테헤란로-심야선.jpg" href="nightline-pass.jpg" id="save"
+            >초대장 저장 <span aria-hidden="true">↓</span></a
+          >
+        </div>
+        <input
+          type="text"
+          id="address"
+          readonly
+          value="https://shko241125.github.io/teheran-road/play/"
+          aria-label="공개 플레이 링크"
+        />
+        <div id="result" role="status"></div>
+        <div class="more">
+          <a id="low" href="../play/?lite=1">저사양으로 플레이</a
+          ><a href="play-qr.png" download="테헤란로-심야선-QR.png" id="saveQR">QR만 저장</a>
+        </div>
+      </section>
+    </main>
+    <script src="invite.js?v=1"></script>
+  </body>
+</html>

@@ -1,3 +1,5 @@
+import { portraitMap } from './texture-levels.js'
+import preview from './face-mip.webp'
 import * as T from 'three'
 import surfaceMap from './haesol-face.jpg'
 let albedo
@@ -152,9 +154,7 @@ const scatter = `
 `
 export function skinSurface(field = false) {
   if (!albedo) {
-    albedo = new T.TextureLoader().load(surfaceMap)
-    albedo.colorSpace = T.SRGBColorSpace
-    albedo.anisotropy = 4
+    albedo = portraitMap(surfaceMap, preview, [187, 133, 106], 4, 'face')
   }
   const m = new T.MeshPhongMaterial({ map: albedo })
   const helmet = { value: 0 },

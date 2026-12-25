@@ -1,3 +1,5 @@
+import { portraitMap } from './texture-levels.js'
+import preview from './gear-mip.webp'
 import { radioBag, rigStraps } from './field-pack.js'
 import { pouch } from './pouch.js'
 import { bone, bendPanel } from './gear-bend.js'
@@ -29,9 +31,7 @@ export function pivot(parent, x = 0, y = 0, z = 0) {
 }
 function fabricMaterial() {
   if (fabric) return fabric
-  const map = new T.TextureLoader().load(suitMap)
-  map.colorSpace = T.SRGBColorSpace
-  map.anisotropy = 8
+  const map = portraitMap(suitMap, preview, [65, 68, 83], 8, 'gear')
   fabric = new T.MeshPhongMaterial({ map, specular: 0x171421, shininess: 16, side: T.DoubleSide })
   fabric.onBeforeCompile = (shader) => {
     shader.vertexShader =

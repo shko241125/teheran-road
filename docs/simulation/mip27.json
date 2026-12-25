@@ -1,0 +1,260 @@
+[
+  {
+    "key": "26",
+    "w": 1320,
+    "h": 872,
+    "counts": {
+      "face": 1,
+      "gear": 1
+    },
+    "before": {
+      "maps": {
+        "face": [
+          0,
+          0
+        ]
+      },
+      "red": 22.659336734693877,
+      "skin": 0.037959183673469385,
+      "meanError": null,
+      "gl": 0,
+      "textures": 30,
+      "marks": []
+    },
+    "after": {
+      "maps": {
+        "face": [
+          1254,
+          1254
+        ],
+        "gear": [
+          1246,
+          1263
+        ]
+      },
+      "red": 159.63785714285714,
+      "skin": 0.901734693877551,
+      "meanError": 106.73350340136055,
+      "gl": 0,
+      "textures": 32,
+      "marks": []
+    },
+    "errors": []
+  },
+  {
+    "key": "27",
+    "w": 1320,
+    "h": 872,
+    "counts": {
+      "face": 1,
+      "gear": 1
+    },
+    "before": {
+      "maps": {
+        "face": [
+          256,
+          256
+        ],
+        "gear": [
+          160,
+          163
+        ]
+      },
+      "red": 159.50714285714287,
+      "skin": 0.9015816326530612,
+      "meanError": null,
+      "gl": 0,
+      "textures": 32,
+      "marks": [
+        [
+          "face-small",
+          1147
+        ],
+        [
+          "gear-small",
+          1147
+        ]
+      ]
+    },
+    "after": {
+      "maps": {
+        "face": [
+          1254,
+          1254
+        ],
+        "gear": [
+          1246,
+          1263
+        ]
+      },
+      "red": 159.63785714285714,
+      "skin": 0.901734693877551,
+      "meanError": 2.5032312925170066,
+      "gl": 0,
+      "textures": 32,
+      "marks": [
+        [
+          "face-small",
+          1147
+        ],
+        [
+          "gear-small",
+          1147
+        ],
+        [
+          "face-full",
+          1594
+        ],
+        [
+          "gear-full",
+          1601
+        ]
+      ]
+    },
+    "errors": []
+  },
+  {
+    "key": "retry",
+    "w": 1320,
+    "h": 872,
+    "counts": {
+      "face": 2,
+      "gear": 2
+    },
+    "before": {
+      "maps": {
+        "face": [
+          256,
+          256
+        ],
+        "gear": [
+          160,
+          163
+        ]
+      },
+      "red": 159.50714285714287,
+      "skin": 0.9015816326530612,
+      "meanError": null,
+      "gl": 0,
+      "textures": 32,
+      "marks": [
+        [
+          "face-small",
+          1108
+        ],
+        [
+          "gear-small",
+          1108
+        ]
+      ]
+    },
+    "after": {
+      "maps": {
+        "face": [
+          1254,
+          1254
+        ],
+        "gear": [
+          1246,
+          1263
+        ]
+      },
+      "red": 159.63785714285714,
+      "skin": 0.901734693877551,
+      "meanError": 2.5032312925170066,
+      "gl": 0,
+      "textures": 32,
+      "marks": [
+        [
+          "face-small",
+          1108
+        ],
+        [
+          "gear-small",
+          1108
+        ],
+        [
+          "gear-full",
+          1551
+        ],
+        [
+          "face-full",
+          1569
+        ]
+      ]
+    },
+    "errors": []
+  },
+  {
+    "key": "phone",
+    "w": 390,
+    "h": 844,
+    "counts": {
+      "face": 1,
+      "gear": 1
+    },
+    "before": {
+      "maps": {
+        "face": [
+          256,
+          256
+        ],
+        "gear": [
+          160,
+          163
+        ]
+      },
+      "red": 158.85418367346938,
+      "skin": 0.8969387755102041,
+      "meanError": null,
+      "gl": 0,
+      "textures": 31,
+      "marks": [
+        [
+          "face-small",
+          1123
+        ],
+        [
+          "gear-small",
+          1123
+        ]
+      ]
+    },
+    "after": {
+      "maps": {
+        "face": [
+          1254,
+          1254
+        ],
+        "gear": [
+          1246,
+          1263
+        ]
+      },
+      "red": 159.05234693877551,
+      "skin": 0.8972448979591837,
+      "meanError": 1.8305102040816326,
+      "gl": 0,
+      "textures": 31,
+      "marks": [
+        [
+          "face-small",
+          1123
+        ],
+        [
+          "gear-small",
+          1123
+        ],
+        [
+          "face-full",
+          1569
+        ],
+        [
+          "gear-full",
+          1586
+        ]
+      ]
+    },
+    "errors": []
+  }
+]

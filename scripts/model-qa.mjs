@@ -26,6 +26,10 @@ export async function modelQA({ open, checks }) {
     gt ? 'Haetae' : vehicle ? 'Seolho' : null,
     { timeout: 12000 }
   )
+  if (!vehicle)
+    await p.waitForFunction(() =>
+      ['face-full', 'gear-full'].every((key) => performance.getEntriesByName(key).length)
+    )
   await p.waitForTimeout(410)
   p.on('console', (msg) => {
     if (msg.type() === 'warning' && !msg.text().includes('Multiple instances'))

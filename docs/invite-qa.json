@@ -1,0 +1,9 @@
+{
+  "version": "159.0.8154.113",
+  "timing": [],
+  "checks": [
+    "Independent QR decode on screen and from the saved poster, copy, denied access, mocked native sharing and playable entry"
+  ],
+  "result": [],
+  "errors": []
+}
