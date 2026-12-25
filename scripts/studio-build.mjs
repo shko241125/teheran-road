@@ -3,7 +3,7 @@ import { build } from 'esbuild'
 import { createHash } from 'node:crypto'
 import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
-const names = ['Haesol-Ascent', 'Seolho-S']
+const names = ['Haesol-Ascent', 'Seolho-S', 'Haetae-GT']
 const html = (name) => readFileSync(name, 'utf8')
 const sources = 'studio'
 export async function makeStudio() {
@@ -14,7 +14,7 @@ export async function makeStudio() {
     const file = n + '.glb',
       data = readFileSync('models/' + file)
     const version = createHash('sha256').update(data).digest('hex').slice(0, 12)
-    const notes = JSON.parse(html('docs/simulation/' + (i ? 'seolho' : 'ascent') + '-asset.json'))
+    const notes = JSON.parse(html('docs/simulation/' + ['ascent', 'seolho', 'haetae'][i] + '-asset.json'))
     if (data.length !== notes.bytes) throw Error('Refresh GLB report for ' + n)
     const { meshes, triangles } = notes.restored
     writeFileSync(dir + file, data)
@@ -65,9 +65,15 @@ export async function makeStudio() {
     )
     .replace('id="playGame"', 'id="playGame" hidden')
   if (
-    !['id="model0"', 'id="model1"', 'id="set"', 'id="window"', 'id="get"', 'id="playGame" hidden'].every(
-      (token) => local.includes(token)
-    )
+    ![
+      'id="model0"',
+      'id="model1"',
+      'id="model2"',
+      'id="set"',
+      'id="window"',
+      'id="get"',
+      'id="playGame" hidden',
+    ].every((token) => local.includes(token))
   )
     throw Error('Offline studio document incomplete')
   writeFileSync('models/Studio.html', local)

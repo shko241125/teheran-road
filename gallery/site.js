@@ -66,6 +66,7 @@ function select(i) {
   const launch = by('sceneLink')
   const studio = chapter.id === '14' && document.documentElement.dataset.studio
   const extra = {
+    19: ['해태 GT 돌려보기', '?studio=haetae'],
     18: ['주행 기록 비교', ''],
     17: ['스틱으로 운전하기', '?controls=stick'],
     16: ['광장 산책하기', '?visit=plaza'],

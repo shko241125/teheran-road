@@ -104,7 +104,7 @@ function panels(geo, map) {
 }
 
 function bindings(unit) {
-  const lookup = new Map([[unit.root, unit.climb ? 'Haesol' : 'Seolho']])
+  const lookup = new Map([[unit.root, unit.sides ? 'Haesol' : unit.root.name || 'Seolho']])
   if (unit.sides) {
     for (const key of ['hips', 'body', 'head']) lookup.set(unit[key], key)
     for (const link of unit.sides) {
@@ -264,6 +264,11 @@ function animation(unit, nodes) {
             if (o.name === 'rolling') o.rotation.x = (-1.5 * Math.sin(a)) / o.parent.position.y
             if (o.name === 'steering') o.rotation.z = -1.204 * turn
             if (o.name === 'wiper') o.rotation.z = 0.051 + 0.68 * (1 - Math.cos(2 * a))
+            if (o.name === 'active spoiler') {
+              const fraction = .5-.5*Math.cos(a)
+              o.position.y=o.userData.rest+.11*fraction
+              o.rotation.x=-.122*fraction
+            }
             if (o.name === 'deck brake') {
               const fraction = 0.5 - 0.5 * Math.cos(a)
               o.position.y = 0.095 * fraction
@@ -369,7 +374,7 @@ window.packageMesh = async (vehicle) => {
   const url = URL.createObjectURL(new Blob([buffer], { type: 'model/gltf-binary' }))
   const a = document.createElement('a')
   a.href = url
-  a.download = vehicle ? 'Seolho-S.glb' : 'Haesol-Ascent.glb'
+  a.download = unit.root.name==='Haetae' ? 'Haetae-GT.glb' : vehicle ? 'Seolho-S.glb' : 'Haesol-Ascent.glb'
   a.click()
   return { bytes: buffer.byteLength, original, restored, channels }
 }

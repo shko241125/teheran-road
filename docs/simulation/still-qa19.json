@@ -1,0 +1,80 @@
+{
+  "version": "159.0.8154.113",
+  "timing": [],
+  "checks": [
+    "Five in-engine lighting studies, unmodified scene geometry"
+  ],
+  "result": [
+    {
+      "name": "street-lens-0",
+      "fps": 33.66669967323496,
+      "quality": 2,
+      "paused": false,
+      "draws": 345,
+      "triangles": 1017602,
+      "x": 82.67195104991688,
+      "z": 2477,
+      "a": 0.031002531190756508,
+      "v": 0,
+      "stage": 4,
+      "walk": false
+    },
+    {
+      "name": "street-lens-1",
+      "fps": 33.66669967323496,
+      "quality": 2,
+      "paused": false,
+      "draws": 315,
+      "triangles": 927659,
+      "x": 55.17983425414365,
+      "z": 1321,
+      "a": -0.03203323765855859,
+      "v": 0,
+      "stage": 4,
+      "walk": false
+    },
+    {
+      "name": "street-lens-2",
+      "fps": 59.99999999999997,
+      "quality": 2,
+      "paused": false,
+      "draws": 304,
+      "triangles": 988389,
+      "x": 78.80723905723906,
+      "z": 2017,
+      "a": -0.04475124677642367,
+      "v": 0,
+      "stage": 4,
+      "walk": false
+    },
+    {
+      "name": "street-lens-3",
+      "fps": 59.99999999999997,
+      "quality": 2,
+      "paused": false,
+      "draws": 300,
+      "triangles": 976693,
+      "x": 84.61176470588235,
+      "z": 2417,
+      "a": 0.03234166018115533,
+      "v": 0,
+      "stage": 4,
+      "walk": false
+    },
+    {
+      "name": "street-lens-4",
+      "fps": 60.003934684241564,
+      "quality": 2,
+      "paused": false,
+      "draws": 346,
+      "triangles": 969561,
+      "x": 49.59170771756979,
+      "z": 1145,
+      "a": -0.030860478556838416,
+      "v": 0,
+      "stage": 4,
+      "walk": false
+    }
+  ],
+  "errors": []
+}

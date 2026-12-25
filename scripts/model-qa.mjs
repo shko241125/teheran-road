@@ -6,8 +6,9 @@ import fs from 'node:fs'
 import assert from 'node:assert/strict'
 
 export async function modelQA({ open, checks }) {
-  const vehicle = process.argv.includes('--coupe')
-  const location = vehicle ? 'seolho' : 'ascent'
+  const gt = process.argv.includes('--haetae')
+  const vehicle = gt || process.argv.includes('--coupe')
+  const location = gt ? 'haetae' : vehicle ? 'seolho' : 'ascent'
   const workspace = fileURLToPath(new URL('..', import.meta.url))
   const out = await build({
     entryPoints: [resolve(workspace, 'scripts/export-glb.js')],
@@ -21,10 +22,8 @@ export async function modelQA({ open, checks }) {
   await p.goto('http://127.0.0.1:4173/?qa&studio=' + location)
   await p.waitForFunction(
     (car) =>
-      car
-        ? window.nightline?.garage?.display?.name === 'Seolho'
-        : window.nightline?.garage?.inspecting?.climb,
-    vehicle,
+      car ? window.nightline?.garage?.display?.name === car : window.nightline?.garage?.inspecting?.climb,
+    gt ? 'Haetae' : vehicle ? 'Seolho' : null,
     { timeout: 12000 }
   )
   await p.waitForTimeout(410)
@@ -37,7 +36,7 @@ export async function modelQA({ open, checks }) {
   const data = await p.evaluate((car) => window.packageMesh(car), vehicle)
   console.log(data)
   const file = await download
-  const name = vehicle ? 'Seolho-S.glb' : 'Haesol-Ascent.glb'
+  const name = gt ? 'Haetae-GT.glb' : vehicle ? 'Seolho-S.glb' : 'Haesol-Ascent.glb'
   assert.equal(file.suggestedFilename(), name)
   assert.deepEqual(data.original, data.restored)
   assert.ok(data.original.triangles > 20000)
@@ -64,14 +63,16 @@ export async function modelQA({ open, checks }) {
   const json = JSON.parse(binary.toString('utf8', 20, 20 + binary.readUInt32LE(12)))
   assert.ok((json.images || []).every((image) => !image.uri && image.bufferView != null))
   assert.ok(json.buffers.every((b) => !b.uri))
-  const views = vehicle
-    ? { 'coupe-asset': [4.6, 2.3, -8.27, 0.61], 'coupe-asset-back': [-5.7, 2.7, 7.95, 0.66, 0, 0.49] }
-    : {
-        'climb-asset': [1.41, 1.22, -3.57, 0.879],
-        'climb-asset-face': [0.216, 1.559, -0.733, 1.536],
-        'climb-asset-step': [3.65, 1.54, -1.62, 0.875, 0, 0.27],
-        'climb-asset-sprint': [-3.7, 1.1, -1.59, 0.875, 1, 0.35],
-      }
+  const views = gt
+    ? { 'gt19-asset': [5.06, 2.23, -8.719, 0.638], 'gt19-asset-back': [-5.79, 2.976, 8.19, 0.7, 0, 0.508] }
+    : vehicle
+      ? { 'coupe-asset': [4.6, 2.3, -8.27, 0.61], 'coupe-asset-back': [-5.7, 2.7, 7.95, 0.66, 0, 0.49] }
+      : {
+          'climb-asset': [1.41, 1.22, -3.57, 0.879],
+          'climb-asset-face': [0.216, 1.559, -0.733, 1.536],
+          'climb-asset-step': [3.65, 1.54, -1.62, 0.875, 0, 0.27],
+          'climb-asset-sprint': [-3.7, 1.1, -1.59, 0.875, 1, 0.35],
+        }
   for (const [key, view] of Object.entries(views)) {
     const jpg = await p.evaluate((v) => window.inspectMesh(v), view)
     fs.writeFileSync('docs/screens/' + key + '.jpg', Buffer.from(jpg.split(',')[1], 'base64'))

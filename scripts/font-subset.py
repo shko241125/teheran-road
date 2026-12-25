@@ -6,6 +6,7 @@ from pathlib import Path
 root = Path(__file__).resolve().parents[1]
 out = root / 'public/fonts'
 files = [*root.glob('src/*.js'), *root.glob('public/*.html'), *root.glob('gallery/*.js'),
+         *root.glob('studio/*.js'), root/'studio/studio.html',
          root/'gallery/v18/replay.js',root/'gallery/v18/replay.html',root/'public/style.css', root/'index.html', root/'data/corridor.json']
 ascii_set = set(range(32, 127))
 chars = ascii_set.copy()

@@ -32,7 +32,11 @@ import { chassisQA } from './chassis-qa.mjs'
 import { stillQA } from './stills.mjs'
 import { showcaseQA, onlineQA } from './showcase-qa.mjs'
 import { startQA } from './start-qa.mjs'
+import { gtQA } from './gt-qa.mjs'
+import { coachProfile } from './coach-profile.mjs'
 const suites = {
+  coach: coachProfile,
+  gt: gtQA,
   turns: turnsQA,
   replay: replayQA,
   ride: rideQA,

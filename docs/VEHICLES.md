@@ -6,7 +6,7 @@
 
 |차종|앞모습|옆모습|휠|실내|뒷모습|심야 소나기|
 |---|---|---|---|---|---|---|
-|해태 GT|[사선](screens/gt-nose.jpg)|[측면](screens/gt-side.jpg)|[분기 스포크](screens/gt-wheel.jpg)|[낮은 시트](screens/gt-cabin.jpg)|[일체형 등](screens/gt-tail.jpg)|[좌회전](screens/gt-rain.jpg)|
+|[해태 GT](HAETAE.md)|[사선](screens/gt19-depot-nose.jpg)|[측면](screens/gt19-depot-side.jpg)|[분기 스포크](screens/gt-wheel.jpg)|[낮은 시트](screens/gt-cabin.jpg)|[일체형 등](screens/gt19-depot-tail.jpg)|[좌회전](screens/gt19-rain.jpg)|
 |모아 R|[사선](screens/moa-nose.jpg)|[측면](screens/moa-side.jpg)|[회전 날개](screens/moa-wheel.jpg)|[높은 시트](screens/moa-cabin.jpg)|[분할 등](screens/moa-tail.jpg)|[좌회전](screens/moa-rain.jpg)|
 
 ## 관찰과 적용

@@ -48,3 +48,52 @@ test('Large rigid batches avoid 16-bit index wrapping', () => {
   assert.ok(i > 65534)
   assert.ok(joined.attributes.position.getX(i) > 303)
 })
+
+import { packRigid } from '../src/mesh-buffers.js'
+test('One-pass rigid assembly matches Three transforms and preserves shared geometry', () => {
+  const source = curvedBox(0.164, 0.591, 0.31, 0.02)
+  const original = source.clone()
+  const a = new T.Matrix4().compose(
+    new T.Vector3(0.5, 1, -0.4),
+    new T.Quaternion().setFromEuler(new T.Euler(0.78, -0.43, 0.24)),
+    new T.Vector3(2, 0.81, 0.347)
+  )
+  const b = new T.Matrix4()
+  const items = [
+    { geometry: source, matrix: a, tint: new T.Color(0xf36823) },
+    { geometry: source, matrix: b, tint: new T.Color(0x809185) },
+  ]
+  const actual = packRigid(items)
+  const expected = joinParts(
+    items.map(({ geometry, matrix, tint }) => {
+      const g = geometry.clone().applyMatrix4(matrix)
+      const rgb = new Float32Array(g.attributes.position.count * 3)
+      for (let i = 0; i < rgb.length; i += 3) tint.toArray(rgb, i)
+      g.setAttribute('color', new T.BufferAttribute(rgb, 3))
+      return g
+    })
+  )
+  equalGeometry(actual, expected, ['position', 'normal', 'color', 'uv'])
+  equalGeometry(source, original)
+  assert.equal(source.hasAttribute('color'), false)
+  actual.attributes.position.setX(0, 3000)
+  assert.notEqual(source.attributes.position.getX(0), 3000)
+})
+test('Rigid packing supports missing UVs, mixed indexing and 32-bit indices', () => {
+  const mesh = new T.BoxGeometry(),
+    matrix = new T.Matrix4()
+  const bare = mesh.toNonIndexed()
+  bare.deleteAttribute('uv')
+  const mixed = packRigid([
+    { geometry: bare, matrix },
+    { geometry: mesh, matrix },
+  ])
+  assert.ok(mixed.attributes.uv.array.slice(0, 72).every((v) => v === 0))
+  equalGeometry(
+    mixed,
+    joinParts([bare.clone().setAttribute('uv', new T.BufferAttribute(new Float32Array(72), 2)), mesh])
+  )
+  const big = packRigid(Array.from({ length: 2820 }, () => ({ geometry: mesh, matrix })))
+  assert.ok(big.index.array instanceof Uint32Array)
+  assert.ok(big.index.array.at(-1) > 65535)
+})

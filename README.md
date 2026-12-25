@@ -2,13 +2,13 @@
 
 퇴근길 정전, 야간 셔틀 219번이 관제 화면에서 사라졌습니다. 복구 기사 윤해솔이 되어 해태 GT, 모아 R, 설호 S 중 한 대를 몰고 동생 별을 찾으세요. 실제 도로 자료를 바탕으로 만든 웹 3D 게임입니다. WebGL 2가 필요합니다.
 
-![삼성역 출발 화면](docs/screens/desktop.jpg)
+![삼성역 출발 화면](docs/screens/gt19-road.jpg)
 
 ## 작업 폴더 최신판
 
-[주행 떨림과 조향 개선](docs/RIDE.md) · [왼손 원형 스틱](#모바일-조작) · [삼성역 두 광장](docs/SQUARE.md) · [해솔의 등강복](docs/ASCENT.md) · [설호 S](docs/SEOLHO.md) · [3D 전시실](docs/STUDIO.md) · [초기 로딩 개선](docs/STARTUP.md)
+[새 해태 GT](http://127.0.0.1:4173/?studio=haetae) · [모델과 실측](docs/HAETAE.md) · [주행 떨림과 조향 개선](docs/RIDE.md) · [왼손 원형 스틱](#모바일-조작) · [삼성역 두 광장](docs/SQUARE.md) · [해솔의 등강복](docs/ASCENT.md) · [설호 S](docs/SEOLHO.md) · [3D 전시실](docs/STUDIO.md) · [초기 로딩 개선](docs/STARTUP.md)
 
-`npm start` 실행 후 [광장 산책](http://127.0.0.1:4173/?visit=plaza)이나 [단계별 비교](http://127.0.0.1:4173/showcase/index.html#build-18)를 열어 보세요. 최신 개발판은 로컬에 있습니다. 아래 공개 웹 주소에서는 10판이 열립니다.
+`npm start` 실행 후 [광장 산책](http://127.0.0.1:4173/?visit=plaza)이나 [단계별 비교](http://127.0.0.1:4173/showcase/index.html#build-19)를 열어 보세요. 최신 개발판은 로컬에 있습니다. 아래 공개 웹 주소에서는 10판이 열립니다.
 
 ## 바로 플레이
 
@@ -30,7 +30,7 @@ npm run lan
 
 같은 Wi-Fi의 휴대폰 브라우저에서 터미널에 표시되는 ‘같은 Wi-Fi’ 주소를 엽니다. 기본 포트는 4174입니다. 이 명령을 실행하면 네트워크의 다른 기기도 게임 파일에 접근할 수 있습니다. 끝낼 때 Control+C를 누릅니다. 맥에서만 접속할 때는 `npm start`로 [로컬 서버](http://127.0.0.1:4173)를 엽니다. 로컬 서버는 GitHub Pages에 올린 공개판과 별개로 실행됩니다.
 
-**3D 전시실**　[윤해솔](http://127.0.0.1:4173/studio/)과 [설호 S](http://127.0.0.1:4173/studio/?model=coupe)를 돌리고, 원하는 자세에 멈춰 치수를 확인할 수 있습니다. 두 파일을 내보낸 로컬 빌드에 포함됩니다. 전시실과 GLB 묶음은 `Nightline-models.zip`입니다. [전시실 사용법과 제작 방법](docs/STUDIO.md)
+**3D 전시실**　[윤해솔](http://127.0.0.1:4173/studio/), [설호 S](http://127.0.0.1:4173/studio/?model=coupe), [해태 GT](http://127.0.0.1:4173/studio/?model=haetae)를 돌리고, 원하는 자세에 멈춰 치수를 확인할 수 있습니다. 세 모델을 내보낸 로컬 빌드에 포함됩니다. 전시실과 GLB 묶음은 `Nightline-models.zip`입니다. [전시실 사용법과 제작 방법](docs/STUDIO.md)
 
 **설호 S 운전하기**　G → 세 번째 차량을 선택합니다. [등강복과 설호 S를 함께 선택](http://127.0.0.1:4173/?studio=pair)하면 두 설정을 한 번에 적용할 수 있습니다. V로 운전석에 앉아 계기판과 와이퍼를 확인해 보세요. [13판 전시](http://127.0.0.1:4173/showcase/index.html#build-13) · [실측 기준과 GLB 제작](docs/SEOLHO.md)
 

@@ -76,3 +76,69 @@ export function joinParts(parts) {
   g.setIndex(new T.BufferAttribute(indices, 1))
   return g
 }
+
+// Merge straight into the final typed buffers. Body panels, seals and
+// trim use world-space vertices on an identity transform. Copy those in
+// blocks and reserve matrix multiplication for actual local transforms.
+export function packRigid(items) {
+  const g = new T.BufferGeometry()
+  let vertices = 0,
+    indexCount = 0
+  for (const { geometry: a } of items) {
+    vertices += a.attributes.position.count
+    indexCount += a.index?.count ?? a.attributes.position.count
+  }
+  const template = items[0].geometry.attributes
+  for (const [name, attr] of Object.entries(template)) {
+    if (name === 'color' && items[0].tint) continue
+    const data = new attr.array.constructor(vertices * attr.itemSize)
+    g.setAttribute(name, new T.BufferAttribute(data, attr.itemSize, attr.normalized))
+  }
+  if (!template.uv) g.setAttribute('uv', new T.BufferAttribute(new Float32Array(2 * vertices), 2))
+  if (items[0].tint) g.setAttribute('color', new T.BufferAttribute(new Float32Array(3 * vertices), 3))
+  const keys = Object.keys(g.attributes)
+  const indices = vertices < 65535 ? new Uint16Array(indexCount) : new Uint32Array(indexCount)
+  const normalMatrix = new T.Matrix3(),
+    tmp = new T.Vector3()
+  const identity = new T.Matrix4()
+  let base = 0,
+    head = 0
+  for (const { geometry: a, matrix, tint } of items) {
+    const count = a.attributes.position.count
+    const move = !matrix.equals(identity)
+    if (move) normalMatrix.getNormalMatrix(matrix)
+    for (const key of keys) {
+      const dest = g.attributes[key]
+      const src = a.attributes[key],
+        offset = dest.itemSize * base
+      if (key === 'color' && tint) {
+        for (let i = 0; i < count; i++) dest.setXYZ(base + i, tint.r, tint.g, tint.b)
+        continue
+      }
+      if (key === 'uv' && !src) continue
+      if (
+        !src ||
+        src.itemSize !== dest.itemSize ||
+        src.normalized !== dest.normalized ||
+        src.isInterleavedBufferAttribute
+      )
+        throw Error('Mismatched ' + key + ' in rigid geometry')
+      if (move && (key === 'position' || key === 'normal' || key === 'tangent')) {
+        for (let i = 0; i < count; i++) {
+          tmp.fromBufferAttribute(src, i)
+          if (key === 'position') tmp.applyMatrix4(matrix)
+          else if (key === 'normal') tmp.applyNormalMatrix(normalMatrix)
+          else tmp.transformDirection(matrix)
+          dest.setXYZ(base + i, tmp.x, tmp.y, tmp.z)
+          if (key === 'tangent') dest.setW(base + i, src.getW(i))
+        }
+      } else dest.array.set(src.array, offset)
+    }
+    const ix = a.index?.array
+    if (ix) for (let i = 0; i < ix.length; i++) indices[head++] = base + ix[i]
+    else for (let i = 0; i < count; i++) indices[head++] = base + i
+    base += count
+  }
+  if (items.length > 1 || items[0].geometry.index) g.setIndex(new T.BufferAttribute(indices, 1))
+  return g
+}

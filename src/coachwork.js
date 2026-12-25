@@ -1,41 +1,54 @@
+import { gtCorners } from './gt-shell.js'
 import * as T from 'three'
 import { chassis } from './chassis.js'
 import { axles, axleAt } from './running-gear.js'
-import { bar, box, mesh, material, trim, rubber, charcoal, chrome, unlit } from './models.js'
+import { box, mesh, material, rubber, chrome } from './models.js'
 
 const ink = 0x10141b,
-  rubberEdge = 0x151724,
   alloy = 0x969ca8
 const round = (u) => u * u * (3 - 2 * u)
 const { abs, cos, sin, PI, max, min } = Math
-export function patch(parent, mat, w, h, point, flip = false) {
-  const p = [],
-    st = [],
-    inds = []
+export function patch(parent, mat, w, h, point, flip = false, fair = false) {
+  const n = (w + 1) * (h + 1)
+  const p = new Float32Array(n * 3),
+    st = new Float32Array(n * 2)
+  const inds = n < 65535 ? new Uint16Array(w * h * 6) : new Uint32Array(w * h * 6)
+  let k = 0,
+    q = 0
   for (let j = 0; j <= h; j++)
-    for (let i = 0; i <= w; i++) {
+    for (let i = 0; i <= w; i++, k++) {
       const u = i / w,
         v = j / h,
-        k = p.length / 3
-      p.push(...point(u, v, i, j))
-      st.push(u, v)
-      if (i && j) {
-        const a = k - w - 2,
-          b = a + 1,
-          c = k - 1
-        if (flip) inds.push(a, b, k, a, k, c)
-        else inds.push(a, c, k, a, k, b)
-      }
+        position = point(u, v, i, j)
+      p[3 * k] = position[0]
+      p[3 * k + 1] = position[1]
+      p[3 * k + 2] = position[2]
+      st[k * 2] = u
+      st[k * 2 + 1] = v
+      if (!i || !j) continue
+      const a = k - w - 2,
+        b = a + 1,
+        c = k - 1
+      inds[q++] = a
+      inds[q++] = flip ? b : c
+      inds[q++] = k
+      inds[q++] = a
+      inds[q++] = k
+      inds[q++] = flip ? c : b
     }
   const g = new T.BufferGeometry()
-  g.setIndex(inds)
-  g.setAttribute('position', new T.Float32BufferAttribute(p, 3))
-  g.setAttribute('uv', new T.Float32BufferAttribute(st, 2))
-  g.computeVertexNormals()
+  g.setIndex(new T.BufferAttribute(inds, 1))
+  g.setAttribute('position', new T.BufferAttribute(p, 3))
+  g.setAttribute('uv', new T.BufferAttribute(st, 2))
+  if (fair) {
+    g.setAttribute('normal', new T.BufferAttribute(new Float32Array(n * 3), 3))
+    fairNormals(g, w + 1, h + 1)
+  } else g.computeVertexNormals()
   return mesh(parent, g, material(mat))
 }
 export function cord(parent, path, r, c, segments = 20, radial = 6) {
   const curve = new T.CatmullRomCurve3(path.map((p) => new T.Vector3(...p)))
+  curve.arcLengthDivisions = Math.min(200, Math.max(22, segments * 2))
   return mesh(parent, new T.TubeGeometry(curve, segments, r, radial), material(c))
 }
 export const run = (a, b, n, point) =>
@@ -63,14 +76,26 @@ function closure(s, which, k) {
 }
 const lining = new T.MeshPhongMaterial({ color: 0x090911, side: T.DoubleSide, specular: 0x141622 })
 export function buildBody(g, id, paint) {
-  const chart = chassis(id),
-    { sample, stations, nose, tail } = chart
+  const chart = chassis(id)
+  // Mirror halves, layers of lamp glass and roof rails repeatedly ask
+  // for the same cross-section. This cache is local to one model build.
+  const { sample: section, stations, nose, tail } = chart
+  const byStation = new Map(stations.map((q) => [q.z, q]))
+  const sample = (chart.sample = (z) => {
+    let q = byStation.get(z)
+    if (!q) {
+      q = section(z)
+      byStation.set(z, q)
+    }
+    return q
+  })
   const spec = axles[id]
   const limit = stations.length - 1
   const rr = id === 2
   // Shorten the corners in plan view. Keep the rim of each wheel well on
   // its circular arc, even where the front wing turns under the lamps.
   const corners = ([x, y, z]) => {
+    if (id === 0) return gtCorners([x, y, z])
     if (!rr) return [x, y, z]
     const edge = round(min(1, max(0, (abs(z) - 1.729) / 0.542)))
     const roll = (z < 0 ? 0.029 : 0.028) * ((y - (z < 0 ? 0.466 : 0.525)) / 0.37) ** 2
@@ -87,8 +112,14 @@ export function buildBody(g, id, paint) {
   }
   // A single sheet flows up one side, across compound bonnet sections
   // and down the opposite flank. No hidden slab passes through the tyres.
-  const shell = patch(g, paint, path.length - 1, limit, (_, v, i, j) =>
-    corners(closure(stations[j], ...path[i]))
+  const shell = patch(
+    g,
+    paint,
+    path.length - 1,
+    limit,
+    (_, v, i, j) => corners(closure(stations[j], ...path[i])),
+    false,
+    !id
   )
   shell.name = 'body shell'
   // Cut the middle of the deck away under the glazing. The dash and
@@ -208,13 +239,13 @@ export function buildBody(g, id, paint) {
       g,
       paint,
       56,
-      6,
+      id === 0 ? 22 : 6,
       (u, v) => {
         const x = (2 * u - 1) * s.crest
         return corners([
           x,
           s.floor + v * (s.deck(x) - s.floor),
-          s.z + (rr ? 0 : end * 0.0056 * sin(u * PI) * sin(v * PI)),
+          s.z + (id !== 1 ? 0 : end * 0.0056 * sin(u * PI) * sin(v * PI)),
         ])
       },
       end > 0
@@ -223,7 +254,7 @@ export function buildBody(g, id, paint) {
       patch(
         g,
         paint,
-        1,
+        id === 0 ? 6 : 1,
         shaft.length - 1,
         (u, v, i, j) => {
           const [x, y] = s.profile(shaft[j])
@@ -233,20 +264,19 @@ export function buildBody(g, id, paint) {
       )
     }
   }
-  if (rr) return { ...chart, corners }
-  // Door shut lines follow the changing sections of the lower panel.
+  if (id !== 1) return { ...chart, corners }
+  // Moa R door shut lines follow the changing sections of the lower panel.
   const edge = (side, z, t, push = 0.0035) => {
     const q = sample(z),
       y = q.floor + (q.belt - q.floor) * t
     return [side * (q.faceX(y) + push), y, z]
   }
   for (const side of [-1, 1]) {
-    const pillars = id ? [-0.717, 0.19, 0.752] : [-0.936, 0.629]
+    const pillars = [-0.717, 0.19, 0.752]
     for (const [i, z] of pillars.entries()) {
       const line = run(0, 1, 20, (u) => {
         const t = 0.096 + u * 0.904
-        const offset =
-          i === 0 ? -0.061 * round(u) : i === 1 && id ? 0.051 * u : (id ? 0.242 : 0.19) * round(u)
+        const offset = i === 0 ? -0.061 * round(u) : i === 1 ? 0.051 * u : 0.242 * round(u)
         return edge(side, z + offset, t)
       })
       const end = sample(line.at(-1)[2])
@@ -264,17 +294,17 @@ export function buildBody(g, id, paint) {
       29,
       5
     )
-    for (const z of id ? [0.04, 0.698] : [0.533]) {
+    for (const z of [0.04, 0.698]) {
       const [x, y, l] = edge(side, z, 0.886, 0.007)
       box(g, x, y, l, 0.028, 0.046, 0.192, rubber, 0.013)
-      box(g, x + side * 0.014, y + 0.004, l + 0.004, 0.018, 0.031, 0.169, id ? alloy : paint, 0.009)
+      box(g, x + side * 0.014, y + 0.004, l + 0.004, 0.018, 0.031, 0.169, alloy, 0.009)
       box(g, x + side * 0.024, y + 0.006, l + 0.064, 0.003, 0.014, 0.008, 0x1e2731)
     }
     const lip = (z, up, d) => {
       const q = sample(z)
       return [side * (q.width + d), q.floor + up, z]
     }
-    const steps = id ? [-0.74, 0.796] : [-1.013, 1.009]
+    const steps = [-0.74, 0.796]
     const flares = [
       [-0.011, 0.084],
       [0.027, 0.027],
@@ -293,8 +323,8 @@ export function buildBody(g, id, paint) {
       run(steps[0] + 0.042, steps[1] - 0.039, 26, (z, t) =>
         lip(z, 0.031 + 0.061 * t ** 6, 0.03 - 0.024 * sin(t * PI))
       ),
-      id ? 0.009 : 0.007,
-      id ? chrome : paint
+      0.009,
+      chrome
     )
     // Bonnet and tailgate joints lie on the generated deck, not on a plane.
     const seam = (z, ratio, up = 0.003) => {
@@ -302,17 +332,56 @@ export function buildBody(g, id, paint) {
         x = q.crest * ratio
       return [side * x, q.deck(x) + up, z]
     }
-    const hood = run(nose + 0.095, id ? -1.012 : -1.127, 28, (z, t) =>
-      seam(z, (id ? 0.68 : 0.59) + 0.11 * t)
-    )
+    const hood = run(nose + 0.095, -1.012, 28, (z, t) => seam(z, 0.68 + 0.11 * t))
     cord(g, hood, 0.0044, 0x27232d, 30, 5)
-    const back = run(id ? 1.749 : 1.406, tail - 0.086, 16, (z, t) => seam(z, 0.826 - 0.085 * t))
+    const back = run(1.749, tail - 0.086, 16, (z, t) => seam(z, 0.826 - 0.085 * t))
     cord(g, back, 0.0051, 0x141523, 21, 5)
-    if (!id) {
-      // An intake lip at the rear of each door sits in a shallow hollow.
-      const row = run(0.787, 0.999, 14, (z, t) => edge(side, z, 0.276 + 0.433 * round(t), 0.008))
-      cord(g, row, 0.0081, 0x0e111b, 18, 6)
-    }
   }
   return chart
+}
+
+// Face areas differ by orders of magnitude where wheel cuts and tail
+// stations meet. Average the two unit chord directions before taking the
+// normal so the larger triangle cannot pull a highlight out of line.
+function fairNormals(geometry, w, h) {
+  const { position: p, normal: n } = geometry.attributes
+  const here = new T.Vector3(),
+    tmp = new T.Vector3(),
+    along = new T.Vector3(),
+    across = new T.Vector3()
+  function direction(a, i, step, start, end) {
+    if (start) return a.fromBufferAttribute(p, i + step).sub(here)
+    a.copy(here)
+      .sub(tmp.fromBufferAttribute(p, i - step))
+      .normalize()
+    if (!end)
+      a.add(
+        tmp
+          .fromBufferAttribute(p, i + step)
+          .sub(here)
+          .normalize()
+      )
+    return a
+  }
+  for (let j = 0; j < h; j++)
+    for (let k = 0; k < w; k++) {
+      const i = j * w + k
+      here.fromBufferAttribute(p, i)
+      if (!j || j === h - 1) {
+        const { x, y } = here
+        along.set(
+          2 * (j ? 0.226 : 0.273) * x + 0.156 * x ** 3,
+          (2 * (j ? 0.052 : 0.047) * (y - (j ? 0.516 : 0.371))) / 0.411 ** 2,
+          j ? 1 : -1
+        )
+      } else {
+        direction(across, i, 1, k === 0, k === w - 1)
+        direction(along, i, w, false, false)
+        along.cross(across)
+      }
+      if (along.lengthSq() > 1e-18) {
+        along.normalize()
+        n.setXYZ(i, along.x, along.y, along.z)
+      }
+    }
 }

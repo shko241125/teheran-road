@@ -38,7 +38,24 @@ const views = [
     details: ['빙하', '옥빛', '단풍', '자정', '유자'],
     actions: ['정차', '주행 장치'],
   },
+  {
+    title: '해태 GT',
+    tag: 'GRAND TOURER  /  GT',
+    story:
+      '테헤란로를 달리는 장거리 쿠페. 앞바퀴 위에서 솟은 곡면과 뒷유리를 따라 내려오는 지붕선을 살펴보세요.',
+    cameras: {
+      전면: [0, 0.642, 0, 6.23, 2.36, -7.907, 5.74],
+      측면: [0, 0.655, 0, 8.83, 0.62, 0, 5.57],
+      휠: [0.868, 0.365, -1.485, 1.868, 0.26, -0.58, 1.02],
+      등화: [0.637, 0.657, -2.066, 1.13, 0.77, -1.58, 1.433],
+      후면: [0, 0.629, 0.17, -5.716, 2.03, 8.36, 5.75],
+    },
+    colors: [0xff620c, 0x232451, 0xf1eee5, 0xeb2e71, 0xb2e230],
+    details: ['일몰', '남색', '자작', '진달래', '라임'],
+    actions: ['정차', '주행 장치'],
+  },
 ]
+const ids = ['pilot', 'coupe', 'haetae']
 let metricCamera
 const helpLine = $('help').textContent
 let renderer,
@@ -244,7 +261,7 @@ function frame(i, instant = false) {
   tween = null
   if (i === 5) {
     animate(0)
-    current.measures ??= measurements(current.group, active === 1)
+    current.measures ??= measurements(current.group, active > 0)
     metric(true)
     return invalidate()
   }
@@ -278,7 +295,7 @@ function frame(i, instant = false) {
 function appearance(i) {
   look = i
   mark($('looks'), i)
-  if (active) current.paint?.color.setHex(paints[i])
+  if (active) current.paint?.color.setHex((views[active].colors ?? paints)[i])
   else
     for (const m of current.face) {
       m.morphTargetInfluences.fill(0)
@@ -454,7 +471,8 @@ async function choose(id) {
   $('tag').textContent = spec.tag
   $('name').textContent = spec.title
   $('story').textContent = spec.story
-  $('num').textContent = id ? '02' : '01'
+  $('num').textContent = String(1 + id).padStart(2, '0')
+  $('playGame').href = id === 2 ? '../?studio=haetae' : '../?studio=pair'
   $('detail').textContent = id ? '색상' : '표정'
   makeButtons('camera', [...Object.keys(spec.cameras), '치수'], (i) => frame(i))
   makeButtons('looks', spec.details, appearance)
@@ -487,7 +505,7 @@ async function choose(id) {
     frame(0, true)
     renderer.render(scene, metricCamera || camera)
     $('loading').hidden = true
-    $('set').dataset.model = id ? 'coupe' : 'pilot'
+    $('set').dataset.model = ids[id]
     $('set').setAttribute('aria-busy', 'false')
     $('panel').inert = false
     if (location.search.includes('qa'))
@@ -531,8 +549,7 @@ function setup() {
     speed = speed === 1 ? 0.5 : speed === 0.5 ? 0.25 : 1
     $('tempo').textContent = speed + '×'
   }
-  $('pilot').onclick = () => choose(0)
-  $('coupe').onclick = () => choose(1)
+  ids.forEach((name, i) => ($(name).onclick = () => choose(i)))
   $('auto').onclick = () => {
     tween = null
     spin(!spinning)
@@ -597,7 +614,7 @@ function setup() {
       invalidate()
     }
   })
-  choose(new URLSearchParams(location.search).get('model') === 'coupe' ? 1 : 0)
+  choose(Math.max(0, ids.indexOf(new URLSearchParams(location.search).get('model'))))
 }
 try {
   setup()

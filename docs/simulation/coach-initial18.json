@@ -1,0 +1,70 @@
+{
+  "median": {
+    "tris": 192681,
+    "calls": 45,
+    "wheels": 7.5,
+    "old": 19.1,
+    "lights": 23.1,
+    "cab": 15.8,
+    "batch": 22.9,
+    "ready": 0.3,
+    "total": 88.4
+  },
+  "records": [
+    {
+      "tris": 192681,
+      "calls": 45,
+      "wheels": 7.2,
+      "old": 19.1,
+      "lights": 23.1,
+      "cab": 15.1,
+      "batch": 22,
+      "ready": 0.3,
+      "total": 86.8
+    },
+    {
+      "tris": 192681,
+      "calls": 45,
+      "wheels": 8.2,
+      "old": 19.5,
+      "lights": 24.6,
+      "cab": 17.3,
+      "batch": 23.4,
+      "ready": 0.3,
+      "total": 93.3
+    },
+    {
+      "tris": 192681,
+      "calls": 45,
+      "wheels": 8,
+      "old": 18.3,
+      "lights": 23.1,
+      "cab": 15.8,
+      "batch": 22.9,
+      "ready": 0.3,
+      "total": 88.4
+    },
+    {
+      "tris": 192681,
+      "calls": 45,
+      "wheels": 7.2,
+      "old": 19.1,
+      "lights": 23.1,
+      "cab": 16.2,
+      "batch": 24.7,
+      "ready": 0.2,
+      "total": 90.5
+    },
+    {
+      "tris": 192681,
+      "calls": 45,
+      "wheels": 7.5,
+      "old": 19.1,
+      "lights": 23.4,
+      "cab": 15.1,
+      "batch": 22.4,
+      "ready": 0.3,
+      "total": 87.8
+    }
+  ]
+}

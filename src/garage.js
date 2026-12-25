@@ -11,6 +11,41 @@ import { fleet, selectPaint, installVehicle } from './vehicles.js'
 import { clamp } from './sim.js'
 const $ = (id) => document.getElementById(id)
 const hex = (n) => '#' + n.toString(16).padStart(6, '0')
+// A single ground plane includes the broad penumbra and four tyre
+// contacts. The texture is prepared only for the model the user inspects.
+function groundOcclusion(id) {
+  const spec = axles[id],
+    cfg = fleet[id]
+  return canvasTexture(384, 512, (c, w, h) => {
+    c.translate(w / 2, h / 2)
+    c.scale(w / (cfg.width * 1.7), h / (cfg.length * 1.37))
+    function pool(x, z, rx, rz, alpha, core) {
+      c.save()
+      c.translate(x, z)
+      c.scale(rx, rz)
+      const grad = c.createRadialGradient(0, 0, core, 0, 0, 1)
+      grad.addColorStop(0, 'rgba(1,3,11,' + alpha + ')')
+      grad.addColorStop(0.54, 'rgba(1,3,12,' + alpha * 0.48 + ')')
+      grad.addColorStop(1, 'rgba(1,4,12,0)')
+      c.fillStyle = grad
+      c.fillRect(-1, -1, 2, 2)
+      c.restore()
+    }
+    pool(0, 0, cfg.width * 0.82, cfg.length * 0.675, 0.87, 0.26)
+    for (const s of [-1, 1]) {
+      pool(s * cfg.width * 0.198, 0, cfg.width * 0.423, cfg.length * 0.593, 0.84, 0.39)
+      for (const [z, track] of [
+        [spec.front, spec.frontTrack],
+        [spec.back, spec.rearTrack],
+      ]) {
+        const x = s * track
+        pool(x, z, 0.386, 0.484, 0.76, 0.13)
+        pool(x, z, 0.222, 0.263, 1, 0.29)
+        pool(x, z, 0.154, 0.138, 0.91, 0.32)
+      }
+    }
+  })
+}
 function depot() {
   const scene = new T.Scene(),
     camera = new T.PerspectiveCamera(35, 1, 0.05, 48)
@@ -164,7 +199,11 @@ function depot() {
     new T.MeshBasicMaterial({ map: softbox, depthTest: true, depthWrite: true })
   )
   sweep.renderOrder = -100
-  return { scene, camera, turntable, shadow, shell, lamps, sweep }
+  const contact = []
+  function setGround(id) {
+    shadow.material.map = id == null ? occlusion : (contact[id] ??= groundOcclusion(id))
+  }
+  return { scene, camera, turntable, shadow, shell, lamps, sweep, setGround }
 }
 export function createGarage(renderer, game, getVehicle, onFinish) {
   let room = null,
@@ -262,6 +301,7 @@ export function createGarage(renderer, game, getVehicle, onFinish) {
       height = 0.016
       room.turntable.clear()
       room.turntable.add(inspect.root)
+      room.setGround(null)
       room.shadow.scale.set(0.88, 1.11, 1)
       mark()
     } else {
@@ -295,13 +335,14 @@ export function createGarage(renderer, game, getVehicle, onFinish) {
       }
       if (m.name === 'active spoiler') {
         m.rotation.x = 0
-        m.position.y = 0.945
+        m.position.y = m.userData.rest ?? 0.945
       }
       if (m.name === 'side view') m.material = material(0x5d7589)
     })
     preview.position.set(0, 0.012, 0)
     preview.rotation.set(0, 0, 0)
     room.turntable.add(preview)
+    room.setGround(id)
     room.shadow.scale.set(cfg.width * 1.7, cfg.length * 1.37, 1)
     $('carName').textContent = cfg.name
     coupled = climb !== !!game.climb || helmet !== (game.helmet !== false)

@@ -1113,7 +1113,8 @@ function frame(now) {
     if (studio === 'ascent') {
       openGarage(true)
       garage.previewAscent()
-    } else if (studio === 'seolho' || studio === 'pair') openGarage(false, 2, studio === 'pair')
+    } else if (studio === 'haetae') openGarage(false, 0)
+    else if (studio === 'seolho' || studio === 'pair') openGarage(false, 2, studio === 'pair')
   }
   frameTime += elapsed
   frameCount++

@@ -141,6 +141,28 @@ export async function studioQA({ browser, checks }) {
       await page.setViewportSize({ width: h, height: w })
       await snap('wide')
     }
+    await press('#haetae')
+    await ready('haetae')
+    await snap('gt')
+    await press('#looks button', 1)
+    await press('#camera button', 5)
+    await snap('gt-size')
+    const gt = (await state()).measured
+    assert.deepEqual(gt, { length: 4825, height: 1360, axles: 2955 })
+    assert.equal((await state()).paint, 0x232451)
+    await press('#camera button', 4)
+    await press('#motion button', 1)
+    await page.locator('#phase').fill('500')
+    await snap('gt-wing')
+    if (!touch) {
+      const [file] = await Promise.all([page.waitForEvent('download'), press('#get')])
+      assert.equal(file.suggestedFilename(), 'Haetae-GT.glb')
+      assert.ok(
+        fs
+          .readFileSync(await file.path())
+          .equals(fs.readFileSync(resolve(workspace, 'models/Haetae-GT.glb')))
+      )
+    }
     for (let j = 0; j < 4; j++) {
       await press('#pilot')
       await ready('pilot')
@@ -148,11 +170,11 @@ export async function studioQA({ browser, checks }) {
       await ready('coupe')
     }
     if (name === 'offline') assert.deepEqual(requests, [])
-    else assert.equal(requests.filter((x) => x.endsWith('.glb')).length, 2)
+    else assert.equal(requests.filter((x) => x.endsWith('.glb')).length, 3)
     assert.deepEqual(errors, [])
     const summary = await state()
-    assert.equal(summary.scenes, 2)
-    notes.push({ name, w, h, requests, errors, heights, vehicle, summary })
+    assert.equal(summary.scenes, 3)
+    notes.push({ name, w, h, requests, errors, heights, vehicle, gt, summary })
     await page.close()
   }
   const retry = await browser.newPage({ viewport: { width: 780, height: 520 } })

@@ -1,32 +1,11 @@
+import { gtAt, gtDeck, gtFlank, gtSections } from './gt-shell.js'
 import { fastback } from './fastback.js'
 import { axles, axleAt } from './running-gear.js'
 const { exp, sqrt, abs, max, min } = Math
 // Centre-line station, half width, undertray, shoulder height and deck
 // centre. These are original longitudinal sections in chassis metres.
 const shapes = [
-  [
-    [-2.382, 0.724, 0.223, 0.537, 0.568],
-    [-2.355, 0.835, 0.19, 0.598, 0.605],
-    [-2.29, 0.925, 0.17, 0.681, 0.639],
-    [-2.195, 0.972, 0.155, 0.743, 0.662],
-    [-2.024, 0.995, 0.154, 0.799, 0.699],
-    [-1.846, 1.017, 0.162, 0.852, 0.733],
-    [-1.51, 1.021, 0.165, 0.889, 0.773],
-    [-1.292, 1.009, 0.166, 0.884, 0.806],
-    [-1.09, 0.989, 0.161, 0.858, 0.841],
-    [-0.89, 0.972, 0.158, 0.836, 0.851],
-    [-0.549, 0.965, 0.163, 0.828, 0.83],
-    [-0.11, 0.958, 0.162, 0.827, 0.815],
-    [0.323, 0.966, 0.162, 0.837, 0.82],
-    [0.67, 0.986, 0.164, 0.862, 0.856],
-    [0.93, 1.011, 0.165, 0.909, 0.901],
-    [1.216, 1.032, 0.166, 0.981, 0.937],
-    [1.46, 1.035, 0.164, 1.001, 0.958],
-    [1.767, 1.029, 0.183, 0.987, 0.96],
-    [2.026, 1.014, 0.212, 0.965, 0.943],
-    [2.232, 0.976, 0.278, 0.917, 0.914],
-    [2.311, 0.895, 0.322, 0.842, 0.853],
-  ],
+  gtSections,
   [
     [-1.906, 0.675, 0.22, 0.673, 0.712],
     [-1.864, 0.783, 0.191, 0.738, 0.748],
@@ -108,7 +87,7 @@ export function chassis(id) {
   const nose = rows[0][0],
     tail = rows.at(-1)[0]
   const sample = (z) => {
-    const [width, floor, ridge, hood] = spline(rows, z)
+    const [width, floor, ridge, hood] = id === 0 ? gtAt(z) : spline(rows, z)
     const axle = near(z),
       dz = abs(z - axle)
     const a = axleAt(axles[id], axle)
@@ -118,16 +97,17 @@ export function chassis(id) {
         : mix(a.radius, floor, smooth((dz - a.clearance) / 0.043))
     const bottom = max(floor, arch)
     const normal = 1 - smooth((dz - a.clearance + 0.03) / 0.171)
-    const belt = ridge - (id ? 0.073 : 0.078)
+    const belt = ridge - (id ? 0.073 : 0.11 + 0.014 * smooth((z - 0.6) / 0.751))
     // Compound radii over the wheel crowns continue into the panel break.
-    const crest = width - (rr ? 0.097 : id ? 0.044 : 0.056)
+    const crest = width - (rr ? 0.097 : id ? 0.044 : 0.121)
     function faceX(y) {
       const u = min(1, max(0, (y - floor) / (belt - floor)))
-      const hollow = (1 - normal) * (rr ? 0.024 : id ? 0.038 : 0.055)
+      if (!id) return gtFlank(width, u, z, normal)
+      const hollow = (1 - normal) * (rr ? 0.024 : 0.038)
       return (
         width -
         hollow * bell((u - 0.47) / 0.29) -
-        (id ? 0.043 : 0.052) * (1 - smooth(u / 0.32)) +
+        0.043 * (1 - smooth(u / 0.32)) +
         0.006 * bell((u - 0.843) / 0.068) -
         0.012 * (1 - normal) * bell((u - 0.718) / 0.079) -
         0.006 * normal * (1 - u) ** 3
@@ -135,6 +115,7 @@ export function chassis(id) {
     }
     function deck(x) {
       const u = min(1, abs(x) / crest)
+      if (!id) return gtDeck(z, u, hood, ridge)
       if (rr) {
         const f = smooth((-z - 0.64) / 0.52)
         const rearWeight = smooth((z - 0.412) / 0.826)
@@ -148,13 +129,13 @@ export function chassis(id) {
         const r = Math.hypot(a, b)
         return mix(0.735 + 0.034 * a + 0.104 * b - 0.008 * r * r, section, smooth((r - 1.013) / 0.655))
       }
-      const front = smooth((-z - (id ? 0.95 : 1.171)) / 0.39)
-      const rear = smooth((z - (id ? 1.43 : 1.26)) / 0.394)
+      const front = smooth((-z - 0.95) / 0.39)
+      const rear = smooth((z - 1.43) / 0.394)
       const crown = mix(hood, ridge, smooth(u ** 2))
       const scoop = bell((u - 0.723) / 0.069) - 0.65 * bell((u - 0.835) / 0.098)
       return (
         crown +
-        (id ? 0.024 : 0.029) * (1 - u * u) -
+        0.024 * (1 - u * u) -
         0.004 * u ** 6 -
         (front * 0.024 + rear * 0.011) * scoop * (1 - smooth((u - 0.84) / 0.16))
       )
@@ -174,6 +155,9 @@ export function chassis(id) {
   }
   const knots = new Set(rows.map((r) => r[0]))
   for (let z = nose + 0.027; z < tail; z += 0.058) knots.add(z)
+  if (!id)
+    for (const sign of [-1, 1])
+      for (let i = 1; i < 15; i++) knots.add(sign * (2.16 + 0.21 * Math.sin((Math.PI * 0.5 * i) / 15)))
   for (const axle of [a.front, a.back]) {
     const gap = axleAt(a, axle).clearance
     for (let i = 0; i <= 34; i++) knots.add(axle + gap * Math.cos((Math.PI * i) / 34))

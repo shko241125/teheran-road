@@ -25,7 +25,7 @@ const paths = [
   '.prettierrc',
   '.gitignore',
 ]
-const models = ['models/Haesol-Ascent.glb', 'models/Seolho-S.glb']
+const models = ['models/Haesol-Ascent.glb', 'models/Seolho-S.glb', 'models/Haetae-GT.glb']
 const modelRelease = (await makeStudio())
   ? [
       [
@@ -45,6 +45,9 @@ const modelRelease = (await makeStudio())
           'docs/simulation/ascent-asset.json',
           'docs/simulation/seolho-asset.json',
           'docs/screens/coupe-asset.jpg',
+          'docs/HAETAE.md',
+          'docs/screens/gt19-asset.jpg',
+          'docs/simulation/haetae-asset.json',
           'docs/screens/climb-asset-face.jpg',
         ],
         '.',

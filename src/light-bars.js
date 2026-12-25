@@ -8,7 +8,7 @@ export function phaseAt(elapsed, position, reduced) {
   if (reduced) return 1
   return Math.min(1, Math.max(0, (time - position * 0.231) * 40))
 }
-export function lightBars(g, id) {
+export function lightBars(g, id, bend) {
   const p = [],
     index = [],
     parts = []
@@ -24,7 +24,8 @@ export function lightBars(g, id) {
         h = id ? 0.0078 : 0.0063
       for (const v of [-1, 1])
         for (const k of [-1, 1])
-          p.push(x + k * w + s * v * 0.0025, y + v * h, z - (id ? 0.192 * s * k * w : 0))
+          if (bend) p.push(...bend(s, t, k, v))
+          else p.push(x + k * w + s * v * 0.0025, y + v * h, z - (id ? 0.192 * s * k * w : 0))
       index.push(start, start + 1, start + 3, start, start + 3, start + 2)
       parts.push({ s, t, start })
     }

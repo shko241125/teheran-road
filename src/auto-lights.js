@@ -4,39 +4,25 @@ import { box } from './models.js'
 
 // The three independently lit parts remain separate after the rest of the
 // fascia is batched. Timers keep a lane-change tap visible after centring.
-export function runningLights(parent, id) {
-  const animate = lightBars(parent, id)
+export function runningLights(parent, id, fit) {
+  const animate = lightBars(parent, id, fit?.bend)
   const mat = (color) => new T.MeshBasicMaterial({ color })
   const backing = mat(0x35424f),
     left = mat(0x79291a),
     right = mat(0x79291a),
     stop = mat(0x9b1020)
   const indicators = [left, right]
-  for (const s of [-1, 1]) {
-    const indicator = s < 0 ? left : right
-    if (id) {
+  if (fit) fit.install(indicators, stop, backing)
+  else {
+    for (const s of [-1, 1]) {
+      const indicator = s < 0 ? left : right
       box(parent, s * 0.589, 0.376, 1.915, 0.089, 0.027, 0.027, backing, 0.011)
       box(parent, s * 0.736, 0.641, 1.949, 0.146, 0.027, 0.018, 0x35191d, 0.008)
       box(parent, s * 0.691, 0.39, -1.917, 0.107, 0.018, 0.017, indicator, 0.007)
-    } else {
-      box(parent, s * 0.471, 0.539, 2.365, 0.116, 0.021, 0.016, backing, 0.006)
-      box(parent, s * 0.735, 0.659, 2.374, 0.336, 0.018, 0.017, 0x35191d, 0.007)
-      box(parent, s * 0.765, 0.218, -2.417, 0.152, 0.016, 0.016, indicator, 0.006)
+      box(parent, s * 0.978, 1.053, -0.709, 0.095, 0.009, 0.009, indicator, 0.004)
     }
-    box(
-      parent,
-      s * (id ? 0.978 : 1.063),
-      id ? 1.053 : 0.945,
-      id ? -0.709 : -0.76,
-      0.095,
-      0.009,
-      0.009,
-      indicator,
-      0.004
-    )
+    box(parent, 0, 1.527, 1.728, 0.678, 0.021, 0.027, stop, 0.01)
   }
-  if (id) box(parent, 0, 1.527, 1.728, 0.678, 0.021, 0.027, stop, 0.01)
-  else box(parent, 0, 0.837, 2.35, 0.649, 0.022, 0.018, stop, 0.006)
   let side = 0,
     signal = 0
   return (speed, turn, brake, dt, motion) => {

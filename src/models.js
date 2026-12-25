@@ -1,12 +1,10 @@
-import { glazing } from './greenhouse.js'
-import { runningLights } from './auto-lights.js'
 import { cockpit } from './cockpit.js'
-import { haetaeFascia } from './fascia.js'
+import { haetae } from './haetae.js'
 import { buildBody } from './coachwork.js'
 import { coachFinish } from './finish.js'
 import { createWheels, suspension } from './running-gear.js'
 import * as T from 'three'
-import { curvedBox, joinParts } from './mesh-buffers.js'
+import { curvedBox, packRigid } from './mesh-buffers.js'
 import { canvasTexture, haloTexture } from './city.js'
 
 const cube = new T.BoxGeometry(),
@@ -142,12 +140,9 @@ function bake(parent) {
   const groups = new Map()
   for (const m of [...parent.children]) {
     if (!m.isMesh || m.isInstancedMesh || m.userData.keep) continue
-    const geo = m.geometry.clone()
-    if (!geo.hasAttribute('uv'))
-      geo.setAttribute('uv', new T.BufferAttribute(new Float32Array(geo.attributes.position.count * 2), 2))
     m.updateMatrix()
-    geo.applyMatrix4(m.matrix)
-    let mat = m.material
+    let mat = m.material,
+      tint = null
     // Plain colors share a vertex-colored buffer. Leave custom paint, lamps
     // with animation, textures and transparent surfaces as distinct materials.
     if (
@@ -157,34 +152,31 @@ function bake(parent) {
       !mat.vertexColors &&
       !mat.userData.dynamic
     ) {
-      const rgb = new Float32Array(geo.attributes.position.count * 3)
-      for (let i = 0; i < rgb.length; i += 3) mat.color.toArray(rgb, i)
-      geo.setAttribute('color', new T.BufferAttribute(rgb, 3))
+      tint = mat.color
       mat = mat.isMeshBasicMaterial ? vertexBasic : vertexPhong
     }
     if (!groups.has(mat)) groups.set(mat, [])
-    groups.get(mat).push(geo)
+    groups.get(mat).push({ geometry: m.geometry, matrix: m.matrix, tint })
     parent.remove(m)
   }
-  for (let [mat, list] of groups) mesh(parent, joinParts(list), mat)
+  for (let [mat, list] of groups) mesh(parent, packRigid(list), mat)
 }
 export function coupe() {
   const root = new T.Group(),
     g = new T.Group()
+  root.name = 'Haetae'
   g.name = 'coach'
   root.add(g)
   const paint = coachFinish(0xff620c)
   const spring = suspension(0, g)
   const roll = createWheels(root, 0)
   const body = buildBody(g, 0, paint)
-  const trimLights = haetaeFascia(g, body, paint)
-  const wipe = glazing(g, 0, body, paint)
+  const { wipe, lights } = haetae(g, body, paint)
   const tickCab = cockpit(g, 0)
-  const lights = runningLights(g, 0)
   bake(g)
   const jets = []
   for (const sign of [-1, 1]) {
-    const flame = flare(g, sign * 0.76, 0.34, 2.55, 1.38, 0.7, 0x2aeaff, 1.8)
+    const flame = flare(g, sign * 0.619, 0.34, 2.55, 1.17, 0.64, 0x2aeaff, 1.8)
     const jet = mesh(
       g,
       new T.ConeGeometry(0.103, 1.52, 12),
@@ -194,9 +186,9 @@ export function coupe() {
         depthWrite: false,
         blending: T.AdditiveBlending,
       }),
-      sign * 0.76,
-      0.37,
-      3.05
+      sign * 0.619,
+      0.338,
+      3.015
     )
     jet.rotation.x = Math.PI * 0.5
     jet.name = flame.name = 'exhaust'
@@ -217,7 +209,6 @@ export function coupe() {
       }
       spring(v, turn, brake, dt, motion)
       roll(v, turn, dt)
-      trimLights(v, brake, dt)
       lights(v, turn, brake, dt, motion)
     },
   }

@@ -273,7 +273,7 @@ export function moa() {
   const spring = suspension(1, g)
   const roll = createWheels(root, 1)
   const body = buildBody(g, 1, paint)
-  const wipe = glazing(g, 1, body, paint, roof)
+  const wipe = glazing(g, body, paint, roof)
   const tickCab = cockpit(g, 1)
   const headlights = front(g, paint, roof)
   const { brakes, pulses } = hatch(g, paint, roof)
