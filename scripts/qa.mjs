@@ -54,6 +54,10 @@ import { textureQA } from './texture-qa.mjs'
 import { hostedQA } from './hosted-qa.mjs'
 const suites = {
   voices: async (s) => (await import('./voices-qa.mjs')).voicesQA(s),
+  pass: async (s) => (await import('./pass-qa.mjs')).passQA(s),
+  ridePrint: async (s) => (await import('./ride-print.mjs')).ridePrint(s),
+  rideShots: async (s) => (await import('./ride-shots.mjs')).rideShots(s),
+  departureProof: async (s) => (await import('./departure-proof.mjs')).departureProof(s),
   tailor: async (s) => (await import('./tailor-qa.mjs')).tailorQA(s),
   cuffs: async (s) => (await import('./cuff-qa.mjs')).cuffQA(s),
   rim: async (s) => (await import('./rim-qa.mjs')).rimQA(s),

@@ -1,0 +1,1 @@
+import{ba as o,ea as e,ka as f}from"./chunk-FQHHF6NC.js";function g(t){let n=new o(16771071,8484249,1.68),i=new e(16765356,2.3);return i.position.set(-40,55,-70),t.add(n,i),t.fog=new f(14257311,.00235),{hemi:n,sun:i}}export{g as a};

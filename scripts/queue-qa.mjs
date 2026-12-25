@@ -51,6 +51,9 @@ export async function queueQA({ browser, checks }) {
     console.log(JSON.stringify(data).slice(0, 480))
   }
   const previous = process.argv.find((v) => /^--prior\d\d$/.test(v))?.slice(7)
+  // V30 opened the full west district before the first summer photo.
+  // Starting with V31 both releases can shoot while this request is held.
+  const blocksOnSurvey = previous != null && Number(previous) < 31
   async function open(prior) {
     const s = createFileServer(root + (prior ? '.tools/prior' + previous + '/' : '') + 'play')
     servers.push(s)
@@ -157,17 +160,18 @@ export async function queueQA({ browser, checks }) {
             }))
             note({ case: 'district', previous, menu, requests: area.count, ...state })
             await shot(p, (previous ? 'old' : 'new') + (menu ? '-menu' : '-summer'))
+            const needsWest = previous && blocksOnSurvey
             if (!diagnostic) {
               assert.equal(area.count, 1)
               assert.equal(state.west, false)
-              assert.equal(state.modal, previous)
-              assert.equal(state.busy, previous)
-              if (!previous) {
+              assert.equal(state.modal, needsWest)
+              assert.equal(state.busy, needsWest)
+              if (!needsWest) {
                 assert.ok(state.photo)
                 assert.ok(state.loaded)
               }
             }
-            if (!previous && state.photo) {
+            if (!needsWest && state.photo) {
               await p.keyboard.down('d')
               await wait(p, () => nightline.game.summer.delta < 0.044)
               await p.keyboard.up('d')
@@ -199,7 +203,7 @@ export async function queueQA({ browser, checks }) {
             }))
             note({ case: 'recover', previous, menu, ...finish })
             assert.equal(finish.paused, false)
-            if (!previous && !diagnostic) assert.equal(finish.photos, 1)
+            if (!needsWest && !diagnostic) assert.equal(finish.photos, 1)
             assert.deepEqual(errors, [])
           } finally {
             area.resume()

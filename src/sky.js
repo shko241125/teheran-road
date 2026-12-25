@@ -1,3 +1,4 @@
+import { lighting } from './lighting.js'
 import { wheelSpray } from './spray.js'
 import { night, weather, airShader, drizzle } from './weather.js'
 import * as T from 'three'
@@ -56,11 +57,7 @@ export function atmosphere(scene) {
     })
   )
   scene.add(sky)
-  const hemi = new T.HemisphereLight(0xffe7ff, 0x817599, 1.68)
-  const sun = new T.DirectionalLight(0xffd1ac, 2.3)
-  sun.position.set(-40, 55, -70)
-  scene.add(hemi, sun)
-  scene.fog = new T.FogExp2(0xd98c9f, 0.00235)
+  const { hemi, sun } = lighting(scene)
   // A neutral surface keeps the street lit while the detail texture
   // is still in flight on a slow connection.
   const fallback = new T.DataTexture(new Uint8Array([128, 123, 126, 255]), 1, 1)

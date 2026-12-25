@@ -1,3 +1,4 @@
+import { readRide } from './ride.js'
 import { coupe } from './models.js'
 import { moa } from './moa.js'
 import { seolho } from './seolho.js'
@@ -8,12 +9,13 @@ let entry,
 // No dependencies on the city survey, atlas, or simulation. Keep the
 // dashboard paint request in the vehicle closure until its data arrives.
 export function prepareVehicle() {
-  if (started || entry) return
+  if (started || entry) return entry?.car
   let id = 0
   try {
     const choice = JSON.parse(localStorage.getItem('blackout-prefs') || '{}')?.car
     if (Number.isInteger(choice) && constructors[choice]) id = choice
   } catch {}
+  id = readRide(new URLSearchParams(location.search))?.id ?? id
   performance.mark('body-start')
   let draw, screen
   const car = constructors[id]((...args) => {
@@ -30,6 +32,7 @@ export function prepareVehicle() {
     },
   }
   performance.mark('body-ready')
+  return car
 }
 export function takeVehicle(id, map) {
   started = true

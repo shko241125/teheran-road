@@ -1,0 +1,73 @@
+[
+  {
+    "n": 0,
+    "previous": "34",
+    "mode": "current",
+    "active": 4094,
+    "html": 28979,
+    "resources": [
+      {
+        "name": "engine-fdec28161d63.js",
+        "bytes": 63995
+      },
+      {
+        "name": "chunk-F6H5VIEV.js",
+        "bytes": 52896
+      },
+      {
+        "name": "chunk-RDQVKA6J.js",
+        "bytes": 61621
+      },
+      {
+        "name": "chunk-KQMFXM7W.js",
+        "bytes": 1215
+      },
+      {
+        "name": "device-f21ce7f537d6.js",
+        "bytes": 79032
+      },
+      {
+        "name": "chunk-54Y3D2OD.js",
+        "bytes": 509
+      },
+      {
+        "name": "chunk-FQHHF6NC.js",
+        "bytes": 3825
+      },
+      {
+        "name": "chunk-ESC5ABED.js",
+        "bytes": 3641
+      },
+      {
+        "name": "chunk-OBZIHOHS.js",
+        "bytes": 16108
+      },
+      {
+        "name": "chunk-23PWMNO2.js",
+        "bytes": 3601
+      },
+      {
+        "name": "chunk-4X4M6NZJ.js",
+        "bytes": 31506
+      },
+      {
+        "name": "chunk-JQUBI7AQ.js",
+        "bytes": 2366
+      },
+      {
+        "name": "chunk-YVPOBL6S.js",
+        "bytes": 0
+      },
+      {
+        "name": "chunk-5G7CFPQZ.js",
+        "bytes": 23895
+      },
+      {
+        "name": "game.js?v=8289a83b8c67",
+        "bytes": 61853
+      }
+    ],
+    "total": 435042,
+    "errors": []
+  }
+]

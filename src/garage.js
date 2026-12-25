@@ -473,7 +473,7 @@ export function createGarage(renderer, game, getVehicle, crewKit, onFinish) {
         installVehicle(game, selected)
         game.paint = colors
       }
-      game.save(game)
+      game.save(game, crew ? 'crew' : 'vehicle')
     }
     for (let i = 0; i < fleet.length; i++)
       getVehicle(i, false)?.paint.color.setHex(selectPaint(i, game.paint[i]))

@@ -3,16 +3,10 @@
   "prefix": "/teheran-road/play/",
   "photos": [
     {
-      "name": "haesol-face.jpg",
-      "bytes": 446303,
+      "name": "cast.jpg",
+      "bytes": 779558,
       "status": 200,
-      "path": "/teheran-road/play/media/haesol-face.jpg"
-    },
-    {
-      "name": "haesol-gear.jpg",
-      "bytes": 373719,
-      "status": 200,
-      "path": "/teheran-road/play/media/haesol-gear.jpg"
+      "path": "/teheran-road/play/media/cast.jpg"
     },
     {
       "name": "asphalt.jpg",
@@ -21,10 +15,16 @@
       "path": "/teheran-road/play/media/asphalt.jpg"
     },
     {
-      "name": "cast.jpg",
-      "bytes": 779558,
+      "name": "haesol-gear.jpg",
+      "bytes": 373719,
       "status": 200,
-      "path": "/teheran-road/play/media/cast.jpg"
+      "path": "/teheran-road/play/media/haesol-gear.jpg"
+    },
+    {
+      "name": "haesol-face.jpg",
+      "bytes": 446303,
+      "status": 200,
+      "path": "/teheran-road/play/media/haesol-face.jpg"
     }
   ],
   "decoded": {
@@ -37,6 +37,6 @@
       1263
     ]
   },
-  "runtime": "game.js?v=13412c4ed6e1",
+  "runtime": "game.js?v=d257156f0edb",
   "errors": []
 }

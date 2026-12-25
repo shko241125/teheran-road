@@ -6,6 +6,10 @@
 
 게임에서 오른쪽 위 일시정지 또는 Esc → **링크 복사**를 누르면 공개 플레이 주소가 복사됩니다. 게임 진행 상황은 각자 쓰는 브라우저에 남습니다. 복사 권한이 없으면 나타나는 주소를 직접 선택할 수 있습니다.
 
+**[드라이브 초대장 만들기](https://shko241125.github.io/teheran-road/gallery/v35/pass.html)** · [단풍색 설호 S로 소나기 속 출발](https://shko241125.github.io/teheran-road/play/?ride=seolho&paint=1&weather=shower) · [사진 여섯 장](https://shko241125.github.io/teheran-road/#build-35) · [초대장과 시동 시간 검사](docs/DRIVE-PASS.md)
+
+차종, 색, 날씨와 저사양 모드를 고른 뒤 **링크 복사** 또는 **초대장 저장**을 누르세요. 친구가 사진 속 QR을 읽거나 링크를 열면 같은 차와 날씨로 각자 출발합니다. 진행 상황과 기록은 각 기기에 남습니다. 평소 차를 다시 타려면 기본 플레이 주소를 여세요.
+
 **[물시계 정원에서 시작](https://shko241125.github.io/teheran-road/play/?visit=grove)** · [산책 지도와 사진](https://shko241125.github.io/teheran-road/gallery/v34/garden.html) · [광장 전후 비교](https://shko241125.github.io/teheran-road/#build-34) · [지도 출처 및 검증](docs/GARDEN.md)
 
 역삼 센터필드의 두 탑 사이에 해솔과 별의 작은 이야기를 만들었습니다. **금빛 2, 1, 9**를 모두 밟은 뒤 테라스에서 **바늘 돌리기**를 누르세요. 24번째 배지를 얻은 뒤 **차량 안내**를 켜고 앞쪽으로 걸으면 주차한 차까지 돌아갑니다.

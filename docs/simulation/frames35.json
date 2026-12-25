@@ -1,0 +1,7823 @@
+[
+  {
+    "w": 1280,
+    "h": 720,
+    "mode": "desktop",
+    "car": 0,
+    "rain": false,
+    "observations": {
+      "34": {
+        "car": 0,
+        "loaded": [
+          0
+        ],
+        "stats": {
+          "fps": 60,
+          "quality": 2,
+          "paused": false,
+          "draws": 384,
+          "triangles": 1258624
+        },
+        "shapes": [
+          [
+            "saloon close",
+            8104,
+            27264,
+            4
+          ],
+          [
+            "saloon distant",
+            1644,
+            5124,
+            8
+          ],
+          [
+            "taxi close",
+            8992,
+            28596,
+            4
+          ],
+          [
+            "taxi distant",
+            1716,
+            5232,
+            7
+          ],
+          [
+            "estate close",
+            8152,
+            27336,
+            2
+          ],
+          [
+            "estate distant",
+            1644,
+            5124,
+            4
+          ],
+          [
+            "van close",
+            7720,
+            26688,
+            2
+          ],
+          [
+            "van distant",
+            1644,
+            5124,
+            5
+          ],
+          [
+            "retriever close",
+            8848,
+            28380,
+            0
+          ],
+          [
+            "pedestrian",
+            1980,
+            0,
+            23
+          ],
+          [
+            "pedestrian",
+            2196,
+            0,
+            25
+          ],
+          [
+            "pedestrian",
+            2496,
+            0,
+            0
+          ],
+          [
+            "pedestrian",
+            2088,
+            0,
+            21
+          ],
+          [
+            "pedestrian",
+            9744,
+            0,
+            3
+          ],
+          [
+            "pedestrian",
+            10308,
+            0,
+            1
+          ],
+          [
+            "pedestrian",
+            12648,
+            0,
+            0
+          ],
+          [
+            "pedestrian",
+            10272,
+            0,
+            1
+          ]
+        ],
+        "marks": [
+          "body-start",
+          "body-ready",
+          "nightline-2",
+          "context",
+          "nightline-3",
+          "prime-begin",
+          "prime-sent",
+          "traffic",
+          "body-used",
+          "vehicle",
+          "paint-begin",
+          "paint-sent",
+          "nightline-4",
+          "nightline-5"
+        ],
+        "started": true,
+        "valid": true
+      },
+      "current": {
+        "car": 0,
+        "loaded": [
+          0
+        ],
+        "stats": {
+          "fps": 60,
+          "quality": 2,
+          "paused": false,
+          "draws": 384,
+          "triangles": 1258624
+        },
+        "shapes": [
+          [
+            "saloon close",
+            8104,
+            27264,
+            4
+          ],
+          [
+            "saloon distant",
+            1644,
+            5124,
+            8
+          ],
+          [
+            "taxi close",
+            8992,
+            28596,
+            4
+          ],
+          [
+            "taxi distant",
+            1716,
+            5232,
+            7
+          ],
+          [
+            "estate close",
+            8152,
+            27336,
+            2
+          ],
+          [
+            "estate distant",
+            1644,
+            5124,
+            4
+          ],
+          [
+            "van close",
+            7720,
+            26688,
+            2
+          ],
+          [
+            "van distant",
+            1644,
+            5124,
+            5
+          ],
+          [
+            "retriever close",
+            8848,
+            28380,
+            0
+          ],
+          [
+            "pedestrian",
+            1980,
+            0,
+            23
+          ],
+          [
+            "pedestrian",
+            2196,
+            0,
+            25
+          ],
+          [
+            "pedestrian",
+            2496,
+            0,
+            0
+          ],
+          [
+            "pedestrian",
+            2088,
+            0,
+            21
+          ],
+          [
+            "pedestrian",
+            9744,
+            0,
+            3
+          ],
+          [
+            "pedestrian",
+            10308,
+            0,
+            1
+          ],
+          [
+            "pedestrian",
+            12648,
+            0,
+            0
+          ],
+          [
+            "pedestrian",
+            10272,
+            0,
+            1
+          ]
+        ],
+        "marks": [
+          "survey-read",
+          "body-start",
+          "body-ready",
+          "cast-start",
+          "cast-cars",
+          "cast-ready",
+          "context",
+          "paint-begin",
+          "paint-sent",
+          "town-start",
+          "town-ready",
+          "nightline-2",
+          "nightline-3",
+          "prime-begin",
+          "prime-sent",
+          "traffic",
+          "body-used",
+          "vehicle",
+          "nightline-4",
+          "nightline-5"
+        ],
+        "started": true,
+        "valid": true,
+        "diff": {
+          "pixels": 921600,
+          "changed": 0,
+          "over": 0,
+          "peak": 0,
+          "absolute": 0,
+          "mean": 0
+        }
+      },
+      "late": {
+        "car": 0,
+        "loaded": [
+          0
+        ],
+        "stats": {
+          "fps": 60,
+          "quality": 2,
+          "paused": false,
+          "draws": 384,
+          "triangles": 1258624
+        },
+        "shapes": [
+          [
+            "saloon close",
+            8104,
+            27264,
+            4
+          ],
+          [
+            "saloon distant",
+            1644,
+            5124,
+            8
+          ],
+          [
+            "taxi close",
+            8992,
+            28596,
+            4
+          ],
+          [
+            "taxi distant",
+            1716,
+            5232,
+            7
+          ],
+          [
+            "estate close",
+            8152,
+            27336,
+            2
+          ],
+          [
+            "estate distant",
+            1644,
+            5124,
+            4
+          ],
+          [
+            "van close",
+            7720,
+            26688,
+            2
+          ],
+          [
+            "van distant",
+            1644,
+            5124,
+            5
+          ],
+          [
+            "retriever close",
+            8848,
+            28380,
+            0
+          ],
+          [
+            "pedestrian",
+            1980,
+            0,
+            23
+          ],
+          [
+            "pedestrian",
+            2196,
+            0,
+            25
+          ],
+          [
+            "pedestrian",
+            2496,
+            0,
+            0
+          ],
+          [
+            "pedestrian",
+            2088,
+            0,
+            21
+          ],
+          [
+            "pedestrian",
+            9744,
+            0,
+            3
+          ],
+          [
+            "pedestrian",
+            10308,
+            0,
+            1
+          ],
+          [
+            "pedestrian",
+            12648,
+            0,
+            0
+          ],
+          [
+            "pedestrian",
+            10272,
+            0,
+            1
+          ]
+        ],
+        "marks": [
+          "nightline-2",
+          "context",
+          "town-start",
+          "town-ready",
+          "nightline-3",
+          "prime-begin",
+          "prime-sent",
+          "traffic",
+          "vehicle",
+          "paint-begin",
+          "paint-sent",
+          "nightline-4",
+          "nightline-5"
+        ],
+        "started": true,
+        "valid": true,
+        "diff": {
+          "pixels": 921600,
+          "changed": 0,
+          "over": 0,
+          "peak": 0,
+          "absolute": 0,
+          "mean": 0
+        }
+      }
+    }
+  },
+  {
+    "w": 1280,
+    "h": 720,
+    "mode": "desktop",
+    "car": 0,
+    "rain": true,
+    "observations": {
+      "34": {
+        "car": 0,
+        "loaded": [
+          0
+        ],
+        "stats": {
+          "fps": 60,
+          "quality": 2,
+          "paused": false,
+          "draws": 385,
+          "triangles": 1258624
+        },
+        "shapes": [
+          [
+            "saloon close",
+            8104,
+            27264,
+            4
+          ],
+          [
+            "saloon distant",
+            1644,
+            5124,
+            8
+          ],
+          [
+            "taxi close",
+            8992,
+            28596,
+            4
+          ],
+          [
+            "taxi distant",
+            1716,
+            5232,
+            7
+          ],
+          [
+            "estate close",
+            8152,
+            27336,
+            2
+          ],
+          [
+            "estate distant",
+            1644,
+            5124,
+            4
+          ],
+          [
+            "van close",
+            7720,
+            26688,
+            2
+          ],
+          [
+            "van distant",
+            1644,
+            5124,
+            5
+          ],
+          [
+            "retriever close",
+            8848,
+            28380,
+            0
+          ],
+          [
+            "pedestrian",
+            1980,
+            0,
+            23
+          ],
+          [
+            "pedestrian",
+            2196,
+            0,
+            25
+          ],
+          [
+            "pedestrian",
+            2496,
+            0,
+            0
+          ],
+          [
+            "pedestrian",
+            2088,
+            0,
+            21
+          ],
+          [
+            "pedestrian",
+            9744,
+            0,
+            3
+          ],
+          [
+            "pedestrian",
+            10308,
+            0,
+            1
+          ],
+          [
+            "pedestrian",
+            12648,
+            0,
+            0
+          ],
+          [
+            "pedestrian",
+            10272,
+            0,
+            1
+          ]
+        ],
+        "marks": [
+          "body-start",
+          "body-ready",
+          "nightline-2",
+          "context",
+          "nightline-3",
+          "prime-begin",
+          "prime-sent",
+          "traffic",
+          "body-used",
+          "vehicle",
+          "paint-begin",
+          "paint-sent",
+          "nightline-4",
+          "nightline-5"
+        ],
+        "started": true,
+        "valid": true
+      },
+      "current": {
+        "car": 0,
+        "loaded": [
+          0
+        ],
+        "stats": {
+          "fps": 60,
+          "quality": 2,
+          "paused": false,
+          "draws": 385,
+          "triangles": 1258624
+        },
+        "shapes": [
+          [
+            "saloon close",
+            8104,
+            27264,
+            4
+          ],
+          [
+            "saloon distant",
+            1644,
+            5124,
+            8
+          ],
+          [
+            "taxi close",
+            8992,
+            28596,
+            4
+          ],
+          [
+            "taxi distant",
+            1716,
+            5232,
+            7
+          ],
+          [
+            "estate close",
+            8152,
+            27336,
+            2
+          ],
+          [
+            "estate distant",
+            1644,
+            5124,
+            4
+          ],
+          [
+            "van close",
+            7720,
+            26688,
+            2
+          ],
+          [
+            "van distant",
+            1644,
+            5124,
+            5
+          ],
+          [
+            "retriever close",
+            8848,
+            28380,
+            0
+          ],
+          [
+            "pedestrian",
+            1980,
+            0,
+            23
+          ],
+          [
+            "pedestrian",
+            2196,
+            0,
+            25
+          ],
+          [
+            "pedestrian",
+            2496,
+            0,
+            0
+          ],
+          [
+            "pedestrian",
+            2088,
+            0,
+            21
+          ],
+          [
+            "pedestrian",
+            9744,
+            0,
+            3
+          ],
+          [
+            "pedestrian",
+            10308,
+            0,
+            1
+          ],
+          [
+            "pedestrian",
+            12648,
+            0,
+            0
+          ],
+          [
+            "pedestrian",
+            10272,
+            0,
+            1
+          ]
+        ],
+        "marks": [
+          "survey-read",
+          "body-start",
+          "body-ready",
+          "context",
+          "paint-begin",
+          "paint-sent",
+          "cast-start",
+          "cast-cars",
+          "cast-ready",
+          "town-start",
+          "town-ready",
+          "nightline-2",
+          "nightline-3",
+          "prime-begin",
+          "prime-sent",
+          "traffic",
+          "body-used",
+          "vehicle",
+          "nightline-4",
+          "nightline-5"
+        ],
+        "started": true,
+        "valid": true,
+        "diff": {
+          "pixels": 921600,
+          "changed": 0,
+          "over": 0,
+          "peak": 0,
+          "absolute": 0,
+          "mean": 0
+        }
+      },
+      "late": {
+        "car": 0,
+        "loaded": [
+          0
+        ],
+        "stats": {
+          "fps": 60,
+          "quality": 2,
+          "paused": false,
+          "draws": 385,
+          "triangles": 1258624
+        },
+        "shapes": [
+          [
+            "saloon close",
+            8104,
+            27264,
+            4
+          ],
+          [
+            "saloon distant",
+            1644,
+            5124,
+            8
+          ],
+          [
+            "taxi close",
+            8992,
+            28596,
+            4
+          ],
+          [
+            "taxi distant",
+            1716,
+            5232,
+            7
+          ],
+          [
+            "estate close",
+            8152,
+            27336,
+            2
+          ],
+          [
+            "estate distant",
+            1644,
+            5124,
+            4
+          ],
+          [
+            "van close",
+            7720,
+            26688,
+            2
+          ],
+          [
+            "van distant",
+            1644,
+            5124,
+            5
+          ],
+          [
+            "retriever close",
+            8848,
+            28380,
+            0
+          ],
+          [
+            "pedestrian",
+            1980,
+            0,
+            23
+          ],
+          [
+            "pedestrian",
+            2196,
+            0,
+            25
+          ],
+          [
+            "pedestrian",
+            2496,
+            0,
+            0
+          ],
+          [
+            "pedestrian",
+            2088,
+            0,
+            21
+          ],
+          [
+            "pedestrian",
+            9744,
+            0,
+            3
+          ],
+          [
+            "pedestrian",
+            10308,
+            0,
+            1
+          ],
+          [
+            "pedestrian",
+            12648,
+            0,
+            0
+          ],
+          [
+            "pedestrian",
+            10272,
+            0,
+            1
+          ]
+        ],
+        "marks": [
+          "nightline-2",
+          "context",
+          "town-start",
+          "town-ready",
+          "nightline-3",
+          "prime-begin",
+          "prime-sent",
+          "traffic",
+          "vehicle",
+          "paint-begin",
+          "paint-sent",
+          "nightline-4",
+          "nightline-5"
+        ],
+        "started": true,
+        "valid": true,
+        "diff": {
+          "pixels": 921600,
+          "changed": 0,
+          "over": 0,
+          "peak": 0,
+          "absolute": 0,
+          "mean": 0
+        }
+      }
+    }
+  },
+  {
+    "w": 1280,
+    "h": 720,
+    "mode": "desktop",
+    "car": 1,
+    "rain": false,
+    "observations": {
+      "34": {
+        "car": 1,
+        "loaded": [
+          1
+        ],
+        "stats": {
+          "fps": 60,
+          "quality": 2,
+          "paused": false,
+          "draws": 368,
+          "triangles": 1176914
+        },
+        "shapes": [
+          [
+            "saloon close",
+            8104,
+            27264,
+            4
+          ],
+          [
+            "saloon distant",
+            1644,
+            5124,
+            8
+          ],
+          [
+            "taxi close",
+            8992,
+            28596,
+            4
+          ],
+          [
+            "taxi distant",
+            1716,
+            5232,
+            7
+          ],
+          [
+            "estate close",
+            8152,
+            27336,
+            2
+          ],
+          [
+            "estate distant",
+            1644,
+            5124,
+            4
+          ],
+          [
+            "van close",
+            7720,
+            26688,
+            2
+          ],
+          [
+            "van distant",
+            1644,
+            5124,
+            5
+          ],
+          [
+            "retriever close",
+            8848,
+            28380,
+            0
+          ],
+          [
+            "pedestrian",
+            1980,
+            0,
+            23
+          ],
+          [
+            "pedestrian",
+            2196,
+            0,
+            25
+          ],
+          [
+            "pedestrian",
+            2496,
+            0,
+            0
+          ],
+          [
+            "pedestrian",
+            2088,
+            0,
+            21
+          ],
+          [
+            "pedestrian",
+            9744,
+            0,
+            3
+          ],
+          [
+            "pedestrian",
+            10308,
+            0,
+            1
+          ],
+          [
+            "pedestrian",
+            12648,
+            0,
+            0
+          ],
+          [
+            "pedestrian",
+            10272,
+            0,
+            1
+          ]
+        ],
+        "marks": [
+          "body-start",
+          "body-ready",
+          "nightline-2",
+          "context",
+          "nightline-3",
+          "prime-begin",
+          "prime-sent",
+          "traffic",
+          "body-used",
+          "vehicle",
+          "paint-begin",
+          "paint-sent",
+          "nightline-4",
+          "nightline-5"
+        ],
+        "started": true,
+        "valid": true
+      },
+      "current": {
+        "car": 1,
+        "loaded": [
+          1
+        ],
+        "stats": {
+          "fps": 60,
+          "quality": 2,
+          "paused": false,
+          "draws": 368,
+          "triangles": 1176914
+        },
+        "shapes": [
+          [
+            "saloon close",
+            8104,
+            27264,
+            4
+          ],
+          [
+            "saloon distant",
+            1644,
+            5124,
+            8
+          ],
+          [
+            "taxi close",
+            8992,
+            28596,
+            4
+          ],
+          [
+            "taxi distant",
+            1716,
+            5232,
+            7
+          ],
+          [
+            "estate close",
+            8152,
+            27336,
+            2
+          ],
+          [
+            "estate distant",
+            1644,
+            5124,
+            4
+          ],
+          [
+            "van close",
+            7720,
+            26688,
+            2
+          ],
+          [
+            "van distant",
+            1644,
+            5124,
+            5
+          ],
+          [
+            "retriever close",
+            8848,
+            28380,
+            0
+          ],
+          [
+            "pedestrian",
+            1980,
+            0,
+            23
+          ],
+          [
+            "pedestrian",
+            2196,
+            0,
+            25
+          ],
+          [
+            "pedestrian",
+            2496,
+            0,
+            0
+          ],
+          [
+            "pedestrian",
+            2088,
+            0,
+            21
+          ],
+          [
+            "pedestrian",
+            9744,
+            0,
+            3
+          ],
+          [
+            "pedestrian",
+            10308,
+            0,
+            1
+          ],
+          [
+            "pedestrian",
+            12648,
+            0,
+            0
+          ],
+          [
+            "pedestrian",
+            10272,
+            0,
+            1
+          ]
+        ],
+        "marks": [
+          "survey-read",
+          "body-start",
+          "body-ready",
+          "cast-start",
+          "cast-cars",
+          "cast-ready",
+          "context",
+          "paint-begin",
+          "paint-sent",
+          "town-start",
+          "town-ready",
+          "nightline-2",
+          "nightline-3",
+          "prime-begin",
+          "prime-sent",
+          "traffic",
+          "body-used",
+          "vehicle",
+          "nightline-4",
+          "nightline-5"
+        ],
+        "started": true,
+        "valid": true,
+        "diff": {
+          "pixels": 921600,
+          "changed": 1,
+          "over": 0,
+          "peak": 1,
+          "absolute": 1,
+          "mean": 3.616898148148148e-7
+        }
+      },
+      "late": {
+        "car": 1,
+        "loaded": [
+          1
+        ],
+        "stats": {
+          "fps": 60,
+          "quality": 2,
+          "paused": false,
+          "draws": 368,
+          "triangles": 1176914
+        },
+        "shapes": [
+          [
+            "saloon close",
+            8104,
+            27264,
+            4
+          ],
+          [
+            "saloon distant",
+            1644,
+            5124,
+            8
+          ],
+          [
+            "taxi close",
+            8992,
+            28596,
+            4
+          ],
+          [
+            "taxi distant",
+            1716,
+            5232,
+            7
+          ],
+          [
+            "estate close",
+            8152,
+            27336,
+            2
+          ],
+          [
+            "estate distant",
+            1644,
+            5124,
+            4
+          ],
+          [
+            "van close",
+            7720,
+            26688,
+            2
+          ],
+          [
+            "van distant",
+            1644,
+            5124,
+            5
+          ],
+          [
+            "retriever close",
+            8848,
+            28380,
+            0
+          ],
+          [
+            "pedestrian",
+            1980,
+            0,
+            23
+          ],
+          [
+            "pedestrian",
+            2196,
+            0,
+            25
+          ],
+          [
+            "pedestrian",
+            2496,
+            0,
+            0
+          ],
+          [
+            "pedestrian",
+            2088,
+            0,
+            21
+          ],
+          [
+            "pedestrian",
+            9744,
+            0,
+            3
+          ],
+          [
+            "pedestrian",
+            10308,
+            0,
+            1
+          ],
+          [
+            "pedestrian",
+            12648,
+            0,
+            0
+          ],
+          [
+            "pedestrian",
+            10272,
+            0,
+            1
+          ]
+        ],
+        "marks": [
+          "nightline-2",
+          "context",
+          "town-start",
+          "town-ready",
+          "nightline-3",
+          "prime-begin",
+          "prime-sent",
+          "traffic",
+          "vehicle",
+          "paint-begin",
+          "paint-sent",
+          "nightline-4",
+          "nightline-5"
+        ],
+        "started": true,
+        "valid": true,
+        "diff": {
+          "pixels": 921600,
+          "changed": 1,
+          "over": 0,
+          "peak": 1,
+          "absolute": 1,
+          "mean": 3.616898148148148e-7
+        }
+      }
+    }
+  },
+  {
+    "w": 1280,
+    "h": 720,
+    "mode": "desktop",
+    "car": 1,
+    "rain": true,
+    "observations": {
+      "34": {
+        "car": 1,
+        "loaded": [
+          1
+        ],
+        "stats": {
+          "fps": 60,
+          "quality": 2,
+          "paused": false,
+          "draws": 369,
+          "triangles": 1176914
+        },
+        "shapes": [
+          [
+            "saloon close",
+            8104,
+            27264,
+            4
+          ],
+          [
+            "saloon distant",
+            1644,
+            5124,
+            8
+          ],
+          [
+            "taxi close",
+            8992,
+            28596,
+            4
+          ],
+          [
+            "taxi distant",
+            1716,
+            5232,
+            7
+          ],
+          [
+            "estate close",
+            8152,
+            27336,
+            2
+          ],
+          [
+            "estate distant",
+            1644,
+            5124,
+            4
+          ],
+          [
+            "van close",
+            7720,
+            26688,
+            2
+          ],
+          [
+            "van distant",
+            1644,
+            5124,
+            5
+          ],
+          [
+            "retriever close",
+            8848,
+            28380,
+            0
+          ],
+          [
+            "pedestrian",
+            1980,
+            0,
+            23
+          ],
+          [
+            "pedestrian",
+            2196,
+            0,
+            25
+          ],
+          [
+            "pedestrian",
+            2496,
+            0,
+            0
+          ],
+          [
+            "pedestrian",
+            2088,
+            0,
+            21
+          ],
+          [
+            "pedestrian",
+            9744,
+            0,
+            3
+          ],
+          [
+            "pedestrian",
+            10308,
+            0,
+            1
+          ],
+          [
+            "pedestrian",
+            12648,
+            0,
+            0
+          ],
+          [
+            "pedestrian",
+            10272,
+            0,
+            1
+          ]
+        ],
+        "marks": [
+          "body-start",
+          "body-ready",
+          "nightline-2",
+          "context",
+          "nightline-3",
+          "prime-begin",
+          "prime-sent",
+          "traffic",
+          "body-used",
+          "vehicle",
+          "paint-begin",
+          "paint-sent",
+          "nightline-4",
+          "nightline-5"
+        ],
+        "started": true,
+        "valid": true
+      },
+      "current": {
+        "car": 1,
+        "loaded": [
+          1
+        ],
+        "stats": {
+          "fps": 60,
+          "quality": 2,
+          "paused": false,
+          "draws": 369,
+          "triangles": 1176914
+        },
+        "shapes": [
+          [
+            "saloon close",
+            8104,
+            27264,
+            4
+          ],
+          [
+            "saloon distant",
+            1644,
+            5124,
+            8
+          ],
+          [
+            "taxi close",
+            8992,
+            28596,
+            4
+          ],
+          [
+            "taxi distant",
+            1716,
+            5232,
+            7
+          ],
+          [
+            "estate close",
+            8152,
+            27336,
+            2
+          ],
+          [
+            "estate distant",
+            1644,
+            5124,
+            4
+          ],
+          [
+            "van close",
+            7720,
+            26688,
+            2
+          ],
+          [
+            "van distant",
+            1644,
+            5124,
+            5
+          ],
+          [
+            "retriever close",
+            8848,
+            28380,
+            0
+          ],
+          [
+            "pedestrian",
+            1980,
+            0,
+            23
+          ],
+          [
+            "pedestrian",
+            2196,
+            0,
+            25
+          ],
+          [
+            "pedestrian",
+            2496,
+            0,
+            0
+          ],
+          [
+            "pedestrian",
+            2088,
+            0,
+            21
+          ],
+          [
+            "pedestrian",
+            9744,
+            0,
+            3
+          ],
+          [
+            "pedestrian",
+            10308,
+            0,
+            1
+          ],
+          [
+            "pedestrian",
+            12648,
+            0,
+            0
+          ],
+          [
+            "pedestrian",
+            10272,
+            0,
+            1
+          ]
+        ],
+        "marks": [
+          "survey-read",
+          "body-start",
+          "body-ready",
+          "cast-start",
+          "cast-cars",
+          "cast-ready",
+          "context",
+          "paint-begin",
+          "paint-sent",
+          "town-start",
+          "town-ready",
+          "nightline-2",
+          "nightline-3",
+          "prime-begin",
+          "prime-sent",
+          "traffic",
+          "body-used",
+          "vehicle",
+          "nightline-4",
+          "nightline-5"
+        ],
+        "started": true,
+        "valid": true,
+        "diff": {
+          "pixels": 921600,
+          "changed": 0,
+          "over": 0,
+          "peak": 0,
+          "absolute": 0,
+          "mean": 0
+        }
+      },
+      "late": {
+        "car": 1,
+        "loaded": [
+          1
+        ],
+        "stats": {
+          "fps": 60,
+          "quality": 2,
+          "paused": false,
+          "draws": 369,
+          "triangles": 1176914
+        },
+        "shapes": [
+          [
+            "saloon close",
+            8104,
+            27264,
+            4
+          ],
+          [
+            "saloon distant",
+            1644,
+            5124,
+            8
+          ],
+          [
+            "taxi close",
+            8992,
+            28596,
+            4
+          ],
+          [
+            "taxi distant",
+            1716,
+            5232,
+            7
+          ],
+          [
+            "estate close",
+            8152,
+            27336,
+            2
+          ],
+          [
+            "estate distant",
+            1644,
+            5124,
+            4
+          ],
+          [
+            "van close",
+            7720,
+            26688,
+            2
+          ],
+          [
+            "van distant",
+            1644,
+            5124,
+            5
+          ],
+          [
+            "retriever close",
+            8848,
+            28380,
+            0
+          ],
+          [
+            "pedestrian",
+            1980,
+            0,
+            23
+          ],
+          [
+            "pedestrian",
+            2196,
+            0,
+            25
+          ],
+          [
+            "pedestrian",
+            2496,
+            0,
+            0
+          ],
+          [
+            "pedestrian",
+            2088,
+            0,
+            21
+          ],
+          [
+            "pedestrian",
+            9744,
+            0,
+            3
+          ],
+          [
+            "pedestrian",
+            10308,
+            0,
+            1
+          ],
+          [
+            "pedestrian",
+            12648,
+            0,
+            0
+          ],
+          [
+            "pedestrian",
+            10272,
+            0,
+            1
+          ]
+        ],
+        "marks": [
+          "nightline-2",
+          "context",
+          "town-start",
+          "town-ready",
+          "nightline-3",
+          "prime-begin",
+          "prime-sent",
+          "traffic",
+          "vehicle",
+          "paint-begin",
+          "paint-sent",
+          "nightline-4",
+          "nightline-5"
+        ],
+        "started": true,
+        "valid": true,
+        "diff": {
+          "pixels": 921600,
+          "changed": 0,
+          "over": 0,
+          "peak": 0,
+          "absolute": 0,
+          "mean": 0
+        }
+      }
+    }
+  },
+  {
+    "w": 1280,
+    "h": 720,
+    "mode": "desktop",
+    "car": 2,
+    "rain": false,
+    "observations": {
+      "34": {
+        "car": 2,
+        "loaded": [
+          2
+        ],
+        "stats": {
+          "fps": 60,
+          "quality": 2,
+          "paused": false,
+          "draws": 370,
+          "triangles": 1212144
+        },
+        "shapes": [
+          [
+            "saloon close",
+            8104,
+            27264,
+            4
+          ],
+          [
+            "saloon distant",
+            1644,
+            5124,
+            8
+          ],
+          [
+            "taxi close",
+            8992,
+            28596,
+            4
+          ],
+          [
+            "taxi distant",
+            1716,
+            5232,
+            7
+          ],
+          [
+            "estate close",
+            8152,
+            27336,
+            2
+          ],
+          [
+            "estate distant",
+            1644,
+            5124,
+            4
+          ],
+          [
+            "van close",
+            7720,
+            26688,
+            2
+          ],
+          [
+            "van distant",
+            1644,
+            5124,
+            5
+          ],
+          [
+            "retriever close",
+            8848,
+            28380,
+            0
+          ],
+          [
+            "pedestrian",
+            1980,
+            0,
+            23
+          ],
+          [
+            "pedestrian",
+            2196,
+            0,
+            25
+          ],
+          [
+            "pedestrian",
+            2496,
+            0,
+            0
+          ],
+          [
+            "pedestrian",
+            2088,
+            0,
+            21
+          ],
+          [
+            "pedestrian",
+            9744,
+            0,
+            3
+          ],
+          [
+            "pedestrian",
+            10308,
+            0,
+            1
+          ],
+          [
+            "pedestrian",
+            12648,
+            0,
+            0
+          ],
+          [
+            "pedestrian",
+            10272,
+            0,
+            1
+          ]
+        ],
+        "marks": [
+          "body-start",
+          "body-ready",
+          "nightline-2",
+          "context",
+          "nightline-3",
+          "prime-begin",
+          "prime-sent",
+          "traffic",
+          "body-used",
+          "vehicle",
+          "paint-begin",
+          "paint-sent",
+          "nightline-4",
+          "nightline-5"
+        ],
+        "started": true,
+        "valid": true
+      },
+      "current": {
+        "car": 2,
+        "loaded": [
+          2
+        ],
+        "stats": {
+          "fps": 60,
+          "quality": 2,
+          "paused": false,
+          "draws": 370,
+          "triangles": 1212144
+        },
+        "shapes": [
+          [
+            "saloon close",
+            8104,
+            27264,
+            4
+          ],
+          [
+            "saloon distant",
+            1644,
+            5124,
+            8
+          ],
+          [
+            "taxi close",
+            8992,
+            28596,
+            4
+          ],
+          [
+            "taxi distant",
+            1716,
+            5232,
+            7
+          ],
+          [
+            "estate close",
+            8152,
+            27336,
+            2
+          ],
+          [
+            "estate distant",
+            1644,
+            5124,
+            4
+          ],
+          [
+            "van close",
+            7720,
+            26688,
+            2
+          ],
+          [
+            "van distant",
+            1644,
+            5124,
+            5
+          ],
+          [
+            "retriever close",
+            8848,
+            28380,
+            0
+          ],
+          [
+            "pedestrian",
+            1980,
+            0,
+            23
+          ],
+          [
+            "pedestrian",
+            2196,
+            0,
+            25
+          ],
+          [
+            "pedestrian",
+            2496,
+            0,
+            0
+          ],
+          [
+            "pedestrian",
+            2088,
+            0,
+            21
+          ],
+          [
+            "pedestrian",
+            9744,
+            0,
+            3
+          ],
+          [
+            "pedestrian",
+            10308,
+            0,
+            1
+          ],
+          [
+            "pedestrian",
+            12648,
+            0,
+            0
+          ],
+          [
+            "pedestrian",
+            10272,
+            0,
+            1
+          ]
+        ],
+        "marks": [
+          "survey-read",
+          "body-start",
+          "body-ready",
+          "cast-start",
+          "cast-cars",
+          "cast-ready",
+          "context",
+          "paint-begin",
+          "paint-sent",
+          "town-start",
+          "town-ready",
+          "nightline-2",
+          "nightline-3",
+          "prime-begin",
+          "prime-sent",
+          "traffic",
+          "body-used",
+          "vehicle",
+          "nightline-4",
+          "nightline-5"
+        ],
+        "started": true,
+        "valid": true,
+        "diff": {
+          "pixels": 921600,
+          "changed": 0,
+          "over": 0,
+          "peak": 0,
+          "absolute": 0,
+          "mean": 0
+        }
+      },
+      "late": {
+        "car": 2,
+        "loaded": [
+          2
+        ],
+        "stats": {
+          "fps": 60,
+          "quality": 2,
+          "paused": false,
+          "draws": 370,
+          "triangles": 1212144
+        },
+        "shapes": [
+          [
+            "saloon close",
+            8104,
+            27264,
+            4
+          ],
+          [
+            "saloon distant",
+            1644,
+            5124,
+            8
+          ],
+          [
+            "taxi close",
+            8992,
+            28596,
+            4
+          ],
+          [
+            "taxi distant",
+            1716,
+            5232,
+            7
+          ],
+          [
+            "estate close",
+            8152,
+            27336,
+            2
+          ],
+          [
+            "estate distant",
+            1644,
+            5124,
+            4
+          ],
+          [
+            "van close",
+            7720,
+            26688,
+            2
+          ],
+          [
+            "van distant",
+            1644,
+            5124,
+            5
+          ],
+          [
+            "retriever close",
+            8848,
+            28380,
+            0
+          ],
+          [
+            "pedestrian",
+            1980,
+            0,
+            23
+          ],
+          [
+            "pedestrian",
+            2196,
+            0,
+            25
+          ],
+          [
+            "pedestrian",
+            2496,
+            0,
+            0
+          ],
+          [
+            "pedestrian",
+            2088,
+            0,
+            21
+          ],
+          [
+            "pedestrian",
+            9744,
+            0,
+            3
+          ],
+          [
+            "pedestrian",
+            10308,
+            0,
+            1
+          ],
+          [
+            "pedestrian",
+            12648,
+            0,
+            0
+          ],
+          [
+            "pedestrian",
+            10272,
+            0,
+            1
+          ]
+        ],
+        "marks": [
+          "nightline-2",
+          "context",
+          "town-start",
+          "town-ready",
+          "nightline-3",
+          "prime-begin",
+          "prime-sent",
+          "traffic",
+          "vehicle",
+          "paint-begin",
+          "paint-sent",
+          "nightline-4",
+          "nightline-5"
+        ],
+        "started": true,
+        "valid": true,
+        "diff": {
+          "pixels": 921600,
+          "changed": 0,
+          "over": 0,
+          "peak": 0,
+          "absolute": 0,
+          "mean": 0
+        }
+      }
+    }
+  },
+  {
+    "w": 1280,
+    "h": 720,
+    "mode": "desktop",
+    "car": 2,
+    "rain": true,
+    "observations": {
+      "34": {
+        "car": 2,
+        "loaded": [
+          2
+        ],
+        "stats": {
+          "fps": 60,
+          "quality": 2,
+          "paused": false,
+          "draws": 371,
+          "triangles": 1212144
+        },
+        "shapes": [
+          [
+            "saloon close",
+            8104,
+            27264,
+            4
+          ],
+          [
+            "saloon distant",
+            1644,
+            5124,
+            8
+          ],
+          [
+            "taxi close",
+            8992,
+            28596,
+            4
+          ],
+          [
+            "taxi distant",
+            1716,
+            5232,
+            7
+          ],
+          [
+            "estate close",
+            8152,
+            27336,
+            2
+          ],
+          [
+            "estate distant",
+            1644,
+            5124,
+            4
+          ],
+          [
+            "van close",
+            7720,
+            26688,
+            2
+          ],
+          [
+            "van distant",
+            1644,
+            5124,
+            5
+          ],
+          [
+            "retriever close",
+            8848,
+            28380,
+            0
+          ],
+          [
+            "pedestrian",
+            1980,
+            0,
+            23
+          ],
+          [
+            "pedestrian",
+            2196,
+            0,
+            25
+          ],
+          [
+            "pedestrian",
+            2496,
+            0,
+            0
+          ],
+          [
+            "pedestrian",
+            2088,
+            0,
+            21
+          ],
+          [
+            "pedestrian",
+            9744,
+            0,
+            3
+          ],
+          [
+            "pedestrian",
+            10308,
+            0,
+            1
+          ],
+          [
+            "pedestrian",
+            12648,
+            0,
+            0
+          ],
+          [
+            "pedestrian",
+            10272,
+            0,
+            1
+          ]
+        ],
+        "marks": [
+          "body-start",
+          "body-ready",
+          "nightline-2",
+          "context",
+          "nightline-3",
+          "prime-begin",
+          "prime-sent",
+          "traffic",
+          "body-used",
+          "vehicle",
+          "paint-begin",
+          "paint-sent",
+          "nightline-4",
+          "nightline-5"
+        ],
+        "started": true,
+        "valid": true
+      },
+      "current": {
+        "car": 2,
+        "loaded": [
+          2
+        ],
+        "stats": {
+          "fps": 60,
+          "quality": 2,
+          "paused": false,
+          "draws": 371,
+          "triangles": 1212144
+        },
+        "shapes": [
+          [
+            "saloon close",
+            8104,
+            27264,
+            4
+          ],
+          [
+            "saloon distant",
+            1644,
+            5124,
+            8
+          ],
+          [
+            "taxi close",
+            8992,
+            28596,
+            4
+          ],
+          [
+            "taxi distant",
+            1716,
+            5232,
+            7
+          ],
+          [
+            "estate close",
+            8152,
+            27336,
+            2
+          ],
+          [
+            "estate distant",
+            1644,
+            5124,
+            4
+          ],
+          [
+            "van close",
+            7720,
+            26688,
+            2
+          ],
+          [
+            "van distant",
+            1644,
+            5124,
+            5
+          ],
+          [
+            "retriever close",
+            8848,
+            28380,
+            0
+          ],
+          [
+            "pedestrian",
+            1980,
+            0,
+            23
+          ],
+          [
+            "pedestrian",
+            2196,
+            0,
+            25
+          ],
+          [
+            "pedestrian",
+            2496,
+            0,
+            0
+          ],
+          [
+            "pedestrian",
+            2088,
+            0,
+            21
+          ],
+          [
+            "pedestrian",
+            9744,
+            0,
+            3
+          ],
+          [
+            "pedestrian",
+            10308,
+            0,
+            1
+          ],
+          [
+            "pedestrian",
+            12648,
+            0,
+            0
+          ],
+          [
+            "pedestrian",
+            10272,
+            0,
+            1
+          ]
+        ],
+        "marks": [
+          "survey-read",
+          "body-start",
+          "body-ready",
+          "context",
+          "paint-begin",
+          "paint-sent",
+          "cast-start",
+          "cast-cars",
+          "cast-ready",
+          "town-start",
+          "town-ready",
+          "nightline-2",
+          "nightline-3",
+          "prime-begin",
+          "prime-sent",
+          "traffic",
+          "body-used",
+          "vehicle",
+          "nightline-4",
+          "nightline-5"
+        ],
+        "started": true,
+        "valid": true,
+        "diff": {
+          "pixels": 921600,
+          "changed": 0,
+          "over": 0,
+          "peak": 0,
+          "absolute": 0,
+          "mean": 0
+        }
+      },
+      "late": {
+        "car": 2,
+        "loaded": [
+          2
+        ],
+        "stats": {
+          "fps": 60,
+          "quality": 2,
+          "paused": false,
+          "draws": 371,
+          "triangles": 1212144
+        },
+        "shapes": [
+          [
+            "saloon close",
+            8104,
+            27264,
+            4
+          ],
+          [
+            "saloon distant",
+            1644,
+            5124,
+            8
+          ],
+          [
+            "taxi close",
+            8992,
+            28596,
+            4
+          ],
+          [
+            "taxi distant",
+            1716,
+            5232,
+            7
+          ],
+          [
+            "estate close",
+            8152,
+            27336,
+            2
+          ],
+          [
+            "estate distant",
+            1644,
+            5124,
+            4
+          ],
+          [
+            "van close",
+            7720,
+            26688,
+            2
+          ],
+          [
+            "van distant",
+            1644,
+            5124,
+            5
+          ],
+          [
+            "retriever close",
+            8848,
+            28380,
+            0
+          ],
+          [
+            "pedestrian",
+            1980,
+            0,
+            23
+          ],
+          [
+            "pedestrian",
+            2196,
+            0,
+            25
+          ],
+          [
+            "pedestrian",
+            2496,
+            0,
+            0
+          ],
+          [
+            "pedestrian",
+            2088,
+            0,
+            21
+          ],
+          [
+            "pedestrian",
+            9744,
+            0,
+            3
+          ],
+          [
+            "pedestrian",
+            10308,
+            0,
+            1
+          ],
+          [
+            "pedestrian",
+            12648,
+            0,
+            0
+          ],
+          [
+            "pedestrian",
+            10272,
+            0,
+            1
+          ]
+        ],
+        "marks": [
+          "nightline-2",
+          "context",
+          "town-start",
+          "town-ready",
+          "nightline-3",
+          "prime-begin",
+          "prime-sent",
+          "traffic",
+          "vehicle",
+          "paint-begin",
+          "paint-sent",
+          "nightline-4",
+          "nightline-5"
+        ],
+        "started": true,
+        "valid": true,
+        "diff": {
+          "pixels": 921600,
+          "changed": 0,
+          "over": 0,
+          "peak": 0,
+          "absolute": 0,
+          "mean": 0
+        }
+      }
+    }
+  },
+  {
+    "w": 390,
+    "h": 844,
+    "mode": "mobile",
+    "car": 0,
+    "rain": false,
+    "observations": {
+      "34": {
+        "car": 0,
+        "loaded": [
+          0
+        ],
+        "stats": {
+          "fps": 60,
+          "quality": 1,
+          "paused": false,
+          "draws": 316,
+          "triangles": 1086725
+        },
+        "shapes": [
+          [
+            "saloon close",
+            8104,
+            27264,
+            3
+          ],
+          [
+            "saloon distant",
+            1644,
+            5124,
+            8
+          ],
+          [
+            "taxi close",
+            8992,
+            28596,
+            3
+          ],
+          [
+            "taxi distant",
+            1716,
+            5232,
+            5
+          ],
+          [
+            "estate close",
+            8152,
+            27336,
+            2
+          ],
+          [
+            "estate distant",
+            1644,
+            5124,
+            4
+          ],
+          [
+            "van close",
+            7720,
+            26688,
+            0
+          ],
+          [
+            "van distant",
+            1644,
+            5124,
+            6
+          ],
+          [
+            "retriever close",
+            8848,
+            28380,
+            0
+          ],
+          [
+            "pedestrian",
+            1980,
+            0,
+            16
+          ],
+          [
+            "pedestrian",
+            2196,
+            0,
+            15
+          ],
+          [
+            "pedestrian",
+            2496,
+            0,
+            0
+          ],
+          [
+            "pedestrian",
+            2088,
+            0,
+            11
+          ],
+          [
+            "pedestrian",
+            9744,
+            0,
+            1
+          ],
+          [
+            "pedestrian",
+            10308,
+            0,
+            1
+          ],
+          [
+            "pedestrian",
+            12648,
+            0,
+            0
+          ],
+          [
+            "pedestrian",
+            10272,
+            0,
+            0
+          ]
+        ],
+        "marks": [
+          "body-start",
+          "body-ready",
+          "nightline-2",
+          "context",
+          "nightline-3",
+          "prime-begin",
+          "prime-sent",
+          "traffic",
+          "body-used",
+          "vehicle",
+          "paint-begin",
+          "paint-sent",
+          "nightline-4",
+          "nightline-5"
+        ],
+        "started": true,
+        "valid": true
+      },
+      "current": {
+        "car": 0,
+        "loaded": [
+          0
+        ],
+        "stats": {
+          "fps": 60,
+          "quality": 1,
+          "paused": false,
+          "draws": 316,
+          "triangles": 1086725
+        },
+        "shapes": [
+          [
+            "saloon close",
+            8104,
+            27264,
+            3
+          ],
+          [
+            "saloon distant",
+            1644,
+            5124,
+            8
+          ],
+          [
+            "taxi close",
+            8992,
+            28596,
+            3
+          ],
+          [
+            "taxi distant",
+            1716,
+            5232,
+            5
+          ],
+          [
+            "estate close",
+            8152,
+            27336,
+            2
+          ],
+          [
+            "estate distant",
+            1644,
+            5124,
+            4
+          ],
+          [
+            "van close",
+            7720,
+            26688,
+            0
+          ],
+          [
+            "van distant",
+            1644,
+            5124,
+            6
+          ],
+          [
+            "retriever close",
+            8848,
+            28380,
+            0
+          ],
+          [
+            "pedestrian",
+            1980,
+            0,
+            16
+          ],
+          [
+            "pedestrian",
+            2196,
+            0,
+            15
+          ],
+          [
+            "pedestrian",
+            2496,
+            0,
+            0
+          ],
+          [
+            "pedestrian",
+            2088,
+            0,
+            11
+          ],
+          [
+            "pedestrian",
+            9744,
+            0,
+            1
+          ],
+          [
+            "pedestrian",
+            10308,
+            0,
+            1
+          ],
+          [
+            "pedestrian",
+            12648,
+            0,
+            0
+          ],
+          [
+            "pedestrian",
+            10272,
+            0,
+            0
+          ]
+        ],
+        "marks": [
+          "survey-read",
+          "body-start",
+          "body-ready",
+          "cast-start",
+          "cast-cars",
+          "cast-ready",
+          "context",
+          "paint-begin",
+          "paint-sent",
+          "town-start",
+          "town-ready",
+          "nightline-2",
+          "nightline-3",
+          "prime-begin",
+          "prime-sent",
+          "traffic",
+          "body-used",
+          "vehicle",
+          "nightline-4",
+          "nightline-5"
+        ],
+        "started": true,
+        "valid": true,
+        "diff": {
+          "pixels": 329160,
+          "changed": 0,
+          "over": 0,
+          "peak": 0,
+          "absolute": 0,
+          "mean": 0
+        }
+      },
+      "late": {
+        "car": 0,
+        "loaded": [
+          0
+        ],
+        "stats": {
+          "fps": 60,
+          "quality": 1,
+          "paused": false,
+          "draws": 316,
+          "triangles": 1086725
+        },
+        "shapes": [
+          [
+            "saloon close",
+            8104,
+            27264,
+            3
+          ],
+          [
+            "saloon distant",
+            1644,
+            5124,
+            8
+          ],
+          [
+            "taxi close",
+            8992,
+            28596,
+            3
+          ],
+          [
+            "taxi distant",
+            1716,
+            5232,
+            5
+          ],
+          [
+            "estate close",
+            8152,
+            27336,
+            2
+          ],
+          [
+            "estate distant",
+            1644,
+            5124,
+            4
+          ],
+          [
+            "van close",
+            7720,
+            26688,
+            0
+          ],
+          [
+            "van distant",
+            1644,
+            5124,
+            6
+          ],
+          [
+            "retriever close",
+            8848,
+            28380,
+            0
+          ],
+          [
+            "pedestrian",
+            1980,
+            0,
+            16
+          ],
+          [
+            "pedestrian",
+            2196,
+            0,
+            15
+          ],
+          [
+            "pedestrian",
+            2496,
+            0,
+            0
+          ],
+          [
+            "pedestrian",
+            2088,
+            0,
+            11
+          ],
+          [
+            "pedestrian",
+            9744,
+            0,
+            1
+          ],
+          [
+            "pedestrian",
+            10308,
+            0,
+            1
+          ],
+          [
+            "pedestrian",
+            12648,
+            0,
+            0
+          ],
+          [
+            "pedestrian",
+            10272,
+            0,
+            0
+          ]
+        ],
+        "marks": [
+          "nightline-2",
+          "context",
+          "town-start",
+          "town-ready",
+          "nightline-3",
+          "prime-begin",
+          "prime-sent",
+          "traffic",
+          "vehicle",
+          "paint-begin",
+          "paint-sent",
+          "nightline-4",
+          "nightline-5"
+        ],
+        "started": true,
+        "valid": true,
+        "diff": {
+          "pixels": 329160,
+          "changed": 0,
+          "over": 0,
+          "peak": 0,
+          "absolute": 0,
+          "mean": 0
+        }
+      }
+    }
+  },
+  {
+    "w": 390,
+    "h": 844,
+    "mode": "mobile",
+    "car": 0,
+    "rain": true,
+    "observations": {
+      "34": {
+        "car": 0,
+        "loaded": [
+          0
+        ],
+        "stats": {
+          "fps": 60,
+          "quality": 1,
+          "paused": false,
+          "draws": 317,
+          "triangles": 1086725
+        },
+        "shapes": [
+          [
+            "saloon close",
+            8104,
+            27264,
+            3
+          ],
+          [
+            "saloon distant",
+            1644,
+            5124,
+            8
+          ],
+          [
+            "taxi close",
+            8992,
+            28596,
+            3
+          ],
+          [
+            "taxi distant",
+            1716,
+            5232,
+            5
+          ],
+          [
+            "estate close",
+            8152,
+            27336,
+            2
+          ],
+          [
+            "estate distant",
+            1644,
+            5124,
+            4
+          ],
+          [
+            "van close",
+            7720,
+            26688,
+            0
+          ],
+          [
+            "van distant",
+            1644,
+            5124,
+            6
+          ],
+          [
+            "retriever close",
+            8848,
+            28380,
+            0
+          ],
+          [
+            "pedestrian",
+            1980,
+            0,
+            16
+          ],
+          [
+            "pedestrian",
+            2196,
+            0,
+            15
+          ],
+          [
+            "pedestrian",
+            2496,
+            0,
+            0
+          ],
+          [
+            "pedestrian",
+            2088,
+            0,
+            11
+          ],
+          [
+            "pedestrian",
+            9744,
+            0,
+            1
+          ],
+          [
+            "pedestrian",
+            10308,
+            0,
+            1
+          ],
+          [
+            "pedestrian",
+            12648,
+            0,
+            0
+          ],
+          [
+            "pedestrian",
+            10272,
+            0,
+            0
+          ]
+        ],
+        "marks": [
+          "body-start",
+          "body-ready",
+          "nightline-2",
+          "context",
+          "nightline-3",
+          "prime-begin",
+          "prime-sent",
+          "traffic",
+          "body-used",
+          "vehicle",
+          "paint-begin",
+          "paint-sent",
+          "nightline-4",
+          "nightline-5"
+        ],
+        "started": true,
+        "valid": true
+      },
+      "current": {
+        "car": 0,
+        "loaded": [
+          0
+        ],
+        "stats": {
+          "fps": 60,
+          "quality": 1,
+          "paused": false,
+          "draws": 317,
+          "triangles": 1086725
+        },
+        "shapes": [
+          [
+            "saloon close",
+            8104,
+            27264,
+            3
+          ],
+          [
+            "saloon distant",
+            1644,
+            5124,
+            8
+          ],
+          [
+            "taxi close",
+            8992,
+            28596,
+            3
+          ],
+          [
+            "taxi distant",
+            1716,
+            5232,
+            5
+          ],
+          [
+            "estate close",
+            8152,
+            27336,
+            2
+          ],
+          [
+            "estate distant",
+            1644,
+            5124,
+            4
+          ],
+          [
+            "van close",
+            7720,
+            26688,
+            0
+          ],
+          [
+            "van distant",
+            1644,
+            5124,
+            6
+          ],
+          [
+            "retriever close",
+            8848,
+            28380,
+            0
+          ],
+          [
+            "pedestrian",
+            1980,
+            0,
+            16
+          ],
+          [
+            "pedestrian",
+            2196,
+            0,
+            15
+          ],
+          [
+            "pedestrian",
+            2496,
+            0,
+            0
+          ],
+          [
+            "pedestrian",
+            2088,
+            0,
+            11
+          ],
+          [
+            "pedestrian",
+            9744,
+            0,
+            1
+          ],
+          [
+            "pedestrian",
+            10308,
+            0,
+            1
+          ],
+          [
+            "pedestrian",
+            12648,
+            0,
+            0
+          ],
+          [
+            "pedestrian",
+            10272,
+            0,
+            0
+          ]
+        ],
+        "marks": [
+          "survey-read",
+          "body-start",
+          "body-ready",
+          "cast-start",
+          "cast-cars",
+          "cast-ready",
+          "town-start",
+          "town-ready",
+          "context",
+          "paint-begin",
+          "paint-sent",
+          "nightline-2",
+          "nightline-3",
+          "prime-begin",
+          "prime-sent",
+          "traffic",
+          "body-used",
+          "vehicle",
+          "nightline-4",
+          "nightline-5"
+        ],
+        "started": true,
+        "valid": true,
+        "diff": {
+          "pixels": 329160,
+          "changed": 0,
+          "over": 0,
+          "peak": 0,
+          "absolute": 0,
+          "mean": 0
+        }
+      },
+      "late": {
+        "car": 0,
+        "loaded": [
+          0
+        ],
+        "stats": {
+          "fps": 60,
+          "quality": 1,
+          "paused": false,
+          "draws": 317,
+          "triangles": 1086725
+        },
+        "shapes": [
+          [
+            "saloon close",
+            8104,
+            27264,
+            3
+          ],
+          [
+            "saloon distant",
+            1644,
+            5124,
+            8
+          ],
+          [
+            "taxi close",
+            8992,
+            28596,
+            3
+          ],
+          [
+            "taxi distant",
+            1716,
+            5232,
+            5
+          ],
+          [
+            "estate close",
+            8152,
+            27336,
+            2
+          ],
+          [
+            "estate distant",
+            1644,
+            5124,
+            4
+          ],
+          [
+            "van close",
+            7720,
+            26688,
+            0
+          ],
+          [
+            "van distant",
+            1644,
+            5124,
+            6
+          ],
+          [
+            "retriever close",
+            8848,
+            28380,
+            0
+          ],
+          [
+            "pedestrian",
+            1980,
+            0,
+            16
+          ],
+          [
+            "pedestrian",
+            2196,
+            0,
+            15
+          ],
+          [
+            "pedestrian",
+            2496,
+            0,
+            0
+          ],
+          [
+            "pedestrian",
+            2088,
+            0,
+            11
+          ],
+          [
+            "pedestrian",
+            9744,
+            0,
+            1
+          ],
+          [
+            "pedestrian",
+            10308,
+            0,
+            1
+          ],
+          [
+            "pedestrian",
+            12648,
+            0,
+            0
+          ],
+          [
+            "pedestrian",
+            10272,
+            0,
+            0
+          ]
+        ],
+        "marks": [
+          "nightline-2",
+          "context",
+          "town-start",
+          "town-ready",
+          "nightline-3",
+          "prime-begin",
+          "prime-sent",
+          "traffic",
+          "vehicle",
+          "paint-begin",
+          "paint-sent",
+          "nightline-4",
+          "nightline-5"
+        ],
+        "started": true,
+        "valid": true,
+        "diff": {
+          "pixels": 329160,
+          "changed": 0,
+          "over": 0,
+          "peak": 0,
+          "absolute": 0,
+          "mean": 0
+        }
+      }
+    }
+  },
+  {
+    "w": 390,
+    "h": 844,
+    "mode": "mobile",
+    "car": 1,
+    "rain": false,
+    "observations": {
+      "34": {
+        "car": 1,
+        "loaded": [
+          1
+        ],
+        "stats": {
+          "fps": 60,
+          "quality": 1,
+          "paused": false,
+          "draws": 300,
+          "triangles": 1005015
+        },
+        "shapes": [
+          [
+            "saloon close",
+            8104,
+            27264,
+            3
+          ],
+          [
+            "saloon distant",
+            1644,
+            5124,
+            8
+          ],
+          [
+            "taxi close",
+            8992,
+            28596,
+            3
+          ],
+          [
+            "taxi distant",
+            1716,
+            5232,
+            5
+          ],
+          [
+            "estate close",
+            8152,
+            27336,
+            2
+          ],
+          [
+            "estate distant",
+            1644,
+            5124,
+            4
+          ],
+          [
+            "van close",
+            7720,
+            26688,
+            0
+          ],
+          [
+            "van distant",
+            1644,
+            5124,
+            6
+          ],
+          [
+            "retriever close",
+            8848,
+            28380,
+            0
+          ],
+          [
+            "pedestrian",
+            1980,
+            0,
+            16
+          ],
+          [
+            "pedestrian",
+            2196,
+            0,
+            15
+          ],
+          [
+            "pedestrian",
+            2496,
+            0,
+            0
+          ],
+          [
+            "pedestrian",
+            2088,
+            0,
+            11
+          ],
+          [
+            "pedestrian",
+            9744,
+            0,
+            1
+          ],
+          [
+            "pedestrian",
+            10308,
+            0,
+            1
+          ],
+          [
+            "pedestrian",
+            12648,
+            0,
+            0
+          ],
+          [
+            "pedestrian",
+            10272,
+            0,
+            0
+          ]
+        ],
+        "marks": [
+          "nightline-2",
+          "context",
+          "nightline-3",
+          "prime-begin",
+          "prime-sent",
+          "traffic",
+          "vehicle",
+          "paint-begin",
+          "paint-sent",
+          "nightline-4",
+          "nightline-5"
+        ],
+        "started": true,
+        "valid": true
+      },
+      "current": {
+        "car": 1,
+        "loaded": [
+          1
+        ],
+        "stats": {
+          "fps": 60,
+          "quality": 1,
+          "paused": false,
+          "draws": 300,
+          "triangles": 1005015
+        },
+        "shapes": [
+          [
+            "saloon close",
+            8104,
+            27264,
+            3
+          ],
+          [
+            "saloon distant",
+            1644,
+            5124,
+            8
+          ],
+          [
+            "taxi close",
+            8992,
+            28596,
+            3
+          ],
+          [
+            "taxi distant",
+            1716,
+            5232,
+            5
+          ],
+          [
+            "estate close",
+            8152,
+            27336,
+            2
+          ],
+          [
+            "estate distant",
+            1644,
+            5124,
+            4
+          ],
+          [
+            "van close",
+            7720,
+            26688,
+            0
+          ],
+          [
+            "van distant",
+            1644,
+            5124,
+            6
+          ],
+          [
+            "retriever close",
+            8848,
+            28380,
+            0
+          ],
+          [
+            "pedestrian",
+            1980,
+            0,
+            16
+          ],
+          [
+            "pedestrian",
+            2196,
+            0,
+            15
+          ],
+          [
+            "pedestrian",
+            2496,
+            0,
+            0
+          ],
+          [
+            "pedestrian",
+            2088,
+            0,
+            11
+          ],
+          [
+            "pedestrian",
+            9744,
+            0,
+            1
+          ],
+          [
+            "pedestrian",
+            10308,
+            0,
+            1
+          ],
+          [
+            "pedestrian",
+            12648,
+            0,
+            0
+          ],
+          [
+            "pedestrian",
+            10272,
+            0,
+            0
+          ]
+        ],
+        "marks": [
+          "survey-read",
+          "body-start",
+          "body-ready",
+          "context",
+          "paint-begin",
+          "paint-sent",
+          "cast-start",
+          "cast-cars",
+          "cast-ready",
+          "town-start",
+          "town-ready",
+          "nightline-2",
+          "nightline-3",
+          "prime-begin",
+          "prime-sent",
+          "traffic",
+          "body-used",
+          "vehicle",
+          "nightline-4",
+          "nightline-5"
+        ],
+        "started": true,
+        "valid": true,
+        "diff": {
+          "pixels": 329160,
+          "changed": 0,
+          "over": 0,
+          "peak": 0,
+          "absolute": 0,
+          "mean": 0
+        }
+      },
+      "late": {
+        "car": 1,
+        "loaded": [
+          1
+        ],
+        "stats": {
+          "fps": 60,
+          "quality": 1,
+          "paused": false,
+          "draws": 300,
+          "triangles": 1005015
+        },
+        "shapes": [
+          [
+            "saloon close",
+            8104,
+            27264,
+            3
+          ],
+          [
+            "saloon distant",
+            1644,
+            5124,
+            8
+          ],
+          [
+            "taxi close",
+            8992,
+            28596,
+            3
+          ],
+          [
+            "taxi distant",
+            1716,
+            5232,
+            5
+          ],
+          [
+            "estate close",
+            8152,
+            27336,
+            2
+          ],
+          [
+            "estate distant",
+            1644,
+            5124,
+            4
+          ],
+          [
+            "van close",
+            7720,
+            26688,
+            0
+          ],
+          [
+            "van distant",
+            1644,
+            5124,
+            6
+          ],
+          [
+            "retriever close",
+            8848,
+            28380,
+            0
+          ],
+          [
+            "pedestrian",
+            1980,
+            0,
+            16
+          ],
+          [
+            "pedestrian",
+            2196,
+            0,
+            15
+          ],
+          [
+            "pedestrian",
+            2496,
+            0,
+            0
+          ],
+          [
+            "pedestrian",
+            2088,
+            0,
+            11
+          ],
+          [
+            "pedestrian",
+            9744,
+            0,
+            1
+          ],
+          [
+            "pedestrian",
+            10308,
+            0,
+            1
+          ],
+          [
+            "pedestrian",
+            12648,
+            0,
+            0
+          ],
+          [
+            "pedestrian",
+            10272,
+            0,
+            0
+          ]
+        ],
+        "marks": [
+          "nightline-2",
+          "context",
+          "town-start",
+          "town-ready",
+          "nightline-3",
+          "prime-begin",
+          "prime-sent",
+          "traffic",
+          "vehicle",
+          "paint-begin",
+          "paint-sent",
+          "nightline-4",
+          "nightline-5"
+        ],
+        "started": true,
+        "valid": true,
+        "diff": {
+          "pixels": 329160,
+          "changed": 0,
+          "over": 0,
+          "peak": 0,
+          "absolute": 0,
+          "mean": 0
+        }
+      }
+    }
+  },
+  {
+    "w": 390,
+    "h": 844,
+    "mode": "mobile",
+    "car": 1,
+    "rain": true,
+    "observations": {
+      "34": {
+        "car": 1,
+        "loaded": [
+          1
+        ],
+        "stats": {
+          "fps": 60,
+          "quality": 1,
+          "paused": false,
+          "draws": 301,
+          "triangles": 1005015
+        },
+        "shapes": [
+          [
+            "saloon close",
+            8104,
+            27264,
+            3
+          ],
+          [
+            "saloon distant",
+            1644,
+            5124,
+            8
+          ],
+          [
+            "taxi close",
+            8992,
+            28596,
+            3
+          ],
+          [
+            "taxi distant",
+            1716,
+            5232,
+            5
+          ],
+          [
+            "estate close",
+            8152,
+            27336,
+            2
+          ],
+          [
+            "estate distant",
+            1644,
+            5124,
+            4
+          ],
+          [
+            "van close",
+            7720,
+            26688,
+            0
+          ],
+          [
+            "van distant",
+            1644,
+            5124,
+            6
+          ],
+          [
+            "retriever close",
+            8848,
+            28380,
+            0
+          ],
+          [
+            "pedestrian",
+            1980,
+            0,
+            16
+          ],
+          [
+            "pedestrian",
+            2196,
+            0,
+            15
+          ],
+          [
+            "pedestrian",
+            2496,
+            0,
+            0
+          ],
+          [
+            "pedestrian",
+            2088,
+            0,
+            11
+          ],
+          [
+            "pedestrian",
+            9744,
+            0,
+            1
+          ],
+          [
+            "pedestrian",
+            10308,
+            0,
+            1
+          ],
+          [
+            "pedestrian",
+            12648,
+            0,
+            0
+          ],
+          [
+            "pedestrian",
+            10272,
+            0,
+            0
+          ]
+        ],
+        "marks": [
+          "body-start",
+          "body-ready",
+          "nightline-2",
+          "context",
+          "nightline-3",
+          "prime-begin",
+          "prime-sent",
+          "traffic",
+          "body-used",
+          "vehicle",
+          "paint-begin",
+          "paint-sent",
+          "nightline-4",
+          "nightline-5"
+        ],
+        "started": true,
+        "valid": true
+      },
+      "current": {
+        "car": 1,
+        "loaded": [
+          1
+        ],
+        "stats": {
+          "fps": 60,
+          "quality": 1,
+          "paused": false,
+          "draws": 301,
+          "triangles": 1005015
+        },
+        "shapes": [
+          [
+            "saloon close",
+            8104,
+            27264,
+            3
+          ],
+          [
+            "saloon distant",
+            1644,
+            5124,
+            8
+          ],
+          [
+            "taxi close",
+            8992,
+            28596,
+            3
+          ],
+          [
+            "taxi distant",
+            1716,
+            5232,
+            5
+          ],
+          [
+            "estate close",
+            8152,
+            27336,
+            2
+          ],
+          [
+            "estate distant",
+            1644,
+            5124,
+            4
+          ],
+          [
+            "van close",
+            7720,
+            26688,
+            0
+          ],
+          [
+            "van distant",
+            1644,
+            5124,
+            6
+          ],
+          [
+            "retriever close",
+            8848,
+            28380,
+            0
+          ],
+          [
+            "pedestrian",
+            1980,
+            0,
+            16
+          ],
+          [
+            "pedestrian",
+            2196,
+            0,
+            15
+          ],
+          [
+            "pedestrian",
+            2496,
+            0,
+            0
+          ],
+          [
+            "pedestrian",
+            2088,
+            0,
+            11
+          ],
+          [
+            "pedestrian",
+            9744,
+            0,
+            1
+          ],
+          [
+            "pedestrian",
+            10308,
+            0,
+            1
+          ],
+          [
+            "pedestrian",
+            12648,
+            0,
+            0
+          ],
+          [
+            "pedestrian",
+            10272,
+            0,
+            0
+          ]
+        ],
+        "marks": [
+          "survey-read",
+          "body-start",
+          "body-ready",
+          "context",
+          "paint-begin",
+          "paint-sent",
+          "cast-start",
+          "cast-cars",
+          "cast-ready",
+          "town-start",
+          "town-ready",
+          "nightline-2",
+          "nightline-3",
+          "prime-begin",
+          "prime-sent",
+          "traffic",
+          "body-used",
+          "vehicle",
+          "nightline-4",
+          "nightline-5"
+        ],
+        "started": true,
+        "valid": true,
+        "diff": {
+          "pixels": 329160,
+          "changed": 0,
+          "over": 0,
+          "peak": 0,
+          "absolute": 0,
+          "mean": 0
+        }
+      },
+      "late": {
+        "car": 1,
+        "loaded": [
+          1
+        ],
+        "stats": {
+          "fps": 60,
+          "quality": 1,
+          "paused": false,
+          "draws": 301,
+          "triangles": 1005015
+        },
+        "shapes": [
+          [
+            "saloon close",
+            8104,
+            27264,
+            3
+          ],
+          [
+            "saloon distant",
+            1644,
+            5124,
+            8
+          ],
+          [
+            "taxi close",
+            8992,
+            28596,
+            3
+          ],
+          [
+            "taxi distant",
+            1716,
+            5232,
+            5
+          ],
+          [
+            "estate close",
+            8152,
+            27336,
+            2
+          ],
+          [
+            "estate distant",
+            1644,
+            5124,
+            4
+          ],
+          [
+            "van close",
+            7720,
+            26688,
+            0
+          ],
+          [
+            "van distant",
+            1644,
+            5124,
+            6
+          ],
+          [
+            "retriever close",
+            8848,
+            28380,
+            0
+          ],
+          [
+            "pedestrian",
+            1980,
+            0,
+            16
+          ],
+          [
+            "pedestrian",
+            2196,
+            0,
+            15
+          ],
+          [
+            "pedestrian",
+            2496,
+            0,
+            0
+          ],
+          [
+            "pedestrian",
+            2088,
+            0,
+            11
+          ],
+          [
+            "pedestrian",
+            9744,
+            0,
+            1
+          ],
+          [
+            "pedestrian",
+            10308,
+            0,
+            1
+          ],
+          [
+            "pedestrian",
+            12648,
+            0,
+            0
+          ],
+          [
+            "pedestrian",
+            10272,
+            0,
+            0
+          ]
+        ],
+        "marks": [
+          "nightline-2",
+          "context",
+          "town-start",
+          "town-ready",
+          "nightline-3",
+          "prime-begin",
+          "prime-sent",
+          "traffic",
+          "vehicle",
+          "paint-begin",
+          "paint-sent",
+          "nightline-4",
+          "nightline-5"
+        ],
+        "started": true,
+        "valid": true,
+        "diff": {
+          "pixels": 329160,
+          "changed": 0,
+          "over": 0,
+          "peak": 0,
+          "absolute": 0,
+          "mean": 0
+        }
+      }
+    }
+  },
+  {
+    "w": 390,
+    "h": 844,
+    "mode": "mobile",
+    "car": 2,
+    "rain": false,
+    "observations": {
+      "34": {
+        "car": 2,
+        "loaded": [
+          2
+        ],
+        "stats": {
+          "fps": 60,
+          "quality": 1,
+          "paused": false,
+          "draws": 302,
+          "triangles": 1040245
+        },
+        "shapes": [
+          [
+            "saloon close",
+            8104,
+            27264,
+            3
+          ],
+          [
+            "saloon distant",
+            1644,
+            5124,
+            8
+          ],
+          [
+            "taxi close",
+            8992,
+            28596,
+            3
+          ],
+          [
+            "taxi distant",
+            1716,
+            5232,
+            5
+          ],
+          [
+            "estate close",
+            8152,
+            27336,
+            2
+          ],
+          [
+            "estate distant",
+            1644,
+            5124,
+            4
+          ],
+          [
+            "van close",
+            7720,
+            26688,
+            0
+          ],
+          [
+            "van distant",
+            1644,
+            5124,
+            6
+          ],
+          [
+            "retriever close",
+            8848,
+            28380,
+            0
+          ],
+          [
+            "pedestrian",
+            1980,
+            0,
+            16
+          ],
+          [
+            "pedestrian",
+            2196,
+            0,
+            15
+          ],
+          [
+            "pedestrian",
+            2496,
+            0,
+            0
+          ],
+          [
+            "pedestrian",
+            2088,
+            0,
+            11
+          ],
+          [
+            "pedestrian",
+            9744,
+            0,
+            1
+          ],
+          [
+            "pedestrian",
+            10308,
+            0,
+            1
+          ],
+          [
+            "pedestrian",
+            12648,
+            0,
+            0
+          ],
+          [
+            "pedestrian",
+            10272,
+            0,
+            0
+          ]
+        ],
+        "marks": [
+          "nightline-2",
+          "context",
+          "nightline-3",
+          "prime-begin",
+          "prime-sent",
+          "traffic",
+          "vehicle",
+          "paint-begin",
+          "paint-sent",
+          "nightline-4",
+          "nightline-5"
+        ],
+        "started": true,
+        "valid": true
+      },
+      "current": {
+        "car": 2,
+        "loaded": [
+          2
+        ],
+        "stats": {
+          "fps": 60,
+          "quality": 1,
+          "paused": false,
+          "draws": 302,
+          "triangles": 1040245
+        },
+        "shapes": [
+          [
+            "saloon close",
+            8104,
+            27264,
+            3
+          ],
+          [
+            "saloon distant",
+            1644,
+            5124,
+            8
+          ],
+          [
+            "taxi close",
+            8992,
+            28596,
+            3
+          ],
+          [
+            "taxi distant",
+            1716,
+            5232,
+            5
+          ],
+          [
+            "estate close",
+            8152,
+            27336,
+            2
+          ],
+          [
+            "estate distant",
+            1644,
+            5124,
+            4
+          ],
+          [
+            "van close",
+            7720,
+            26688,
+            0
+          ],
+          [
+            "van distant",
+            1644,
+            5124,
+            6
+          ],
+          [
+            "retriever close",
+            8848,
+            28380,
+            0
+          ],
+          [
+            "pedestrian",
+            1980,
+            0,
+            16
+          ],
+          [
+            "pedestrian",
+            2196,
+            0,
+            15
+          ],
+          [
+            "pedestrian",
+            2496,
+            0,
+            0
+          ],
+          [
+            "pedestrian",
+            2088,
+            0,
+            11
+          ],
+          [
+            "pedestrian",
+            9744,
+            0,
+            1
+          ],
+          [
+            "pedestrian",
+            10308,
+            0,
+            1
+          ],
+          [
+            "pedestrian",
+            12648,
+            0,
+            0
+          ],
+          [
+            "pedestrian",
+            10272,
+            0,
+            0
+          ]
+        ],
+        "marks": [
+          "survey-read",
+          "body-start",
+          "body-ready",
+          "context",
+          "paint-begin",
+          "paint-sent",
+          "cast-start",
+          "cast-cars",
+          "cast-ready",
+          "town-start",
+          "town-ready",
+          "nightline-2",
+          "nightline-3",
+          "prime-begin",
+          "prime-sent",
+          "traffic",
+          "body-used",
+          "vehicle",
+          "nightline-4",
+          "nightline-5"
+        ],
+        "started": true,
+        "valid": true,
+        "diff": {
+          "pixels": 329160,
+          "changed": 0,
+          "over": 0,
+          "peak": 0,
+          "absolute": 0,
+          "mean": 0
+        }
+      },
+      "late": {
+        "car": 2,
+        "loaded": [
+          2
+        ],
+        "stats": {
+          "fps": 60,
+          "quality": 1,
+          "paused": false,
+          "draws": 302,
+          "triangles": 1040245
+        },
+        "shapes": [
+          [
+            "saloon close",
+            8104,
+            27264,
+            3
+          ],
+          [
+            "saloon distant",
+            1644,
+            5124,
+            8
+          ],
+          [
+            "taxi close",
+            8992,
+            28596,
+            3
+          ],
+          [
+            "taxi distant",
+            1716,
+            5232,
+            5
+          ],
+          [
+            "estate close",
+            8152,
+            27336,
+            2
+          ],
+          [
+            "estate distant",
+            1644,
+            5124,
+            4
+          ],
+          [
+            "van close",
+            7720,
+            26688,
+            0
+          ],
+          [
+            "van distant",
+            1644,
+            5124,
+            6
+          ],
+          [
+            "retriever close",
+            8848,
+            28380,
+            0
+          ],
+          [
+            "pedestrian",
+            1980,
+            0,
+            16
+          ],
+          [
+            "pedestrian",
+            2196,
+            0,
+            15
+          ],
+          [
+            "pedestrian",
+            2496,
+            0,
+            0
+          ],
+          [
+            "pedestrian",
+            2088,
+            0,
+            11
+          ],
+          [
+            "pedestrian",
+            9744,
+            0,
+            1
+          ],
+          [
+            "pedestrian",
+            10308,
+            0,
+            1
+          ],
+          [
+            "pedestrian",
+            12648,
+            0,
+            0
+          ],
+          [
+            "pedestrian",
+            10272,
+            0,
+            0
+          ]
+        ],
+        "marks": [
+          "nightline-2",
+          "context",
+          "town-start",
+          "town-ready",
+          "nightline-3",
+          "prime-begin",
+          "prime-sent",
+          "traffic",
+          "vehicle",
+          "paint-begin",
+          "paint-sent",
+          "nightline-4",
+          "nightline-5"
+        ],
+        "started": true,
+        "valid": true,
+        "diff": {
+          "pixels": 329160,
+          "changed": 0,
+          "over": 0,
+          "peak": 0,
+          "absolute": 0,
+          "mean": 0
+        }
+      }
+    }
+  },
+  {
+    "w": 390,
+    "h": 844,
+    "mode": "mobile",
+    "car": 2,
+    "rain": true,
+    "observations": {
+      "34": {
+        "car": 2,
+        "loaded": [
+          2
+        ],
+        "stats": {
+          "fps": 60,
+          "quality": 1,
+          "paused": false,
+          "draws": 303,
+          "triangles": 1040245
+        },
+        "shapes": [
+          [
+            "saloon close",
+            8104,
+            27264,
+            3
+          ],
+          [
+            "saloon distant",
+            1644,
+            5124,
+            8
+          ],
+          [
+            "taxi close",
+            8992,
+            28596,
+            3
+          ],
+          [
+            "taxi distant",
+            1716,
+            5232,
+            5
+          ],
+          [
+            "estate close",
+            8152,
+            27336,
+            2
+          ],
+          [
+            "estate distant",
+            1644,
+            5124,
+            4
+          ],
+          [
+            "van close",
+            7720,
+            26688,
+            0
+          ],
+          [
+            "van distant",
+            1644,
+            5124,
+            6
+          ],
+          [
+            "retriever close",
+            8848,
+            28380,
+            0
+          ],
+          [
+            "pedestrian",
+            1980,
+            0,
+            16
+          ],
+          [
+            "pedestrian",
+            2196,
+            0,
+            15
+          ],
+          [
+            "pedestrian",
+            2496,
+            0,
+            0
+          ],
+          [
+            "pedestrian",
+            2088,
+            0,
+            11
+          ],
+          [
+            "pedestrian",
+            9744,
+            0,
+            1
+          ],
+          [
+            "pedestrian",
+            10308,
+            0,
+            1
+          ],
+          [
+            "pedestrian",
+            12648,
+            0,
+            0
+          ],
+          [
+            "pedestrian",
+            10272,
+            0,
+            0
+          ]
+        ],
+        "marks": [
+          "body-start",
+          "body-ready",
+          "nightline-2",
+          "context",
+          "nightline-3",
+          "prime-begin",
+          "prime-sent",
+          "traffic",
+          "body-used",
+          "vehicle",
+          "paint-begin",
+          "paint-sent",
+          "nightline-4",
+          "nightline-5"
+        ],
+        "started": true,
+        "valid": true
+      },
+      "current": {
+        "car": 2,
+        "loaded": [
+          2
+        ],
+        "stats": {
+          "fps": 60,
+          "quality": 1,
+          "paused": false,
+          "draws": 303,
+          "triangles": 1040245
+        },
+        "shapes": [
+          [
+            "saloon close",
+            8104,
+            27264,
+            3
+          ],
+          [
+            "saloon distant",
+            1644,
+            5124,
+            8
+          ],
+          [
+            "taxi close",
+            8992,
+            28596,
+            3
+          ],
+          [
+            "taxi distant",
+            1716,
+            5232,
+            5
+          ],
+          [
+            "estate close",
+            8152,
+            27336,
+            2
+          ],
+          [
+            "estate distant",
+            1644,
+            5124,
+            4
+          ],
+          [
+            "van close",
+            7720,
+            26688,
+            0
+          ],
+          [
+            "van distant",
+            1644,
+            5124,
+            6
+          ],
+          [
+            "retriever close",
+            8848,
+            28380,
+            0
+          ],
+          [
+            "pedestrian",
+            1980,
+            0,
+            16
+          ],
+          [
+            "pedestrian",
+            2196,
+            0,
+            15
+          ],
+          [
+            "pedestrian",
+            2496,
+            0,
+            0
+          ],
+          [
+            "pedestrian",
+            2088,
+            0,
+            11
+          ],
+          [
+            "pedestrian",
+            9744,
+            0,
+            1
+          ],
+          [
+            "pedestrian",
+            10308,
+            0,
+            1
+          ],
+          [
+            "pedestrian",
+            12648,
+            0,
+            0
+          ],
+          [
+            "pedestrian",
+            10272,
+            0,
+            0
+          ]
+        ],
+        "marks": [
+          "survey-read",
+          "body-start",
+          "body-ready",
+          "cast-start",
+          "cast-cars",
+          "cast-ready",
+          "town-start",
+          "town-ready",
+          "context",
+          "paint-begin",
+          "paint-sent",
+          "nightline-2",
+          "nightline-3",
+          "prime-begin",
+          "prime-sent",
+          "traffic",
+          "body-used",
+          "vehicle",
+          "nightline-4",
+          "nightline-5"
+        ],
+        "started": true,
+        "valid": true,
+        "diff": {
+          "pixels": 329160,
+          "changed": 0,
+          "over": 0,
+          "peak": 0,
+          "absolute": 0,
+          "mean": 0
+        }
+      },
+      "late": {
+        "car": 2,
+        "loaded": [
+          2
+        ],
+        "stats": {
+          "fps": 60,
+          "quality": 1,
+          "paused": false,
+          "draws": 303,
+          "triangles": 1040245
+        },
+        "shapes": [
+          [
+            "saloon close",
+            8104,
+            27264,
+            3
+          ],
+          [
+            "saloon distant",
+            1644,
+            5124,
+            8
+          ],
+          [
+            "taxi close",
+            8992,
+            28596,
+            3
+          ],
+          [
+            "taxi distant",
+            1716,
+            5232,
+            5
+          ],
+          [
+            "estate close",
+            8152,
+            27336,
+            2
+          ],
+          [
+            "estate distant",
+            1644,
+            5124,
+            4
+          ],
+          [
+            "van close",
+            7720,
+            26688,
+            0
+          ],
+          [
+            "van distant",
+            1644,
+            5124,
+            6
+          ],
+          [
+            "retriever close",
+            8848,
+            28380,
+            0
+          ],
+          [
+            "pedestrian",
+            1980,
+            0,
+            16
+          ],
+          [
+            "pedestrian",
+            2196,
+            0,
+            15
+          ],
+          [
+            "pedestrian",
+            2496,
+            0,
+            0
+          ],
+          [
+            "pedestrian",
+            2088,
+            0,
+            11
+          ],
+          [
+            "pedestrian",
+            9744,
+            0,
+            1
+          ],
+          [
+            "pedestrian",
+            10308,
+            0,
+            1
+          ],
+          [
+            "pedestrian",
+            12648,
+            0,
+            0
+          ],
+          [
+            "pedestrian",
+            10272,
+            0,
+            0
+          ]
+        ],
+        "marks": [
+          "nightline-2",
+          "context",
+          "town-start",
+          "town-ready",
+          "nightline-3",
+          "prime-begin",
+          "prime-sent",
+          "traffic",
+          "vehicle",
+          "paint-begin",
+          "paint-sent",
+          "nightline-4",
+          "nightline-5"
+        ],
+        "started": true,
+        "valid": true,
+        "diff": {
+          "pixels": 329160,
+          "changed": 0,
+          "over": 0,
+          "peak": 0,
+          "absolute": 0,
+          "mean": 0
+        }
+      }
+    }
+  },
+  {
+    "w": 568,
+    "h": 320,
+    "mode": "lite",
+    "car": 0,
+    "rain": false,
+    "observations": {
+      "34": {
+        "car": 0,
+        "loaded": [
+          0
+        ],
+        "stats": {
+          "fps": 60,
+          "quality": 0,
+          "paused": false,
+          "draws": 149,
+          "triangles": 446848
+        },
+        "shapes": [
+          [
+            "saloon close",
+            8104,
+            27264,
+            1
+          ],
+          [
+            "saloon distant",
+            1644,
+            5124,
+            6
+          ],
+          [
+            "taxi close",
+            8992,
+            28596,
+            2
+          ],
+          [
+            "taxi distant",
+            1716,
+            5232,
+            5
+          ],
+          [
+            "estate close",
+            8152,
+            27336,
+            0
+          ],
+          [
+            "estate distant",
+            1644,
+            5124,
+            5
+          ],
+          [
+            "van close",
+            7720,
+            26688,
+            0
+          ],
+          [
+            "van distant",
+            1644,
+            5124,
+            6
+          ],
+          [
+            "retriever close",
+            8848,
+            28380,
+            0
+          ],
+          [
+            "pedestrian",
+            1980,
+            0,
+            7
+          ],
+          [
+            "pedestrian",
+            2196,
+            0,
+            5
+          ],
+          [
+            "pedestrian",
+            2496,
+            0,
+            0
+          ],
+          [
+            "pedestrian",
+            2088,
+            0,
+            3
+          ],
+          [
+            "pedestrian",
+            9744,
+            0,
+            0
+          ],
+          [
+            "pedestrian",
+            10308,
+            0,
+            0
+          ],
+          [
+            "pedestrian",
+            12648,
+            0,
+            0
+          ],
+          [
+            "pedestrian",
+            10272,
+            0,
+            0
+          ]
+        ],
+        "marks": [
+          "body-start",
+          "body-ready",
+          "nightline-2",
+          "context",
+          "nightline-3",
+          "prime-begin",
+          "prime-sent",
+          "traffic",
+          "body-used",
+          "vehicle",
+          "paint-begin",
+          "paint-sent",
+          "nightline-4",
+          "nightline-5"
+        ],
+        "started": true,
+        "valid": true
+      },
+      "current": {
+        "car": 0,
+        "loaded": [
+          0
+        ],
+        "stats": {
+          "fps": 60,
+          "quality": 0,
+          "paused": false,
+          "draws": 149,
+          "triangles": 446848
+        },
+        "shapes": [
+          [
+            "saloon close",
+            8104,
+            27264,
+            1
+          ],
+          [
+            "saloon distant",
+            1644,
+            5124,
+            6
+          ],
+          [
+            "taxi close",
+            8992,
+            28596,
+            2
+          ],
+          [
+            "taxi distant",
+            1716,
+            5232,
+            5
+          ],
+          [
+            "estate close",
+            8152,
+            27336,
+            0
+          ],
+          [
+            "estate distant",
+            1644,
+            5124,
+            5
+          ],
+          [
+            "van close",
+            7720,
+            26688,
+            0
+          ],
+          [
+            "van distant",
+            1644,
+            5124,
+            6
+          ],
+          [
+            "retriever close",
+            8848,
+            28380,
+            0
+          ],
+          [
+            "pedestrian",
+            1980,
+            0,
+            7
+          ],
+          [
+            "pedestrian",
+            2196,
+            0,
+            5
+          ],
+          [
+            "pedestrian",
+            2496,
+            0,
+            0
+          ],
+          [
+            "pedestrian",
+            2088,
+            0,
+            3
+          ],
+          [
+            "pedestrian",
+            9744,
+            0,
+            0
+          ],
+          [
+            "pedestrian",
+            10308,
+            0,
+            0
+          ],
+          [
+            "pedestrian",
+            12648,
+            0,
+            0
+          ],
+          [
+            "pedestrian",
+            10272,
+            0,
+            0
+          ]
+        ],
+        "marks": [
+          "survey-read",
+          "body-start",
+          "body-ready",
+          "cast-start",
+          "cast-cars",
+          "cast-ready",
+          "town-start",
+          "town-ready",
+          "context",
+          "paint-begin",
+          "paint-sent",
+          "nightline-2",
+          "nightline-3",
+          "prime-begin",
+          "prime-sent",
+          "traffic",
+          "body-used",
+          "vehicle",
+          "nightline-4",
+          "nightline-5"
+        ],
+        "started": true,
+        "valid": true,
+        "diff": {
+          "pixels": 181760,
+          "changed": 0,
+          "over": 0,
+          "peak": 0,
+          "absolute": 0,
+          "mean": 0
+        }
+      },
+      "late": {
+        "car": 0,
+        "loaded": [
+          0
+        ],
+        "stats": {
+          "fps": 60,
+          "quality": 0,
+          "paused": false,
+          "draws": 149,
+          "triangles": 446848
+        },
+        "shapes": [
+          [
+            "saloon close",
+            8104,
+            27264,
+            1
+          ],
+          [
+            "saloon distant",
+            1644,
+            5124,
+            6
+          ],
+          [
+            "taxi close",
+            8992,
+            28596,
+            2
+          ],
+          [
+            "taxi distant",
+            1716,
+            5232,
+            5
+          ],
+          [
+            "estate close",
+            8152,
+            27336,
+            0
+          ],
+          [
+            "estate distant",
+            1644,
+            5124,
+            5
+          ],
+          [
+            "van close",
+            7720,
+            26688,
+            0
+          ],
+          [
+            "van distant",
+            1644,
+            5124,
+            6
+          ],
+          [
+            "retriever close",
+            8848,
+            28380,
+            0
+          ],
+          [
+            "pedestrian",
+            1980,
+            0,
+            7
+          ],
+          [
+            "pedestrian",
+            2196,
+            0,
+            5
+          ],
+          [
+            "pedestrian",
+            2496,
+            0,
+            0
+          ],
+          [
+            "pedestrian",
+            2088,
+            0,
+            3
+          ],
+          [
+            "pedestrian",
+            9744,
+            0,
+            0
+          ],
+          [
+            "pedestrian",
+            10308,
+            0,
+            0
+          ],
+          [
+            "pedestrian",
+            12648,
+            0,
+            0
+          ],
+          [
+            "pedestrian",
+            10272,
+            0,
+            0
+          ]
+        ],
+        "marks": [
+          "nightline-2",
+          "context",
+          "town-start",
+          "town-ready",
+          "nightline-3",
+          "prime-begin",
+          "prime-sent",
+          "traffic",
+          "vehicle",
+          "paint-begin",
+          "paint-sent",
+          "nightline-4",
+          "nightline-5"
+        ],
+        "started": true,
+        "valid": true,
+        "diff": {
+          "pixels": 181760,
+          "changed": 0,
+          "over": 0,
+          "peak": 0,
+          "absolute": 0,
+          "mean": 0
+        }
+      }
+    }
+  },
+  {
+    "w": 568,
+    "h": 320,
+    "mode": "lite",
+    "car": 0,
+    "rain": true,
+    "observations": {
+      "34": {
+        "car": 0,
+        "loaded": [
+          0
+        ],
+        "stats": {
+          "fps": 60,
+          "quality": 0,
+          "paused": false,
+          "draws": 150,
+          "triangles": 446848
+        },
+        "shapes": [
+          [
+            "saloon close",
+            8104,
+            27264,
+            1
+          ],
+          [
+            "saloon distant",
+            1644,
+            5124,
+            6
+          ],
+          [
+            "taxi close",
+            8992,
+            28596,
+            2
+          ],
+          [
+            "taxi distant",
+            1716,
+            5232,
+            5
+          ],
+          [
+            "estate close",
+            8152,
+            27336,
+            0
+          ],
+          [
+            "estate distant",
+            1644,
+            5124,
+            5
+          ],
+          [
+            "van close",
+            7720,
+            26688,
+            0
+          ],
+          [
+            "van distant",
+            1644,
+            5124,
+            6
+          ],
+          [
+            "retriever close",
+            8848,
+            28380,
+            0
+          ],
+          [
+            "pedestrian",
+            1980,
+            0,
+            7
+          ],
+          [
+            "pedestrian",
+            2196,
+            0,
+            5
+          ],
+          [
+            "pedestrian",
+            2496,
+            0,
+            0
+          ],
+          [
+            "pedestrian",
+            2088,
+            0,
+            3
+          ],
+          [
+            "pedestrian",
+            9744,
+            0,
+            0
+          ],
+          [
+            "pedestrian",
+            10308,
+            0,
+            0
+          ],
+          [
+            "pedestrian",
+            12648,
+            0,
+            0
+          ],
+          [
+            "pedestrian",
+            10272,
+            0,
+            0
+          ]
+        ],
+        "marks": [
+          "body-start",
+          "body-ready",
+          "nightline-2",
+          "context",
+          "nightline-3",
+          "prime-begin",
+          "prime-sent",
+          "traffic",
+          "body-used",
+          "vehicle",
+          "paint-begin",
+          "paint-sent",
+          "nightline-4",
+          "nightline-5"
+        ],
+        "started": true,
+        "valid": true
+      },
+      "current": {
+        "car": 0,
+        "loaded": [
+          0
+        ],
+        "stats": {
+          "fps": 60,
+          "quality": 0,
+          "paused": false,
+          "draws": 150,
+          "triangles": 446848
+        },
+        "shapes": [
+          [
+            "saloon close",
+            8104,
+            27264,
+            1
+          ],
+          [
+            "saloon distant",
+            1644,
+            5124,
+            6
+          ],
+          [
+            "taxi close",
+            8992,
+            28596,
+            2
+          ],
+          [
+            "taxi distant",
+            1716,
+            5232,
+            5
+          ],
+          [
+            "estate close",
+            8152,
+            27336,
+            0
+          ],
+          [
+            "estate distant",
+            1644,
+            5124,
+            5
+          ],
+          [
+            "van close",
+            7720,
+            26688,
+            0
+          ],
+          [
+            "van distant",
+            1644,
+            5124,
+            6
+          ],
+          [
+            "retriever close",
+            8848,
+            28380,
+            0
+          ],
+          [
+            "pedestrian",
+            1980,
+            0,
+            7
+          ],
+          [
+            "pedestrian",
+            2196,
+            0,
+            5
+          ],
+          [
+            "pedestrian",
+            2496,
+            0,
+            0
+          ],
+          [
+            "pedestrian",
+            2088,
+            0,
+            3
+          ],
+          [
+            "pedestrian",
+            9744,
+            0,
+            0
+          ],
+          [
+            "pedestrian",
+            10308,
+            0,
+            0
+          ],
+          [
+            "pedestrian",
+            12648,
+            0,
+            0
+          ],
+          [
+            "pedestrian",
+            10272,
+            0,
+            0
+          ]
+        ],
+        "marks": [
+          "survey-read",
+          "body-start",
+          "body-ready",
+          "context",
+          "paint-begin",
+          "paint-sent",
+          "cast-start",
+          "cast-cars",
+          "cast-ready",
+          "town-start",
+          "town-ready",
+          "nightline-2",
+          "nightline-3",
+          "prime-begin",
+          "prime-sent",
+          "traffic",
+          "body-used",
+          "vehicle",
+          "nightline-4",
+          "nightline-5"
+        ],
+        "started": true,
+        "valid": true,
+        "diff": {
+          "pixels": 181760,
+          "changed": 0,
+          "over": 0,
+          "peak": 0,
+          "absolute": 0,
+          "mean": 0
+        }
+      },
+      "late": {
+        "car": 0,
+        "loaded": [
+          0
+        ],
+        "stats": {
+          "fps": 60,
+          "quality": 0,
+          "paused": false,
+          "draws": 150,
+          "triangles": 446848
+        },
+        "shapes": [
+          [
+            "saloon close",
+            8104,
+            27264,
+            1
+          ],
+          [
+            "saloon distant",
+            1644,
+            5124,
+            6
+          ],
+          [
+            "taxi close",
+            8992,
+            28596,
+            2
+          ],
+          [
+            "taxi distant",
+            1716,
+            5232,
+            5
+          ],
+          [
+            "estate close",
+            8152,
+            27336,
+            0
+          ],
+          [
+            "estate distant",
+            1644,
+            5124,
+            5
+          ],
+          [
+            "van close",
+            7720,
+            26688,
+            0
+          ],
+          [
+            "van distant",
+            1644,
+            5124,
+            6
+          ],
+          [
+            "retriever close",
+            8848,
+            28380,
+            0
+          ],
+          [
+            "pedestrian",
+            1980,
+            0,
+            7
+          ],
+          [
+            "pedestrian",
+            2196,
+            0,
+            5
+          ],
+          [
+            "pedestrian",
+            2496,
+            0,
+            0
+          ],
+          [
+            "pedestrian",
+            2088,
+            0,
+            3
+          ],
+          [
+            "pedestrian",
+            9744,
+            0,
+            0
+          ],
+          [
+            "pedestrian",
+            10308,
+            0,
+            0
+          ],
+          [
+            "pedestrian",
+            12648,
+            0,
+            0
+          ],
+          [
+            "pedestrian",
+            10272,
+            0,
+            0
+          ]
+        ],
+        "marks": [
+          "nightline-2",
+          "context",
+          "town-start",
+          "town-ready",
+          "nightline-3",
+          "prime-begin",
+          "prime-sent",
+          "traffic",
+          "vehicle",
+          "paint-begin",
+          "paint-sent",
+          "nightline-4",
+          "nightline-5"
+        ],
+        "started": true,
+        "valid": true,
+        "diff": {
+          "pixels": 181760,
+          "changed": 0,
+          "over": 0,
+          "peak": 0,
+          "absolute": 0,
+          "mean": 0
+        }
+      }
+    }
+  },
+  {
+    "w": 568,
+    "h": 320,
+    "mode": "lite",
+    "car": 1,
+    "rain": false,
+    "observations": {
+      "34": {
+        "car": 1,
+        "loaded": [
+          1
+        ],
+        "stats": {
+          "fps": 60,
+          "quality": 0,
+          "paused": false,
+          "draws": 141,
+          "triangles": 405993
+        },
+        "shapes": [
+          [
+            "saloon close",
+            8104,
+            27264,
+            1
+          ],
+          [
+            "saloon distant",
+            1644,
+            5124,
+            6
+          ],
+          [
+            "taxi close",
+            8992,
+            28596,
+            2
+          ],
+          [
+            "taxi distant",
+            1716,
+            5232,
+            5
+          ],
+          [
+            "estate close",
+            8152,
+            27336,
+            0
+          ],
+          [
+            "estate distant",
+            1644,
+            5124,
+            5
+          ],
+          [
+            "van close",
+            7720,
+            26688,
+            0
+          ],
+          [
+            "van distant",
+            1644,
+            5124,
+            6
+          ],
+          [
+            "retriever close",
+            8848,
+            28380,
+            0
+          ],
+          [
+            "pedestrian",
+            1980,
+            0,
+            7
+          ],
+          [
+            "pedestrian",
+            2196,
+            0,
+            5
+          ],
+          [
+            "pedestrian",
+            2496,
+            0,
+            0
+          ],
+          [
+            "pedestrian",
+            2088,
+            0,
+            3
+          ],
+          [
+            "pedestrian",
+            9744,
+            0,
+            0
+          ],
+          [
+            "pedestrian",
+            10308,
+            0,
+            0
+          ],
+          [
+            "pedestrian",
+            12648,
+            0,
+            0
+          ],
+          [
+            "pedestrian",
+            10272,
+            0,
+            0
+          ]
+        ],
+        "marks": [
+          "body-start",
+          "body-ready",
+          "nightline-2",
+          "context",
+          "nightline-3",
+          "prime-begin",
+          "prime-sent",
+          "traffic",
+          "body-used",
+          "vehicle",
+          "paint-begin",
+          "paint-sent",
+          "nightline-4",
+          "nightline-5"
+        ],
+        "started": true,
+        "valid": true
+      },
+      "current": {
+        "car": 1,
+        "loaded": [
+          1
+        ],
+        "stats": {
+          "fps": 60,
+          "quality": 0,
+          "paused": false,
+          "draws": 141,
+          "triangles": 405993
+        },
+        "shapes": [
+          [
+            "saloon close",
+            8104,
+            27264,
+            1
+          ],
+          [
+            "saloon distant",
+            1644,
+            5124,
+            6
+          ],
+          [
+            "taxi close",
+            8992,
+            28596,
+            2
+          ],
+          [
+            "taxi distant",
+            1716,
+            5232,
+            5
+          ],
+          [
+            "estate close",
+            8152,
+            27336,
+            0
+          ],
+          [
+            "estate distant",
+            1644,
+            5124,
+            5
+          ],
+          [
+            "van close",
+            7720,
+            26688,
+            0
+          ],
+          [
+            "van distant",
+            1644,
+            5124,
+            6
+          ],
+          [
+            "retriever close",
+            8848,
+            28380,
+            0
+          ],
+          [
+            "pedestrian",
+            1980,
+            0,
+            7
+          ],
+          [
+            "pedestrian",
+            2196,
+            0,
+            5
+          ],
+          [
+            "pedestrian",
+            2496,
+            0,
+            0
+          ],
+          [
+            "pedestrian",
+            2088,
+            0,
+            3
+          ],
+          [
+            "pedestrian",
+            9744,
+            0,
+            0
+          ],
+          [
+            "pedestrian",
+            10308,
+            0,
+            0
+          ],
+          [
+            "pedestrian",
+            12648,
+            0,
+            0
+          ],
+          [
+            "pedestrian",
+            10272,
+            0,
+            0
+          ]
+        ],
+        "marks": [
+          "survey-read",
+          "body-start",
+          "body-ready",
+          "cast-start",
+          "cast-cars",
+          "cast-ready",
+          "context",
+          "paint-begin",
+          "paint-sent",
+          "town-start",
+          "town-ready",
+          "nightline-2",
+          "nightline-3",
+          "prime-begin",
+          "prime-sent",
+          "traffic",
+          "body-used",
+          "vehicle",
+          "nightline-4",
+          "nightline-5"
+        ],
+        "started": true,
+        "valid": true,
+        "diff": {
+          "pixels": 181760,
+          "changed": 0,
+          "over": 0,
+          "peak": 0,
+          "absolute": 0,
+          "mean": 0
+        }
+      },
+      "late": {
+        "car": 1,
+        "loaded": [
+          1
+        ],
+        "stats": {
+          "fps": 60,
+          "quality": 0,
+          "paused": false,
+          "draws": 141,
+          "triangles": 405993
+        },
+        "shapes": [
+          [
+            "saloon close",
+            8104,
+            27264,
+            1
+          ],
+          [
+            "saloon distant",
+            1644,
+            5124,
+            6
+          ],
+          [
+            "taxi close",
+            8992,
+            28596,
+            2
+          ],
+          [
+            "taxi distant",
+            1716,
+            5232,
+            5
+          ],
+          [
+            "estate close",
+            8152,
+            27336,
+            0
+          ],
+          [
+            "estate distant",
+            1644,
+            5124,
+            5
+          ],
+          [
+            "van close",
+            7720,
+            26688,
+            0
+          ],
+          [
+            "van distant",
+            1644,
+            5124,
+            6
+          ],
+          [
+            "retriever close",
+            8848,
+            28380,
+            0
+          ],
+          [
+            "pedestrian",
+            1980,
+            0,
+            7
+          ],
+          [
+            "pedestrian",
+            2196,
+            0,
+            5
+          ],
+          [
+            "pedestrian",
+            2496,
+            0,
+            0
+          ],
+          [
+            "pedestrian",
+            2088,
+            0,
+            3
+          ],
+          [
+            "pedestrian",
+            9744,
+            0,
+            0
+          ],
+          [
+            "pedestrian",
+            10308,
+            0,
+            0
+          ],
+          [
+            "pedestrian",
+            12648,
+            0,
+            0
+          ],
+          [
+            "pedestrian",
+            10272,
+            0,
+            0
+          ]
+        ],
+        "marks": [
+          "nightline-2",
+          "context",
+          "town-start",
+          "town-ready",
+          "nightline-3",
+          "prime-begin",
+          "prime-sent",
+          "traffic",
+          "vehicle",
+          "paint-begin",
+          "paint-sent",
+          "nightline-4",
+          "nightline-5"
+        ],
+        "started": true,
+        "valid": true,
+        "diff": {
+          "pixels": 181760,
+          "changed": 0,
+          "over": 0,
+          "peak": 0,
+          "absolute": 0,
+          "mean": 0
+        }
+      }
+    }
+  },
+  {
+    "w": 568,
+    "h": 320,
+    "mode": "lite",
+    "car": 1,
+    "rain": true,
+    "observations": {
+      "34": {
+        "car": 1,
+        "loaded": [
+          1
+        ],
+        "stats": {
+          "fps": 60,
+          "quality": 0,
+          "paused": false,
+          "draws": 142,
+          "triangles": 405993
+        },
+        "shapes": [
+          [
+            "saloon close",
+            8104,
+            27264,
+            1
+          ],
+          [
+            "saloon distant",
+            1644,
+            5124,
+            6
+          ],
+          [
+            "taxi close",
+            8992,
+            28596,
+            2
+          ],
+          [
+            "taxi distant",
+            1716,
+            5232,
+            5
+          ],
+          [
+            "estate close",
+            8152,
+            27336,
+            0
+          ],
+          [
+            "estate distant",
+            1644,
+            5124,
+            5
+          ],
+          [
+            "van close",
+            7720,
+            26688,
+            0
+          ],
+          [
+            "van distant",
+            1644,
+            5124,
+            6
+          ],
+          [
+            "retriever close",
+            8848,
+            28380,
+            0
+          ],
+          [
+            "pedestrian",
+            1980,
+            0,
+            7
+          ],
+          [
+            "pedestrian",
+            2196,
+            0,
+            5
+          ],
+          [
+            "pedestrian",
+            2496,
+            0,
+            0
+          ],
+          [
+            "pedestrian",
+            2088,
+            0,
+            3
+          ],
+          [
+            "pedestrian",
+            9744,
+            0,
+            0
+          ],
+          [
+            "pedestrian",
+            10308,
+            0,
+            0
+          ],
+          [
+            "pedestrian",
+            12648,
+            0,
+            0
+          ],
+          [
+            "pedestrian",
+            10272,
+            0,
+            0
+          ]
+        ],
+        "marks": [
+          "body-start",
+          "body-ready",
+          "nightline-2",
+          "context",
+          "nightline-3",
+          "prime-begin",
+          "prime-sent",
+          "traffic",
+          "body-used",
+          "vehicle",
+          "paint-begin",
+          "paint-sent",
+          "nightline-4",
+          "nightline-5"
+        ],
+        "started": true,
+        "valid": true
+      },
+      "current": {
+        "car": 1,
+        "loaded": [
+          1
+        ],
+        "stats": {
+          "fps": 60,
+          "quality": 0,
+          "paused": false,
+          "draws": 142,
+          "triangles": 405993
+        },
+        "shapes": [
+          [
+            "saloon close",
+            8104,
+            27264,
+            1
+          ],
+          [
+            "saloon distant",
+            1644,
+            5124,
+            6
+          ],
+          [
+            "taxi close",
+            8992,
+            28596,
+            2
+          ],
+          [
+            "taxi distant",
+            1716,
+            5232,
+            5
+          ],
+          [
+            "estate close",
+            8152,
+            27336,
+            0
+          ],
+          [
+            "estate distant",
+            1644,
+            5124,
+            5
+          ],
+          [
+            "van close",
+            7720,
+            26688,
+            0
+          ],
+          [
+            "van distant",
+            1644,
+            5124,
+            6
+          ],
+          [
+            "retriever close",
+            8848,
+            28380,
+            0
+          ],
+          [
+            "pedestrian",
+            1980,
+            0,
+            7
+          ],
+          [
+            "pedestrian",
+            2196,
+            0,
+            5
+          ],
+          [
+            "pedestrian",
+            2496,
+            0,
+            0
+          ],
+          [
+            "pedestrian",
+            2088,
+            0,
+            3
+          ],
+          [
+            "pedestrian",
+            9744,
+            0,
+            0
+          ],
+          [
+            "pedestrian",
+            10308,
+            0,
+            0
+          ],
+          [
+            "pedestrian",
+            12648,
+            0,
+            0
+          ],
+          [
+            "pedestrian",
+            10272,
+            0,
+            0
+          ]
+        ],
+        "marks": [
+          "survey-read",
+          "body-start",
+          "body-ready",
+          "context",
+          "paint-begin",
+          "paint-sent",
+          "cast-start",
+          "cast-cars",
+          "cast-ready",
+          "town-start",
+          "town-ready",
+          "nightline-2",
+          "nightline-3",
+          "prime-begin",
+          "prime-sent",
+          "traffic",
+          "body-used",
+          "vehicle",
+          "nightline-4",
+          "nightline-5"
+        ],
+        "started": true,
+        "valid": true,
+        "diff": {
+          "pixels": 181760,
+          "changed": 0,
+          "over": 0,
+          "peak": 0,
+          "absolute": 0,
+          "mean": 0
+        }
+      },
+      "late": {
+        "car": 1,
+        "loaded": [
+          1
+        ],
+        "stats": {
+          "fps": 60,
+          "quality": 0,
+          "paused": false,
+          "draws": 142,
+          "triangles": 405993
+        },
+        "shapes": [
+          [
+            "saloon close",
+            8104,
+            27264,
+            1
+          ],
+          [
+            "saloon distant",
+            1644,
+            5124,
+            6
+          ],
+          [
+            "taxi close",
+            8992,
+            28596,
+            2
+          ],
+          [
+            "taxi distant",
+            1716,
+            5232,
+            5
+          ],
+          [
+            "estate close",
+            8152,
+            27336,
+            0
+          ],
+          [
+            "estate distant",
+            1644,
+            5124,
+            5
+          ],
+          [
+            "van close",
+            7720,
+            26688,
+            0
+          ],
+          [
+            "van distant",
+            1644,
+            5124,
+            6
+          ],
+          [
+            "retriever close",
+            8848,
+            28380,
+            0
+          ],
+          [
+            "pedestrian",
+            1980,
+            0,
+            7
+          ],
+          [
+            "pedestrian",
+            2196,
+            0,
+            5
+          ],
+          [
+            "pedestrian",
+            2496,
+            0,
+            0
+          ],
+          [
+            "pedestrian",
+            2088,
+            0,
+            3
+          ],
+          [
+            "pedestrian",
+            9744,
+            0,
+            0
+          ],
+          [
+            "pedestrian",
+            10308,
+            0,
+            0
+          ],
+          [
+            "pedestrian",
+            12648,
+            0,
+            0
+          ],
+          [
+            "pedestrian",
+            10272,
+            0,
+            0
+          ]
+        ],
+        "marks": [
+          "nightline-2",
+          "context",
+          "town-start",
+          "town-ready",
+          "nightline-3",
+          "prime-begin",
+          "prime-sent",
+          "traffic",
+          "vehicle",
+          "paint-begin",
+          "paint-sent",
+          "nightline-4",
+          "nightline-5"
+        ],
+        "started": true,
+        "valid": true,
+        "diff": {
+          "pixels": 181760,
+          "changed": 0,
+          "over": 0,
+          "peak": 0,
+          "absolute": 0,
+          "mean": 0
+        }
+      }
+    }
+  },
+  {
+    "w": 568,
+    "h": 320,
+    "mode": "lite",
+    "car": 2,
+    "rain": false,
+    "observations": {
+      "34": {
+        "car": 2,
+        "loaded": [
+          2
+        ],
+        "stats": {
+          "fps": 60,
+          "quality": 0,
+          "paused": false,
+          "draws": 142,
+          "triangles": 423608
+        },
+        "shapes": [
+          [
+            "saloon close",
+            8104,
+            27264,
+            1
+          ],
+          [
+            "saloon distant",
+            1644,
+            5124,
+            6
+          ],
+          [
+            "taxi close",
+            8992,
+            28596,
+            2
+          ],
+          [
+            "taxi distant",
+            1716,
+            5232,
+            5
+          ],
+          [
+            "estate close",
+            8152,
+            27336,
+            0
+          ],
+          [
+            "estate distant",
+            1644,
+            5124,
+            5
+          ],
+          [
+            "van close",
+            7720,
+            26688,
+            0
+          ],
+          [
+            "van distant",
+            1644,
+            5124,
+            6
+          ],
+          [
+            "retriever close",
+            8848,
+            28380,
+            0
+          ],
+          [
+            "pedestrian",
+            1980,
+            0,
+            7
+          ],
+          [
+            "pedestrian",
+            2196,
+            0,
+            5
+          ],
+          [
+            "pedestrian",
+            2496,
+            0,
+            0
+          ],
+          [
+            "pedestrian",
+            2088,
+            0,
+            3
+          ],
+          [
+            "pedestrian",
+            9744,
+            0,
+            0
+          ],
+          [
+            "pedestrian",
+            10308,
+            0,
+            0
+          ],
+          [
+            "pedestrian",
+            12648,
+            0,
+            0
+          ],
+          [
+            "pedestrian",
+            10272,
+            0,
+            0
+          ]
+        ],
+        "marks": [
+          "body-start",
+          "body-ready",
+          "nightline-2",
+          "context",
+          "nightline-3",
+          "prime-begin",
+          "prime-sent",
+          "traffic",
+          "body-used",
+          "vehicle",
+          "paint-begin",
+          "paint-sent",
+          "nightline-4",
+          "nightline-5"
+        ],
+        "started": true,
+        "valid": true
+      },
+      "current": {
+        "car": 2,
+        "loaded": [
+          2
+        ],
+        "stats": {
+          "fps": 60,
+          "quality": 0,
+          "paused": false,
+          "draws": 142,
+          "triangles": 423608
+        },
+        "shapes": [
+          [
+            "saloon close",
+            8104,
+            27264,
+            1
+          ],
+          [
+            "saloon distant",
+            1644,
+            5124,
+            6
+          ],
+          [
+            "taxi close",
+            8992,
+            28596,
+            2
+          ],
+          [
+            "taxi distant",
+            1716,
+            5232,
+            5
+          ],
+          [
+            "estate close",
+            8152,
+            27336,
+            0
+          ],
+          [
+            "estate distant",
+            1644,
+            5124,
+            5
+          ],
+          [
+            "van close",
+            7720,
+            26688,
+            0
+          ],
+          [
+            "van distant",
+            1644,
+            5124,
+            6
+          ],
+          [
+            "retriever close",
+            8848,
+            28380,
+            0
+          ],
+          [
+            "pedestrian",
+            1980,
+            0,
+            7
+          ],
+          [
+            "pedestrian",
+            2196,
+            0,
+            5
+          ],
+          [
+            "pedestrian",
+            2496,
+            0,
+            0
+          ],
+          [
+            "pedestrian",
+            2088,
+            0,
+            3
+          ],
+          [
+            "pedestrian",
+            9744,
+            0,
+            0
+          ],
+          [
+            "pedestrian",
+            10308,
+            0,
+            0
+          ],
+          [
+            "pedestrian",
+            12648,
+            0,
+            0
+          ],
+          [
+            "pedestrian",
+            10272,
+            0,
+            0
+          ]
+        ],
+        "marks": [
+          "survey-read",
+          "body-start",
+          "body-ready",
+          "context",
+          "paint-begin",
+          "paint-sent",
+          "cast-start",
+          "cast-cars",
+          "cast-ready",
+          "town-start",
+          "town-ready",
+          "nightline-2",
+          "nightline-3",
+          "prime-begin",
+          "prime-sent",
+          "traffic",
+          "body-used",
+          "vehicle",
+          "nightline-4",
+          "nightline-5"
+        ],
+        "started": true,
+        "valid": true,
+        "diff": {
+          "pixels": 181760,
+          "changed": 0,
+          "over": 0,
+          "peak": 0,
+          "absolute": 0,
+          "mean": 0
+        }
+      },
+      "late": {
+        "car": 2,
+        "loaded": [
+          2
+        ],
+        "stats": {
+          "fps": 60,
+          "quality": 0,
+          "paused": false,
+          "draws": 142,
+          "triangles": 423608
+        },
+        "shapes": [
+          [
+            "saloon close",
+            8104,
+            27264,
+            1
+          ],
+          [
+            "saloon distant",
+            1644,
+            5124,
+            6
+          ],
+          [
+            "taxi close",
+            8992,
+            28596,
+            2
+          ],
+          [
+            "taxi distant",
+            1716,
+            5232,
+            5
+          ],
+          [
+            "estate close",
+            8152,
+            27336,
+            0
+          ],
+          [
+            "estate distant",
+            1644,
+            5124,
+            5
+          ],
+          [
+            "van close",
+            7720,
+            26688,
+            0
+          ],
+          [
+            "van distant",
+            1644,
+            5124,
+            6
+          ],
+          [
+            "retriever close",
+            8848,
+            28380,
+            0
+          ],
+          [
+            "pedestrian",
+            1980,
+            0,
+            7
+          ],
+          [
+            "pedestrian",
+            2196,
+            0,
+            5
+          ],
+          [
+            "pedestrian",
+            2496,
+            0,
+            0
+          ],
+          [
+            "pedestrian",
+            2088,
+            0,
+            3
+          ],
+          [
+            "pedestrian",
+            9744,
+            0,
+            0
+          ],
+          [
+            "pedestrian",
+            10308,
+            0,
+            0
+          ],
+          [
+            "pedestrian",
+            12648,
+            0,
+            0
+          ],
+          [
+            "pedestrian",
+            10272,
+            0,
+            0
+          ]
+        ],
+        "marks": [
+          "nightline-2",
+          "context",
+          "town-start",
+          "town-ready",
+          "nightline-3",
+          "prime-begin",
+          "prime-sent",
+          "traffic",
+          "vehicle",
+          "paint-begin",
+          "paint-sent",
+          "nightline-4",
+          "nightline-5"
+        ],
+        "started": true,
+        "valid": true,
+        "diff": {
+          "pixels": 181760,
+          "changed": 0,
+          "over": 0,
+          "peak": 0,
+          "absolute": 0,
+          "mean": 0
+        }
+      }
+    }
+  },
+  {
+    "w": 568,
+    "h": 320,
+    "mode": "lite",
+    "car": 2,
+    "rain": true,
+    "observations": {
+      "34": {
+        "car": 2,
+        "loaded": [
+          2
+        ],
+        "stats": {
+          "fps": 60,
+          "quality": 0,
+          "paused": false,
+          "draws": 143,
+          "triangles": 423608
+        },
+        "shapes": [
+          [
+            "saloon close",
+            8104,
+            27264,
+            1
+          ],
+          [
+            "saloon distant",
+            1644,
+            5124,
+            6
+          ],
+          [
+            "taxi close",
+            8992,
+            28596,
+            2
+          ],
+          [
+            "taxi distant",
+            1716,
+            5232,
+            5
+          ],
+          [
+            "estate close",
+            8152,
+            27336,
+            0
+          ],
+          [
+            "estate distant",
+            1644,
+            5124,
+            5
+          ],
+          [
+            "van close",
+            7720,
+            26688,
+            0
+          ],
+          [
+            "van distant",
+            1644,
+            5124,
+            6
+          ],
+          [
+            "retriever close",
+            8848,
+            28380,
+            0
+          ],
+          [
+            "pedestrian",
+            1980,
+            0,
+            7
+          ],
+          [
+            "pedestrian",
+            2196,
+            0,
+            5
+          ],
+          [
+            "pedestrian",
+            2496,
+            0,
+            0
+          ],
+          [
+            "pedestrian",
+            2088,
+            0,
+            3
+          ],
+          [
+            "pedestrian",
+            9744,
+            0,
+            0
+          ],
+          [
+            "pedestrian",
+            10308,
+            0,
+            0
+          ],
+          [
+            "pedestrian",
+            12648,
+            0,
+            0
+          ],
+          [
+            "pedestrian",
+            10272,
+            0,
+            0
+          ]
+        ],
+        "marks": [
+          "nightline-2",
+          "context",
+          "nightline-3",
+          "prime-begin",
+          "prime-sent",
+          "traffic",
+          "vehicle",
+          "paint-begin",
+          "paint-sent",
+          "nightline-4",
+          "nightline-5"
+        ],
+        "started": true,
+        "valid": true
+      },
+      "current": {
+        "car": 2,
+        "loaded": [
+          2
+        ],
+        "stats": {
+          "fps": 60,
+          "quality": 0,
+          "paused": false,
+          "draws": 143,
+          "triangles": 423608
+        },
+        "shapes": [
+          [
+            "saloon close",
+            8104,
+            27264,
+            1
+          ],
+          [
+            "saloon distant",
+            1644,
+            5124,
+            6
+          ],
+          [
+            "taxi close",
+            8992,
+            28596,
+            2
+          ],
+          [
+            "taxi distant",
+            1716,
+            5232,
+            5
+          ],
+          [
+            "estate close",
+            8152,
+            27336,
+            0
+          ],
+          [
+            "estate distant",
+            1644,
+            5124,
+            5
+          ],
+          [
+            "van close",
+            7720,
+            26688,
+            0
+          ],
+          [
+            "van distant",
+            1644,
+            5124,
+            6
+          ],
+          [
+            "retriever close",
+            8848,
+            28380,
+            0
+          ],
+          [
+            "pedestrian",
+            1980,
+            0,
+            7
+          ],
+          [
+            "pedestrian",
+            2196,
+            0,
+            5
+          ],
+          [
+            "pedestrian",
+            2496,
+            0,
+            0
+          ],
+          [
+            "pedestrian",
+            2088,
+            0,
+            3
+          ],
+          [
+            "pedestrian",
+            9744,
+            0,
+            0
+          ],
+          [
+            "pedestrian",
+            10308,
+            0,
+            0
+          ],
+          [
+            "pedestrian",
+            12648,
+            0,
+            0
+          ],
+          [
+            "pedestrian",
+            10272,
+            0,
+            0
+          ]
+        ],
+        "marks": [
+          "survey-read",
+          "body-start",
+          "body-ready",
+          "context",
+          "paint-begin",
+          "paint-sent",
+          "cast-start",
+          "cast-cars",
+          "cast-ready",
+          "town-start",
+          "town-ready",
+          "nightline-2",
+          "nightline-3",
+          "prime-begin",
+          "prime-sent",
+          "traffic",
+          "body-used",
+          "vehicle",
+          "nightline-4",
+          "nightline-5"
+        ],
+        "started": true,
+        "valid": true,
+        "diff": {
+          "pixels": 181760,
+          "changed": 0,
+          "over": 0,
+          "peak": 0,
+          "absolute": 0,
+          "mean": 0
+        }
+      },
+      "late": {
+        "car": 2,
+        "loaded": [
+          2
+        ],
+        "stats": {
+          "fps": 60,
+          "quality": 0,
+          "paused": false,
+          "draws": 143,
+          "triangles": 423608
+        },
+        "shapes": [
+          [
+            "saloon close",
+            8104,
+            27264,
+            1
+          ],
+          [
+            "saloon distant",
+            1644,
+            5124,
+            6
+          ],
+          [
+            "taxi close",
+            8992,
+            28596,
+            2
+          ],
+          [
+            "taxi distant",
+            1716,
+            5232,
+            5
+          ],
+          [
+            "estate close",
+            8152,
+            27336,
+            0
+          ],
+          [
+            "estate distant",
+            1644,
+            5124,
+            5
+          ],
+          [
+            "van close",
+            7720,
+            26688,
+            0
+          ],
+          [
+            "van distant",
+            1644,
+            5124,
+            6
+          ],
+          [
+            "retriever close",
+            8848,
+            28380,
+            0
+          ],
+          [
+            "pedestrian",
+            1980,
+            0,
+            7
+          ],
+          [
+            "pedestrian",
+            2196,
+            0,
+            5
+          ],
+          [
+            "pedestrian",
+            2496,
+            0,
+            0
+          ],
+          [
+            "pedestrian",
+            2088,
+            0,
+            3
+          ],
+          [
+            "pedestrian",
+            9744,
+            0,
+            0
+          ],
+          [
+            "pedestrian",
+            10308,
+            0,
+            0
+          ],
+          [
+            "pedestrian",
+            12648,
+            0,
+            0
+          ],
+          [
+            "pedestrian",
+            10272,
+            0,
+            0
+          ]
+        ],
+        "marks": [
+          "nightline-2",
+          "context",
+          "town-start",
+          "town-ready",
+          "nightline-3",
+          "prime-begin",
+          "prime-sent",
+          "traffic",
+          "vehicle",
+          "paint-begin",
+          "paint-sent",
+          "nightline-4",
+          "nightline-5"
+        ],
+        "started": true,
+        "valid": true,
+        "diff": {
+          "pixels": 181760,
+          "changed": 0,
+          "over": 0,
+          "peak": 0,
+          "absolute": 0,
+          "mean": 0
+        }
+      }
+    }
+  }
+]

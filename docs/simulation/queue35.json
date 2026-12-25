@@ -1,0 +1,694 @@
+[
+  {
+    "case": "script",
+    "width": 390,
+    "height": 844,
+    "summer": false,
+    "count": 1,
+    "files": 15,
+    "status": "주행 파일 불러오는 중　14 / 15",
+    "value": 1.8866666666666667,
+    "vehicle": [
+      136,
+      460,
+      179,
+      477
+    ],
+    "route": [
+      43,
+      478,
+      347,
+      481
+    ],
+    "message": [
+      108,
+      547,
+      282,
+      565
+    ],
+    "isBooted": false
+  },
+  {
+    "case": "script",
+    "width": 1330,
+    "height": 790,
+    "summer": true,
+    "count": 1,
+    "files": 16,
+    "status": "주행 파일 불러오는 중　15 / 16",
+    "value": 1.890625,
+    "vehicle": [
+      590,
+      449,
+      645,
+      471
+    ],
+    "route": [
+      470,
+      472,
+      860,
+      475
+    ],
+    "message": [
+      578,
+      538,
+      752,
+      556
+    ],
+    "isBooted": false
+  },
+  {
+    "case": "script",
+    "width": 568,
+    "height": 320,
+    "summer": false,
+    "count": 1,
+    "files": 15,
+    "status": "주행 파일 불러오는 중　14 / 15",
+    "value": 1.8866666666666667,
+    "vehicle": [
+      225,
+      173,
+      280,
+      194
+    ],
+    "route": [
+      156,
+      195,
+      412,
+      198
+    ],
+    "message": [
+      197,
+      243,
+      371,
+      261
+    ],
+    "isBooted": false
+  },
+  {
+    "case": "script",
+    "width": 320,
+    "height": 568,
+    "summer": true,
+    "count": 1,
+    "files": 16,
+    "status": "주행 파일 불러오는 중　15 / 16",
+    "value": 1.890625,
+    "vehicle": [
+      111,
+      311,
+      149,
+      325
+    ],
+    "route": [
+      35,
+      326,
+      285,
+      329
+    ],
+    "message": [
+      73,
+      383,
+      247,
+      401
+    ],
+    "isBooted": false
+  },
+  {
+    "case": "district",
+    "previous": true,
+    "menu": false,
+    "requests": 1,
+    "loaded": true,
+    "busy": false,
+    "stage": 9,
+    "modal": false,
+    "photo": true,
+    "west": false
+  },
+  {
+    "case": "recover",
+    "previous": true,
+    "menu": false,
+    "survey": {
+      "raw": 3416,
+      "buildings": 3415,
+      "west": false
+    },
+    "photos": 1,
+    "paused": false
+  },
+  {
+    "case": "district",
+    "previous": true,
+    "menu": true,
+    "requests": 1,
+    "loaded": true,
+    "busy": false,
+    "stage": 9,
+    "modal": false,
+    "photo": true,
+    "west": false
+  },
+  {
+    "case": "recover",
+    "previous": true,
+    "menu": true,
+    "survey": {
+      "raw": 3416,
+      "buildings": 3415,
+      "west": false
+    },
+    "photos": 1,
+    "paused": false
+  },
+  {
+    "case": "district",
+    "previous": false,
+    "menu": false,
+    "requests": 1,
+    "loaded": true,
+    "busy": false,
+    "stage": 9,
+    "modal": false,
+    "photo": true,
+    "west": false
+  },
+  {
+    "case": "recover",
+    "previous": false,
+    "menu": false,
+    "survey": {
+      "raw": 3416,
+      "buildings": 3415,
+      "west": false
+    },
+    "photos": 1,
+    "paused": false
+  },
+  {
+    "case": "district",
+    "previous": false,
+    "menu": true,
+    "requests": 1,
+    "loaded": true,
+    "busy": false,
+    "stage": 9,
+    "modal": false,
+    "photo": true,
+    "west": false
+  },
+  {
+    "case": "recover",
+    "previous": false,
+    "menu": true,
+    "survey": {
+      "raw": 3416,
+      "buildings": 3415,
+      "west": false
+    },
+    "photos": 1,
+    "paused": false
+  },
+  {
+    "case": "menu",
+    "mode": "district-first",
+    "button": "side",
+    "first": {
+      "stage": 0,
+      "name": "선릉역 · 역삼역",
+      "pause": true
+    },
+    "final": {
+      "stage": 6,
+      "ready": true,
+      "west": true,
+      "dialog": false
+    },
+    "attempts": 1
+  },
+  {
+    "case": "menu",
+    "mode": "crew-first",
+    "button": "echo",
+    "first": {
+      "stage": 0,
+      "name": "선릉역 · 역삼역",
+      "pause": true
+    },
+    "final": {
+      "stage": 7,
+      "ready": true,
+      "west": true,
+      "dialog": false
+    },
+    "attempts": 1
+  },
+  {
+    "case": "menu",
+    "mode": "cancel",
+    "button": "paper",
+    "first": {
+      "stage": 0,
+      "name": "해솔의 장비",
+      "pause": true
+    },
+    "final": {
+      "stage": 8,
+      "ready": true,
+      "west": true,
+      "dialog": false
+    },
+    "attempts": 1
+  },
+  {
+    "case": "menu",
+    "mode": "retry",
+    "button": "summer",
+    "first": {
+      "stage": 0,
+      "name": "해솔의 장비",
+      "pause": true
+    },
+    "final": {
+      "stage": 9,
+      "ready": true,
+      "west": false,
+      "dialog": false
+    },
+    "attempts": 2
+  },
+  {
+    "case": "time",
+    "run": 0,
+    "slow": true,
+    "previous": true,
+    "active": 7258,
+    "visible": 7308,
+    "pressed": 7448,
+    "tap": 7470,
+    "changes": [
+      [
+        "active",
+        true,
+        7308
+      ]
+    ],
+    "rendered": 218974,
+    "marks": {
+      "body-start": 4687,
+      "body-ready": 5044,
+      "nightline-2": 5234,
+      "nightline-3": 5586,
+      "traffic": 5814,
+      "body-used": 5818,
+      "vehicle": 5818,
+      "nightline-4": 5886,
+      "nightline-5": 7258
+    },
+    "files": [
+      [
+        "engine-0729ff409292.js",
+        176,
+        4660,
+        141212
+      ],
+      [
+        "crew-kit-WTEJIUTJ.js",
+        197,
+        4505,
+        129236
+      ],
+      [
+        "chunk-NGF6YBB4.js",
+        507,
+        1048,
+        8095
+      ],
+      [
+        "chunk-67BA5QHS.js",
+        507,
+        1001,
+        7374
+      ],
+      [
+        "chunk-I7CDC6LE.js",
+        507,
+        2164,
+        34298
+      ],
+      [
+        "chunk-PVUXURBL.js",
+        507,
+        4780,
+        137613
+      ],
+      [
+        "chunk-YVPOBL6S.js",
+        507,
+        1852,
+        14354
+      ],
+      [
+        "game.js",
+        507,
+        3796,
+        71428
+      ]
+    ]
+  },
+  {
+    "case": "time",
+    "run": 0,
+    "slow": true,
+    "previous": false,
+    "active": 6512,
+    "visible": 6569,
+    "pressed": 6740,
+    "tap": 6763,
+    "changes": [
+      [
+        "active",
+        true,
+        6569
+      ]
+    ],
+    "rendered": 218974,
+    "marks": {
+      "body-start": 4544,
+      "body-ready": 4877,
+      "nightline-2": 5154,
+      "nightline-3": 5158,
+      "traffic": 5230,
+      "body-used": 5234,
+      "vehicle": 5235,
+      "nightline-4": 5252,
+      "nightline-5": 6512
+    },
+    "files": [
+      [
+        "engine-fdec28161d63.js",
+        180,
+        2948,
+        63995
+      ],
+      [
+        "crew-kit-MEH6WNWG.js",
+        184,
+        4812,
+        129282
+      ],
+      [
+        "chunk-F6H5VIEV.js",
+        317,
+        2806,
+        52896
+      ],
+      [
+        "chunk-RDQVKA6J.js",
+        317,
+        3189,
+        61621
+      ],
+      [
+        "chunk-KQMFXM7W.js",
+        545,
+        755,
+        1215
+      ],
+      [
+        "device-f21ce7f537d6.js",
+        545,
+        4148,
+        79032
+      ],
+      [
+        "chunk-54Y3D2OD.js",
+        545,
+        972,
+        509
+      ],
+      [
+        "chunk-FQHHF6NC.js",
+        546,
+        1333,
+        3825
+      ],
+      [
+        "chunk-ESC5ABED.js",
+        546,
+        1688,
+        3641
+      ],
+      [
+        "chunk-OBZIHOHS.js",
+        546,
+        2624,
+        16108
+      ],
+      [
+        "chunk-23PWMNO2.js",
+        546,
+        3130,
+        3601
+      ],
+      [
+        "chunk-JQUBI7AQ.js",
+        546,
+        3227,
+        2366
+      ],
+      [
+        "chunk-4X4M6NZJ.js",
+        546,
+        4081,
+        31506
+      ],
+      [
+        "chunk-YVPOBL6S.js",
+        546,
+        3933,
+        14354
+      ],
+      [
+        "chunk-5G7CFPQZ.js",
+        546,
+        4292,
+        23895
+      ],
+      [
+        "game.js",
+        547,
+        4882,
+        61853
+      ]
+    ]
+  },
+  {
+    "case": "time",
+    "run": 0,
+    "slow": false,
+    "previous": true,
+    "active": 1456,
+    "visible": 1469,
+    "pressed": 1566,
+    "tap": 1570,
+    "changes": [
+      [
+        "active",
+        true,
+        1469
+      ]
+    ],
+    "rendered": 218974,
+    "marks": {
+      "body-start": 693,
+      "body-ready": 787,
+      "nightline-2": 837,
+      "nightline-3": 932,
+      "traffic": 994,
+      "body-used": 995,
+      "vehicle": 995,
+      "nightline-4": 1037,
+      "nightline-5": 1456
+    },
+    "files": [
+      [
+        "engine-0729ff409292.js",
+        75,
+        687,
+        141212
+      ],
+      [
+        "crew-kit-WTEJIUTJ.js",
+        76,
+        664,
+        129236
+      ],
+      [
+        "chunk-NGF6YBB4.js",
+        113,
+        223,
+        8095
+      ],
+      [
+        "chunk-67BA5QHS.js",
+        113,
+        216,
+        7374
+      ],
+      [
+        "chunk-I7CDC6LE.js",
+        113,
+        349,
+        34298
+      ],
+      [
+        "chunk-PVUXURBL.js",
+        113,
+        697,
+        137613
+      ],
+      [
+        "chunk-YVPOBL6S.js",
+        113,
+        361,
+        14354
+      ],
+      [
+        "game.js",
+        113,
+        597,
+        71428
+      ]
+    ]
+  },
+  {
+    "case": "time",
+    "run": 0,
+    "slow": false,
+    "previous": false,
+    "active": 1347,
+    "visible": 1371,
+    "pressed": 1467,
+    "tap": 1471,
+    "changes": [
+      [
+        "active",
+        true,
+        1371
+      ]
+    ],
+    "rendered": 218974,
+    "marks": {
+      "body-start": 577,
+      "body-ready": 668,
+      "nightline-2": 887,
+      "nightline-3": 888,
+      "traffic": 912,
+      "body-used": 913,
+      "vehicle": 913,
+      "nightline-4": 947,
+      "nightline-5": 1347
+    },
+    "files": [
+      [
+        "engine-fdec28161d63.js",
+        69,
+        437,
+        63995
+      ],
+      [
+        "crew-kit-MEH6WNWG.js",
+        70,
+        625,
+        129282
+      ],
+      [
+        "chunk-F6H5VIEV.js",
+        85,
+        421,
+        52896
+      ],
+      [
+        "chunk-RDQVKA6J.js",
+        85,
+        455,
+        61621
+      ],
+      [
+        "device-f21ce7f537d6.js",
+        95,
+        517,
+        79032
+      ],
+      [
+        "chunk-KQMFXM7W.js",
+        95,
+        164,
+        1215
+      ],
+      [
+        "chunk-54Y3D2OD.js",
+        95,
+        233,
+        509
+      ],
+      [
+        "chunk-FQHHF6NC.js",
+        95,
+        320,
+        3825
+      ],
+      [
+        "chunk-ESC5ABED.js",
+        95,
+        407,
+        3641
+      ],
+      [
+        "chunk-23PWMNO2.js",
+        95,
+        520,
+        3601
+      ],
+      [
+        "chunk-OBZIHOHS.js",
+        95,
+        532,
+        16108
+      ],
+      [
+        "chunk-4X4M6NZJ.js",
+        95,
+        572,
+        31506
+      ],
+      [
+        "chunk-JQUBI7AQ.js",
+        95,
+        530,
+        2366
+      ],
+      [
+        "chunk-YVPOBL6S.js",
+        95,
+        628,
+        14354
+      ],
+      [
+        "chunk-5G7CFPQZ.js",
+        95,
+        650,
+        23895
+      ],
+      [
+        "game.js",
+        95,
+        694,
+        61853
+      ]
+    ]
+  }
+]

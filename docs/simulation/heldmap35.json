@@ -1,0 +1,243 @@
+[
+  {
+    "mode": "offline",
+    "initial": {
+      "raw": 3416,
+      "buildings": 3415,
+      "west": false
+    },
+    "seed": {
+      "maxError": 4.440892098500626e-16,
+      "sites": 167,
+      "props": 377,
+      "checks": 34848,
+      "blocked": 12969,
+      "diffs": 0
+    },
+    "final": {
+      "raw": 3416,
+      "buildings": 3415,
+      "west": false
+    },
+    "full": {
+      "maxError": 4.440892098500626e-16,
+      "sites": 167,
+      "props": 377,
+      "checks": 88836,
+      "blocked": 33873,
+      "diffs": 0
+    },
+    "totals": {
+      "geometries": 765,
+      "vertices": 1928902,
+      "instances": 50443,
+      "triangles": 896064
+    },
+    "cells": 340,
+    "marks": [],
+    "slices": [],
+    "hits": [],
+    "errors": []
+  },
+  {
+    "mode": "held",
+    "initial": {
+      "raw": 1221,
+      "buildings": 1220,
+      "west": true
+    },
+    "seed": {
+      "maxError": 4.440892098500626e-16,
+      "sites": 167,
+      "props": 377,
+      "checks": 34848,
+      "blocked": 12969,
+      "diffs": 0
+    },
+    "final": {
+      "raw": 3416,
+      "buildings": 3415,
+      "west": false
+    },
+    "full": {
+      "maxError": 4.440892098500626e-16,
+      "sites": 167,
+      "props": 377,
+      "checks": 88836,
+      "blocked": 33873,
+      "diffs": 0
+    },
+    "totals": {
+      "geometries": 765,
+      "vertices": 1928902,
+      "instances": 50443,
+      "triangles": 896064
+    },
+    "cells": 340,
+    "marks": [
+      [
+        "west-start",
+        1840
+      ],
+      [
+        "west-ready",
+        2023
+      ]
+    ],
+    "slices": [
+      [
+        "index",
+        3.1
+      ],
+      [
+        "shops",
+        3
+      ],
+      [
+        "buildings",
+        3.2
+      ],
+      [
+        "shops",
+        3.5
+      ],
+      [
+        "shops",
+        3.2
+      ],
+      [
+        "shops",
+        3.5
+      ],
+      [
+        "buildings",
+        3.4
+      ],
+      [
+        "instances",
+        3.1
+      ],
+      [
+        "instances",
+        3
+      ],
+      [
+        "instances",
+        3
+      ],
+      [
+        "map",
+        3.6
+      ],
+      [
+        "complete",
+        0.1
+      ]
+    ],
+    "hits": [
+      "west.json?v=3b9a51a30bad"
+    ],
+    "errors": []
+  },
+  {
+    "mode": "corrupt",
+    "initial": {
+      "raw": 1221,
+      "buildings": 1220,
+      "west": true
+    },
+    "seed": {
+      "maxError": 4.440892098500626e-16,
+      "sites": 167,
+      "props": 377,
+      "checks": 34848,
+      "blocked": 12969,
+      "diffs": 0
+    },
+    "final": {
+      "raw": 3416,
+      "buildings": 3415,
+      "west": false
+    },
+    "full": {
+      "maxError": 4.440892098500626e-16,
+      "sites": 167,
+      "props": 377,
+      "checks": 88836,
+      "blocked": 33873,
+      "diffs": 0
+    },
+    "totals": {
+      "geometries": 765,
+      "vertices": 1928902,
+      "instances": 50443,
+      "triangles": 896064
+    },
+    "cells": 340,
+    "marks": [
+      [
+        "west-start",
+        1908
+      ],
+      [
+        "west-ready",
+        2091
+      ]
+    ],
+    "slices": [
+      [
+        "buildings",
+        3.8
+      ],
+      [
+        "shops",
+        3.4
+      ],
+      [
+        "shops",
+        3.3
+      ],
+      [
+        "shops",
+        3
+      ],
+      [
+        "buildings",
+        3.1
+      ],
+      [
+        "buildings",
+        3.1
+      ],
+      [
+        "buildings",
+        4.9
+      ],
+      [
+        "labels",
+        3.1
+      ],
+      [
+        "instances",
+        3
+      ],
+      [
+        "instances",
+        3
+      ],
+      [
+        "map",
+        3.6
+      ],
+      [
+        "complete",
+        0
+      ]
+    ],
+    "hits": [
+      "west.json?v=3b9a51a30bad",
+      "west.json?v=3b9a51a30bad"
+    ],
+    "errors": []
+  }
+]

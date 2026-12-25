@@ -109,11 +109,12 @@ const splitPerimeter = {
 }
 const pictures = pageImages()
 const engine = await renderModule()
+const warmEntries = ['early-body.js', 'early-display.js', 'early-survey.js', 'early-city.js']
 const [embedded, web] = await Promise.all([
   build({ ...shared, loader: { ...loaders, '.jpg': 'dataurl' }, plugins: [packMap] }),
   build({
     ...shared,
-    entryPoints: ['src/game.js', 'src/early-body.js'],
+    entryPoints: ['src/game.js', ...warmEntries.map((name) => 'src/' + name)],
     loader: loaders,
     logOverride: { 'import-is-undefined': 'error' },
     charset: 'utf8',
@@ -141,17 +142,13 @@ if (!entry || entry.contents.length > 3500000)
 const previous = previousRelease()
 const releases = reuseStages(web, engine, previous)
 const version = id(releases.linked.get('game.js'))
-const early = releases.linked.get('early-body.js')
-if (!early || early.length > 1800 || early.includes('</script'))
-  throw Error('Early vehicle entry must remain a short local import')
-releases.linked.delete('early-body.js')
 const stagePaths = Object.entries(web.metafile.outputs).filter(
   ([k]) => k.startsWith('dist/stages/') && k.endsWith('.js')
 )
 const kitPath = stagePaths.find(([, info]) => info.entryPoint === 'src/crew-kit.js')?.[0].slice(5)
 const grovePath = stagePaths.find(([, info]) => info.entryPoint === 'src/grove-scene.js')?.[0].slice(5)
 if (!kitPath || !grovePath) throw Error('Missing character or garden module')
-const eager = new Set([engine.path])
+const eager = new Set([engine.path, engine.device])
 function visit(path) {
   for (const item of web.metafile.outputs[path].imports) {
     if (item.kind !== 'import-statement' || item.external) continue
@@ -163,19 +160,31 @@ function visit(path) {
 }
 visit('dist/game.js')
 const preload = (path) => '<link rel="modulepreload" href="' + path + '" fetchpriority="high">'
+// Parse the street bundles after the first style sheet. This lets the
+// browser start with geometry alone, then work on Samseong while it
+// finishes fetching the driver and simulation. No timers or duplicate URLs.
+const cityChunks = [...eager].filter((path) => {
+  const files = web.metafile.outputs['dist/' + path]?.inputs
+  return files && (files['src/city.js'] || files['data/corridor.json'])
+})
+if (cityChunks.length !== 2) throw Error('Expected separate corridor and streets')
+const cityLinks = cityChunks.map(releases.path).map(preload).join('')
 const preloads = [...eager]
-  .filter((path) => path !== engine.path)
+  .filter((path) => path !== engine.path && !cityChunks.includes(path))
   .map(releases.path)
   .map(preload)
   .join('')
-// Give the shared renderer the head of the document. The car can be
-// assembled while the browser still receives the corridor, without any
-// duplicate entry points or a timer on fast and cached visits.
-const warmCar = '<script type="module" async>' + early + '</script>'
-const driveScripts = preloads + preload('game.js') + warmCar
-for (const branch of web.metafile.outputs['dist/early-body.js'].imports) {
-  if (!eager.has(branch.path.slice(5))) throw Error('Unexpected early dependency ' + branch.path)
-}
+const starters = warmEntries.map((name) => {
+  const code = releases.linked.get(name)
+  if (!code || code.length > 1800 || /<\/script/i.test(code))
+    throw Error('Unsafe or missing bootstrap ' + name)
+  releases.linked.delete(name)
+  for (const item of web.metafile.outputs['dist/' + name].imports) {
+    if (!eager.has(item.path.slice(5))) throw Error('Unexpected early dependency ' + item.path)
+  }
+  return '<script type="module" async>' + code + '</script>'
+})
+const driveScripts = preloads + preload('game.js') + starters.join('')
 const originalCSS = css.replace(
   'src: url(fonts/lean.woff2);',
   `src:url(fonts/initial.woff2); font-display:swap; }
@@ -218,7 +227,9 @@ const webHTML = html
     () =>
       '<style>' +
       instantCSS +
-      '</style><template id="webFonts"><style>' +
+      '</style>' +
+      cityLinks +
+      '<template id="webFonts"><style>' +
       faces.join('') +
       '</style></template>'
   )
@@ -230,14 +241,16 @@ for (const dir of ['dist', 'play']) {
   mkdirSync(dir + '/fonts', { recursive: true })
   for (const [name, text] of releases.linked) writeFileSync(dir + '/' + name, text)
   writeFileSync(dir + '/' + engine.path, engine.data)
+  writeFileSync(dir + '/' + engine.device, engine.driver)
   // Only Pages needs the previous release. Retire older assets and all
   // intermediate bundles outside the distribution.
   for (const file of readdirSync(dir + '/stages')) {
     if (
-      !/^(?:(?:crew-kit|grove-scene|chunk)-[A-Z0-9]{8}|engine-[a-f0-9]{12})\.js$/.test(file) ||
+      !/^(?:(?:crew-kit|grove-scene|chunk)-[A-Z0-9]{8}|(?:engine|device)-[a-f0-9]{12})\.js$/.test(file) ||
       (dir === 'play' && previous['stages/' + file]) ||
       releases.linked.has('stages/' + file) ||
-      'stages/' + file === engine.path
+      'stages/' + file === engine.path ||
+      'stages/' + file === engine.device
     )
       continue
     const old = dir + '/stages/' + file
@@ -318,6 +331,10 @@ writeFileSync(
 writeFileSync(
   'dist/showcase/gallery/v34/garden.html',
   readFileSync('gallery/v34/garden.html', 'utf8').replaceAll('href="../../play/', 'href="../../../')
+)
+writeFileSync(
+  'dist/showcase/gallery/v35/pass.html',
+  readFileSync('gallery/v35/pass.html', 'utf8').replaceAll('href="../../play/', 'href="../../../')
 )
 mkdirSync('dist/showcase/public/fonts', { recursive: true })
 writeFileSync(

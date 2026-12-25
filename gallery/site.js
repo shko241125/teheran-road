@@ -66,6 +66,7 @@ function select(i) {
   const launch = by('sceneLink')
   const studio = chapter.id === '14' && document.documentElement.dataset.studio
   const extra = {
+    35: ['차 골라 초대하기', ''],
     34: ['물시계 정원 걷기', '?visit=grove'],
     33: ['핸들 직접 돌리기', '?studio=helm'],
     32: ['해솔의 무전 보기', '?studio=radio'],
@@ -98,6 +99,7 @@ function select(i) {
   if (extra) {
     launch.firstChild.textContent = extra[0] + ' '
     const replay = {
+      35: 'gallery/v35/pass.html',
       31: 'gallery/v31/departure.html',
       27: 'gallery/invite.html',
       26: 'gallery/v26/road.html',

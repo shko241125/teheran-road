@@ -29,6 +29,19 @@ test('all published JS resolves from the project subdirectory with a separate re
   const engine = links.find((name) => name.startsWith('stages/engine-'))
   assert.equal(engine, 'stages/engine-' + hash('play/' + engine) + '.js')
   assert.ok(links.includes(app) && !links.includes(runtime))
+  const device = links.find((name) => name.startsWith('stages/device-'))
+  assert.equal(device, 'stages/device-' + hash('play/' + device) + '.js')
+  assert.ok(read('play/' + device).includes('./' + engine.slice(7)))
+  assert.equal(new Set(links).size, links.length)
+  const early = [...html.matchAll(/<script type="module" async>([\s\S]*?)<\/script>/g)].map((m) => m[1])
+  assert.equal(early.length, 4)
+  for (const script of early) {
+    for (const [, module] of script.matchAll(/"\.\/(stages\/[^"]+\.js)"/g))
+      assert.ok(links.includes(module), module)
+  }
+  for (const name of [engine, device]) assert.equal(links.filter((n) => n === name).length, 1)
+  assert.ok(html.indexOf(engine) < html.indexOf('<style>'))
+  assert.ok(html.indexOf(device) > html.indexOf('</style>'))
   const check = await build({
     entryPoints: ['play/game.js'],
     format: 'esm',
@@ -41,7 +54,8 @@ test('all published JS resolves from the project subdirectory with a separate re
   assert.ok(inputs.includes('play/' + runtime) && inputs.includes('play/' + engine))
   assert.ok(inputs.every((n) => n.startsWith('play/')))
   assert.equal(inputs.filter((n) => n.includes('/engine-')).length, 1)
-  for (const path of inputs) assert.ok(!read(path).includes('teheran-engine/'), path)
+  assert.equal(inputs.filter((n) => n.includes('/device-')).length, 1)
+  for (const path of inputs) assert.ok(!/teheran-(engine|device)\//.test(read(path)), path)
 })
 test('the source map inventory is available without embedding unused fixtures into the web boot', () => {
   const publicData = readFileSync('play/data/details.json')

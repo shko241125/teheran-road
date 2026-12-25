@@ -1,0 +1,117 @@
+{
+  "events": [
+    [
+      "keydown",
+      "KeyW",
+      442,
+      "visible"
+    ],
+    [
+      "resize",
+      "",
+      449,
+      "visible"
+    ],
+    [
+      "resize",
+      "",
+      550,
+      "visible"
+    ],
+    [
+      "resize",
+      "",
+      597,
+      "visible"
+    ],
+    [
+      "resize",
+      "",
+      631,
+      "visible"
+    ],
+    [
+      "resize",
+      "",
+      665,
+      "visible"
+    ],
+    [
+      "resize",
+      "",
+      697,
+      "visible"
+    ],
+    [
+      "resize",
+      "",
+      731,
+      "visible"
+    ],
+    [
+      "keyup",
+      "KeyW",
+      1768,
+      "visible"
+    ]
+  ],
+  "samples": [
+    {
+      "width": 1360,
+      "stick": false,
+      "gas": 1,
+      "speed": 3.119555598292783,
+      "z": 2476.956692065774,
+      "paused": false
+    },
+    {
+      "width": 820,
+      "stick": true,
+      "gas": 1,
+      "speed": 5.613737587689756,
+      "z": 2476.870096460152,
+      "paused": false
+    },
+    {
+      "width": 821,
+      "stick": false,
+      "gas": 1,
+      "speed": 6.86000078381848,
+      "z": 2476.8094941469567,
+      "paused": false
+    },
+    {
+      "width": 390,
+      "stick": true,
+      "gas": 1,
+      "speed": 8.105547535005703,
+      "z": 2476.7373636654584,
+      "paused": false
+    },
+    {
+      "width": 1180,
+      "stick": false,
+      "gas": 1,
+      "speed": 9.350254738349879,
+      "z": 2476.6537125477776,
+      "paused": false
+    },
+    {
+      "width": 640,
+      "stick": true,
+      "gas": 1,
+      "speed": 10.593999614478687,
+      "z": 2476.5585494538695,
+      "paused": false
+    },
+    {
+      "width": 1360,
+      "stick": false,
+      "gas": 1,
+      "speed": 11.836659755839728,
+      "z": 2476.4518841726617,
+      "paused": false
+    }
+  ],
+  "released": true
+}

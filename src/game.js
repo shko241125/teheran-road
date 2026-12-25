@@ -1,3 +1,5 @@
+import { applyInvitation } from './ride.js'
+import { display } from './display.js'
 import { streetSites, avenueProps } from './transit-layout.js'
 import { prime } from './prime.js'
 import { westSurvey } from './west.js'
@@ -20,7 +22,7 @@ import register from '../data/register.json' with { type: 'json' }
 import mapData from '../data/corridor.json' with { type: 'json' }
 import districtData from '../data/district.json' with { type: 'json' }
 import footpathData from '../data/footpaths.json' with { type: 'json' }
-import { skyline } from './skyline.js'
+import { firstStreet } from './first-street.js'
 import dataCredit from '../public/licenses/Data.txt'
 import threeCredit from '../public/licenses/Three.txt'
 import uiCredit from '../public/licenses/Pretendard.txt'
@@ -28,10 +30,8 @@ import speedCredit from '../public/licenses/Barlow.txt'
 import binary from './sim.wasm'
 import { stepTime, clamp } from './sim.js'
 import { thumbPad } from './thumb-pad.js'
-import { buildCity } from './city.js'
 import { area, center, fillBuildings, buildings } from './world.js'
 import { Session, badges, gates, relay, distance, angleDelta } from './session.js'
-import { atmosphere } from './sky.js'
 import { crewGate } from './crew-gate.js'
 import { traffic } from './motorpool.js'
 import { pedestrians } from './crowd.js'
@@ -50,9 +50,8 @@ import { updateTrip } from './trip.js'
 import driveGrid from '../data/drive-grid.json' with { type: 'json' }
 const boot = window.sceneBoot
 boot(2, '삼성역과 도로를 준비하는 중')
-const shower = new URLSearchParams(location.search).get('weather') === 'shower'
-const seasonal = {}
-const lite = new URLSearchParams(location.search).get('lite') === '1'
+const launchParams = new URLSearchParams(location.search)
+const { renderer, camera, canvas, lite, touch, painted } = display()
 const $ = (id) => document.getElementById(id)
 const text = (id, value) => {
   if ($(id).textContent !== value) $(id).textContent = value
@@ -94,7 +93,6 @@ $('credits').ontoggle = () => {
   }
   prepareDistrict()
 }
-const touch = matchMedia('(pointer:coarse)').matches
 let motion = !matchMedia('(prefers-reduced-motion: reduce)').matches
 const pressed = new Set(),
   touchPressed = new Set()
@@ -122,7 +120,11 @@ const toast = (msg) => {
   clearTimeout(notice)
   notice = setTimeout(() => $('toast').classList.remove('show'), 2300)
 }
-function save(g) {
+function save(g, choice) {
+  if (choice === 'vehicle') {
+    delete seasonal.car
+    delete seasonal.paint
+  }
   try {
     localStorage.setItem('nightline-paper', JSON.stringify([g.paperBest, g.paperReplies, g.summerBest]))
     localStorage.setItem(
@@ -142,8 +144,8 @@ function save(g) {
         precip: seasonal.precip ?? g.precip,
         helmet: g.helmet !== false,
         climb: !!g.climb,
-        car: g.vehicleId,
-        paint: g.paint,
+        car: seasonal.car ?? g.vehicleId,
+        paint: seasonal.paint ?? g.paint,
       })
     )
   } catch {}
@@ -192,31 +194,8 @@ try {
   if (typeof prefs.motion === 'boolean') motion = prefs.motion
   if (typeof prefs.steer === 'boolean') game.steeringAssist = prefs.steer
 } catch {}
-if (shower) {
-  seasonal.lighting = game.lighting
-  seasonal.precip = game.precip
-  game.lighting = 2
-  game.precip = 3
-}
-const canvas = $('game')
-let renderer
-try {
-  renderer = new T.WebGLRenderer({
-    canvas,
-    antialias: !touch && !lite,
-    powerPreference: 'high-performance',
-  })
-} catch (e) {
-  window.startupIssue('WebGL 2를 시작할 수 없습니다. 브라우저의 하드웨어 가속을 확인해 주세요.')
-  throw e
-}
-renderer.info.autoReset = false
-const scene = new T.Scene(),
-  camera = new T.PerspectiveCamera(61, 1, 0.075, 1800)
-performance.mark('context')
-const render = atmosphere(scene),
-  drawSkyline = skyline(scene),
-  updateCity = buildCity(scene, mapData.west?.seam)
+const seasonal = applyInvitation(game, launchParams)
+const { scene, render, drawSkyline, updateCity } = firstStreet()
 const west = westSurvey(mapData, function* (rows) {
   performance.mark('west-start')
   fillBuildings(rows)
@@ -306,7 +285,7 @@ function getVehicle(id, build = true) {
 let cabinDetail = null
 let player = getVehicle(game.vehicleId)
 performance.mark('vehicle')
-prime(renderer, scene, camera, quality, player.root)
+if (painted !== player) prime(renderer, scene, camera, quality, player.root)
 const stepHeight = (x, z) => (z < 610 ? gardenY(x, z) : plazaY(x, z))
 let drawGarden, drawCourtyard, drawEcho, drawPaper, drawSteel, drawSummer
 let garage
@@ -1501,7 +1480,6 @@ if (location.search.includes('qa'))
       return getGarage() || { open: false }
     },
   }
-const launchParams = new URLSearchParams(location.search)
 const launchSummer = launchParams.get('mission') === 'summer'
 const launchPaper = launchParams.get('mission') === 'paper'
 const directEpisode = launchSummer || launchPaper
