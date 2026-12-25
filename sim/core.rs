@@ -22,8 +22,13 @@ static mut BUFFER: [f64; CAP] = [0.; CAP];
         s[4]=turn;
     } else {
         // Slot 1020 is reserved for the active vehicle profile.
-        let city=s[1020]==1.;
-        let (sprint,resistance,brakes,max_speed,yaw)=if city {(13.4,0.00665,26.5,43.,3.65)} else {(11.2,0.0043,23.,51.,4.8)};
+        let (sprint,resistance,brakes,max_speed,yaw)=if s[1020]==1. {
+            (13.4,0.00665,26.5,43.,3.65)
+        } else if s[1020]==2. {
+            (12.05,0.00445,25.3,48.5,4.09)
+        } else {
+            (11.2,0.0043,23.,51.,4.8)
+        };
         let accel= if throttle*v < -0.1 {19.} else if throttle<0. {6.5} else {sprint};
         v+=throttle*accel*dt;
         let drag = (resistance*v*v + 0.8 + if brake {brakes} else {0.})*dt;

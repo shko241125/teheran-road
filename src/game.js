@@ -13,6 +13,7 @@ import { loadSide, shelter, onWheels, owner } from './rescue.js'
 import { eyePoint } from './cockpit.js'
 import { createGarage } from './garage.js'
 import { fleet, installVehicle, selectPaint } from './vehicles.js'
+import { seolho } from './seolho.js'
 import { moa } from './moa.js'
 import { mixer } from './audio.js'
 import details from '../data/details.json' with { type: 'json' }
@@ -225,9 +226,10 @@ function ensureWalker() {
   return walker
 }
 performance.mark('traffic')
-function getVehicle(id) {
+function getVehicle(id, build = true) {
+  if (!build) return vehicles[id]
   if (!vehicles[id]) {
-    const v = (vehicles[id] = id === 1 ? moa() : coupe())
+    const v = (vehicles[id] = id === 2 ? seolho() : id === 1 ? moa() : coupe())
     v.root.visible = false
     v.paint.color.setHex(selectPaint(id, game.paint[id]))
     scene.add(v.root)
@@ -237,20 +239,26 @@ function getVehicle(id) {
 let player = getVehicle(game.vehicleId)
 performance.mark('vehicle')
 let drawCourtyard, drawEcho, drawPaper
-const garage = createGarage(renderer, game, getVehicle, (commit, crew) => {
+const garage = createGarage(renderer, game, getVehicle, (commit, crew, gear) => {
   player.root.visible = false
   player = getVehicle(game.vehicleId)
   resume()
   if (commit && crew)
     toast('윤해솔  ·  ' + (game.climb ? '등강복' : game.helmet ? '현장 헬멧' : '무전 이어셋'))
-  else if (commit) toast(game.vehicle.name + '  ·  ' + game.vehicle.colors[game.paint[game.vehicleId]][0])
+  else if (commit)
+    toast(
+      game.vehicle.name +
+        '  ·  ' +
+        game.vehicle.colors[game.paint[game.vehicleId]][0] +
+        (gear ? '　/　' + gear : '')
+    )
 })
-function openGarage(crew = false) {
+function openGarage(crew = false, showId, pair = false) {
   clearInput()
   if ($('panel').open) $('panel').close()
   paused = true
   audioState()
-  garage.enter(crew)
+  garage.enter(crew, showId, pair)
 }
 $('garageBtn').onclick = () => openGarage()
 $('operatorBtn').onclick = () => openGarage(true)
@@ -1015,10 +1023,11 @@ function frame(now) {
   if (!activeFrame) {
     activeFrame = true
     boot(5, '출발 준비 완료')
-    if (new URLSearchParams(location.search).get('studio') === 'ascent') {
+    const studio = new URLSearchParams(location.search).get('studio')
+    if (studio === 'ascent') {
       openGarage(true)
       garage.previewAscent()
-    }
+    } else if (studio === 'seolho' || studio === 'pair') openGarage(false, 2, studio === 'pair')
   }
   frameTime += elapsed
   frameCount++
@@ -1050,6 +1059,7 @@ if (location.search.includes('qa'))
     get perspective() {
       return cameraMode
     },
+    loadedCars: () => vehicles.flatMap((v, i) => (v ? [i] : [])),
     get vehicle() {
       return player
     },

@@ -138,25 +138,19 @@ export function drive(g, controls) {
     s[1] += Math.sin(g.a) * g.dodge.delta
     if (g.dodge.tick === 24) g.effect('land')
   }
-  if (g.boostTime > 0)
-    s[3] = Math.min(g.vehicle.boost, Math.max(s[3], oldSpeed) + (g.vehicleId ? 20 : 18.5) * dt)
+  if (g.boostTime > 0) s[3] = Math.min(g.vehicle.boost, Math.max(s[3], oldSpeed) + g.vehicle.impulse * dt)
   else if (oldSpeed > g.vehicle.top && !g.walk)
     s[3] = Math.max(g.vehicle.top, oldSpeed - (brake ? 38 : 9.5) * dt)
   if (!g.walk && !controls.guided && Math.abs(lateral) > 16.15) {
     const offRoad = Math.abs(lateral) < 22
     s[3] *= offRoad ? 0.975 : 0.991
   }
-  const r = g.walk ? 0.36 : g.vehicleId ? 1.01 : 1.15
+  const [middle, offset, corner, sideWidth, bumper] = g.vehicle.envelope
+  const r = g.walk ? 0.36 : middle
   let wall = blocked(g.x, g.z, r, g.jump?.height ?? 0)
   if (!wall && !g.walk && Math.abs(lateral) > 15) {
     for (const sign of [-1, 1])
-      if (
-        blocked(
-          g.x + Math.sin(g.a) * sign * (g.vehicleId ? 1.05 : 1.28),
-          g.z - Math.cos(g.a) * sign * (g.vehicleId ? 1.05 : 1.28),
-          g.vehicleId ? 0.87 : 0.97
-        )
-      ) {
+      if (blocked(g.x + Math.sin(g.a) * sign * offset, g.z - Math.cos(g.a) * sign * offset, corner)) {
         wall = true
         break
       }
@@ -198,8 +192,7 @@ export function drive(g, controls) {
   const severity = crossContact(g, x, z)
   if (severity > 0) impact(g, severity)
   const car = g.activeCar
-  const sideWidth = g.vehicleId ? 1.86 : 1.99,
-    bumper = g.vehicleId ? 4.04 : 4.51
+
   for (let i = 0; i < N; i++) {
     if (((g.bus || g.stage === 6) && i % 8 === 3) || (g.stage === 7 && i % 8 >= 5)) continue
     const j = 8 + 4 * i,

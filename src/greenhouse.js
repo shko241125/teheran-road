@@ -228,6 +228,9 @@ export function glazing(g, id, chart, paint, roof = paint) {
         4
       )
   }
+  return fitBlades(g, glass, pane, mirrors)
+}
+export function fitBlades(g, glass, pane, mirrors) {
   const blades = []
   // Windscreen wipers follow the curved pane. The support and blade are
   // separate so the wipe never travels through the dashboard.
@@ -236,7 +239,7 @@ export function glazing(g, id, chart, paint, roof = paint) {
     blade.name = 'wiper'
     g.add(blade)
     const pivot = pane(false, sign * 0.48 - 0.193, 0.045)
-    const v1 = new T.Vector3(...pane(false, sign * 0.48 - 0.193, 0.8))
+    const v1 = pane(false, sign * 0.48 - 0.193, 0.8)
     const x = Math.atan2(v1[2] - pivot[2], v1[1] - pivot[1])
     blade.position.set(pivot[0], pivot[1] + 0.014, pivot[2] - 0.014)
     blade.rotation.order = 'XYZ'

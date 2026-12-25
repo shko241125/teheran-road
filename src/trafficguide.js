@@ -61,10 +61,7 @@ export function recommendOpening(g) {
 export function laneAdvice(g, sign, current, goal, toGoal) {
   const v = Math.max(0, g.s[3]),
     s = g.s
-  const acc =
-    g.boostTime > 0
-      ? 17
-      : clamp(g.vehicle.sprint - 0.8 - (g.vehicleId ? 0.00665 : 0.0043) * v * v, 0.12, 10)
+  const acc = g.boostTime > 0 ? 17 : clamp(g.vehicle.sprint - 0.8 - g.vehicle.resistance * v * v, 0.12, 10)
   const window = 1.63
   const gap = [1e4, 1e4, 1e4, 1e4],
     rear = [1e4, 1e4, 1e4, 1e4],

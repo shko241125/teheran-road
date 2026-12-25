@@ -1,5 +1,5 @@
 import { execFileSync } from 'node:child_process'
-import { mkdirSync, renameSync, mkdtempSync } from 'node:fs'
+import { mkdirSync, renameSync, mkdtempSync, existsSync } from 'node:fs'
 import { resolve } from 'node:path'
 mkdirSync('.tools', { recursive: true })
 const temp = mkdtempSync('.tools/release-')
@@ -23,7 +23,27 @@ const paths = [
   '.prettierrc',
   '.gitignore',
 ]
+const models = ['models/Haesol-Ascent.glb', 'models/Seolho-S.glb']
+const modelRelease = models.every((p) => existsSync(p))
+  ? [
+      [
+        'Nightline-models.zip',
+        [
+          ...models,
+          'docs/ASCENT.md',
+          'docs/SEOLHO.md',
+          'data/model-proportions.json',
+          'docs/simulation/ascent-asset.json',
+          'docs/simulation/seolho-asset.json',
+          'docs/screens/coupe-asset.jpg',
+          'docs/screens/climb-asset-face.jpg',
+        ],
+        '.',
+      ],
+    ]
+  : []
 for (const [name, files, dir] of [
+  ...modelRelease,
   ['Nightline-source.zip', paths, '.'],
   ['Nightline-web.zip', ['.'], 'dist'],
   ['Nightline-play.zip', ['.'], 'play'],

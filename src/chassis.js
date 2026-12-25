@@ -1,4 +1,5 @@
-import { axles } from './running-gear.js'
+import { fastback } from './fastback.js'
+import { axles, axleAt } from './running-gear.js'
 const { exp, sqrt, abs, max, min } = Math
 // Centre-line station, half width, undertray, shoulder height and deck
 // centre. These are original longitudinal sections in chassis metres.
@@ -44,6 +45,34 @@ const shapes = [
     [1.842, 0.851, 0.186, 0.984, 0.997],
     [1.895, 0.773, 0.213, 0.906, 0.954],
   ],
+  // Rear-engined coupe. The low front luggage cover dips between the
+  // headlamp pods. The waist pulls in before the rear quarter flares.
+  [
+    [-fastback.length / 2, 0.705, 0.193, 0.547, 0.513],
+    [-2.245, 0.758, 0.179, 0.586, 0.537],
+    [-2.176, 0.799, 0.166, 0.628, 0.566],
+    [-2.076, 0.834, 0.158, 0.696, 0.585],
+    [-1.943, 0.866, 0.156, 0.751, 0.628],
+    [-1.762, 0.894, 0.153, 0.803, 0.669],
+    [-1.562, 0.905, 0.151, 0.857, 0.725],
+    [-1.29, 0.911, 0.149, 0.885, 0.779],
+    [-1.047, 0.902, 0.149, 0.896, 0.831],
+    [-0.849, 0.883, 0.148, 0.901, 0.868],
+    [-0.65, 0.871, 0.148, 0.902, 0.884],
+    [-0.29, 0.861, 0.148, 0.904, 0.891],
+    [0.094, 0.864, 0.149, 0.913, 0.902],
+    [0.411, 0.878, 0.149, 0.924, 0.917],
+    [0.718, 0.897, 0.153, 0.944, 0.941],
+    [0.993, 0.908, 0.157, 0.961, 0.973],
+    [1.218, fastback.width / 2 - 0.018, 0.159, 0.975, 1.01],
+    [1.41, 0.906, 0.165, 0.966, 1.002],
+    [1.59, 0.898, 0.184, 0.938, 0.975],
+    [1.766, 0.882, 0.202, 0.892, 0.92],
+    [1.968, 0.854, 0.222, 0.846, 0.867],
+    [2.118, 0.834, 0.235, 0.816, 0.823],
+    [2.218, 0.801, 0.244, 0.784, 0.789],
+    [fastback.length / 2, 0.727, 0.267, 0.735, 0.741],
+  ],
 ]
 export function spline(data, z) {
   let i = 0
@@ -72,6 +101,7 @@ const smooth = (t) => {
   return x * x * (3 - 2 * x)
 }
 export function chassis(id) {
+  const rr = id === 2
   const rows = shapes[id],
     a = axles[id]
   const near = (z) => (abs(z - a.front) < abs(z - a.back) ? a.front : a.back)
@@ -81,6 +111,7 @@ export function chassis(id) {
     const [width, floor, ridge, hood] = spline(rows, z)
     const axle = near(z),
       dz = abs(z - axle)
+    const a = axleAt(axles[id], axle)
     const arch =
       dz < a.clearance
         ? a.radius + sqrt(a.clearance ** 2 - dz ** 2)
@@ -89,10 +120,10 @@ export function chassis(id) {
     const normal = 1 - smooth((dz - a.clearance + 0.03) / 0.171)
     const belt = ridge - (id ? 0.073 : 0.078)
     // Compound radii over the wheel crowns continue into the panel break.
-    const crest = width - (id ? 0.044 : 0.056)
+    const crest = width - (rr ? 0.097 : id ? 0.044 : 0.056)
     function faceX(y) {
       const u = min(1, max(0, (y - floor) / (belt - floor)))
-      const hollow = (1 - normal) * (id ? 0.038 : 0.055)
+      const hollow = (1 - normal) * (rr ? 0.024 : id ? 0.038 : 0.055)
       return (
         width -
         hollow * bell((u - 0.47) / 0.29) -
@@ -104,6 +135,19 @@ export function chassis(id) {
     }
     function deck(x) {
       const u = min(1, abs(x) / crest)
+      if (rr) {
+        const f = smooth((-z - 0.64) / 0.52)
+        const rearWeight = smooth((z - 0.412) / 0.826)
+        const valley = 0.027 * f * bell((u - 0.62) / 0.081)
+        const pod = 0.032 * f * bell((u - 0.864) / 0.14)
+        const lid = 0.026 * rearWeight * bell((u - 0.699) / 0.119)
+        const section = mix(hood, ridge, smooth(u ** 1.78)) + 0.012 * (1 - u * u) + pod - valley - lid
+        // Fair the lamp seat into the shoulder with a broad annular blend.
+        const b = (z + 1.929) / 0.177
+        const a = (abs(x) - 0.626 - 0.024 * b) / 0.139
+        const r = Math.hypot(a, b)
+        return mix(0.735 + 0.034 * a + 0.104 * b - 0.008 * r * r, section, smooth((r - 1.013) / 0.655))
+      }
       const front = smooth((-z - (id ? 0.95 : 1.171)) / 0.39)
       const rear = smooth((z - (id ? 1.43 : 1.26)) / 0.394)
       const crown = mix(hood, ridge, smooth(u ** 2))
@@ -131,9 +175,9 @@ export function chassis(id) {
   const knots = new Set(rows.map((r) => r[0]))
   for (let z = nose + 0.027; z < tail; z += 0.058) knots.add(z)
   for (const axle of [a.front, a.back]) {
-    for (let i = 0; i <= 34; i++) knots.add(axle + a.clearance * Math.cos((Math.PI * i) / 34))
-    for (const s of [-1, 1])
-      for (const k of [0.011, 0.022, 0.033, 0.043]) knots.add(axle + s * (a.clearance + k))
+    const gap = axleAt(a, axle).clearance
+    for (let i = 0; i <= 34; i++) knots.add(axle + gap * Math.cos((Math.PI * i) / 34))
+    for (const s of [-1, 1]) for (const k of [0.011, 0.022, 0.033, 0.043]) knots.add(axle + s * (gap + k))
   }
   const stations = [...knots]
     .sort((a, b) => a - b)

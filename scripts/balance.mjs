@@ -1,4 +1,6 @@
-import { Game, relay, distance } from '../src/play.js'
+import { pathToFileURL } from 'node:url'
+import { installVehicle } from '../src/vehicles.js'
+import { Game } from '../src/play.js'
 import { readFileSync, writeFileSync } from 'node:fs'
 import { pilot, useControl } from './driver.mjs'
 import { center } from '../src/world.js'
@@ -16,8 +18,9 @@ const summary = (a) => {
     max: +b[n - 1].toFixed(2),
   }
 }
-export function roll(route, mode, phase) {
+export function roll(route, mode, phase, id = 0) {
   const g = new Game(binary)
+  if (!installVehicle(g, id)) throw Error('Unknown vehicle ' + id)
   if (process.env.CORRIDOR_WINDOW) g.traffic.window = Number(process.env.CORRIDOR_WINDOW)
   for (let i = 0; i < phase; i++) g.update()
   if (route === 'trial') g.startTrial()
@@ -76,17 +79,21 @@ export function roll(route, mode, phase) {
     score: g.score || 0,
   }
 }
-for (const route of ['decoy', 'escort', 'trial'])
-  for (const mode of ['straight', 'casual', 'skilled']) {
-    if (process.argv[3] && !process.argv[3].startsWith('-') && route !== process.argv[3]) continue
-    const games = Array.from({ length: count }, (_, i) => roll(route, mode, i * 137))
-    const stats = Object.fromEntries(Object.keys(games[0]).map((k) => [k, summary(games.map((x) => x[k]))]))
-    report.profiles[route + ' ' + mode] = stats
-    console.log(
-      route,
-      mode,
-      JSON.stringify(Object.fromEntries(Object.entries(stats).map(([k, v]) => [k, v.avg])))
-    )
-  }
-if (process.argv.includes('--report'))
-  writeFileSync('docs/simulation/episode.json', JSON.stringify(report, null, 2))
+if (import.meta.url === pathToFileURL(process.argv[1]).href) {
+  for (const route of ['decoy', 'escort', 'trial'])
+    for (const mode of ['straight', 'casual', 'skilled']) {
+      if (process.argv[3] && !process.argv[3].startsWith('-') && route !== process.argv[3]) continue
+      const games = Array.from({ length: count }, (_, i) => roll(route, mode, i * 137))
+      const stats = Object.fromEntries(
+        Object.keys(games[0]).map((k) => [k, summary(games.map((x) => x[k]))])
+      )
+      report.profiles[route + ' ' + mode] = stats
+      console.log(
+        route,
+        mode,
+        JSON.stringify(Object.fromEntries(Object.entries(stats).map(([k, v]) => [k, v.avg])))
+      )
+    }
+  if (process.argv.includes('--report'))
+    writeFileSync('docs/simulation/episode.json', JSON.stringify(report, null, 2))
+}

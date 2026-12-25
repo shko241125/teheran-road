@@ -1,6 +1,7 @@
+import { fastback } from './fastback.js'
 import * as T from 'three'
 
-// Dimensions of the two fictional chassis in metres. All section sweeps,
+// Dimensions of the fictional chassis in metres. All section sweeps,
 // wheel centres and suspension travel read these common hard points.
 export const axles = [
   {
@@ -23,7 +24,11 @@ export const axles = [
     rim: 0.229,
     clearance: 0.374,
   },
+  fastback.axles,
 ]
+export function axleAt(spec, z) {
+  return z > 0 && spec.rear ? spec.rear : spec
+}
 const tau = 2 * Math.PI,
   { sin, cos, abs } = Math
 // The mobile path keeps each complete wheel in two indexed meshes.
@@ -80,9 +85,10 @@ const silver = 0xc9d0d8,
   dark = 0x10141c,
   steel = 0x515964,
   black = 0x06070a
-function assembly(id) {
-  const car = axles[id],
-    R = car.radius,
+function assembly(id, car) {
+  const rr = id === 2,
+    ev = id === 1
+  const R = car.radius,
     hw = car.width / 2,
     rim = car.rim
   const { sheet, ring, torus, finish } = builder()
@@ -99,7 +105,7 @@ function assembly(id) {
     [0.964, R - 0.023, 0x191a1f, 1.4],
     [0.924, R - 0.013, 0x252731, 1.4],
   ]
-  const bevel = (sign) => side.map(([d, r, c, k]) => [sign * d * hw, r, c, k])
+  const bevel = (sign) => side.map(([d, r, c, k]) => [(sign * d * hw) / (rr ? 1.014 : 1), r, c, k])
   const rows = [...bevel(-1)]
   for (const d of [
     -0.873, -0.798, -0.576, -0.534, -0.484, -0.218, -0.171, -0.133, 0.133, 0.171, 0.218, 0.484, 0.534,
@@ -112,11 +118,11 @@ function assembly(id) {
   rows.push(...bevel(1).reverse())
   ring(rows, 64)
   // Clear opening in the forged barrel. No opaque disk behind the spokes.
-  const face = hw + 0.002
+  const face = car.rimWidth ? car.rimWidth * 0.5 : hw + 0.002
   ring(
     [
-      [-hw * 0.91, rim, steel],
-      [-hw * 0.9, rim - 0.019, black],
+      [car.rimWidth ? face - car.rimWidth : -hw * 0.91, rim, steel],
+      [car.rimWidth ? face - car.rimWidth + 0.002 : -hw * 0.9, rim - 0.019, black],
       [hw - 0.017, rim - 0.019, 0x191f2a],
       [face - 0.004, rim - 0.013, steel],
       [face, rim - 0.009, silver],
@@ -125,15 +131,15 @@ function assembly(id) {
     ],
     68
   )
-  torus(face + 0.0006, rim - 0.006, 0.0028, id ? 0xe6cfa4 : silver)
-  torus(face - 0.013, rim - 0.018, 0.0034, id ? 0x2d9f91 : 0xbd4f35)
+  torus(face + (rr ? -0.00145 : 0.0006), rim - 0.006, 0.0028, ev ? 0xe6cfa4 : silver)
+  torus(face - 0.013, rim - 0.018, 0.0034, ev ? 0x2d9f91 : rr ? 0x464c53 : 0xbd4f35)
   const rotor = hw - 0.055,
-    rd = rim * 0.781
+    rd = car.rotor ?? rim * 0.781
   // Cast rotor, concentric wear bands and drilled cooling holes.
   ring(
     [
-      [rotor - 0.025, 0.003, black],
-      [rotor - 0.025, rd, steel],
+      [rotor - (car.depth ?? 0.025), 0.003, black],
+      [rotor - (car.depth ?? 0.025), rd, steel],
       [rotor - 0.002, rd, 0x84868a],
       [rotor, rd - 0.003, 0x989a9e],
       [rotor, rd - 0.011, steel],
@@ -180,7 +186,7 @@ function assembly(id) {
     [
       [face - 0.005, 0.03, black],
       [face, 0.028, dark],
-      [face + 0.003, 0.0002, 0x29313c],
+      [face + (rr ? 0.0013 : 0.003), 0.0002, 0x29313c],
     ],
     28
   )
@@ -191,9 +197,9 @@ function assembly(id) {
       [
         [face - 0.008, 0.012, dark],
         [face, 0.0098, silver],
-        [face + 0.003, 0.0067, silver],
-        [face + 0.002, 0.005, black],
-        [face + 0.002, 0.0001, black],
+        [face + (rr ? 0.0013 : 0.003), 0.0067, silver],
+        [face + (rr ? 0.001 : 0.002), 0.005, black],
+        [face + (rr ? 0.001 : 0.002), 0.0001, black],
       ],
       6,
       0.049 * cos(a),
@@ -206,22 +212,34 @@ function assembly(id) {
     [-1, -0.006, steel],
     [-0.92, -0.001, silver],
     [-0.67, 0.002, silver],
-    [0.639, 0.002, id ? 0xf1dfbd : 0x7a8491],
+    [0.639, 0.002, ev ? 0xf1dfbd : rr ? 0xc0c7cf : 0x7a8491],
     [0.87, 0.001, silver],
     [1, -0.002, steel],
     [1, -0.018, dark],
     [-1, -0.018, dark],
   ]
-  for (let k = 0; k < (id ? 6 : 5); k++) {
-    for (const sign of id ? [0] : [-1, 1]) {
+  const count = rr ? 7 : ev ? 6 : 5
+  for (let k = 0; k < count; k++) {
+    for (const sign of ev ? [0] : [-1, 1]) {
       sheet(cross.length - 1, 8, (u, t, i) => {
         const [w, x, c] = cross[i],
           r = 0.058 + t * (rim - 0.069)
-        const a = (tau * k) / (id ? 6 : 5) + (id ? 0.317 : 0.136) * t + sign * (0.094 + 0.151 * t * t)
+        const a =
+          (tau * k) / count +
+          (rr ? -0.091 : ev ? 0.317 : 0.136) * t +
+          sign * (rr ? 0.098 + 0.094 * t : 0.094 + 0.151 * t * t)
         const width =
-          (id ? 0.019 + 0.027 * t * t : 0.0126 + 0.004 * Math.sin(t * Math.PI)) *
+          (rr
+            ? 0.0091 + 0.004 * (1 - t) ** 3
+            : ev
+              ? 0.019 + 0.027 * t * t
+              : 0.0126 + 0.004 * Math.sin(t * Math.PI)) *
           (1 + 0.23 * Math.sin(PI2(t)))
-        const bend = id ? 0.018 * Math.sin(t * 3.1) : 0.014 * Math.sin(t * 3.35)
+        const bend = rr
+          ? 0.006 * Math.sin(t * 3.1)
+          : ev
+            ? 0.018 * Math.sin(t * 3.1)
+            : 0.014 * Math.sin(t * 3.35)
         const faceX = face - 0.008 + bend * 0.87 + x
         return [faceX, r * cos(a) - sin(a) * width * w, r * sin(a) + cos(a) * width * w, c]
       })
@@ -243,15 +261,31 @@ function assembly(id) {
   ]
   caliper.sheet(9, 14, (u, t, j) => {
     const [x, y, c] = line[j]
-    const theta = 1.3 + (t - 0.5) * 0.981
+    const theta = 1.3 + (t - 0.5) * (rr ? (car.pistons === 6 ? 1.29 : 1.074) : 0.981)
     const f = 0.33 + 0.67 * Math.min(1, Math.min(t, 1 - t) * 8.2)
     return [
       rotor + x * f,
       (rd + y * f) * cos(theta),
       (rd + y * f) * sin(theta),
-      id ? (j < 2 ? 0x2b333a : j < 6 ? 0x39bcbc : 0x154f4d) : c,
+      ev ? (j < 2 ? 0x2b333a : j < 6 ? 0x39bcbc : 0x154f4d) : c,
     ]
   })
+  if (rr)
+    for (let k = 0; k < car.pistons / 2; k++) {
+      const angle = 1.3 + (k - (car.pistons / 2 - 1) * 0.5) * 0.309
+      const radial = rd - 0.009
+      caliper.ring(
+        [
+          [rotor + 0.019, 0.022, 0x7a1108],
+          [rotor + 0.024, 0.019, 0xff533a],
+          [rotor + 0.024, 0.013, 0xa31a0a],
+          [rotor + 0.025, 0.001, 0xd53212],
+        ],
+        14,
+        radial * cos(angle),
+        radial * sin(angle)
+      )
+    }
   return { wheel, caliper: caliper.finish() }
 }
 function PI2(t) {
@@ -300,13 +334,15 @@ alloy.onBeforeCompile = (s) => {
  `
       )
 }
-const sets = []
+const sets = new WeakMap()
 export function createWheels(root, id) {
-  const parts = (sets[id] ??= assembly(id))
   const spec = axles[id],
     units = []
   for (const sign of [-1, 1])
     for (const z of [spec.front, spec.back]) {
+      const tyre = axleAt(spec, z)
+      if (!sets.has(tyre)) sets.set(tyre, assembly(id, tyre))
+      const parts = sets.get(tyre)
       const holder = new T.Group(),
         rolling = new T.Group()
       const wheel = new T.Mesh(parts.wheel, alloy),
@@ -317,16 +353,18 @@ export function createWheels(root, id) {
       wheel.name = 'wheel'
       wheel.rotation.y = brake.rotation.y = sign < 0 ? Math.PI : 0
       if (sign < 0) brake.rotation.x = Math.PI
-      holder.position.set(sign * (z < 0 ? spec.frontTrack : spec.rearTrack), spec.radius, z)
+      holder.position.set(sign * (z < 0 ? spec.frontTrack : spec.rearTrack), tyre.radius, z)
       holder.add(rolling, brake)
       rolling.add(wheel)
       root.add(holder)
-      units.push({ holder, rolling, z, sign })
+      units.push({ holder, rolling, z, sign, tyre })
     }
   return (v, turn, dt) => {
     for (const item of units) {
-      item.rolling.rotation.x = (item.rolling.rotation.x - (v * dt) / spec.radius) % tau
-      if (item.z < 0) item.holder.rotation.y = -turn * (id ? 0.419 : 0.379) * (1 + 0.103 * item.sign * turn)
+      item.rolling.rotation.x = (item.rolling.rotation.x - (v * dt) / item.tyre.radius) % tau
+      if (item.z < 0)
+        item.holder.rotation.y =
+          -turn * (id === 2 ? 0.404 : id ? 0.419 : 0.379) * (1 + 0.103 * item.sign * turn)
     }
   }
 }
@@ -341,7 +379,7 @@ export function suspension(id, body) {
   const a = axles[id]
   return (v, turn, brake, dt, motion = true) => {
     const lateral = Math.min(1, Math.abs(v) / 16)
-    const targetRoll = motion ? (id ? 0.018 : 0.015) * turn * lateral : 0
+    const targetRoll = motion ? (id === 2 ? 0.012 : id ? 0.018 : 0.015) * turn * lateral : 0
     const targetPitch = motion && brake ? -0.0078 * Math.min(1, Math.abs(v) / 6) : 0
     const decay = Math.exp(-14 * dt)
     const rollImpulse = rollRate + 14 * (lean - targetRoll),

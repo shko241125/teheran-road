@@ -41,7 +41,10 @@ export async function modelQA({ open, checks }) {
   assert.equal(file.suggestedFilename(), name)
   assert.deepEqual(data.original, data.restored)
   assert.ok(data.original.triangles > 20000)
-  if (!vehicle) {
+  if (vehicle) {
+    assert.equal(data.channels.length, 1)
+    assert.ok(data.channels[0].tracks >= 11)
+  } else {
     assert.equal(data.channels.length, 2)
     assert.equal(data.original.morphs, 6)
     assert.equal(data.original.skins, 2)
@@ -62,7 +65,7 @@ export async function modelQA({ open, checks }) {
   assert.ok((json.images || []).every((image) => !image.uri && image.bufferView != null))
   assert.ok(json.buffers.every((b) => !b.uri))
   const views = vehicle
-    ? { 'coupe-asset': [4.6, 2.3, -8.27, 0.61], 'coupe-asset-back': [-5.7, 2.7, 7.95, 0.66] }
+    ? { 'coupe-asset': [4.6, 2.3, -8.27, 0.61], 'coupe-asset-back': [-5.7, 2.7, 7.95, 0.66, 0, 0.49] }
     : {
         'climb-asset': [1.41, 1.22, -3.57, 0.879],
         'climb-asset-face': [0.216, 1.559, -0.733, 1.536],

@@ -1,6 +1,6 @@
 import * as T from 'three'
 import { chassis } from './chassis.js'
-import { axles } from './running-gear.js'
+import { axles, axleAt } from './running-gear.js'
 import { bar, box, mesh, material, trim, rubber, charcoal, chrome, unlit } from './models.js'
 
 const ink = 0x10141b,
@@ -67,9 +67,29 @@ export function buildBody(g, id, paint) {
     { sample, stations, nose, tail } = chart
   const spec = axles[id]
   const limit = stations.length - 1
+  const rr = id === 2
+  // Shorten the corners in plan view. Keep the rim of each wheel well on
+  // its circular arc, even where the front wing turns under the lamps.
+  const corners = ([x, y, z]) => {
+    if (!rr) return [x, y, z]
+    const edge = round(min(1, max(0, (abs(z) - 1.729) / 0.542)))
+    const roll = (z < 0 ? 0.029 : 0.028) * ((y - (z < 0 ? 0.466 : 0.525)) / 0.37) ** 2
+    const cheek =
+      z < 0
+        ? 0.055 * round(min(1, max(0, (y - 0.427) / 0.198)))
+        : 0.025 * round(min(1, max(0, (y - 0.67) / 0.115)))
+    return [
+      x,
+      y,
+      z -
+        Math.sign(z) * (x * x * (z < 0 ? 0.337 : 0.292) + roll + cheek + (z < 0 ? 0.0097 : 0.0226)) * edge,
+    ]
+  }
   // A single sheet flows up one side, across compound bonnet sections
   // and down the opposite flank. No hidden slab passes through the tyres.
-  const shell = patch(g, paint, path.length - 1, limit, (_, v, i, j) => closure(stations[j], ...path[i]))
+  const shell = patch(g, paint, path.length - 1, limit, (_, v, i, j) =>
+    corners(closure(stations[j], ...path[i]))
+  )
   shell.name = 'body shell'
   // Cut the middle of the deck away under the glazing. The dash and
   // interior tub attach behind the painted scuttle and rear parcel shelf.
@@ -82,7 +102,12 @@ export function buildBody(g, id, paint) {
       c = f[i + 2]
     const x = Math.max(abs(p.getX(a)), abs(p.getX(b)), abs(p.getX(c)))
     const z = (p.getZ(a) + p.getZ(b) + p.getZ(c)) / 3
-    if (x < (id ? 0.705 : 0.733) && z > (id ? -0.763 : -0.922) && z < (id ? 1.312 : 1.176)) continue
+    if (
+      x < (rr ? 0.69 : id ? 0.705 : 0.733) &&
+      z > (rr ? -0.736 : id ? -0.763 : -0.922) &&
+      z < (rr ? 1.122 : id ? 1.312 : 1.176)
+    )
+      continue
     keep.push(a, b, c)
   }
   shell.geometry.setIndex(keep)
@@ -95,16 +120,21 @@ export function buildBody(g, id, paint) {
       (t, v, i, j) => {
         const q = stations[j],
           [x, y] = q.profile(0)
-        return [side * (x + (id ? 0.542 - x : 0.615 - x) * t), y - 0.012 * t - 0.023 * sin(PI * t), q.z]
+        return corners([
+          side * (x + (id ? 0.542 - x : 0.615 - x) * t),
+          y - 0.012 * t - 0.023 * sin(PI * t),
+          q.z,
+        ])
       },
       side > 0
     )
     for (const z of [spec.front, spec.back]) {
-      const radius = spec.clearance
+      const tyre = axleAt(spec, z),
+        radius = tyre.clearance
       const skin = run(0, PI, 42, (a) => {
         const pos = z + cos(a) * radius
         const q = sample(pos)
-        const y = spec.radius + sin(a) * radius
+        const y = tyre.radius + sin(a) * radius
         return [side * (q.faceX(y) + 0.004), y, pos]
       })
       for (const p of [skin[0], skin.at(-1)]) {
@@ -119,10 +149,10 @@ export function buildBody(g, id, paint) {
       }
       const arc = skin.map(([x, y, l]) => {
         const ratio = (l - z) / radius
-        return [x, y, l, ratio, max(0, (y - spec.radius) / radius)]
+        return [x, y, l, ratio, max(0, (y - tyre.radius) / radius)]
       })
       // Raised lip and a shadow return folded into the wheel housing.
-      const thickness = id ? 0.036 : 0.019
+      const thickness = rr ? 0.022 : id ? 0.036 : 0.019
       const profile = [
         [-0.008, -0.002],
         [0.003, -0.001],
@@ -133,17 +163,17 @@ export function buildBody(g, id, paint) {
       ]
       patch(
         g,
-        id ? lining : paint,
+        id === 1 ? lining : paint,
         5,
         arc.length - 1,
         (_, v, i, j) => {
           const [x, y, l, dz, dy] = arc[j],
             [out, k] = profile[i]
-          return [x + side * out, y + dy * k * thickness, l + dz * k * thickness]
+          return [x + side * (rr ? out * 0.225 : out), y + dy * k * thickness, l + dz * k * thickness]
         },
         side < 0
       )
-      cord(g, skin, 0.0065, 0x0c1018, 58, 5)
+      cord(g, skin, rr ? 0.0046 : 0.0065, 0x0c1018, 58, 5)
       // Inner tub, with a dark back wall behind the spokes and suspension.
       const x = side * (id ? 0.533 : 0.601)
       const well = mesh(
@@ -151,14 +181,24 @@ export function buildBody(g, id, paint) {
         new T.CylinderGeometry(radius + 0.025, radius + 0.025, 0.044, 40),
         material(0x090a11),
         x,
-        spec.radius,
+        tyre.radius,
         z
       )
       well.rotation.z = PI / 2
       well.scale.x = 0.77
     }
   }
-  box(g, 0, 0.19, -0.032, id ? 1.15 : 1.306, 0.12, id ? 3.56 : 4.35, 0x0a0d14, 0.027)
+  box(
+    g,
+    0,
+    0.19,
+    -0.032,
+    rr ? 1.107 : id ? 1.15 : 1.306,
+    0.12,
+    rr ? 4.106 : id ? 3.56 : 4.35,
+    0x0a0d14,
+    0.027
+  )
   for (const [index, end] of [
     [0, -1],
     [limit, 1],
@@ -171,7 +211,11 @@ export function buildBody(g, id, paint) {
       6,
       (u, v) => {
         const x = (2 * u - 1) * s.crest
-        return [x, s.floor + v * (s.deck(x) - s.floor), s.z + end * 0.0056 * sin(u * PI) * sin(v * PI)]
+        return corners([
+          x,
+          s.floor + v * (s.deck(x) - s.floor),
+          s.z + (rr ? 0 : end * 0.0056 * sin(u * PI) * sin(v * PI)),
+        ])
       },
       end > 0
     )
@@ -183,12 +227,13 @@ export function buildBody(g, id, paint) {
         shaft.length - 1,
         (u, v, i, j) => {
           const [x, y] = s.profile(shaft[j])
-          return [side * (s.crest + (x - s.crest) * u), y, s.z]
+          return corners([side * (s.crest + (x - s.crest) * u), y, s.z])
         },
         end * side > 0
       )
     }
   }
+  if (rr) return { ...chart, corners }
   // Door shut lines follow the changing sections of the lower panel.
   const edge = (side, z, t, push = 0.0035) => {
     const q = sample(z),

@@ -6,9 +6,9 @@ const { PI, cos, sin } = Math
 // material with the tub and leave the display and steering pivots free.
 export function consoleDetails(g, id, driver, y, accent) {
   const ink = 0x11141d,
-    leather = id ? 0x2b403d : 0x252433,
+    leather = id === 2 ? 0x512925 : id === 1 ? 0x2b403d : 0x252433,
     alloy = 0x777983
-  const orange = unlit(id ? 0x6be5c6 : 0xf58f42)
+  const orange = unlit(id === 2 ? 0x92d8e2 : id === 1 ? 0x6be5c6 : 0xf58f42)
   const light = unlit(0xc7e5fa)
   const level = y - 0.124
   function dial(x, cy, z, r, raised = false) {
@@ -100,7 +100,7 @@ export function consoleDetails(g, id, driver, y, accent) {
     box(g, s * 0.091, level + 0.011, -0.049, 0.0025, 0.003, 0.641, orange)
   }
   box(g, 0, level + 0.019, -0.235, 0.173, 0.021, 0.228, ink, 0.01)
-  if (id) dial(-0.024, level + 0.045, -0.238, 0.048, true)
+  if (id === 1) dial(-0.024, level + 0.045, -0.238, 0.048, true)
   else {
     box(g, -0.013, level + 0.04, -0.237, 0.085, 0.023, 0.157, trim, 0.011)
     bar(g, [-0.013, level + 0.031, -0.228], [-0.013, level + 0.11, -0.204], 0.014, alloy)

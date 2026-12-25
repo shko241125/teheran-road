@@ -1,3 +1,4 @@
+import { fastback } from './fastback.js'
 export const fleet = [
   {
     name: '해태 GT',
@@ -18,6 +19,9 @@ export const fleet = [
     sprint: 11.2,
     turn: 4.8,
     brake: 23,
+    resistance: 0.0043,
+    impulse: 18.5,
+    envelope: [1.15, 1.28, 0.97, 1.99, 4.51],
   },
   {
     name: '모아 R',
@@ -38,6 +42,32 @@ export const fleet = [
     sprint: 13.4,
     turn: 3.65,
     brake: 26.5,
+    resistance: 0.00665,
+    impulse: 20,
+    envelope: [1.01, 1.05, 0.87, 1.86, 4.04],
+  },
+  {
+    name: '설호 S',
+    code: 'SEOLHO  /  S',
+    className: 'RR COUPE',
+    summary: '뒤에 엔진을 얹은 쿠페. 강한 재가속과 빠른 방향 전환으로 교차로를 빠져나갑니다.',
+    colors: [
+      ['빙하', 0xc9d7de],
+      ['단풍', 0xb71923],
+      ['옥빛', 0x03766d],
+      ['자정', 0x131d38],
+      ['유자', 0xfab82d],
+    ],
+    length: fastback.length,
+    width: fastback.width,
+    top: 48.5,
+    boost: 59,
+    sprint: 12.05,
+    turn: 4.09,
+    brake: 25.3,
+    resistance: 0.00445,
+    impulse: 17.9,
+    envelope: [1.06, 1.245, 0.916, 1.913, 4.407],
   },
 ]
 export const profileIndex = 1020

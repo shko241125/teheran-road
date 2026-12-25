@@ -14,14 +14,10 @@ export function jsStep(s, dt, t, g, b, w, n) {
     }
     s[4] = g
   } else {
-    const p = fleet[s[profileIndex] === 1 ? 1 : 0]
+    const p = fleet[s[profileIndex]] ?? fleet[0]
     v += t * (t * v < -0.1 ? 19 : t < 0 ? 6.5 : p.sprint) * dt
     v = clamp(
-      Math.sign(v) *
-        Math.max(
-          Math.abs(v) - ((p === fleet[0] ? 0.0043 : 0.00665) * v * v + 0.8 + (b ? p.brake : 0)) * dt,
-          0
-        ),
+      Math.sign(v) * Math.max(Math.abs(v) - (p.resistance * v * v + 0.8 + (b ? p.brake : 0)) * dt, 0),
       -13,
       p.top
     )

@@ -1,0 +1,26 @@
+[
+  {
+    "knuckles": 4,
+    "brakes": 4,
+    "wipers": 2,
+    "triangles": 213153,
+    "materials": [
+      "MeshPhongMaterial",
+      "MeshPhysicalMaterial",
+      "MeshBasicMaterial"
+    ],
+    "finite": true
+  },
+  {
+    "knuckles": 4,
+    "brakes": 4,
+    "wipers": 2,
+    "triangles": 204684,
+    "materials": [
+      "MeshPhongMaterial",
+      "MeshBasicMaterial",
+      "MeshPhysicalMaterial"
+    ],
+    "finite": true
+  }
+]

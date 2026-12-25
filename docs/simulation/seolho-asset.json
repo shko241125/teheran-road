@@ -1,0 +1,42 @@
+{
+  "bytes": 5197676,
+  "original": {
+    "meshes": 39,
+    "vertices": 137761,
+    "triangles": 209187,
+    "morphs": 0,
+    "skins": 0,
+    "mm": [
+      2033,
+      1298,
+      4542
+    ]
+  },
+  "restored": {
+    "meshes": 39,
+    "vertices": 137761,
+    "triangles": 209187,
+    "morphs": 0,
+    "skins": 0,
+    "mm": [
+      2033,
+      1298,
+      4542
+    ]
+  },
+  "channels": [
+    {
+      "name": "Running gear",
+      "duration": 4,
+      "tracks": 11,
+      "moving": 24
+    }
+  ],
+  "validation": {
+    "version": "2.0.0-dev.3.10",
+    "numErrors": 0,
+    "numWarnings": 0,
+    "numInfos": 4
+  },
+  "embeddedImages": 4
+}

@@ -36,9 +36,15 @@ for (const [id, spec] of axles.entries()) {
     assert.equal(all.length, 4)
     assert.ok(Math.abs(fronts[0].rotation.y) < Math.abs(fronts[1].rotation.y))
     for (const m of all) {
-      assert.ok(Math.abs(m.getObjectByName('rolling').rotation.x + Math.PI / 2) < 1e-6)
+      const tyre = m.position.z > 0 && spec.rear ? spec.rear : spec
+      assert.equal(m.position.y, tyre.radius)
+      const radians = (spec.radius * Math.PI) / 2 / tyre.radius
+      assert.ok(Math.abs(m.getObjectByName('rolling').rotation.x + radians) < 1e-6)
       assert.equal(m.getObjectByName('caliper').parent, m)
-      assert.equal(m.getObjectByName('wheel').geometry, all[0].getObjectByName('wheel').geometry)
+      const reference = tyre === spec ? all[0] : all[1]
+      assert.equal(m.getObjectByName('wheel').geometry, reference.getObjectByName('wheel').geometry)
+      if (tyre !== spec)
+        assert.notEqual(m.getObjectByName('wheel').geometry, all[0].getObjectByName('wheel').geometry)
       if (m.position.z > 0) assert.equal(m.rotation.y, 0)
     }
     wheels(-spec.radius * Math.PI, -0.84, 0.5)
@@ -61,14 +67,15 @@ for (const [id, spec] of axles.entries()) {
         root.updateMatrixWorld(true)
         body.updateMatrixWorld(true)
         for (const holder of root.children) {
+          const tyre = holder.position.z > 0 && spec.rear ? spec.rear : spec
           const m = holder.getObjectByName('wheel')
           const p = m.geometry.attributes.position
           matrix.copy(body.matrixWorld).invert().multiply(m.matrixWorld)
           for (let i = 0; i < p.count; i++) {
             pt.fromBufferAttribute(p, i).applyMatrix4(matrix)
             const u = pt.z - holder.position.z,
-              v = Math.max(0, pt.y - spec.radius)
-            least = Math.min(least, spec.clearance - Math.hypot(u, v))
+              v = Math.max(0, pt.y - tyre.radius)
+            least = Math.min(least, tyre.clearance - Math.hypot(u, v))
             samples++
           }
         }

@@ -1,0 +1,242 @@
+{
+  "count": 24,
+  "method": "Identical discrete control policy for all three cars. Starting traffic phase = trial number from 0 multiplied by 137 ticks. Score and time for finished runs only. Fixed simulation at 60 Hz. No wall-clock timing.",
+  "summary": [
+    {
+      "route": "decoy",
+      "mode": "casual",
+      "car": "해태 GT",
+      "completed": 24,
+      "seconds": 87.25,
+      "score": 0,
+      "bumps": 5,
+      "retries": 0.75,
+      "peak": 176.21,
+      "failures": []
+    },
+    {
+      "route": "decoy",
+      "mode": "casual",
+      "car": "모아 R",
+      "completed": 24,
+      "seconds": 89.61,
+      "score": 0,
+      "bumps": 4.17,
+      "retries": 0.71,
+      "peak": 154.8,
+      "failures": []
+    },
+    {
+      "route": "decoy",
+      "mode": "casual",
+      "car": "설호 S",
+      "completed": 24,
+      "seconds": 85.81,
+      "score": 0,
+      "bumps": 4.88,
+      "retries": 0.58,
+      "peak": 174.6,
+      "failures": []
+    },
+    {
+      "route": "decoy",
+      "mode": "skilled",
+      "car": "해태 GT",
+      "completed": 24,
+      "seconds": 67.61,
+      "score": 0,
+      "bumps": 3.71,
+      "retries": 0.17,
+      "peak": 225.65,
+      "failures": []
+    },
+    {
+      "route": "decoy",
+      "mode": "skilled",
+      "car": "모아 R",
+      "completed": 24,
+      "seconds": 73.21,
+      "score": 0,
+      "bumps": 3.08,
+      "retries": 0.29,
+      "peak": 198,
+      "failures": []
+    },
+    {
+      "route": "decoy",
+      "mode": "skilled",
+      "car": "설호 S",
+      "completed": 24,
+      "seconds": 67.67,
+      "score": 0,
+      "bumps": 3.42,
+      "retries": 0.13,
+      "peak": 211.82,
+      "failures": []
+    },
+    {
+      "route": "escort",
+      "mode": "casual",
+      "car": "해태 GT",
+      "completed": 24,
+      "seconds": 119,
+      "score": 0,
+      "bumps": 2.21,
+      "retries": 0,
+      "peak": 175.93,
+      "failures": []
+    },
+    {
+      "route": "escort",
+      "mode": "casual",
+      "car": "모아 R",
+      "completed": 24,
+      "seconds": 120.46,
+      "score": 0,
+      "bumps": 2.46,
+      "retries": 0,
+      "peak": 154.8,
+      "failures": []
+    },
+    {
+      "route": "escort",
+      "mode": "casual",
+      "car": "설호 S",
+      "completed": 24,
+      "seconds": 118.43,
+      "score": 0,
+      "bumps": 2.21,
+      "retries": 0,
+      "peak": 174.6,
+      "failures": []
+    },
+    {
+      "route": "escort",
+      "mode": "skilled",
+      "car": "해태 GT",
+      "completed": 24,
+      "seconds": 108.05,
+      "score": 0,
+      "bumps": 1.54,
+      "retries": 0,
+      "peak": 221.63,
+      "failures": []
+    },
+    {
+      "route": "escort",
+      "mode": "skilled",
+      "car": "모아 R",
+      "completed": 24,
+      "seconds": 109.71,
+      "score": 0,
+      "bumps": 1.17,
+      "retries": 0,
+      "peak": 197.55,
+      "failures": []
+    },
+    {
+      "route": "escort",
+      "mode": "skilled",
+      "car": "설호 S",
+      "completed": 24,
+      "seconds": 107.42,
+      "score": 0,
+      "bumps": 1.5,
+      "retries": 0,
+      "peak": 209.92,
+      "failures": []
+    },
+    {
+      "route": "trial",
+      "mode": "casual",
+      "car": "해태 GT",
+      "completed": 24,
+      "seconds": 78.91,
+      "score": 78.91,
+      "bumps": 6.46,
+      "retries": 0,
+      "peak": 176.29,
+      "failures": []
+    },
+    {
+      "route": "trial",
+      "mode": "casual",
+      "car": "모아 R",
+      "completed": 24,
+      "seconds": 76.63,
+      "score": 76.63,
+      "bumps": 6.13,
+      "retries": 0,
+      "peak": 154.8,
+      "failures": []
+    },
+    {
+      "route": "trial",
+      "mode": "casual",
+      "car": "설호 S",
+      "completed": 24,
+      "seconds": 77.9,
+      "score": 77.9,
+      "bumps": 6.42,
+      "retries": 0,
+      "peak": 174.6,
+      "failures": []
+    },
+    {
+      "route": "trial",
+      "mode": "skilled",
+      "car": "해태 GT",
+      "completed": 24,
+      "seconds": 60.34,
+      "score": 64.93,
+      "bumps": 3.17,
+      "retries": 0,
+      "peak": 226.8,
+      "failures": []
+    },
+    {
+      "route": "trial",
+      "mode": "skilled",
+      "car": "모아 R",
+      "completed": 24,
+      "seconds": 65.82,
+      "score": 69.78,
+      "bumps": 3.04,
+      "retries": 0,
+      "peak": 198,
+      "failures": []
+    },
+    {
+      "route": "trial",
+      "mode": "skilled",
+      "car": "설호 S",
+      "completed": 24,
+      "seconds": 60.57,
+      "score": 65.16,
+      "bumps": 2.71,
+      "retries": 0,
+      "peak": 212.4,
+      "failures": []
+    }
+  ],
+  "physics": [
+    {
+      "id": 0,
+      "zeroTo100": 3.03,
+      "topWithoutBoost": 176.3,
+      "stopMetres": 14.92
+    },
+    {
+      "id": 1,
+      "zeroTo100": 2.62,
+      "topWithoutBoost": 154.8,
+      "stopMetres": 12.69
+    },
+    {
+      "id": 2,
+      "zeroTo100": 2.8,
+      "topWithoutBoost": 174.6,
+      "stopMetres": 13.64
+    }
+  ]
+}

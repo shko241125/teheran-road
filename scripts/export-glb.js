@@ -155,14 +155,22 @@ function capture(unit) {
         m =
           eye || s.isMeshBasicMaterial
             ? new T.MeshBasicMaterial(options)
-            : new T.MeshStandardMaterial({
-                ...options,
-                roughness: face
-                  ? 0.56
-                  : Math.max(0.19, Math.min(0.91, 3.15 / Math.sqrt(s.shininess || 13))),
-                metalness: face ? 0 : s.shininess > 50 ? 0.33 : 0.035,
-                emissive: s.emissive ?? 0,
-              })
+            : s.isMeshPhysicalMaterial
+              ? new T.MeshPhysicalMaterial({
+                  ...options,
+                  metalness: s.metalness,
+                  roughness: s.roughness,
+                  clearcoat: s.clearcoat,
+                  clearcoatRoughness: s.clearcoatRoughness,
+                })
+              : new T.MeshStandardMaterial({
+                  ...options,
+                  roughness: face
+                    ? 0.56
+                    : Math.max(0.19, Math.min(0.91, 3.15 / Math.sqrt(s.shininess || 13))),
+                  metalness: face ? 0 : s.shininess > 50 ? 0.33 : 0.035,
+                  emissive: s.emissive ?? 0,
+                })
         materials.set(src.material, m)
       }
       for (const field of Object.keys(g.attributes)) {
@@ -240,7 +248,34 @@ function cycleClip(nodes, time, name, step, samples = 48) {
   return new T.AnimationClip(name, time, tracks)
 }
 function animation(unit, nodes) {
-  if (!unit.sides) return []
+  if (!unit.sides) {
+    let stage = 0
+    return [
+      cycleClip(
+        nodes,
+        4,
+        'Running gear',
+        (dt) => {
+          const a = (stage / 4) * Math.PI * 2
+          const turn = Math.sin(a)
+          for (const o of nodes.keys()) {
+            if (o.name === 'knuckle' && o.position.z < 0)
+              o.rotation.y = -turn * 0.404 * (1 + 0.103 * Math.sign(o.position.x) * turn)
+            if (o.name === 'rolling') o.rotation.x = (-1.5 * Math.sin(a)) / o.parent.position.y
+            if (o.name === 'steering') o.rotation.z = -1.204 * turn
+            if (o.name === 'wiper') o.rotation.z = 0.051 + 0.68 * (1 - Math.cos(2 * a))
+            if (o.name === 'deck brake') {
+              const fraction = 0.5 - 0.5 * Math.cos(a)
+              o.position.y = 0.095 * fraction
+              o.children[0].rotation.x = -0.148 * fraction
+            }
+          }
+          stage += dt
+        },
+        96
+      ),
+    ]
+  }
   return [
     [2.35, 'Walk'],
     [6.35, 'Sprint'],

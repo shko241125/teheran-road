@@ -494,7 +494,7 @@ export function cabinMap(c, w, h, id, state) {
     z = state?.z ?? 2526,
     a = state?.a ?? 0
   const aim = state?.objective
-  const accent = id ? '#76ffe2' : '#ff9658'
+  const accent = id === 2 ? '#9bd8f2' : id ? '#76ffe2' : '#ff9658'
   const scale = 0.592,
     top = 48,
     row = top + (h - top) / 2

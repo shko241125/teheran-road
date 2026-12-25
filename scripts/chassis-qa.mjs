@@ -72,11 +72,13 @@ export async function chassisQA({ open, snap, checks }) {
     }
     const car = await p.evaluate(() => {
       const obj = nightline.garage.display
-      const details = { knuckles: 0, brakes: 0, triangles: 0, materials: [], finite: true }
+      const details = { knuckles: 0, brakes: 0, wipers: 0, triangles: 0, materials: [], finite: true }
       const names = new Set()
       obj.traverse((m) => {
         if (m.name === 'knuckle') details.knuckles++
         if (m.name === 'caliper') details.brakes++
+        if (m.name === 'wiper') details.wipers++
+        if (!m.matrixWorld.elements.every(Number.isFinite)) details.finite = false
         if (m.isMesh) {
           details.triangles += (m.geometry.index?.count ?? m.geometry.attributes.position.count) / 3
           names.add(m.material.type)
@@ -90,6 +92,7 @@ export async function chassisQA({ open, snap, checks }) {
     result.push(car)
     assert.equal(car.knuckles, 4)
     assert.equal(car.brakes, 4)
+    assert.equal(car.wipers, 2)
     assert.equal(car.finite, true)
     for (const [i, mode] of [
       [2, 'wheel'],

@@ -42,7 +42,7 @@ import {
   updateRescue,
   saveSide,
 } from './rescue.js'
-import { installVehicle } from './vehicles.js'
+import { fleet, installVehicle } from './vehicles.js'
 import { checkpoint, rate } from './progress.js'
 import { startBranch, updatePursuit } from './pursuit.js'
 export { angleDelta, distance } from './driving.js'
@@ -55,7 +55,7 @@ export class Game {
     this.s = this.sim.s
     this.traffic = makeJunctions()
     installVehicle(this, 0)
-    this.paint = [0, 0]
+    this.paint = fleet.map(() => 0)
     this.save = save
     this.notify = notify
     this.effect = effect

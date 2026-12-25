@@ -106,7 +106,10 @@ function pool(scene) {
         const side = j % 2 ? 1 : -1,
           front = random() < 0.19,
           cloud = j < Math.ceil(n * 0.33)
-        const off = side * ((front ? spec.frontTrack : spec.rearTrack) + (random() - 0.22) * spec.width)
+        const off =
+          side *
+          ((front ? spec.frontTrack : spec.rearTrack) +
+            (random() - 0.22) * (!front && spec.rear ? spec.rear.width : spec.width))
         const back = (front ? spec.front : spec.back) + dir * (0.17 + random() * 0.18)
         const vx = side * (1 + random() * 5) * force,
           along = v * (0.25 + 0.51 * random())

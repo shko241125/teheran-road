@@ -1,0 +1,127 @@
+{
+  "hubs": [
+    [
+      -795.5,
+      335.3,
+      -1233.19
+    ],
+    [
+      -778.5,
+      357.25,
+      1216.81
+    ],
+    [
+      795.5,
+      335.3,
+      -1233.19
+    ],
+    [
+      778.5,
+      357.25,
+      1216.81
+    ]
+  ],
+  "wipers": 2,
+  "widest": [
+    -926.1,
+    388.8,
+    1216.8
+  ],
+  "all": {
+    "lo": [
+      -1016,
+      0,
+      -2271
+    ],
+    "hi": [
+      1016,
+      1298,
+      2271
+    ],
+    "dimensions": [
+      2033,
+      1298,
+      4542
+    ],
+    "triangles": 209187,
+    "limits": [
+      [
+        "MeshPhysicalMaterial",
+        "MeshPhysicalMaterial"
+      ],
+      [
+        "wheel",
+        "MeshPhysicalMaterial"
+      ],
+      [
+        "MeshPhongMaterial",
+        "MeshPhongMaterial"
+      ]
+    ]
+  },
+  "paint": {
+    "lo": [
+      -1016,
+      148,
+      -2261
+    ],
+    "hi": [
+      1016,
+      1298,
+      2248
+    ],
+    "dimensions": [
+      2033,
+      1150,
+      4509
+    ],
+    "triangles": 45557,
+    "limits": [
+      [
+        "MeshPhysicalMaterial",
+        "MeshPhysicalMaterial"
+      ],
+      [
+        "MeshPhysicalMaterial",
+        "MeshPhysicalMaterial"
+      ],
+      [
+        "MeshPhysicalMaterial",
+        "MeshPhysicalMaterial"
+      ]
+    ]
+  },
+  "body": {
+    "lo": [
+      -1016,
+      26,
+      -2271
+    ],
+    "hi": [
+      1016,
+      1298,
+      2271
+    ],
+    "dimensions": [
+      2033,
+      1272,
+      4542
+    ],
+    "triangles": 109819,
+    "limits": [
+      [
+        "MeshPhysicalMaterial",
+        "MeshPhysicalMaterial"
+      ],
+      [
+        "MeshPhongMaterial",
+        "MeshPhysicalMaterial"
+      ],
+      [
+        "MeshPhongMaterial",
+        "MeshPhongMaterial"
+      ]
+    ]
+  },
+  "withoutMirrors": 1852
+}

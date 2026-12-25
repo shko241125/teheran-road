@@ -1,3 +1,4 @@
+import { cluster, touringDash } from './touring-dash.js'
 import { consoleDetails } from './console.js'
 import { seatedDriver, dressedSleeves } from './occupant.js'
 import { createSleeves } from './sleeves.js'
@@ -12,9 +13,9 @@ const leather = 0x1c1c26,
   inner = 0x262831,
   support = 0x101620
 const { cos, sin, PI } = Math
-export const seatCentre = (id) => (id ? -0.339 : -0.368)
+export const seatCentre = (id) => (id === 1 ? -0.339 : id === 2 ? -0.351 : -0.368)
 export function eyePoint(id) {
-  return [seatCentre(id), id ? 1.376 : 1.151, id ? 0.126 : 0.122]
+  return [seatCentre(id), id === 1 ? 1.376 : id === 2 ? 1.114 : 1.151, id === 1 ? 0.126 : 0.122]
 }
 function screen(parent, size, at, texture, pitch = -0.12) {
   const m = mesh(
@@ -27,8 +28,9 @@ function screen(parent, size, at, texture, pitch = -0.12) {
   return m
 }
 function instruments(ctx, id, v, turn, charge, boost) {
+  if (id === 2) return cluster(ctx, v, turn, charge, boost)
   const speed = Math.round(Math.abs(v) * 3.6)
-  const accent = id ? '#85ffe1' : '#ffad6c'
+  const accent = id === 1 ? '#85ffe1' : '#ffad6c'
   ctx.fillStyle = '#080f1b'
   ctx.fillRect(0, 0, 640, 224)
   ctx.save()
@@ -40,7 +42,7 @@ function instruments(ctx, id, v, turn, charge, boost) {
       const t = i / 26
       const a = -1.112 + t * 1.884
       ctx.beginPath()
-      ctx.strokeStyle = t < (sign < 0 ? speed / (id ? 198 : 227) : charge / 100) ? accent : '#3a4759'
+      ctx.strokeStyle = t < (sign < 0 ? speed / (id === 1 ? 198 : 227) : charge / 100) ? accent : '#3a4759'
       ctx.moveTo(sign * (117 + 89 * cos(a)), 97 * sin(a))
       ctx.lineTo(sign * (117 + (i % 5 === 0 ? 110 : 103) * cos(a)), 117 * sin(a))
       ctx.stroke()
@@ -49,7 +51,7 @@ function instruments(ctx, id, v, turn, charge, boost) {
   ctx.textAlign = 'center'
   ctx.fillStyle = '#baccdf'
   ctx.font = 'bold 23px Arial'
-  ctx.fillText(id ? 'MOA   R' : 'HAETAE   GT', 0, -91)
+  ctx.fillText(id === 1 ? 'MOA   R' : 'HAETAE   GT', 0, -91)
   ctx.fillText('km/h', 0, 66)
   ctx.fillText('PWR', 153, 48)
   ctx.fillStyle = '#f6ffff'
@@ -73,10 +75,10 @@ function instruments(ctx, id, v, turn, charge, boost) {
   ctx.restore()
 }
 function chair(g, x, id, accent) {
-  const h = id ? 0.191 : 0
-  const z = id ? 0.395 : 0.401
-  const shell = id ? 0x314039 : 0x282633
-  const stripe = id ? 0x9fbdae : 0xa05a3a
+  const h = id === 1 ? 0.191 : id === 2 ? -0.035 : 0
+  const z = id === 1 ? 0.395 : 0.401
+  const shell = id === 2 ? 0x66332d : id === 1 ? 0x314039 : 0x282633
+  const stripe = id === 2 ? 0xccb58c : id === 1 ? 0x9fbdae : 0xa05a3a
   box(g, x, 0.497 + h, z - 0.19, 0.49, 0.14, 0.541, leather, 0.062)
   box(g, x, 0.802 + h, z, 0.466, 0.625, 0.132, shell, 0.059).rotation.x = 0.169
   box(g, x, 0.821 + h, z - 0.042, 0.316, 0.511, 0.107, inner, 0.045).rotation.x = 0.169
@@ -120,12 +122,12 @@ export function cockpit(parent, id) {
   g.name = 'cabin'
   parent.add(g)
   const x = seatCentre(id),
-    y = id ? 0.992 : 0.854
-  const accent = id ? 0x72ead2 : 0xf18c47
-  const ambient = unlit(id ? 0x64cfbc : 0xc7774e)
-  box(g, 0, 0.439, 0.106, 1.579, 0.169, 2.217, support, 0.072)
-  box(g, 0, 0.669, 1.061, 1.616, 0.471, 0.372, leather, 0.073)
-  box(g, 0, y - 0.079, -0.793, 1.604, 0.188, 0.469, leather, 0.083)
+    y = id === 1 ? 0.992 : id === 2 ? 0.807 : 0.854
+  const accent = id === 2 ? 0x9fdfeb : id === 1 ? 0x72ead2 : 0xf18c47
+  const ambient = unlit(id === 2 ? 0x85aabb : id === 1 ? 0x64cfbc : 0xc7774e)
+  box(g, 0, 0.439, 0.106, id === 2 ? 1.132 : 1.579, 0.169, 2.217, support, 0.072)
+  box(g, 0, 0.669, 1.061, id === 2 ? 1.114 : 1.616, 0.471, 0.372, leather, 0.073)
+  box(g, 0, y - 0.079, -0.793, id === 2 ? 1.315 : 1.604, 0.188, 0.469, leather, 0.083)
   box(g, 0, y - 0.044, -0.605, 1.484, 0.108, 0.109, inner, 0.046)
   box(g, 0, y - 0.051, -0.548, 1.421, 0.009, 0.007, ambient)
   const dashY = y + 0.092
@@ -134,7 +136,17 @@ export function cockpit(parent, id) {
   for (const s of [-1, 1]) {
     const sx = s * -0.995 * x
     chair(g, sx, id, accent)
-    box(g, s * 0.749, y - 0.208, 0.069, 0.118, 0.404, 1.899, leather, 0.056)
+    box(
+      g,
+      s * 0.749,
+      y - 0.208,
+      id === 2 ? -0.03 : 0.069,
+      0.118,
+      0.404,
+      id === 2 ? 1.493 : 1.899,
+      leather,
+      0.056
+    )
     box(g, s * 0.686, y - 0.072, -0.039, 0.026, 0.015, 1.238, trim, 0.007)
     box(g, s * 0.683, y - 0.081, -0.024, 0.007, 0.004, 1.351, ambient)
     box(g, s * 0.704, y - 0.145, 0.039, 0.071, 0.071, 0.43, inner, 0.034)
@@ -164,7 +176,7 @@ export function cockpit(parent, id) {
   wheel.name = 'steering'
   tilt.add(wheel)
   g.add(tilt)
-  const wheelColor = id ? 0x364d43 : 0x111822
+  const wheelColor = id === 1 ? 0x364d43 : 0x111822
   const rim = mesh(wheel, new T.TorusGeometry(0.173, 0.019, 10, 56), material(wheelColor))
   rim.scale.y = 0.939
   box(wheel, 0, 0.163, 0, 0.014, 0.039, 0.038, accent, 0.006)
@@ -190,6 +202,7 @@ export function cockpit(parent, id) {
     box(g, x + s * 0.136, y - 0.054, -0.462, 0.084, 0.022, 0.02, leather, 0.009)
   }
   consoleDetails(g, id, x, y, accent)
+  const clock = id === 2 ? touringDash(g, wheel, x, y) : null
   const hands = gloves(wheel)
   const sleeves = createSleeves(g, tilt, wheel, x, y)
   bake(wheel)
@@ -201,6 +214,7 @@ export function cockpit(parent, id) {
     lastMap = '',
     elapsed = 0
   return (v, turn, dt, boost, inside, charge = 50, state) => {
+    clock?.(state?.time ?? 0)
     const occupied = !!state && !state.walk
     const climb = !!state?.climb
     if (occupied && !inside && outerKit !== climb) {
@@ -251,23 +265,35 @@ function brushed() {
 }
 
 function drivingPosition(id) {
-  return new T.Vector3(seatCentre(id), id ? 1.334 : 1.113, 0.148)
+  return new T.Vector3(seatCentre(id), id === 1 ? 1.334 : id === 2 ? 1.072 : 1.113, 0.148)
 }
 // The showroom is an independent copy. Its steering and gear preview
 // must not steer the parked car, nor leave the player's camera inside it.
-export function withDriver(preview, id, climb = false) {
+export function withDriver(preview, id, climb = false, cache = []) {
   const g = preview.getObjectByName('cabin')
   const wheel = g.getObjectByName('steering')
   const grip = g.getObjectByName('grip')
   g.getObjectByName('driver arms')?.removeFromParent()
   g.getObjectByName('driver street')?.removeFromParent()
-  const driver = seatedDriver(g, drivingPosition(id), true, climb)
+  // Move the same fitted body to the currently inspected seat. Only the
+  // wrist targets depend on this particular wheel. Keeping one under each
+  // detached preview used to leak GPU buffers every time the car changed.
+  const seat = drivingPosition(id)
+  let driver = cache[+climb]
+  if (!driver) {
+    driver = cache[+climb] = seatedDriver(g, seat, true, climb)
+    const links = new T.Group()
+    links.name = 'driver arms'
+    links.add(...driver.arms.flatMap((a) => [a.shoulder, a.elbow]))
+    links.position.y = -0.644
+    driver.torso.add(links)
+    driver.links = links
+  } else {
+    driver.torso.position.copy(seat)
+    g.add(driver.torso)
+  }
+  const { links } = driver
   const sleeves = dressedSleeves(driver.arms, driver.torso, wheel.parent, wheel)
-  const links = new T.Group()
-  links.name = 'driver arms'
-  links.add(...driver.arms.flatMap((a) => [a.shoulder, a.elbow]))
-  links.position.y = -0.644
-  driver.torso.add(links)
   let t = 0
   return (visible, dt, helmet, motion) => {
     grip.visible = driver.torso.visible = visible

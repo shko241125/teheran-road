@@ -176,6 +176,8 @@ export function createGarage(renderer, game, getVehicle, onFinish) {
     start = 0
   const area = $('turntable')
   let driving
+  const actors = []
+  let coupled = false
   let carView = 0
   const carCams = [...$('carView').children]
   const wheelPoint = new T.Vector3(),
@@ -287,6 +289,10 @@ export function createGarage(renderer, game, getVehicle, onFinish) {
         m.visible = false
       if (['steering', 'knuckle', 'rolling', 'coach'].includes(m.name)) m.rotation.set(0, 0, 0)
       if (m.name === 'wiper') m.rotation.z = 0.051
+      if (m.name === 'deck brake') {
+        m.children[0].rotation.x = 0
+        m.position.y = 0
+      }
       if (m.name === 'active spoiler') {
         m.rotation.x = 0
         m.position.y = 0.945
@@ -298,6 +304,8 @@ export function createGarage(renderer, game, getVehicle, onFinish) {
     room.turntable.add(preview)
     room.shadow.scale.set(cfg.width * 1.7, cfg.length * 1.37, 1)
     $('carName').textContent = cfg.name
+    coupled = climb !== !!game.climb || helmet !== (game.helmet !== false)
+    $('carChoose').textContent = coupled ? '장비와 차량 함께 적용' : '이 차량 선택'
     $('carCode').textContent = cfg.code
     $('carInfo').textContent = cfg.summary
     $('carIndex').textContent = '0' + (id + 1) + '   /   0' + fleet.length
@@ -331,9 +339,9 @@ export function createGarage(renderer, game, getVehicle, onFinish) {
     for (const [i, b] of [...$('swatches').children].entries())
       b.setAttribute('aria-pressed', i === c ? 'true' : 'false')
   }
-  function enter(seeCrew = false) {
+  function enter(seeCrew = false, showId, pair = false) {
     if (!room) room = depot()
-    selected = game.vehicleId
+    selected = showId ?? game.vehicleId
     colors = [...game.paint]
     spin = 0.82
     height = 0.245
@@ -341,33 +349,40 @@ export function createGarage(renderer, game, getVehicle, onFinish) {
     $('showroom').hidden = false
     document.body.classList.add('inGarage')
     $('hud').inert = true
-    helmet = game.helmet !== false
-    climb = !!game.climb
+    helmet = !pair && game.helmet !== false
+    climb = pair || !!game.climb
+    coupled = false
     pace = 0
     expression = 0
     frameIndex = 1
     inspectCrew(seeCrew)
+    if (pair) carFraming(5)
   }
   function finish(commit) {
     if ($('showroom').hidden) return
     if (commit) {
-      if (crew) {
+      if (crew || coupled) {
         game.helmet = helmet
         game.climb = climb
-      } else {
+      }
+      if (!crew) {
         installVehicle(game, selected)
         game.paint = colors
       }
       game.save(game)
     }
-    for (let i = 0; i < fleet.length; i++) getVehicle(i).paint.color.setHex(selectPaint(i, game.paint[i]))
+    for (let i = 0; i < fleet.length; i++)
+      getVehicle(i, false)?.paint.color.setHex(selectPaint(i, game.paint[i]))
     $('showroom').hidden = true
     document.body.classList.remove('inGarage')
     $('hud').inert = false
     room.turntable.clear()
     renderer.setViewport(0, 0, innerWidth, innerHeight)
     drag = null
-    onFinish(commit, crew)
+    const gear = coupled && !crew ? (climb ? '등강복' : helmet ? '현장 헬멧' : '무전 이어셋') : ''
+    for (const actor of actors) actor?.torso.removeFromParent()
+    driving = null
+    onFinish(commit, crew, gear)
   }
   function step(d) {
     if (crew) {
@@ -423,7 +438,7 @@ export function createGarage(renderer, game, getVehicle, onFinish) {
     camera.aspect = aspect
     const focus = !crew && carView === 5
     room.scene.userData.occupant = focus
-    if (focus && !driving) driving = withDriver(turntable.children[0], selected, climb)
+    if (focus && !driving) driving = withDriver(turntable.children[0], selected, climb, actors)
     if (!crew && driving) driving(focus, dt, helmet, motion)
     if (crew) {
       const d = [3.67, 1.589, 0.884, 1.143, 1.204][frameIndex],
@@ -466,7 +481,9 @@ export function createGarage(renderer, game, getVehicle, onFinish) {
       )
     } else if (focus) {
       const d = 2.43
-      wheelPoint.set(seatCentre(selected), selected ? 1.235 : 1.044, 0.017).applyAxisAngle(upAxis, spin)
+      wheelPoint
+        .set(seatCentre(selected), selected === 1 ? 1.235 : selected === 2 ? 1.012 : 1.044, 0.017)
+        .applyAxisAngle(upAxis, spin)
       camera.position.copy(wheelPoint)
       camera.position.z += d * Math.cos(height)
       camera.position.y += d * Math.sin(height)
@@ -474,7 +491,7 @@ export function createGarage(renderer, game, getVehicle, onFinish) {
       camera.lookAt(wheelPoint)
     } else if (carView === 3) {
       camera.fov = clamp((Math.atan(1.228 / aspect) * 360) / Math.PI, 62, 94)
-      camera.position.set(-0.071, selected ? 1.368 : 1.17, 0.303)
+      camera.position.set(-0.071, selected === 1 ? 1.368 : selected === 2 ? 1.121 : 1.17, 0.303)
       camera.rotation.set(-height, -spin, 0, 'YXZ')
     } else if (carView) {
       const spec = axles[selected],
@@ -486,7 +503,7 @@ export function createGarage(renderer, game, getVehicle, onFinish) {
       wheelPoint
         .set(
           wheel ? -spec.frontTrack : 0,
-          wheel ? spec.radius + 0.056 : selected ? 0.834 : 0.646,
+          wheel ? spec.radius + 0.056 : selected === 1 ? 0.834 : 0.646,
           wheel ? spec.front : front ? -1.131 : 1.212
         )
         .applyAxisAngle(upAxis, spin)
@@ -505,7 +522,7 @@ export function createGarage(renderer, game, getVehicle, onFinish) {
         (2 * Math.atan((1.57 + Math.sin(height) * 1.36) / d) * 180) / Math.PI
       )
       camera.position.set(0, 0.78 + Math.sin(height) * d, Math.cos(height) * d)
-      camera.lookAt(0, selected ? 0.88 : 0.74, 0)
+      camera.lookAt(0, selected === 1 ? 0.88 : 0.74, 0)
     }
     const close = crew && (frameIndex >= 1 || climb)
     room.shell.visible = !close

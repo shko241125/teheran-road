@@ -1,3 +1,5 @@
+import { wardrobeQA } from './wardrobe-qa.mjs'
+import { seolhoQA } from './seolho-qa.mjs'
 import { modelQA } from './model-qa.mjs'
 import { ascentQA } from './ascent-qa.mjs'
 import { wetQA, rainQA } from './wet-qa.mjs'
@@ -20,6 +22,8 @@ import { stillQA } from './stills.mjs'
 import { showcaseQA, onlineQA } from './showcase-qa.mjs'
 import { startQA } from './start-qa.mjs'
 const suites = {
+  wardrobe: wardrobeQA,
+  seolho: seolhoQA,
   asset: modelQA,
   ascent: ascentQA,
   wet: wetQA,

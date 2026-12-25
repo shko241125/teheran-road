@@ -52,6 +52,20 @@
       "rotorDiameter": 350,
       "rotorDepth": 28,
       "pistons": 4
+    },
+    "profile": {
+      "reference": "https://garagem360.com.br/porsche-911-carrera-2025/",
+      "units": "approximate pixels in 1180x663 inspection view, x measured left to right; not CAD",
+      "nose": 140,
+      "frontHub": 330,
+      "rearHub": 855,
+      "tail": 1048,
+      "ground": 461,
+      "roof": 193,
+      "scuttle": 418,
+      "frontHeader": 557,
+      "backlight": 774,
+      "backSeam": 964
     }
   }
 }
