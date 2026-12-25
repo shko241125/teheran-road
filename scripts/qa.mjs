@@ -1,3 +1,4 @@
+import { landmarkQA } from './landmark-qa.mjs'
 import { occupantQA } from './occupant-qa.mjs'
 import { dodgeQA } from './dodge-qa.mjs'
 import { echoQA } from './echo-qa.mjs'
@@ -12,6 +13,7 @@ import { stillQA } from './stills.mjs'
 import { showcaseQA, onlineQA } from './showcase-qa.mjs'
 import { startQA } from './start-qa.mjs'
 const suites = {
+  landmarks: landmarkQA,
   occupant: occupantQA,
   dodge: dodgeQA,
   start: startQA,

@@ -1,3 +1,5 @@
+import { districts } from './landmarks.js'
+import { names, facadeSeed } from './tower-plan.js'
 import { night, airShader, feeder } from './weather.js'
 import { crossLanes, names as streetNames } from './junctions.js'
 import { boulevardAtlas } from './boulevard-atlas.js'
@@ -296,10 +298,12 @@ export function buildCity(scene) {
     if (d > 0.01)
       item((a[0] + b[0]) / 2, y, (a[1] + b[1]) / 2, w, h, d + 0.026, col, Math.atan2(dx, dz), cube, mat)
   }
+  districts(buildings, chunk, facade.uniforms.restored, { item, bright, glow })
   for (const { x, z, w, d, h, p, id, top, bottom, left, right } of buildings) {
+    if (names.has(id)) continue
     let group = chunk(x, z),
       wall = group.wall,
-      seed = hash(id)
+      seed = facadeSeed(id, hash(id))
     function vertex(a, y, u, side) {
       wall.push(a[0], y, a[1], u, y, seed, side, h)
     }

@@ -2,21 +2,8 @@ import { night, weather, airShader, drizzle } from './weather.js'
 import * as T from 'three'
 import { coverage } from './ground.js'
 import asphalt from './asphalt.jpg'
-export const vert = `
-varying vec3 P;
-varying vec2 U;
-void main(){P=(modelMatrix*vec4(position,1.)).xyz;U=uv;
- gl_Position=projectionMatrix*viewMatrix*vec4(P,1.);}
-`
-export const finish = `
- gl_FragColor=vec4(pow(max(col,vec3(0.)),vec3(2.2)),1.);
- #include <colorspace_fragment>
-}`
-export const noise = `
-float H(vec2 p){vec3 p3=fract(vec3(p.xyx)*.1031);p3+=dot(p3,p3.yzx+33.33);return fract((p3.x+p3.y)*p3.z);}
-float noise2(vec2 p){vec2 i=floor(p),f=fract(p); f=f*f*(3.-2.*f);
-return mix(mix(H(i),H(i+vec2(1,0)),f.x),mix(H(i+vec2(0,1)),H(i+1.),f.x),f.y);}
-`
+import { vert, finish, noise } from './glsl.js'
+export { vert, finish, noise }
 export function atmosphere(scene) {
   const drops = drizzle(scene)
   const sky = new T.Mesh(
@@ -139,6 +126,28 @@ export function atmosphere(scene) {
    stone*=mix(vec3(1.),vec3(.48,.54,.73),night);
    stone+=reflection*(reflections*.103*(.55+wet));
    stone=mix(stone,vec3(.115,.208,.18)+grit*.9,land.b*.91);
+   // Paving and flush marker lights in front of the convention halls.
+   // Keep the road coverage mask authoritative over these decorative slabs.
+   if(P.x>111.&&P.x<337.&&P.z>2240.&&P.z<2491.){
+      vec2 p=P.xz-vec2(204.,2439.);
+      vec2 slab=vec2(p.x-.068*p.y,p.y+.068*p.x);
+      vec2 stoneCell=slab*vec2(.62,1.32);
+      vec2 between=abs(fract(stoneCell)-.5);
+      float grout=smoothstep(.456,.506,max(between.x,between.y));
+      float width=smoothstep(.452,.46,abs(fract(slab.y*.0367)-.5));
+      float marble=H(floor(stoneCell));
+      vec3 tile=vec3(.398,.411,.446)*(.87+.24*marble-.26*grout-.15*width);
+      float seam=smoothstep(.482,.497,abs(fract(slab.x*.092)-.5));
+      tile+=vec3(.13,.128,.123)*seam;
+      tile=mix(tile,reflection,.19+.29*wet);
+      float d=length(p);
+      float ring=smoothstep(.945,.995,cos(d*1.627))*smoothstep(10.,13.,d)*(1.-smoothstep(23.,25.,d));
+      tile+=ring*vec3(.088,.179,.21);
+      tile*=mix(vec3(1.),vec3(.328,.39,.647),night);
+      float light=seam*step(.943,fract(slab.y*.287));
+      tile+=vec3(.87,.74,.68)*light;
+      stone=mix(stone,tile,1.-smoothstep(2486.,2491.,P.z));
+   }
    col=mix(stone,col,smoothstep(.13,.79,land.r));
    col+=vec3(.013,.008,.004)*land.r*(1.-land.g);
    vec2 q=P.xz-car.xy;float s=sin(car.z),c=cos(car.z);

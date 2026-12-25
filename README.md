@@ -22,6 +22,8 @@ npm run lan
 
 **차고에서 운전 자세 보기**　G → 운전자를 누르면 차량 유리 너머로 해솔의 조향 동작을 볼 수 있습니다. 실내를 선택해 핸들·계기판·변속기를 둘러보세요. [차량 제작과 검증](docs/VEHICLES.md)
 
+[삼성역에서 역삼역까지 건물 비교](https://shko241125.github.io/teheran-road/#build-06) · [모델링 기준과 사진 출처](docs/ARCHITECTURE.md)
+
 ## 현장 기사 윤해솔
 
 일시정지 → **윤해솔**에서 해솔을 드래그해 둘러보세요. 전신, 상반신, 얼굴, 확대, 눈빛 시점을 고르고 평상시·집중·안도·무전 표정을 바꿔 볼 수 있습니다. 걷기와 달리기, 도약, 회피도 미리 볼 수 있습니다. **현장 헬멧**이나 **무전 이어셋**을 선택하고 장비 적용을 누르면 도보와 조율 장면에도 반영됩니다. 차고에서도 ‘윤해솔 보기’를 누르면 됩니다. 도보에서 C를 누르면 기본, 넓은 시야, 어깨너머 시점으로 전환됩니다.
@@ -105,4 +107,4 @@ npm run lan
 - [차량과 보행자 검증](docs/TRAFFIC.md) · [지도와 길찾기 검증](docs/MAP.md)
 - [자료 조사와 데이터 가공](docs/RESEARCH.md) · [구현 계획](docs/PLAN.md) · [측정과 다음 작업](docs/PROGRESS.md)
 
-지도 데이터는 [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright)의 자료를 가공했습니다. [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/)으로 [주행 구역](data/corridor.json), [주변 건물·도로 시설](data/district.json), [게임용 보행 경로](data/footpaths.json), [길찾기 격자](data/drive-grid.json)를 제공합니다. 게임에서도 일시정지 메뉴의 ‘지도 출처와 라이선스’에서 내려받을 수 있습니다.
+지도 데이터는 [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright)의 자료를 가공했습니다. [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/)으로 [주행 구역](data/corridor.json), [주변 건물·도로 시설](data/district.json), [게임용 보행 경로](data/footpaths.json), [길찾기 격자](data/drive-grid.json), [건물 세부와 거리 시설](data/details.json)을 제공합니다. 게임에서도 일시정지 메뉴의 ‘지도 출처와 라이선스’에서 내려받을 수 있습니다.

@@ -1,5 +1,29 @@
 const builds = [
   {
+    id: '06',
+    label: '도심 건축',
+    title: '유리벽에 비친 심야선',
+    description:
+      '삼성역 광장의 곡면 전광판을 지나 포스코센터, 선릉역과 센터필드, 역삼역의 스카이라인을 따라갑니다. 비교선이 있는 사진을 끌어 변화를 살펴보세요.',
+    notes: [
+      '트레이드타워의 계단형 윤곽을 지도에 담긴 16개 건물 부분으로 구성했습니다.',
+      '주변 16개 건물의 외관을 구분하고 창 너머 사무실과 전력 상태를 표현했습니다.',
+      '건물 하단의 로비와 조명, 옥외 영상은 게임을 위해 다시 설계했습니다.',
+    ],
+    verified: '열두 시점의 실시간 렌더링 검사\n지도 자료와 공개 사진을 바탕으로 만든 근사 모델',
+    shots: [
+      ['landmark-samseong', '삼성역 · 무역센터와 파르나스타워', 'old-samseong'],
+      ['landmark-atrium', '아티움 · 모서리를 따라 흐르는 신호', 'old-atrium'],
+      ['landmark-plaza', '광장과 노면 위의 반사'],
+      ['landmark-posco', '포스코센터 · 유리 홀과 철골', 'old-posco'],
+      ['landmark-seolleung', '선릉역 사거리의 저녁'],
+      ['landmark-centerfield', '센터필드 · 금속 세로대와 쌍둥이 빌딩', 'old-centerfield'],
+      ['landmark-gs', '역삼 · 경사진 상부 외벽'],
+      ['landmark-gfc', '역삼역 · 강남파이낸스센터', 'old-gfc'],
+      ['landmark-avenue', '테헤란로 전경', 'old-avenue'],
+    ],
+  },
+  {
     id: '05',
     label: '운전자와 차량',
     title: '유리 너머의 해솔',

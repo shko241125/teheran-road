@@ -14,6 +14,7 @@ import { createGarage } from './garage.js'
 import { fleet, installVehicle, selectPaint } from './vehicles.js'
 import { moa } from './moa.js'
 import { mixer } from './audio.js'
+import details from '../data/details.json' with { type: 'json' }
 import mapData from '../data/corridor.json' with { type: 'json' }
 import districtData from '../data/district.json' with { type: 'json' }
 import footpathData from '../data/footpaths.json' with { type: 'json' }
@@ -59,6 +60,9 @@ $('credits').ontoggle = () => {
     )
     $('footpathFile').href = URL.createObjectURL(
       new Blob([JSON.stringify(footpathData)], { type: 'application/json' })
+    )
+    $('detailsFile').href = URL.createObjectURL(
+      new Blob([JSON.stringify(details)], { type: 'application/json' })
     )
     $('district').href = URL.createObjectURL(
       new Blob([JSON.stringify(districtData)], { type: 'application/json' })

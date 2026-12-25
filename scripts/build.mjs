@@ -40,7 +40,7 @@ for (const dir of ['dist', 'play']) {
   for (const name of ['licenses', 'audio']) cpSync('public/' + name, dir + '/' + name, { recursive: true })
   for (const font of ['speed', 'lean'])
     copyFileSync('public/fonts/' + font + '.woff2', dir + '/fonts/' + font + '.woff2')
-  for (const name of ['corridor', 'district', 'footpaths', 'drive-grid'])
+  for (const name of ['corridor', 'district', 'footpaths', 'drive-grid', 'details'])
     copyFileSync('data/' + name + '.json', dir + '/data/' + name + '.json')
   writeFileSync(dir + '/style.css', css)
   writeFileSync(dir + '/index.html', webHTML)

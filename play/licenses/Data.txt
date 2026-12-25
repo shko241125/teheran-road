@@ -3,7 +3,7 @@ Sources and attribution: https://www.openstreetmap.org/copyright
 Licensed under the Open Database License (ODbL) 1.0
 https://opendatacommons.org/licenses/odbl/1-0/
 Geofabrik South Korea, 23 December 2026 extract. The corridor was selected,
-rotated and simplified. Download all four derived datasets from the in-game menu.
+rotated and simplified. Download all five derived datasets from the in-game menu.
 drive-grid.json contains the costs and connectivity of a 2.5 m grid
 derived from projected roads and obstacle footprints. Rebuild with
 scripts/drive-grid.mjs. Each base64 pair is a byte value and a run length.
@@ -22,3 +22,9 @@ Original cast illustrations and albedo textures on the custom 3D model
 for Yun Haesol were made with OpenAI ImageGen. They depict fictional characters.
 Original soundtrack and engine sound: Sound. The engine loop was trimmed and
 level-adjusted. Three.js and the fonts have separate licenses below.
+
+details.json includes selected building part outlines, facade tags, street
+furniture and footways from the same OSM extract. It can be regenerated with
+scripts/details.py. The OSM data and this adapted database are available
+under ODbL 1.0. Decorative lighting, architectural interpretation and the
+fictional signs are separate from the database.
