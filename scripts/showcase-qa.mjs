@@ -100,6 +100,21 @@ export async function onlineQA({ open, checks }) {
   await p.waitForTimeout(530)
   await p.screenshot({ path: '.tools/online-face.jpg', type: 'jpeg' })
   console.log('Public game and inspection view OK')
+  if (process.argv.includes('--check-rain')) {
+    await p.goto(url + '#build-10')
+    await p.locator('#sceneLink').click({ timeout: 9000 })
+    await p.waitForFunction(() => document.querySelector('#loading')?.hidden, null, { timeout: 30000 })
+    assert.equal(new URL(p.url()).searchParams.get('weather'), 'shower')
+    await p.keyboard.down('w')
+    await p.waitForTimeout(2100)
+    await p.screenshot({ path: '.tools/online-shower.jpg', type: 'jpeg', quality: 93 })
+    await p.keyboard.up('w')
+    await p.locator('#menu').click()
+    assert.match(await p.locator('#precip').innerText(), /소나기/)
+    assert.match(await p.locator('#lighting').innerText(), /저녁/)
+    checks.push('Public rain comparison link to evening shower drive')
+    console.log('Public shower drive OK')
+  }
   if (process.argv.includes('--check-paper')) {
     await p.goto(url + '#build-08')
     await p.locator('#sceneLink').click({ timeout: 9000 })

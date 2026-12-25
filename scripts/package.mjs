@@ -26,6 +26,7 @@ const paths = [
 for (const [name, files, dir] of [
   ['Nightline-source.zip', paths, '.'],
   ['Nightline-web.zip', ['.'], 'dist'],
+  ['Nightline-play.zip', ['.'], 'play'],
 ]) {
   const file = resolve(temp, name)
   execFileSync('zip', ['-q', '-r', file, ...files, '-x', '*.DS_Store', 'docs/REVIEWS.md'], { cwd: dir })
