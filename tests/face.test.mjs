@@ -44,7 +44,7 @@ test('radio has seven syllable peaks and a pause for a reply, eyes stay inside s
   for (let i = 0; i <= 440; i++) {
     const t = i / 100
     const { jaw, gaze, expression } = radioCue(t)
-    if (jaw > 0.34 && jaw > radioCue(t - 0.01).jaw && jaw > radioCue(t + 0.01).jaw) peaks++
+    if (jaw > 0.26 && jaw > radioCue(t - 0.01).jaw && jaw > radioCue(t + 0.01).jaw) peaks++
     assert.ok(jaw >= 0 && jaw <= 1 && Math.abs(gaze) <= 1 && Math.abs(expression) <= 1)
     if (t > 2.65) assert.equal(jaw, 0)
     for (const look of [gaze, -1, 1]) {

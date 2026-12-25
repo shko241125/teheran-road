@@ -113,7 +113,7 @@ export class Session {
     return (this.stage === 6 ? this.stories.rescueText(this) : narrative(this))[1]
   }
   say(who, line, time = 4.6) {
-    this.radio = { who, line, left: time }
+    this.radio = { who, line, left: time, duration: time }
     this.effect('radio')
   }
   signal(type, point) {

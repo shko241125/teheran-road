@@ -2,7 +2,7 @@
   "version": "159.0.8154.113",
   "timing": [],
   "checks": [
-    "Time summer camera entry and off-axis shutter on a mobile viewport"
+    "Tap on the first road frame to leave the car. Measure until Haesol reaches the sidewalk, then board again."
   ],
   "result": [],
   "errors": []

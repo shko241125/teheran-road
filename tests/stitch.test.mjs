@@ -7,7 +7,7 @@ import { streetMesh, streetFit } from '../src/street-stitch.js'
 import { packRigid } from '../src/mesh-buffers.js'
 import { bootShape } from '../src/boots.js'
 
-test('Street rig preserves every face channel and all three matching sets of morph deltas', () => {
+test('Street rig preserves every face channel and all five matching sets of morph deltas', () => {
   const high = construct(),
     low = streetMesh(high)
   assert.ok(low.index.count < high.index.count * 0.17)
@@ -16,7 +16,7 @@ test('Street rig preserves every face channel and all three matching sets of mor
   assert.deepEqual(Object.keys(low.attributes), Object.keys(high.attributes))
   for (const name of ['position', 'normal']) {
     const morph = low.morphAttributes[name]
-    assert.equal(morph.length, 3)
+    assert.equal(morph.length, 5)
     for (const a of morph) assert.equal(a.count, low.attributes.position.count)
   }
   const rows = new Set()

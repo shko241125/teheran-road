@@ -1,0 +1,886 @@
+[
+  {
+    "case": "board",
+    "run": 0,
+    "slow": true,
+    "previous": true,
+    "active": 4970,
+    "visible": 5021,
+    "pressed": 5252,
+    "tap": 7736,
+    "changes": [
+      [
+        "active",
+        true,
+        5021
+      ],
+      [
+        "dialog",
+        true,
+        5381
+      ],
+      [
+        "dialog",
+        false,
+        6426
+      ]
+    ],
+    "rendered": 1272269,
+    "marks": {
+      "body-start": 3452,
+      "body-ready": 3791,
+      "nightline-2": 3958,
+      "nightline-3": 4291,
+      "traffic": 4513,
+      "body-used": 4517,
+      "vehicle": 4517,
+      "nightline-4": 4575,
+      "nightline-5": 4970
+    },
+    "files": [
+      [
+        "engine-0729ff409292.js",
+        196,
+        3431,
+        141212
+      ],
+      [
+        "chunk-64TW7LA2.js",
+        424,
+        896,
+        8086
+      ],
+      [
+        "chunk-U2547Y4B.js",
+        424,
+        1966,
+        40928
+      ],
+      [
+        "chunk-Q6CL7CQT.js",
+        424,
+        3704,
+        150406
+      ],
+      [
+        "game.js",
+        425,
+        2672,
+        70269
+      ],
+      [
+        "crew-kit-CKGHO6Q2.js",
+        5019,
+        6415,
+        119676
+      ]
+    ]
+  },
+  {
+    "case": "board",
+    "run": 0,
+    "slow": true,
+    "previous": false,
+    "active": 5003,
+    "visible": 5052,
+    "pressed": 5298,
+    "tap": 7947,
+    "changes": [
+      [
+        "active",
+        true,
+        5052
+      ],
+      [
+        "dialog",
+        true,
+        5427
+      ],
+      [
+        "dialog",
+        false,
+        6490
+      ]
+    ],
+    "rendered": 1272269,
+    "marks": {
+      "body-start": 3440,
+      "body-ready": 3784,
+      "nightline-2": 3962,
+      "nightline-3": 4306,
+      "traffic": 4533,
+      "body-used": 4537,
+      "vehicle": 4537,
+      "nightline-4": 4598,
+      "nightline-5": 5003
+    },
+    "files": [
+      [
+        "engine-0729ff409292.js",
+        179,
+        3417,
+        141212
+      ],
+      [
+        "chunk-64TW7LA2.js",
+        435,
+        913,
+        8086
+      ],
+      [
+        "chunk-U2547Y4B.js",
+        435,
+        1979,
+        40928
+      ],
+      [
+        "game.js",
+        435,
+        2685,
+        70333
+      ],
+      [
+        "chunk-7TDBZ6CV.js",
+        435,
+        3705,
+        150353
+      ],
+      [
+        "crew-kit-4C2NXD2O.js",
+        5051,
+        6475,
+        123216
+      ]
+    ]
+  },
+  {
+    "case": "board",
+    "run": 0,
+    "slow": false,
+    "previous": true,
+    "active": 1026,
+    "visible": 1039,
+    "pressed": 1146,
+    "tap": 1687,
+    "changes": [
+      [
+        "active",
+        true,
+        1039
+      ],
+      [
+        "dialog",
+        true,
+        1269
+      ],
+      [
+        "dialog",
+        false,
+        1270
+      ]
+    ],
+    "rendered": 1287841,
+    "marks": {
+      "body-start": 537,
+      "body-ready": 653,
+      "nightline-2": 702,
+      "nightline-3": 793,
+      "traffic": 852,
+      "body-used": 853,
+      "vehicle": 853,
+      "nightline-4": 892,
+      "nightline-5": 1026
+    },
+    "files": [
+      [
+        "engine-0729ff409292.js",
+        73,
+        520,
+        141212
+      ],
+      [
+        "chunk-64TW7LA2.js",
+        108,
+        209,
+        8086
+      ],
+      [
+        "chunk-U2547Y4B.js",
+        108,
+        344,
+        40928
+      ],
+      [
+        "game.js",
+        108,
+        431,
+        70269
+      ],
+      [
+        "chunk-Q6CL7CQT.js",
+        108,
+        557,
+        150406
+      ],
+      [
+        "crew-kit-CKGHO6Q2.js",
+        1038,
+        1265,
+        119676
+      ]
+    ]
+  },
+  {
+    "case": "board",
+    "run": 0,
+    "slow": false,
+    "previous": false,
+    "active": 1040,
+    "visible": 1052,
+    "pressed": 1160,
+    "tap": 1746,
+    "changes": [
+      [
+        "active",
+        true,
+        1052
+      ]
+    ],
+    "rendered": 1287841,
+    "marks": {
+      "body-start": 546,
+      "body-ready": 661,
+      "nightline-2": 710,
+      "nightline-3": 808,
+      "traffic": 867,
+      "body-used": 868,
+      "vehicle": 868,
+      "nightline-4": 908,
+      "nightline-5": 1040
+    },
+    "files": [
+      [
+        "engine-0729ff409292.js",
+        76,
+        528,
+        141212
+      ],
+      [
+        "chunk-64TW7LA2.js",
+        104,
+        205,
+        8086
+      ],
+      [
+        "chunk-U2547Y4B.js",
+        104,
+        339,
+        40928
+      ],
+      [
+        "game.js",
+        104,
+        426,
+        70333
+      ],
+      [
+        "chunk-7TDBZ6CV.js",
+        104,
+        559,
+        150353
+      ],
+      [
+        "crew-kit-4C2NXD2O.js",
+        1052,
+        1278,
+        123216
+      ]
+    ]
+  },
+  {
+    "case": "board",
+    "run": 1,
+    "slow": false,
+    "previous": false,
+    "active": 1018,
+    "visible": 1031,
+    "pressed": 1144,
+    "tap": 1722,
+    "changes": [
+      [
+        "active",
+        true,
+        1031
+      ]
+    ],
+    "rendered": 1287841,
+    "marks": {
+      "body-start": 535,
+      "body-ready": 645,
+      "nightline-2": 692,
+      "nightline-3": 785,
+      "traffic": 844,
+      "body-used": 845,
+      "vehicle": 845,
+      "nightline-4": 886,
+      "nightline-5": 1018
+    },
+    "files": [
+      [
+        "engine-0729ff409292.js",
+        69,
+        521,
+        141212
+      ],
+      [
+        "chunk-64TW7LA2.js",
+        107,
+        208,
+        8086
+      ],
+      [
+        "chunk-U2547Y4B.js",
+        107,
+        341,
+        40928
+      ],
+      [
+        "chunk-7TDBZ6CV.js",
+        107,
+        557,
+        150353
+      ],
+      [
+        "game.js",
+        108,
+        429,
+        70333
+      ],
+      [
+        "crew-kit-4C2NXD2O.js",
+        1030,
+        1261,
+        123216
+      ]
+    ]
+  },
+  {
+    "case": "board",
+    "run": 1,
+    "slow": false,
+    "previous": true,
+    "active": 1038,
+    "visible": 1051,
+    "pressed": 1163,
+    "tap": 1713,
+    "changes": [
+      [
+        "active",
+        true,
+        1051
+      ]
+    ],
+    "rendered": 1287841,
+    "marks": {
+      "body-start": 543,
+      "body-ready": 660,
+      "nightline-2": 709,
+      "nightline-3": 807,
+      "traffic": 866,
+      "body-used": 867,
+      "vehicle": 867,
+      "nightline-4": 909,
+      "nightline-5": 1038
+    },
+    "files": [
+      [
+        "engine-0729ff409292.js",
+        74,
+        524,
+        141212
+      ],
+      [
+        "chunk-64TW7LA2.js",
+        106,
+        207,
+        8086
+      ],
+      [
+        "chunk-U2547Y4B.js",
+        106,
+        341,
+        40928
+      ],
+      [
+        "game.js",
+        106,
+        429,
+        70269
+      ],
+      [
+        "chunk-Q6CL7CQT.js",
+        106,
+        558,
+        150406
+      ],
+      [
+        "crew-kit-CKGHO6Q2.js",
+        1050,
+        1275,
+        119676
+      ]
+    ]
+  },
+  {
+    "case": "board",
+    "run": 1,
+    "slow": true,
+    "previous": false,
+    "active": 4966,
+    "visible": 5015,
+    "pressed": 5236,
+    "tap": 7871,
+    "changes": [
+      [
+        "active",
+        true,
+        5015
+      ],
+      [
+        "dialog",
+        true,
+        5364
+      ],
+      [
+        "dialog",
+        false,
+        6463
+      ]
+    ],
+    "rendered": 1272265,
+    "marks": {
+      "body-start": 3443,
+      "body-ready": 3783,
+      "nightline-2": 3960,
+      "nightline-3": 4300,
+      "traffic": 4519,
+      "body-used": 4523,
+      "vehicle": 4523,
+      "nightline-4": 4581,
+      "nightline-5": 4966
+    },
+    "files": [
+      [
+        "engine-0729ff409292.js",
+        175,
+        3418,
+        141212
+      ],
+      [
+        "chunk-64TW7LA2.js",
+        442,
+        906,
+        8086
+      ],
+      [
+        "chunk-U2547Y4B.js",
+        442,
+        1975,
+        40928
+      ],
+      [
+        "game.js",
+        442,
+        2683,
+        70333
+      ],
+      [
+        "chunk-7TDBZ6CV.js",
+        442,
+        3702,
+        150353
+      ],
+      [
+        "crew-kit-4C2NXD2O.js",
+        5015,
+        6449,
+        123216
+      ]
+    ]
+  },
+  {
+    "case": "board",
+    "run": 1,
+    "slow": true,
+    "previous": true,
+    "active": 4931,
+    "visible": 4980,
+    "pressed": 5221,
+    "tap": 7686,
+    "changes": [
+      [
+        "active",
+        true,
+        4980
+      ],
+      [
+        "dialog",
+        true,
+        5350
+      ],
+      [
+        "dialog",
+        false,
+        6389
+      ]
+    ],
+    "rendered": 1272269,
+    "marks": {
+      "body-start": 3440,
+      "body-ready": 3781,
+      "nightline-2": 3947,
+      "nightline-3": 4275,
+      "traffic": 4487,
+      "body-used": 4491,
+      "vehicle": 4491,
+      "nightline-4": 4555,
+      "nightline-5": 4931
+    },
+    "files": [
+      [
+        "engine-0729ff409292.js",
+        176,
+        3419,
+        141212
+      ],
+      [
+        "chunk-64TW7LA2.js",
+        437,
+        907,
+        8086
+      ],
+      [
+        "chunk-U2547Y4B.js",
+        437,
+        1976,
+        40928
+      ],
+      [
+        "chunk-Q6CL7CQT.js",
+        437,
+        3704,
+        150406
+      ],
+      [
+        "game.js",
+        437,
+        2672,
+        70269
+      ],
+      [
+        "crew-kit-CKGHO6Q2.js",
+        4979,
+        6379,
+        119676
+      ]
+    ]
+  },
+  {
+    "case": "board",
+    "run": 2,
+    "slow": true,
+    "previous": true,
+    "active": 4979,
+    "visible": 5027,
+    "pressed": 5243,
+    "tap": 7736,
+    "changes": [
+      [
+        "active",
+        true,
+        5027
+      ],
+      [
+        "dialog",
+        true,
+        5372
+      ],
+      [
+        "dialog",
+        false,
+        6444
+      ]
+    ],
+    "rendered": 1272265,
+    "marks": {
+      "body-start": 3454,
+      "body-ready": 3797,
+      "nightline-2": 3977,
+      "nightline-3": 4312,
+      "traffic": 4537,
+      "body-used": 4540,
+      "vehicle": 4540,
+      "nightline-4": 4598,
+      "nightline-5": 4979
+    },
+    "files": [
+      [
+        "engine-0729ff409292.js",
+        181,
+        3433,
+        141212
+      ],
+      [
+        "chunk-64TW7LA2.js",
+        438,
+        902,
+        8086
+      ],
+      [
+        "chunk-U2547Y4B.js",
+        438,
+        1969,
+        40928
+      ],
+      [
+        "game.js",
+        438,
+        2663,
+        70269
+      ],
+      [
+        "chunk-Q6CL7CQT.js",
+        438,
+        3710,
+        150406
+      ],
+      [
+        "crew-kit-CKGHO6Q2.js",
+        5026,
+        6434,
+        119676
+      ]
+    ]
+  },
+  {
+    "case": "board",
+    "run": 2,
+    "slow": true,
+    "previous": false,
+    "active": 4942,
+    "visible": 4991,
+    "pressed": 5218,
+    "tap": 7868,
+    "changes": [
+      [
+        "active",
+        true,
+        4991
+      ],
+      [
+        "dialog",
+        true,
+        5347
+      ],
+      [
+        "dialog",
+        false,
+        6440
+      ]
+    ],
+    "rendered": 1272265,
+    "marks": {
+      "body-start": 3450,
+      "body-ready": 3791,
+      "nightline-2": 3957,
+      "nightline-3": 4284,
+      "traffic": 4492,
+      "body-used": 4496,
+      "vehicle": 4496,
+      "nightline-4": 4560,
+      "nightline-5": 4942
+    },
+    "files": [
+      [
+        "engine-0729ff409292.js",
+        180,
+        3430,
+        141212
+      ],
+      [
+        "chunk-64TW7LA2.js",
+        421,
+        888,
+        8086
+      ],
+      [
+        "chunk-U2547Y4B.js",
+        421,
+        1966,
+        40928
+      ],
+      [
+        "game.js",
+        421,
+        2660,
+        70333
+      ],
+      [
+        "chunk-7TDBZ6CV.js",
+        421,
+        3705,
+        150353
+      ],
+      [
+        "crew-kit-4C2NXD2O.js",
+        4990,
+        6427,
+        123216
+      ]
+    ]
+  },
+  {
+    "case": "board",
+    "run": 2,
+    "slow": false,
+    "previous": true,
+    "active": 1034,
+    "visible": 1046,
+    "pressed": 1158,
+    "tap": 1715,
+    "changes": [
+      [
+        "active",
+        true,
+        1046
+      ]
+    ],
+    "rendered": 1287841,
+    "marks": {
+      "body-start": 536,
+      "body-ready": 652,
+      "nightline-2": 702,
+      "nightline-3": 801,
+      "traffic": 860,
+      "body-used": 861,
+      "vehicle": 861,
+      "nightline-4": 901,
+      "nightline-5": 1034
+    },
+    "files": [
+      [
+        "engine-0729ff409292.js",
+        70,
+        519,
+        141212
+      ],
+      [
+        "chunk-64TW7LA2.js",
+        101,
+        201,
+        8086
+      ],
+      [
+        "chunk-U2547Y4B.js",
+        101,
+        335,
+        40928
+      ],
+      [
+        "chunk-Q6CL7CQT.js",
+        101,
+        554,
+        150406
+      ],
+      [
+        "game.js",
+        101,
+        424,
+        70269
+      ],
+      [
+        "crew-kit-CKGHO6Q2.js",
+        1046,
+        1270,
+        119676
+      ]
+    ]
+  },
+  {
+    "case": "board",
+    "run": 2,
+    "slow": false,
+    "previous": false,
+    "active": 1031,
+    "visible": 1044,
+    "pressed": 1153,
+    "tap": 1729,
+    "changes": [
+      [
+        "active",
+        true,
+        1044
+      ],
+      [
+        "dialog",
+        true,
+        1276
+      ],
+      [
+        "dialog",
+        false,
+        1279
+      ]
+    ],
+    "rendered": 1287841,
+    "marks": {
+      "body-start": 544,
+      "body-ready": 658,
+      "nightline-2": 706,
+      "nightline-3": 798,
+      "traffic": 858,
+      "body-used": 859,
+      "vehicle": 859,
+      "nightline-4": 899,
+      "nightline-5": 1031
+    },
+    "files": [
+      [
+        "engine-0729ff409292.js",
+        70,
+        524,
+        141212
+      ],
+      [
+        "chunk-64TW7LA2.js",
+        95,
+        195,
+        8086
+      ],
+      [
+        "chunk-U2547Y4B.js",
+        95,
+        329,
+        40928
+      ],
+      [
+        "chunk-7TDBZ6CV.js",
+        95,
+        553,
+        150353
+      ],
+      [
+        "game.js",
+        95,
+        418,
+        70333
+      ],
+      [
+        "crew-kit-4C2NXD2O.js",
+        1043,
+        1274,
+        123216
+      ]
+    ]
+  }
+]

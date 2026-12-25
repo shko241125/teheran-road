@@ -73,9 +73,29 @@ export async function studioQA({ browser, checks }) {
     await press('#looks button', 1)
     await snap('face')
     assert.deepEqual((await state()).face, [
-      [1, 0, 0],
-      [1, 0, 0],
+      [1, 0, 0, 0, 0],
+      [1, 0, 0, 0, 0],
     ])
+    await press('#looks button', 4)
+    assert.ok((await state()).face.every((m) => m[3] === 1 && m[4] === 0))
+    const draws = (await state()).gloveFrames
+    await press('#motion button', 3)
+    await page.locator('#phase').fill('253')
+    await snap('reply')
+    const reply = await state()
+    assert.ok(reply.gloveFrames > draws, 'Right glove was culled during the radio close-up')
+    assert.ok(!reply.playing && reply.clip === 3 && reply.face.every((m) => m[2] > 0.29 && m[3] > 0.48))
+    await press('#looks button', 5)
+    const wide = await state()
+    assert.ok(wide.clip === 0 && wide.face.every((m) => m[3] === 0 && m[4] === 1))
+    assert.ok(
+      await page.evaluate(() =>
+        Array.from(document.querySelectorAll('#looks button')).every(
+          (b) => b.scrollWidth <= b.clientWidth + 1
+        )
+      )
+    )
+    await press('#looks button', 0)
     if (!touch) {
       const v = (await state()).camera
       await page.locator('#window').focus()

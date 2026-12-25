@@ -1,7 +1,7 @@
 import { inspection } from './inspection.js'
 import { withDriver, seatCentre } from './cockpit.js'
 import { dodgeFrame, evadeTicks } from './sidestep.js'
-import { radioCue } from './eye-motion.js'
+import { radioCue, transmissions } from './walkie.js'
 import * as T from 'three'
 import { flightFrame, totalJump } from './leap.js'
 import { axles } from './running-gear.js'
@@ -240,6 +240,47 @@ export function createGarage(renderer, game, getVehicle, crewKit, onFinish) {
     expression = 0,
     previewT = 0,
     frameIndex = 1
+  const log = $('broadcast'),
+    caption = $('airSay'),
+    lamp = $('airNo')
+  let read = -1,
+    lineKey = -1,
+    word = -1
+  function updateCaption(cue) {
+    if (log.hidden !== !cue) log.hidden = !cue
+    if (!cue) return
+    if (lineKey !== cue.idx) {
+      lineKey = cue.idx
+      word = -1
+      log.setAttribute('aria-label', cue.text + '　다음 대사')
+      caption.replaceChildren(
+        ...Array.from(cue.text, (ch) => {
+          const part = document.createElement('span')
+          part.textContent = ch
+          return part
+        })
+      )
+    }
+    const badge = cue.listening ? '수신 대기' : '송신 0' + (cue.idx + 1)
+    if (lamp.textContent !== badge) {
+      lamp.textContent = badge
+      log.classList.toggle('listening', cue.listening)
+    }
+    if (cue.index !== word) {
+      caption.children[word]?.classList.remove('saying')
+      word = cue.index
+      caption.children[word]?.classList.add('saying')
+    }
+    const tick = Math.round(cue.progress * 400)
+    if (read !== tick) {
+      read = tick
+      log.style.setProperty('--read', tick * 0.25 + '%')
+    }
+  }
+  log.onclick = () => {
+    if (!crew || expression !== 3) return
+    previewT = transmissions[(radioCue(previewT).idx + 1) % transmissions.length].start + 0.06
+  }
   const loaded = new Map()
   function fit(active) {
     climb = active
@@ -253,6 +294,9 @@ export function createGarage(renderer, game, getVehicle, crewKit, onFinish) {
   }
   const racks = ['frameRack', 'paceRack', 'gearRack', 'moodRack']
   function mark() {
+    log.hidden = !crew || expression !== 3
+    $('dragText').hidden = !log.hidden
+    area.classList.toggle('airing', !log.hidden)
     for (const [i, rack] of racks.entries())
       for (const [j, button] of [...$(rack).children].entries()) {
         button.setAttribute(
@@ -291,6 +335,9 @@ export function createGarage(renderer, game, getVehicle, crewKit, onFinish) {
     }
   function inspectCrew(active) {
     crew = active
+    log.hidden = !crew || expression !== 3
+    $('dragText').hidden = !log.hidden
+    area.classList.toggle('airing', !log.hidden)
     $('gearPage').hidden = !crew
     $('carPage').hidden = crew
     $('inspectMode').textContent = crew ? '차량 보기　↗' : '윤해솔 보기　↗'
@@ -521,6 +568,10 @@ export function createGarage(renderer, game, getVehicle, crewKit, onFinish) {
         inspect.root.position.x = (u * u * (3 - 2 * u) - 0.5) * 0.56 * side
       }
       const cue = expression === 3 ? radioCue(previewT) : null
+      if (cue) {
+        updateCaption(cue)
+        travel = { ...travel, voice: cue }
+      }
       inspect.update(
         dt,
         [0, 2.35, 6.35, 5.33, 0][pace],
@@ -635,7 +686,9 @@ export function createGarage(renderer, game, getVehicle, crewKit, onFinish) {
         playback.control('KeyL')
         playback.control('KeyL')
       }
-      frameIndex = studio === 'eyes' ? 4 : studio === 'haesol' || studio === 'motion' ? 3 : 0
+      if (studio === 'radio') expression = 3
+      frameIndex =
+        studio === 'eyes' ? 4 : studio === 'haesol' || studio === 'motion' || studio === 'radio' ? 3 : 0
       if (!climb) {
         spin = Math.PI + (studio === 'gear' ? 0.667 : 0.193)
         height = 0.013

@@ -58,8 +58,10 @@ function project(mesh, yaw) {
   }
   return { near, contour }
 }
-export function mouthStudy() {
+export function mouthStudy(round = 0, spread = 0) {
   const face = new T.Mesh(construct())
+  face.morphTargetInfluences[3] = round
+  face.morphTargetInfluences[4] = spread
   const arch = upperArch()
   const poses = []
   for (const yaw of [0, -0.6, 0.6]) {

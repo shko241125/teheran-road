@@ -262,6 +262,8 @@ export function face(parent, field = false) {
   const lids = [eyelid(parent, 1, shade), eyelid(parent, -1, shade)]
   return (t, covered, emotion = 0, look = 0, breath = 0, shut = 0, effort) => {
     skin.morphTargetInfluences[2] = clamp(breath, 0, 1)
+    skin.morphTargetInfluences[3] = effort?.round || 0
+    skin.morphTargetInfluences[4] = effort?.spread || 0
     mat.userData.expression.value.set(emotion, breath, effort?.heat || 0)
     skin.morphTargetInfluences[0] = clamp(-emotion, 0, 1)
     skin.morphTargetInfluences[1] = clamp(emotion, 0, 1)

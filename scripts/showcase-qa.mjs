@@ -50,6 +50,12 @@ export async function showcaseQA({ open, checks }) {
       return fail
     })
     assert.deepEqual(all, [])
+    await p.getByRole('button', { name: '무전', exact: true }).click()
+    assert.match(await p.locator('#sceneLink').getAttribute('href'), /\?studio=radio$/)
+    await p.locator('#strip button').nth(2).click()
+    await p.waitForFunction(() => document.querySelector('#mainImage')?.naturalWidth === 390)
+    assert.ok(await p.locator('.frame .compare input').isVisible())
+    await snap('radio')
     await p.getByRole('button', { name: '첫 조작', exact: true }).click()
     assert.equal(await p.locator('#sceneLink').getAttribute('href'), 'gallery/v31/departure.html')
     await p.locator('#sceneLink').click()

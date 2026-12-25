@@ -53,6 +53,9 @@ import { shareQA } from './share-qa.mjs'
 import { textureQA } from './texture-qa.mjs'
 import { hostedQA } from './hosted-qa.mjs'
 const suites = {
+  voices: async (s) => (await import('./voices-qa.mjs')).voicesQA(s),
+  fibres: async (s) => (await import('./fibre-study.mjs')).fibreStudy(s),
+  radio: async (s) => (await import('./radio-qa.mjs')).radioQA(s),
   queue: async (s) => (await import('./queue-qa.mjs')).queueQA(s),
   delivery: async (s) => (await import('./delivery-qa.mjs')).deliveryQA(s),
   summerLayout: async (s) => (await import('./summer-layout.mjs')).summerLayout(s),

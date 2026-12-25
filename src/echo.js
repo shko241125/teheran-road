@@ -6,6 +6,8 @@ import { center, bearing, angleDelta } from './world.js'
 import { addCharge, impact, laneAt } from './driving.js'
 import { links, initial, endingShot, parkingZ, parkingLane, callSite, readEcho } from './story-stops.js'
 export { links, endingShot, parkingZ, parkingLane, callSite, readEcho }
+export const replyAt = 3.39,
+  hangUpAt = 6.98
 export const carrierLane = 9.6
 export const forkZ = 2226,
   bonusZ = 2441,
@@ -248,8 +250,8 @@ export function rollCredits(g) {
       c.elapsed = 0
       g.effect('door')
     }
-  } else if (c.elapsed > 6.98) finishEcho(g)
-  else if (c.elapsed > 3.39 && !c.replied) {
+  } else if (c.elapsed > hangUpAt) finishEcho(g)
+  else if (c.elapsed > replyAt && !c.replied) {
     c.replied = true
     g.effect('radio')
   }

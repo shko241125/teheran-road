@@ -23,7 +23,7 @@ export async function portraitQA({ open, snap, checks }) {
     }
   })
   assert.equal(geometry.finite, true)
-  assert.equal(geometry.poses, 3)
+  assert.equal(geometry.poses, 5)
   await p.mouse.move(403, 370)
   await p.mouse.down()
   await p.mouse.move(374, 373, { steps: 4 })

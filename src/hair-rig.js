@@ -32,13 +32,15 @@ export function tieHair(parent, geometry, material) {
 
 // Two feathered bands running along the strand tangent, using the scene
 // lights for both. Radial fibres are faded above the pixel frequency.
-export function strandSurface() {
+export function strandSurface(filtered = false) {
   const m = new T.MeshPhongMaterial({
     vertexColors: true,
     shininess: 22,
     specular: 0x201921,
-    side: T.DoubleSide,
+    ...(filtered ? { transparent: true, depthWrite: false } : { side: T.DoubleSide }),
   })
+  if (filtered) m.userData.pixels = { value: 1 }
+  m.customProgramCacheKey = () => (filtered ? 'root-aa' : 'tail')
   m.onBeforeCompile = (s) => {
     s.vertexShader =
       'attribute vec4 fibre; attribute vec3 wisp; varying vec3 axis; varying vec4 curl;\n' +
@@ -88,6 +90,36 @@ export function strandSurface() {
         #include <opaque_fragment>
       `
         )
+    if (filtered) {
+      // Project the tube radius onto the direction across the fibre. Expand
+      // the rasterized silhouette just enough to catch subpixel coverage.
+      // Leave depth and the original tube geometry intact for hidden strands.
+      s.uniforms.viewHeight = m.userData.pixels
+      s.vertexShader =
+        'attribute vec4 brush; varying vec2 fibreBand; uniform float viewHeight;\n' +
+        s.vertexShader.replace(
+          '#include <project_vertex>',
+          `#include <project_vertex>
+        float px=.5*viewHeight*projectionMatrix[1][1]/max(.008,-mvPosition.z);
+        vec3 along=(modelViewMatrix*vec4(fibre.xyz,0.)).xyz;
+        vec2 across=vec2(-along.y,along.x)/max(.001,length(along.xy));
+        vec4 radial=brush*.002;
+        vec3 offset=(modelViewMatrix*vec4(radial.xyz,0.)).xyz;
+        float halfWidth=max(radial.w*px,.001);
+        float edge=dot(across,offset.xy)*px;
+        float broad=edge*(1.+.8/halfWidth);
+        gl_Position.xy+=across*((broad-edge)/px)*vec2(projectionMatrix[0][0],projectionMatrix[1][1]);
+        fibreBand=vec2(broad,halfWidth);`
+        )
+      s.fragmentShader =
+        'varying vec2 fibreBand;\n' +
+        s.fragmentShader.replace(
+          '#include <opaque_fragment>',
+          `
+        diffuseColor.a*=clamp(min(fibreBand.y+.5-abs(fibreBand.x),2.*fibreBand.y),0.,1.);
+        #include <opaque_fragment>`
+        )
+    }
   }
   return m
 }

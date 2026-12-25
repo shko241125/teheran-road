@@ -1,10 +1,10 @@
 {
-  "bytes": 20613236,
+  "bytes": 22905828,
   "original": {
     "meshes": 61,
     "vertices": 290292,
     "triangles": 519986,
-    "morphs": 6,
+    "morphs": 10,
     "skins": 7,
     "mm": [
       548,
@@ -16,7 +16,7 @@
     "meshes": 61,
     "vertices": 290292,
     "triangles": 519986,
-    "morphs": 6,
+    "morphs": 10,
     "skins": 7,
     "mm": [
       548,
@@ -36,6 +36,20 @@
       "duration": 0.4913385808467865,
       "tracks": 68,
       "moving": 121
+    },
+    {
+      "name": "Radio",
+      "duration": 7,
+      "tracks": 70,
+      "moving": 117,
+      "peaks": [
+        0.2650334984064102,
+        0.31333907048752585,
+        0.7931634187698351,
+        0.8743574619293213,
+        0.8443520665168779
+      ],
+      "touchMM": 0.005237071210458542
     }
   ],
   "validation": {

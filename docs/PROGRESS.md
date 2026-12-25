@@ -340,3 +340,18 @@
 - 185개 단위 테스트 통과. [게임 19항목과 151장](simulation/qa31.json), [작은 화면 66개 조합](simulation/narrow-qa31.json), [터치 스틱](simulation/stick31.json), [앞바퀴와 추격](simulation/turns31.json), [주행 첫 5.2초](simulation/first-heldslow31.json)에서 시동 뒤 입력과 이동을 확인했다. 느린 회선에서 30ms 초과 간격은 9→3개였지만 최대 간격은 36.3→38.5ms였다. [이전 탭 하차](simulation/transition-local31.json), [실제 설치 경로](simulation/mounted-media31.json), [공유와 수동 복사](simulation/share-local31.json)도 통과했다.
 - [8Mbps 비교를 별도로 세 번 더 실행](simulation/start-repeat31.json)했다. 첫 묶음은 결과 저장을 마친 뒤 테스트 브라우저 종료가 25초를 넘겼다. 다음 묶음에서는 첫 주행 중앙값이 1.070→1.041초였고 종료도 정상이었다. 시각표는 처음 세 표본을 유지한다.
 - 실행 모듈은 `1c03640cfa83`, 단일 HTML은 8,509,274바이트다. 다음에는 무전 중 입 모양이 실제 한국어 대사에 맞춰 바뀌도록 표정과 시선, 고개 동작을 조정하고 메시가 늘어날 때의 하차 비용을 다시 잰다.
+
+### 31판 공개 서버 확인
+
+- [4be19a9 배포](https://github.com/shko241125/teheran-road/actions/runs/51771889633) 성공. 공유 주소, 유리홀 촬영 주소, 갤러리와 출발 시각표 모두 HTTP 200을 받았다. 수신한 HTML 4개와 시각표 데이터·스타일·스크립트가 로컬 배포본과 각각 일치한다. [공유 링크](simulation/share-public31.json)와 [QR과 초대 이미지](simulation/invite-public31.json)는 기본 주행으로 연결된다.
+- [공개 서버의 8Mbps](simulation/start-posted31.json) 첫 조작 중앙값은 1.045초, 새로고침은 0.504초였다. [1Mbps와 CPU 4배 감속](simulation/start-postedslow31.json)은 4.975초와 1.376초, 저사양은 4.866초와 1.271초였다. 각각 세 번씩 크롬의 모바일 에뮬레이션에서 재었다.
+- [이전 버전에서 열어 둔 탭](simulation/transition-public31.json), [얼굴과 노면 질감](simulation/pages-media31.json), [다운로드 파일로 인터넷 없이 운전석 전환, 빗길, 광장 수거](simulation/online31.json)를 확인했다. [공개 촬영 미션](simulation/summer-live31.json)은 너비 1,352·390·844px에서 각각 996·981·994점으로 끝났다. 엽서 QR은 촬영 미션으로 연결된다.
+
+## 32판 · 보라색 우산
+
+- [새 무전 장면](https://shko241125.github.io/teheran-road/play/?studio=radio)을 일시정지하고 한 프레임씩 돌리거나 사진으로 남길 수 있다. 보행 대사와 승강기·막차·두 회선 복구 결말에서 해솔이 자신의 대사에만 입을 움직인다. [세 번의 주행과 통화](simulation/voices32.json)에서 결말 1,249프레임 중 발화 588프레임, 자막 기준과 어긋난 프레임은 0개였다. 녹음 없이 한국어 음절을 읽는 방식이다. [무전실 7개 화면](simulation/radio32.json)과 [장면 설계·재현](DIALOGUE.md).
+- [두 작업복과 두 수신기](simulation/receiver32.json)에서 검지와 버튼 간 최대 거리를 고정 자세 기준 41.06mm에서 0.006mm 미만으로 줄였다. 움직임 3,352프레임 중 팔꿈치의 최대 회전 폭은 48.48도에서 7.54도 미만으로 줄었다. [관자놀이와 볼 주변](simulation/fibres32.json)의 밝기 변동은 가로 1,380·390·568px에서 각각 55.3·75.8·76.5% 감소했다.
+- [독립 GLB](STUDIO.md)에도 새 동작과 눈썹·입 모양을 넣었다. 가까이 볼 때 오른손이 사라지던 문제를 재현해 움직이는 메시 7개를 표시하도록 수정했다. [GLB를 다시 연 결과](simulation/ascent32-asset.json), [인터넷 연결을 끊은 스튜디오](simulation/studio32.json), 웹·소스·독립 실행·모델 압축 파일 4건 확인.
+- 단위 테스트 192개, [게임 19항목과 151장](simulation/qa32.json), [조향과 추격](simulation/turns32.json), [터치 스틱](simulation/stick32.json), [지도 수신 지연](simulation/heldmap32.json), [이전 탭에서 하차](simulation/transition-local32.json), [공유와 주소 복사](simulation/share-local32.json), 갤러리 25개 검사를 통과했다.
+- 이전 판과 교대로 3회씩 측정했다. 429KiB를 받은 뒤 첫 조작 중앙값은 [8Mbps와 지연 60ms](simulation/start-normal32.json)에서 1.012→1.017초, [1Mbps와 지연 150ms에 CPU 4배 감속](simulation/start-slow32.json)에서 4.956→4.968초다. [느린 회선 첫 5.2초](simulation/first-heldslow32.json)에 30ms 초과 간격은 양쪽 모두 4번, 최대 37→41ms였다. [하차를 누른 뒤 첫 보행](simulation/boarding32.json)은 8Mbps에서 0.550→0.578초, 1Mbps에서 2.484→2.649초였다. 느린 회선에서 추가 전송 3,540바이트에 수신 시간은 34ms 늘고 수신 뒤 보행 화면 준비는 134ms 늘었다. 각각 따로 중앙값을 계산했다. 다음에는 얼굴과 장비 조립 시간을 나눠 측정하고 운전석의 손과 핸들을 개선한다. 모바일 수치는 Chrome 에뮬레이션 결과다.
+- 저속 주행에서 결과를 다 쓴 뒤 Chrome 종료가 25초를 넘겼다. [동일한 5.2초 주행을 다시 실행](simulation/first-repeatroad32.json)해 도로 90.33m, 304프레임, 30ms 초과 간격 3건, 역방향 이동 0건을 확인했다. 이때 종료도 정상이다.

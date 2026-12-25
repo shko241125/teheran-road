@@ -5,7 +5,7 @@ import surfaceMap from './haesol-face.jpg'
 let albedo
 // Surface coordinates in millimetres on Haesol's rest pose. Lighting depends
 // on the view and on the actual lamps in the scene. Surface detail stays put
-// under all three morphs, including the mobile shader path.
+// under all five morphs, including the mobile shader path.
 const signature = `
  uniform float cover;
  uniform float field;

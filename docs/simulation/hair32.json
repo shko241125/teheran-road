@@ -1,0 +1,44 @@
+[
+  {
+    "id": "haesol",
+    "w": 1432,
+    "h": 932,
+    "gear": 1,
+    "frame": 3,
+    "climb": false,
+    "weights": 2.9802322387695312e-8,
+    "bones": 6,
+    "vertices": 21392,
+    "face": 37000,
+    "rangeMM": 86.02,
+    "peakStepMM": 7.21
+  },
+  {
+    "id": "eyes",
+    "w": 390,
+    "h": 844,
+    "gear": 1,
+    "frame": 4,
+    "climb": false,
+    "weights": 2.9802322387695312e-8,
+    "bones": 6,
+    "vertices": 21392,
+    "face": 37000,
+    "rangeMM": 73.61,
+    "peakStepMM": 7.38
+  },
+  {
+    "id": "ascent",
+    "w": 844,
+    "h": 390,
+    "gear": 2,
+    "frame": 0,
+    "climb": true,
+    "weights": 2.9802322387695312e-8,
+    "bones": 6,
+    "vertices": 29212,
+    "face": 37000,
+    "rangeMM": 76.5,
+    "peakStepMM": 7.29
+  }
+]

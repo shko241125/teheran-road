@@ -20,8 +20,8 @@ const views = [
       등판: [0, 1.15, 0, -0.38, 0.087, 1.96, 0.89],
       장비: [0, 0.889, 0, 0.932, 0.136, -0.824, 0.69],
     },
-    details: ['평상시', '집중', '안도', '호흡'],
-    actions: ['대기', '걷기', '질주'],
+    details: ['평상시', '집중', '안도', '호흡', '둥글게', '넓게'],
+    actions: ['대기', '걷기', '질주', '무전'],
   },
   {
     title: '설호 S',
@@ -293,6 +293,7 @@ function frame(i, instant = false) {
   invalidate()
 }
 function appearance(i) {
+  if (!active && mode === 3 && transport) animate(0)
   look = i
   mark($('looks'), i)
   if (active) current.paint?.color.setHex((views[active].colors ?? paints)[i])
@@ -314,6 +315,7 @@ function animate(i) {
   mode = i
   mark($('motion'), i)
   current.mixer.stopAllAction()
+  if (!active) mark($('looks'), i === 3 ? -1 : look)
   transport = i ? current.mixer.clipAction(current.clips[i - 1]).play() : null
   at = 0
   $('phase').value = '0'
@@ -431,15 +433,24 @@ async function acquire(id, signal) {
     return null
   }
   const face = []
-  let paint
+  let paint, glove
   group.traverse((m) => {
     if (!m.isMesh) return
+    // Bounds from the resting pose exclude the raised glove in a face crop.
+    if (m.isSkinnedMesh) m.frustumCulled = false
     m.castShadow = !m.material.transparent
+    if (m.name.startsWith('Right_glove_') && location.search.includes('qa')) {
+      glove = m
+      m.onBeforeRender = () => {
+        m.userData.renders = (m.userData.renders || 0) + 1
+      }
+    }
     if (m.morphTargetDictionary?.Focus === 0) face.push(m)
     if (m.material.clearcoat > 0 && !m.material.transparent) paint = m.material
   })
   const asset = {
     group,
+    glove,
     clips,
     mixer: new T.AnimationMixer(group),
     face,
@@ -472,7 +483,7 @@ async function choose(id) {
   $('name').textContent = spec.title
   $('story').textContent = spec.story
   $('num').textContent = String(1 + id).padStart(2, '0')
-  $('playGame').href = id === 2 ? '../?studio=haetae' : '../?studio=pair'
+  $('playGame').href = id === 0 ? '../?studio=radio' : id === 2 ? '../?studio=haetae' : '../?studio=pair'
   $('detail').textContent = id ? '색상' : '표정'
   makeButtons('camera', [...Object.keys(spec.cameras), '치수'], (i) => frame(i))
   makeButtons('looks', spec.details, appearance)
@@ -510,6 +521,7 @@ async function choose(id) {
     $('panel').inert = false
     if (location.search.includes('qa'))
       window.exhibit = () => ({
+        gloveFrames: current?.glove?.userData.renders ?? 0,
         clip: mode,
         progress: at,
         playing,

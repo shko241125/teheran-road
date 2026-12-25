@@ -49,8 +49,9 @@ export async function queueQA({ browser, checks }) {
     records.push(data)
     console.log(JSON.stringify(data).slice(0, 480))
   }
+  const previous = process.argv.find((v) => /^--prior\d\d$/.test(v))?.slice(7)
   async function open(prior) {
-    const s = createFileServer(root + (prior ? '.tools/prior30/' : '') + 'play')
+    const s = createFileServer(root + (prior ? '.tools/prior' + previous + '/' : '') + 'play')
     servers.push(s)
     s.listen(0, '127.0.0.1')
     await once(s, 'listening')
@@ -67,7 +68,7 @@ export async function queueQA({ browser, checks }) {
   }
   try {
     const current = await open(false)
-    const old = process.argv.includes('--prior30') ? await open(true) : null
+    const old = previous ? await open(true) : null
     if (!process.argv.includes('--timing')) {
       for (const [width, height, summer] of [
         [390, 844, false],

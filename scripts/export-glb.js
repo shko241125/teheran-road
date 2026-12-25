@@ -3,6 +3,9 @@
 import * as T from 'three'
 import { GLTFExporter } from 'three/examples/jsm/exporters/GLTFExporter.js'
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
+import { radioCue, transmissions } from '../src/walkie.js'
+import { callGesture } from '../src/ear-contact.js'
+import { eased } from '../src/cloth-parts.js'
 import { gait } from '../src/stride.js'
 import { aperture } from '../src/eye-motion.js'
 
@@ -19,7 +22,7 @@ function bakeFace(geo, source, eye) {
     for (let i = 0; i < target.count; i++) target.setX(i, (Math.floor(i / count) + a.uv.getX(i)) * 0.5)
     const uniforms = T.UniformsUtils.clone(source.uniforms)
     uniforms.gaze.value.set(0, 0)
-    uniforms.irisMotion.value.set(...aperture(0,0), 0.024)
+    uniforms.irisMotion.value.set(...aperture(0, 0), 0.024)
     uniforms.evening.value = 0
     material = new T.ShaderMaterial({
       ...opt,
@@ -149,7 +152,7 @@ function capture(unit) {
           color: s.color ?? 0xffffff,
           vertexColors: cloth || !!s.vertexColors,
           side: T.DoubleSide,
-          transparent: eye || !!s.transparent,
+          transparent: eye || (!!s.transparent && !a.brush),
           opacity: s.opacity ?? 1,
           alphaTest: s.alphaTest || 0,
         }
@@ -180,8 +183,8 @@ function capture(unit) {
       }
       if (!m.map) g.deleteAttribute('uv')
       item = src.isSkinnedMesh ? new T.SkinnedMesh(g, m) : new T.Mesh(g, m)
-      if (g.morphAttributes.position?.length === 3) {
-        item.morphTargetDictionary = { Focus: 0, Relief: 1, Breath: 2 }
+      if (g.morphAttributes.position?.length === 5) {
+        item.morphTargetDictionary = { Focus: 0, Relief: 1, Breath: 2, Round: 3, Spread: 4 }
         item.morphTargetInfluences.fill(0)
       }
     }
@@ -219,22 +222,41 @@ function capture(unit) {
 }
 // Sample the procedural rig after velocity smoothing settles. Keep only
 // moving channels, in local space, with the first pose repeated at the seam.
-function cycleClip(nodes, time, name, step, samples = 48) {
+function cycleClip(nodes, time, name, step, samples = 48, dialogue = false) {
   const times = Array.from({ length: samples + 1 }, (_, i) => (i * time) / samples)
   const take = []
   for (const [src, node] of nodes) {
     if (!node.parent) continue
     for (const k of ['position', 'quaternion', 'scale']) take.push({ src, node, k, data: [] })
+    if (dialogue && node.morphTargetInfluences?.length === 5)
+      take.push({ src, node, k: 'morphTargetInfluences', data: [] })
   }
   for (let i = 0; i < samples; i++) {
-    step(time / samples)
-    for (const t of take) t.src[t.k].toArray(t.data, t.data.length)
+    step(time / samples, times[i])
+    for (const t of take) {
+      const value = t.src[t.k]
+      if (t.k === 'morphTargetInfluences') t.data.push(...value)
+      else value.toArray(t.data, t.data.length)
+    }
   }
   const tracks = []
   for (const { data, k, node } of take) {
     const q = k === 'quaternion',
-      n = q ? 4 : 3
+      weights = k === 'morphTargetInfluences',
+      n = q ? 4 : weights ? 5 : 3
     if (!data.some((x, i) => Math.abs(x - data[i % n]) > 1e-6)) continue
+    // Ease the last quiet beat into the loop before closing the final frame.
+    if (dialogue) {
+      for (let i = samples - 13; i < samples; i++) {
+        const w = eased((i - samples + 13) / 13)
+        if (q)
+          new T.Quaternion()
+            .fromArray(data, i * n)
+            .slerp(new T.Quaternion().fromArray(data), w)
+            .toArray(data, i * n)
+        else for (let j = 0; j < n; j++) data[i * n + j] += w * (data[j] - data[i * n + j])
+      }
+    }
     data.push(...data.slice(0, n))
     if (!data.every(Number.isFinite)) throw Error('Nonfinite animation ' + node.name)
     if (q)
@@ -243,7 +265,7 @@ function cycleClip(nodes, time, name, step, samples = 48) {
         for (let j = 0; j < n; j++) dot += data[i + j] * data[i + j - n]
         if (dot < 0) for (let j = 0; j < n; j++) data[i + j] *= -1
       }
-    const Track = q ? T.QuaternionKeyframeTrack : T.VectorKeyframeTrack
+    const Track = q ? T.QuaternionKeyframeTrack : weights ? T.NumberKeyframeTrack : T.VectorKeyframeTrack
     tracks.push(new Track(node.uuid + '.' + k, times, data))
   }
   return new T.AnimationClip(name, time, tracks)
@@ -266,9 +288,9 @@ function animation(unit, nodes) {
             if (o.name === 'steering') o.rotation.z = -1.204 * turn
             if (o.name === 'wiper') o.rotation.z = 0.051 + 0.68 * (1 - Math.cos(2 * a))
             if (o.name === 'active spoiler') {
-              const fraction = .5-.5*Math.cos(a)
-              o.position.y=o.userData.rest+.11*fraction
-              o.rotation.x=-.122*fraction
+              const fraction = 0.5 - 0.5 * Math.cos(a)
+              o.position.y = o.userData.rest + 0.11 * fraction
+              o.rotation.x = -0.122 * fraction
             }
             if (o.name === 'deck brake') {
               const fraction = 0.5 - 0.5 * Math.cos(a)
@@ -282,7 +304,7 @@ function animation(unit, nodes) {
       ),
     ]
   }
-  return [
+  const tracks = [
     [2.35, 'Walk'],
     [6.35, 'Sprint'],
   ].map(([v, name]) => {
@@ -290,6 +312,26 @@ function animation(unit, nodes) {
     const length = gait(v).stride
     return cycleClip(nodes, length / v, name, (dt) => unit.update(dt, v, 0, false))
   })
+  for (let i = 0; i < 240; i++) unit.update(1 / 60, 0, 0, false)
+  const msg = transmissions[2]
+  tracks.push(
+    cycleClip(
+      nodes,
+      7,
+      'Radio',
+      (dt, at) => {
+        const { active } = callGesture(at)
+        const t = Math.max(0, Math.min(msg.time - 0.001, at - 1.32))
+        const voice = radioCue(msg.start + t)
+        unit.update(dt, 0, 0, false, voice.expression * active, voice.gaze * active, 0, 0, { voice })
+        unit.listen(false, active)
+        unit.sides[0].elbow.rotation.x = 0.255 + 0.172 * active
+      },
+      280,
+      true
+    )
+  )
+  return tracks
 }
 function inspect(root) {
   let meshes = 0,
@@ -329,7 +371,11 @@ window.packageMesh = async (vehicle) => {
   if (!vehicle) {
     for (let i = 0; i < 90; i++) unit.update(1 / 60, 0, 0, false)
     const eye = unit.root.getObjectByName('Haesol • corneas')
-    for (let i = 0; i < 40 && (!eye.visible || eye.material.uniforms.irisMotion.value.x > aperture(0,0)[0]+.014); i++)
+    for (
+      let i = 0;
+      i < 40 && (!eye.visible || eye.material.uniforms.irisMotion.value.x > aperture(0, 0)[0] + 0.014);
+      i++
+    )
       unit.update(1 / 60, 0, 0, false)
   }
   const { root, nodes } = capture(unit)
@@ -342,16 +388,38 @@ window.packageMesh = async (vehicle) => {
   const buffer = await new GLTFExporter().parseAsync(asset, { binary: true, animations: clips, trs: true })
   files = await new GLTFLoader().parseAsync(buffer, '')
   group = files.scene
+  let glove
+  group.traverse((m) => {
+    if (m.isSkinnedMesh) m.frustumCulled = false
+    if (m.name.startsWith('Right_glove_')) glove = m
+  })
   const restored = inspect(group)
   const channels = files.animations.map((clip) => {
     const mixer = new T.AnimationMixer(group)
     mixer.clipAction(clip).play()
     const initial = new Map()
     let moving = 0
+    const peaks = [0, 0, 0, 0, 0]
+    let touchMM = 0
     for (let i = 0; i < 48; i++) {
       mixer.setTime((i / 48) * clip.duration)
-      group.updateWorldMatrix(true, true)
+      group.updateMatrixWorld(true)
+      if (clip.name === 'Radio' && i >= 11 && i <= 33) {
+        const inv = group.getObjectByName('head').matrixWorld.clone().invert().multiply(glove.matrixWorld)
+        const v = new T.Vector3(),
+          target = new T.Vector3(0.098, -0.018, -0.002)
+        let closest = Infinity
+        const ids = glove.geometry.attributes.skinIndex
+        for (let j = 0; j < ids.count; j++) {
+          const k = Math.max(ids.getX(j), ids.getY(j))
+          if (k === 2 || k === 3)
+            closest = Math.min(closest, glove.getVertexPosition(j, v).applyMatrix4(inv).distanceTo(target))
+        }
+        touchMM = Math.max(touchMM, 1000 * closest)
+      }
       group.traverse((o) => {
+        if (o.morphTargetInfluences)
+          o.morphTargetInfluences.forEach((value, k) => (peaks[k] = Math.max(peaks[k], value)))
         const e = o.matrixWorld.elements
         if (!e.every(Number.isFinite)) throw Error('Nonfinite transform ' + o.name)
         if (!i) initial.set(o, e.slice())
@@ -359,7 +427,13 @@ window.packageMesh = async (vehicle) => {
       })
     }
     mixer.stopAllAction()
-    return { name: clip.name, duration: clip.duration, tracks: clip.tracks.length, moving }
+    return {
+      name: clip.name,
+      duration: clip.duration,
+      tracks: clip.tracks.length,
+      moving,
+      ...(clip.name === 'Radio' ? { peaks, touchMM } : null),
+    }
   })
   scene = new T.Scene()
   scene.background = new T.Color(0x192332)
@@ -375,7 +449,8 @@ window.packageMesh = async (vehicle) => {
   const url = URL.createObjectURL(new Blob([buffer], { type: 'model/gltf-binary' }))
   const a = document.createElement('a')
   a.href = url
-  a.download = unit.root.name==='Haetae' ? 'Haetae-GT.glb' : vehicle ? 'Seolho-S.glb' : 'Haesol-Ascent.glb'
+  a.download =
+    unit.root.name === 'Haetae' ? 'Haetae-GT.glb' : vehicle ? 'Seolho-S.glb' : 'Haesol-Ascent.glb'
   a.click()
   return { bytes: buffer.byteLength, original, restored, channels }
 }

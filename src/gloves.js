@@ -224,10 +224,10 @@ export function gloved(hand, s) {
   mesh.frustumCulled = false
   mesh.bind(new T.Skeleton(bones, inv), new T.Matrix4())
   hand.add(mesh)
-  hand.userData.grip = (strength, index = strength) => {
+  hand.userData.grip = (strength, index = strength, curl = 0) => {
     for (let i = 0; i < 4; i++) {
       const j = 1 + i * 3
-      const v = i ? strength : index
+      const v = i ? strength + (i - 1) * curl : index
       bones[j].rotation.set((1.5 - i) * 0.036 * (1 - v), 0, -s * (0.046 + (0.85 + i * 0.064) * v))
       bones[j + 1].rotation.z = -s * (0.054 + 1.28 * v)
       bones[j + 2].rotation.z = -s * (0.026 + 0.875 * v)

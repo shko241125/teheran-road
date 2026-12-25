@@ -5,6 +5,7 @@ import { mesh } from './models.js'
 import { canvasTexture } from './city.js'
 import { pivot, suit } from './workwear.js'
 import { fitTreads, matchStairs, stairPosture } from './stair-pose.js'
+import { earpiece } from './ear-contact.js'
 import { streetFit } from './street-stitch.js'
 import { gait, hipHeight, footPose } from './stride.js'
 import { perform } from './effort.js'
@@ -47,6 +48,7 @@ export function runner(climb = false) {
   return {
     root,
     street: streetFit(root),
+    listen: (helmet, t) => earpiece(sides[1], head, helmet, t),
     climb,
     head,
     body,
@@ -133,6 +135,12 @@ export function runner(climb = false) {
         0.111 * reach + 0.058 * Math.sin(t * 1.334) + weight.headTurn + 0.108 * relaxed,
         -0.019 * step - weight.roll * 0.55 - 0.083 * rest
       )
+      const voice = travel?.voice
+      if (voice) {
+        head.rotation.x += voice.pitch || 0
+        head.rotation.y += voice.turn || 0
+        head.rotation.z += voice.lean || 0
+      }
       const effort = expressionRig(dt, v, j, weight.dodge)
       const breath = (0.11 + 0.38 * effort.heat) * Math.max(0, 0.34 + 0.66 * Math.sin(2.96 * t + 0.16))
       // A deliberate smile or a radio line still takes precedence over a
@@ -148,9 +156,19 @@ export function runner(climb = false) {
         helmet,
         feeling,
         clamp(look + 0.84 * weight.look, -1, 1),
-        Math.max(breath * (1 - 0.54 * effort.brow), articulation, effort.exhale),
+        voice
+          ? voice.drive * voice.jaw +
+              (1 - voice.drive) * Math.max(breath * (1 - 0.54 * effort.brow), effort.exhale)
+          : Math.max(breath * (1 - 0.54 * effort.brow), articulation, effort.exhale),
         shut,
-        effort
+        voice
+          ? {
+              ...effort,
+              vertical: effort.vertical + (voice.down || 0),
+              round: voice.round,
+              spread: voice.spread,
+            }
+          : effort
       )
       for (const limb of sides) {
         const { s, thigh, shin, foot, shoulder, elbow, hand, contact } = limb

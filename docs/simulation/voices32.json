@@ -1,0 +1,67 @@
+[
+  {
+    "key": "station",
+    "width": 1380,
+    "height": 860,
+    "street": {
+      "self": 149,
+      "control": 40,
+      "peakRound": 0.8489166635200864,
+      "peakSpread": 0.9299225220927336,
+      "maxError": 0
+    },
+    "ticks": 4398,
+    "samples": 418,
+    "active": 198,
+    "quiet": 220,
+    "peakRound": 0.8492916509231756,
+    "peakSpread": 0.9298406045383707,
+    "maxError": 0,
+    "mismatch": 0,
+    "points": [
+      37000
+    ],
+    "answer": "고마워요, 기사님. 저도 막차가 올 때까지 여기 있을게요."
+  },
+  {
+    "key": "shuttle",
+    "width": 390,
+    "height": 844,
+    "street": {
+      "self": 150,
+      "control": 40,
+      "peakRound": 0.8489166635200864,
+      "peakSpread": 0.9299225220927336,
+      "maxError": 0
+    },
+    "ticks": 4398,
+    "samples": 419,
+    "active": 195,
+    "quiet": 224,
+    "peakRound": 0.8435526838396055,
+    "peakSpread": 0.9295180430469581,
+    "maxError": 0,
+    "mismatch": 0,
+    "points": [
+      37000
+    ],
+    "answer": "응. 조금만 더 기다려. 내가 그쪽으로 갈게."
+  },
+  {
+    "key": "dual",
+    "width": 1480,
+    "height": 908,
+    "ticks": 4398,
+    "samples": 412,
+    "active": 195,
+    "quiet": 217,
+    "peakRound": 0.9988978686344405,
+    "peakSpread": 0.9299761726701409,
+    "maxError": 0,
+    "mismatch": 0,
+    "points": [
+      37000
+    ],
+    "answer": "응, 우리 차야. 이번엔 나도 같이 타고 갈게."
+  }
+]

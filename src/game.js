@@ -308,6 +308,7 @@ function getGarage() {
     (commit, crew, gear) => {
       player.root.visible = false
       player = getVehicle(game.vehicleId)
+      if (touch && quality > 0) resize()
       resume()
       if (commit && crew)
         toast('윤해솔  ·  ' + (game.climb ? '등강복' : game.helmet ? '현장 헬멧' : '무전 이어셋'))
@@ -328,6 +329,7 @@ function openGarage(crew = false, showId, pair = false) {
   paused = true
   audioState()
   getGarage().enter(crew, showId, pair)
+  if (touch && quality > 0) resize()
 }
 $('garageBtn').onclick = () => openGarage()
 $('operatorBtn').onclick = () => openGarage(true)
@@ -364,7 +366,11 @@ function measureMap() {
 if (typeof ResizeObserver !== 'undefined') new ResizeObserver(measureMap).observe($('mapblock'))
 function resize() {
   measureMap()
-  const dpr = Math.min(devicePixelRatio, quality === 2 ? 1.7 : 1.25)
+  // On touch screens the road uses a low-cost buffer without hardware
+  // anti-aliasing. Subpixel headset wires and flyaways need more than one
+  // sample while inspecting. Retain the same total mobile pixel cap.
+  const dpr =
+    touch && garage?.open && quality > 0 ? 2 : Math.min(devicePixelRatio, quality === 2 ? 1.7 : 1.25)
   const cap = [860000, 1440000, 2800000][quality]
   renderer.setPixelRatio(Math.min(dpr, Math.sqrt(cap / (innerWidth * innerHeight))))
   renderer.setSize(innerWidth, innerHeight, false)
@@ -827,7 +833,7 @@ addEventListener('keydown', (e) => {
   if ($('photoSheet').open) return
   if (
     garage?.open &&
-    (e.code === 'Tab' || (e.code === 'Enter' && e.target.closest?.('#motionRack button')))
+    (e.code === 'Tab' || (e.code === 'Enter' && e.target.closest?.('#motionRack button, #broadcast')))
   )
     return
   if (kit.busy) {
@@ -1145,7 +1151,14 @@ function frame(now) {
       game.interaction?.kind === 'choice' ? 0.68 : game.interaction?.kind === 'tuning' ? -0.22 : 0,
       0,
       0,
-      { heading: a, jump: game.jump, dodge: game.dodge, reset: reframe, stair: stairFrame(x, z, a) }
+      {
+        heading: a,
+        jump: game.jump,
+        dodge: game.dodge,
+        reset: reframe,
+        stair: stairFrame(x, z, a),
+        voice: kit.current.lineMotion(game.radio),
+      }
     )
   }
   if (game.echo?.phase === 'call') kit.current.poseLastCall(walker, game, dt)
@@ -1319,7 +1332,7 @@ function frame(now) {
   if (drawSummer) drawSummer.frame(camera, game, framePose, walker, dt, motion)
   camera.updateProjectionMatrix()
   camera.updateMatrixWorld()
-  if (walk) walker.street(camera, renderer.domElement.height)
+  if (walk || game.echo?.phase === 'call') walker.street(camera, renderer.domElement.height)
   mix.update(game, dt, walk ? walker.stride : null, controls)
   updateEnvironment(game, t, dt, motion)
   renderer.info.reset()
@@ -1354,6 +1367,7 @@ function frame(now) {
       studio === 'haesol' ||
       studio === 'eyes' ||
       studio === 'gear' ||
+      studio === 'radio' ||
       studio === 'motion'
     ) {
       openGarage(true)

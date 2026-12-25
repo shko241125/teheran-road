@@ -48,8 +48,14 @@ export async function modelQA({ open, checks }) {
     assert.equal(data.channels.length, 1)
     assert.ok(data.channels[0].tracks >= 11)
   } else {
-    assert.equal(data.channels.length, 2)
-    assert.equal(data.original.morphs, 6)
+    assert.deepEqual(
+      data.channels.map((c) => c.name),
+      ['Walk', 'Sprint', 'Radio']
+    )
+    const last = data.channels.at(-1)
+    assert.ok(last.touchMM < 0.15, 'GLB index to radio gap ' + last.touchMM + ' mm')
+    assert.ok(last.peaks[2] > 0.5 && last.peaks[3] > 0.53 && last.peaks[4] > 0.45)
+    assert.equal(data.original.morphs, 10)
     assert.equal(data.original.skins, 7)
     assert.ok(data.channels.every((c) => c.moving > 16 && c.tracks > 15))
   }
@@ -79,7 +85,9 @@ export async function modelQA({ open, checks }) {
       // The tie itself follows the head, with five secondary hinges.
       assert.equal(rig.joints.filter((j) => animated.has(j)).length, 5)
       for (const hand of hands) assert.equal(hand.joints.filter((j) => animated.has(j)).length, 15)
-      for (const knee of knees) assert.ok(knee.joints.every((j) => animated.has(j)))
+      if (clip.name === 'Radio') {
+        assert.equal(clip.channels.filter((c) => c.target.path === 'weights').length, 2)
+      } else for (const knee of knees) assert.ok(knee.joints.every((j) => animated.has(j)))
     }
   }
   assert.ok((json.images || []).every((image) => !image.uri && image.bufferView != null))
@@ -93,6 +101,7 @@ export async function modelQA({ open, checks }) {
           'climb-asset-face': [0.216, 1.559, -0.733, 1.536],
           'gear21-asset-hair': [-0.533, 1.6, 0.59, 1.422, 1, 0.17],
           'climb-asset-step': [3.65, 1.54, -1.62, 0.875, 0, 0.27],
+          'radio32-asset': [0.37, 1.57, -0.904, 1.522, 2, 0.277],
           'climb-asset-sprint': [-3.7, 1.1, -1.59, 0.875, 1, 0.35],
         }
   for (const [key, view] of Object.entries(views)) {

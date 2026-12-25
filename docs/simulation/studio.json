@@ -1,0 +1,148 @@
+[
+  {
+    "name": "web",
+    "w": 1480,
+    "h": 940,
+    "requests": [
+      "",
+      "lean.woff2",
+      "speed.woff2",
+      "Haesol-Ascent.glb",
+      "Seolho-S.glb",
+      "Haetae-GT.glb"
+    ],
+    "errors": [],
+    "heights": {
+      "height": 1700,
+      "meanShoulder": 1333,
+      "hip": 919,
+      "meanKnee": 482
+    },
+    "vehicle": {
+      "length": 4542,
+      "height": 1298,
+      "axles": 2450
+    },
+    "gt": {
+      "length": 4825,
+      "height": 1360,
+      "axles": 2955
+    },
+    "summary": {
+      "gloveFrames": 0,
+      "clip": 0,
+      "progress": 0,
+      "playing": false,
+      "spinning": false,
+      "look": 0,
+      "view": 0,
+      "model": 1,
+      "scenes": 3,
+      "geometry": 135,
+      "textures": 23,
+      "paint": 13227998,
+      "face": [],
+      "measured": null,
+      "camera": [
+        5.96,
+        3.2099999999999995,
+        -7.2
+      ]
+    }
+  },
+  {
+    "name": "offline",
+    "w": 390,
+    "h": 844,
+    "requests": [],
+    "errors": [],
+    "heights": {
+      "height": 1700,
+      "meanShoulder": 1333,
+      "hip": 919,
+      "meanKnee": 482
+    },
+    "vehicle": {
+      "length": 4542,
+      "height": 1298,
+      "axles": 2450
+    },
+    "gt": {
+      "length": 4825,
+      "height": 1360,
+      "axles": 2955
+    },
+    "summary": {
+      "gloveFrames": 0,
+      "clip": 0,
+      "progress": 0,
+      "playing": false,
+      "spinning": false,
+      "look": 0,
+      "view": 0,
+      "model": 1,
+      "scenes": 3,
+      "geometry": 135,
+      "textures": 23,
+      "paint": 13227998,
+      "face": [],
+      "measured": null,
+      "camera": [
+        5.96,
+        3.2099999999999995,
+        -7.2
+      ]
+    }
+  },
+  {
+    "name": "small",
+    "w": 320,
+    "h": 640,
+    "requests": [
+      "",
+      "lean.woff2",
+      "speed.woff2",
+      "Seolho-S.glb",
+      "Haesol-Ascent.glb",
+      "Haetae-GT.glb"
+    ],
+    "errors": [],
+    "heights": {
+      "height": 1700,
+      "meanShoulder": 1333,
+      "hip": 919,
+      "meanKnee": 482
+    },
+    "vehicle": {
+      "length": 4542,
+      "height": 1298,
+      "axles": 2450
+    },
+    "gt": {
+      "length": 4825,
+      "height": 1360,
+      "axles": 2955
+    },
+    "summary": {
+      "gloveFrames": 0,
+      "clip": 0,
+      "progress": 0,
+      "playing": false,
+      "spinning": false,
+      "look": 0,
+      "view": 0,
+      "model": 1,
+      "scenes": 3,
+      "geometry": 135,
+      "textures": 23,
+      "paint": 13227998,
+      "face": [],
+      "measured": null,
+      "camera": [
+        5.96,
+        3.2099999999999995,
+        -7.2
+      ]
+    }
+  }
+]

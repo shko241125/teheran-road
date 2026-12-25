@@ -75,7 +75,7 @@ export function construct() {
   sculpt(g)
   return g
 }
-// Neutral, concentration and relief are poses on the same head topology.
+// Brow tension, breath and two lip shapes share the same face topology.
 // Compute the corresponding surface normals once, not per frame. Displacements
 // are in millimetres. The eyelid seam and hairline stay anchored.
 export function sculpt(g) {
@@ -84,7 +84,7 @@ export function sculpt(g) {
   g.morphTargetsRelative = true
   g.morphAttributes.position = []
   g.morphAttributes.normal = []
-  for (const mode of ['focus', 'relief', 'breath']) {
+  for (const mode of ['focus', 'relief', 'breath', 'round', 'spread']) {
     const relief = mode === 'relief'
     const pose = neutral.slice()
     for (let i = 0; i < pose.length; i += 3) {
@@ -94,6 +94,29 @@ export function sculpt(g) {
         u = Math.abs(x),
         s = Math.sign(x)
       const front = smooth(clamp((-z - 23) / 43, 0, 1))
+      if (mode === 'round' || mode === 'spread') {
+        const h = g.attributes.land.getY(i / 3)
+        if (h < 826 || h > 1060 || u > 45 || front < 0.001) continue
+        // Lip corners travel towards the philtrum on rounded vowels. A
+        // short ridge projects ahead of the jaw and rolls into each cheek.
+        // Keep the wet seam free to fold behind the fixed upper incisors.
+        const reach = smooth(clamp((45 - u) / 19, 0, 1))
+        const height = smooth(clamp(1 - Math.abs(h - 941) / 111, 0, 1))
+        const rim = reach * height * front
+        const side = smooth(clamp(u / 22, 0, 1))
+        const core = peaked(u / 22, (h - 941) / 48)
+        const lining = g.attributes.land.getZ(i / 3)
+        if (mode === 'round') {
+          pose[i] -= s * 4.68 * side * rim * 0.001
+          pose[i + 1] += (0.041 * (941 - h) * core - 0.8 * side) * rim * 0.001
+          pose[i + 2] -= (2.62 + 1.84 * core - 2.65 * lining) * rim * 0.001
+        } else {
+          pose[i] += s * 3.25 * side * rim * 0.001
+          pose[i + 1] += (1.33 * side - 0.026 * (941 - h) * core) * rim * 0.001
+          pose[i + 2] += (0.16 + 0.83 * side) * rim * 0.001
+        }
+        continue
+      }
       if (mode === 'breath') {
         const h = g.attributes.land.getY(i / 3)
         const centre = smooth(clamp((23.8 - u) / 11.1, 0, 1))

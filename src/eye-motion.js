@@ -70,23 +70,4 @@ export function orbital(side, t) {
 }
 export const centre = (side) => (side > 0 ? 169.65 : -175.05)
 
-// Independent speech gesture for the silent radio preview. Bursts are
-// separated by short closures and a longer listening beat.
-export function radioCue(t) {
-  const phase = ((t % 4.4) + 4.4) % 4.4
-  const pulse = (start, length) => ease(clamp(1 - Math.abs(phase - start) / length))
-  const jaw =
-    0.705 * pulse(0.31, 0.198) +
-    0.45 * pulse(0.535, 0.182) +
-    0.77 * pulse(0.79, 0.24) +
-    0.72 * pulse(1.47, 0.226) +
-    0.39 * pulse(1.693, 0.17) +
-    0.88 * pulse(1.933, 0.2) +
-    0.48 * pulse(2.14, 0.14) +
-    0.574 * pulse(2.4, 0.241)
-  return {
-    jaw,
-    gaze: 0.24 + 0.49 * pulse(3.378, 0.787) - 0.93 * pulse(1.26, 0.45) - 0.21 * pulse(0.47, 0.37),
-    expression: -0.193 - 0.53 * pulse(0.99, 1.038) + 0.63 * pulse(2.74, 0.973),
-  }
-}
+export { radioCue } from './walkie.js'

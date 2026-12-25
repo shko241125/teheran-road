@@ -4107,3 +4107,86 @@ html:not(.portraits) .portrait {
     transition: none;
   }
 }
+
+/* The dialogue follows the playback clock. Leave the controls and face free. */
+#broadcast {
+  display: flex;
+  position: absolute;
+  left: 50%;
+  bottom: calc(23px + env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  z-index: 2;
+  align-items: center;
+  gap: 14px;
+  min-height: 49px;
+  line-height: 1.24;
+  padding: 9px 13px;
+  background: #0a1528ed;
+  border: var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+  color: #f3fcff;
+  box-shadow: 0 5px 22px #08102544;
+}
+#broadcast[hidden] {
+  display: none;
+}
+#broadcast:after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 2px;
+  width: var(--read);
+  background: var(--accent);
+}
+#broadcast:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+#broadcast b {
+  color: var(--ice);
+  letter-spacing: 0.025em;
+  font-size: 11px;
+  white-space: nowrap;
+}
+#broadcast.listening b {
+  color: #ffd29c;
+}
+#broadcast.listening:after {
+  background: #ffd29c;
+}
+#airSay {
+  white-space: pre;
+  font-size: 16px;
+  font-weight: 730;
+  min-width: 160px;
+}
+#airSay .saying {
+  color: var(--accent);
+}
+#broadcast i {
+  font-style: normal;
+  font-size: 22px;
+  color: #b9cae1;
+}
+@media (max-width: 1170px), (orientation: portrait), (max-height: 620px) {
+  #turntable.airing .garageHeader {
+    display: none;
+  }
+  #broadcast {
+    top: max(10px, env(safe-area-inset-top));
+    bottom: auto;
+    left: max(10px, env(safe-area-inset-left));
+    transform: none;
+    max-width: calc(100% - max(10px, env(safe-area-inset-left)) - 59px);
+    min-height: 42px;
+    padding: 6px 10px;
+    gap: 9px;
+    border-radius: 11px;
+  }
+  #airSay {
+    font-size: 14px;
+    min-width: min(142px, 40vw);
+  }
+}

@@ -33,6 +33,7 @@ function strands(moving = false) {
   const joint = [],
     weight = [],
     fibre = [],
+    brush = [],
     wisp = []
   const p = [],
     norm = [],
@@ -73,6 +74,14 @@ function strands(moving = false) {
         norm.push((n.x * dx + b.x * sn) * gain, (n.y * dx + b.y * sn) * gain, (n.z * dx + b.z * sn) * gain)
         fibre.push(strand.x, strand.y, strand.z, hue)
         wisp.push(cs, sn, t)
+        // Offset from the centreline and area-equivalent radius in metres.
+        if (!moving)
+          brush.push(
+            n.x * width + b.x * depth,
+            n.y * width + b.y * depth,
+            n.z * width + b.z * depth,
+            r * Math.sqrt(w)
+          )
         if (moving) {
           joint.push(link[0], link[1], 0, 0)
           weight.push(1 - link[2], link[2], 0, 0)
@@ -99,13 +108,26 @@ function strands(moving = false) {
     g.setIndex(index)
     g.setAttribute('fibre', new T.Float32BufferAttribute(fibre, 4))
     g.setAttribute('wisp', new T.Float32BufferAttribute(wisp, 3))
-    const mat = strandSurface()
+    const mat = strandSurface(!moving)
     if (moving) {
       g.setAttribute('skinIndex', new T.Uint16BufferAttribute(joint, 4))
       g.setAttribute('skinWeight', new T.Float32BufferAttribute(weight, 4))
       return tieHair(parent, g, mat)
     }
+    // Normalized signed shorts span ±2 mm with 61 nm steps.
+    g.setAttribute(
+      'brush',
+      new T.BufferAttribute(
+        Int16Array.from(brush, (v) => Math.round(v * (32767 / 0.002))),
+        4,
+        true
+      )
+    )
     const m = mesh(parent, g, mat)
+    const viewport = new T.Vector4()
+    m.onBeforeRender = (renderer) => {
+      mat.userData.pixels.value = renderer.getCurrentViewport(viewport).w
+    }
     m.userData.keep = true
     return m
   }

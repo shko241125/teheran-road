@@ -1,0 +1,15 @@
+{
+  "geometry": {
+    "vertices": 37000,
+    "triangles": 73232,
+    "finite": true,
+    "poses": 5
+  },
+  "state": [
+    0,
+    0.9504648123334665,
+    0.86,
+    0,
+    0
+  ]
+}

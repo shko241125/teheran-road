@@ -48,14 +48,9 @@ export function operateRadio(rig, g, t) {
     choice ? -0.114 : 0.043
   )
   const active = sides[1]
-  active.hand.userData.grip(choice ? 0.195 : 0.64, choice ? 0.106 : 0.025 + 0.057 * tap)
-  if (choice) {
-    // Listen with a gloved hand on the earpiece, turning toward the approaching shuttle.
-    target.set(g.helmet === false ? 0.104 : 0.133, -0.023, -0.018)
-    target.applyQuaternion(head.quaternion).add(head.position)
-    pole.set(0.87, -0.714, -0.872)
-    reach(active, target, pole)
-  } else {
+  if (choice) rig.listen(g.helmet !== false)
+  else {
+    active.hand.userData.grip(0.64, 0.025 + 0.057 * tap)
     target.set(0.169 + sig * 0.136, 1.693 - 0.082 * tap, 0.508 - 0.029 * tap)
     target.x += relay.x
     target.z += relay.z
