@@ -2,19 +2,25 @@
 
 퇴근길 정전, 야간 셔틀 219번이 관제 화면에서 사라졌습니다. 복구 기사 윤해솔이 되어 해태 GT, 모아 R, 설호 S 중 한 대를 몰고 동생 별을 찾으세요. 실제 도로 자료를 바탕으로 만든 웹 3D 게임입니다. WebGL 2가 필요합니다.
 
+**[바로 플레이](https://shko241125.github.io/teheran-road/play/)** · [저사양 플레이](https://shko241125.github.io/teheran-road/play/?lite=1) · [개발 기록과 화면 비교](https://shko241125.github.io/teheran-road/)
+
+게임에서 오른쪽 위 일시정지 또는 Esc → **링크 복사**를 누르면 공개 플레이 주소가 복사됩니다. 게임 진행 상황은 각자 쓰는 브라우저에 남습니다. 복사 권한이 없으면 나타나는 주소를 직접 선택할 수 있습니다.
+
 ![삼성역 출발 화면](docs/screens/gt19-road.jpg)
 
-## 작업 폴더 최신판
+## 새로 추가한 장면
 
-[바로 운전하기](http://127.0.0.1:4173/) · [정지선과 저속 주행 전후 비교](http://127.0.0.1:4173/showcase/gallery/v25/signal.html) · [시험 방법과 수치](docs/SIGNALS.md)
+[선릉로 3D 도로 카메라](https://shko241125.github.io/teheran-road/gallery/v26/road.html) · [택시와 주변 차량 전후 비교](https://shko241125.github.io/teheran-road/#build-26) · [바퀴 궤적과 차체 검사](docs/FLEET.md)
 
-[글라스타워 걷기](http://127.0.0.1:4173/?visit=glass) · [곡면 모델과 차량 복귀 시험](docs/GLASS.md) · [건물 높이 지도](http://127.0.0.1:4173/?atlas=heights) · [건축물대장과 추정 근거](docs/ROOFS.md) · [5개 환경에서 출발 시간 비교](http://127.0.0.1:4173/showcase/gallery/v22/start.html) · [출발 지연과 재시도](docs/STARTUP.md#22판--삼성역부터-출발)
+[바로 운전하기](http://127.0.0.1:4173/) · [정지선과 저속 주행 전후 비교](https://shko241125.github.io/teheran-road/gallery/v25/signal.html) · [시험 방법과 수치](docs/SIGNALS.md)
 
-[걷는 해솔과 장비](http://127.0.0.1:4173/?studio=gear) · [작업복과 장갑 제작 과정](docs/WORKWEAR.md) · [해솔 얼굴](http://127.0.0.1:4173/?studio=haesol) · [눈과 시선](http://127.0.0.1:4173/?studio=eyes) · [얼굴과 머리 제작 과정](docs/PORTRAIT.md) · [새 해태 GT](http://127.0.0.1:4173/?studio=haetae) · [모델과 실측](docs/HAETAE.md) · [주행 떨림과 조향 개선](docs/RIDE.md) · [왼손 원형 스틱](#모바일-조작) · [삼성역 두 광장](docs/SQUARE.md) · [해솔의 등강복](docs/ASCENT.md) · [설호 S](docs/SEOLHO.md) · [3D 전시실](docs/STUDIO.md) · [초기 로딩 개선](docs/STARTUP.md)
+[글라스타워 걷기](https://shko241125.github.io/teheran-road/play/?visit=glass) · [곡면 모델과 차량 복귀 시험](docs/GLASS.md) · [건물 높이 지도](https://shko241125.github.io/teheran-road/play/?atlas=heights) · [건축물대장과 추정 근거](docs/ROOFS.md) · [5개 환경에서 출발 시간 비교](https://shko241125.github.io/teheran-road/gallery/v22/start.html) · [출발 지연과 재시도](docs/STARTUP.md#22판--삼성역부터-출발)
 
-`npm start` 실행 후 [광장 산책](http://127.0.0.1:4173/?visit=plaza)이나 [단계별 비교](http://127.0.0.1:4173/showcase/index.html#build-25)를 열어 보세요. 최신 개발판은 로컬에 있습니다. 아래 공개 웹 주소에서는 10판이 열립니다.
+[걷는 해솔과 장비](https://shko241125.github.io/teheran-road/play/?studio=gear) · [작업복과 장갑 제작 과정](docs/WORKWEAR.md) · [해솔 얼굴](https://shko241125.github.io/teheran-road/play/?studio=haesol) · [눈과 시선](https://shko241125.github.io/teheran-road/play/?studio=eyes) · [얼굴과 머리 제작 과정](docs/PORTRAIT.md) · [새 해태 GT](https://shko241125.github.io/teheran-road/play/?studio=haetae) · [모델과 실측](docs/HAETAE.md) · [주행 떨림과 조향 개선](docs/RIDE.md) · [왼손 원형 스틱](#모바일-조작) · [삼성역 두 광장](docs/SQUARE.md) · [해솔의 등강복](docs/ASCENT.md) · [설호 S](docs/SEOLHO.md) · [3D 전시실](docs/STUDIO.md) · [초기 로딩 개선](docs/STARTUP.md)
 
-## 바로 플레이
+로컬에서는 `npm start` 실행 후 [게임](http://127.0.0.1:4173/)이나 [단계별 비교](http://127.0.0.1:4173/showcase/index.html#build-26)를 엽니다.
+
+## 실행 방법
 
 [웹에서 실행](https://shko241125.github.io/teheran-road/play/) · [단계별 게임 화면](https://shko241125.github.io/teheran-road/) · [로컬 개발 기록](index.html)
 
@@ -36,7 +42,7 @@ npm run lan
 
 **3D 전시실**　[윤해솔](http://127.0.0.1:4173/studio/), [설호 S](http://127.0.0.1:4173/studio/?model=coupe), [해태 GT](http://127.0.0.1:4173/studio/?model=haetae)를 돌리고, 원하는 자세에 멈춰 치수를 확인할 수 있습니다. 세 모델을 내보낸 로컬 빌드에 포함됩니다. 전시실과 GLB 묶음은 `Nightline-models.zip`입니다. [전시실 사용법과 제작 방법](docs/STUDIO.md)
 
-**설호 S 운전하기**　G → 세 번째 차량을 선택합니다. [등강복과 설호 S를 함께 선택](http://127.0.0.1:4173/?studio=pair)하면 두 설정을 한 번에 적용할 수 있습니다. V로 운전석에 앉아 계기판과 와이퍼를 확인해 보세요. [13판 전시](http://127.0.0.1:4173/showcase/index.html#build-13) · [실측 기준과 GLB 제작](docs/SEOLHO.md)
+**설호 S 운전하기**　G → 세 번째 차량을 선택합니다. [등강복과 설호 S를 함께 선택](https://shko241125.github.io/teheran-road/play/?studio=pair)하면 두 설정을 한 번에 적용할 수 있습니다. V로 운전석에 앉아 계기판과 와이퍼를 확인해 보세요. [13판 전시](https://shko241125.github.io/teheran-road/#build-13) · [실측 기준과 GLB 제작](docs/SEOLHO.md)
 
 **차고에서 운전 자세 보기**　G → 운전자를 누르면 차량 유리 너머로 해솔의 조향 동작을 볼 수 있습니다. 실내를 선택해 핸들·계기판·변속기를 둘러보세요. [차량 제작과 검증](docs/VEHICLES.md)
 
@@ -44,7 +50,7 @@ npm run lan
 
 ## 현장 기사 윤해솔
 
-**H → 등강복 → 장비 적용**을 누르면 고층 복구용 장비를 입습니다. [로컬 등강복 전시](http://127.0.0.1:4173/?studio=ascent)에서 모델을 돌려 보세요. [자료와 동작 검증, GLB 제작](docs/ASCENT.md)
+**H → 등강복 → 장비 적용**을 누르면 고층 복구용 장비를 입습니다. [등강복 전시](https://shko241125.github.io/teheran-road/play/?studio=ascent)에서 모델을 돌려 보세요. [자료와 동작 검증, GLB 제작](docs/ASCENT.md)
 
 일시정지 → **윤해솔**에서 해솔을 드래그해 둘러보세요. 전신, 상반신, 얼굴, 확대, 눈빛 시점을 고르고 평상시·집중·안도·무전 표정을 바꿔 볼 수 있습니다. 걷기와 달리기, 도약, 회피도 미리 볼 수 있습니다. **현장 헬멧**, **무전 이어셋**, **등강복** 중 하나를 선택하고 장비 적용을 누르면 도보와 조율 장면에도 반영됩니다. 차고에서도 ‘윤해솔 보기’를 누르면 됩니다. 도보에서 C를 누르면 기본, 넓은 시야, 어깨너머 시점으로 전환됩니다.
 
@@ -117,9 +123,9 @@ npm run lan
 
 도보에서는 왼쪽 원을 이동할 방향으로 미세요. 손가락을 떼면 시점이 해솔의 뒤로 돌아갑니다. 오른쪽에서 **달리기**, **도약**, **회피**를 함께 조작할 수 있습니다. 일시정지 메뉴의 **터치 · 원형 스틱**을 누르면 기존 방향 버튼으로 바뀝니다. 선택은 같은 브라우저에 저장합니다.
 
-자유 주행에서 차를 떠난 뒤 **차량 안내**나 E를 누르세요. 가까운 차까지 갈 수 있는 길이 있으면 전진하는 동안 화단과 기둥을 돌아갑니다. 조향, 후진이나 도약으로 해제할 수 있습니다. **탑승** 표시가 뜬 뒤 E를 한 번 더 누르세요. 72 m 밖이거나 길을 찾지 못하면 차가 있는 방향만 가리킵니다. [삼성역 3번 출구에서 연습](http://127.0.0.1:4173/?visit=glass)
+자유 주행에서 차를 떠난 뒤 **차량 안내**나 E를 누르세요. 가까운 차까지 갈 수 있는 길이 있으면 전진하는 동안 화단과 기둥을 돌아갑니다. 조향, 후진이나 도약으로 해제할 수 있습니다. **탑승** 표시가 뜬 뒤 E를 한 번 더 누르세요. 72 m 밖이거나 길을 찾지 못하면 차가 있는 방향만 가리킵니다. [삼성역 3번 출구에서 연습](https://shko241125.github.io/teheran-road/play/?visit=glass)
 
-[새 조작 보기](http://127.0.0.1:4173/showcase/index.html#build-17) · [스틱으로 시작](http://127.0.0.1:4173/?controls=stick) · [버튼으로 시작](http://127.0.0.1:4173/?controls=buttons)
+[새 조작 보기](http://127.0.0.1:4173/showcase/index.html#build-17) · [스틱으로 시작](https://shko241125.github.io/teheran-road/play/?controls=stick) · [버튼으로 시작](https://shko241125.github.io/teheran-road/play/?controls=buttons)
 
 | 동작 | 키보드 | 터치 |
 |---|---|---|

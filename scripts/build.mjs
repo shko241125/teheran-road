@@ -1,3 +1,4 @@
+import { makeObserver } from './observer-build.mjs'
 import { startZone } from './start-zone.mjs'
 import { makeStudio } from './studio-build.mjs'
 import { roofFor } from '../src/roof-book.js'
@@ -206,6 +207,7 @@ if (
 )
   throw Error('Standalone asset embedding failed')
 writeFileSync('Nightline.html', standalone)
+await makeObserver()
 cpSync('gallery', 'dist/showcase/gallery', { recursive: true })
 mkdirSync('dist/showcase/public/fonts', { recursive: true })
 writeFileSync(

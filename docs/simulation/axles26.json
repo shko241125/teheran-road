@@ -1,0 +1,562 @@
+[
+  {
+    "fps": 20,
+    "roads": "side",
+    "before": {
+      "front": {
+        "contacts": 27560,
+        "max": 0.2438744403,
+        "worst": {
+          "road": "2 / -1",
+          "pos": -175.05,
+          "side": -1,
+          "wb": 2.78
+        },
+        "mean": 0.0092509674,
+        "rollingMax": 0.1549169577,
+        "rollingMean": 0.0059267711,
+        "bad": 5466,
+        "negative": 0
+      },
+      "rear": {
+        "contacts": 27560,
+        "max": 0.244926535,
+        "worst": {
+          "road": "2 / 1",
+          "pos": 175.27,
+          "side": 1,
+          "wb": 2.78
+        },
+        "mean": 0.0092576171,
+        "rollingMax": 0.1548834208,
+        "rollingMean": 0.0059267722,
+        "bad": 5470,
+        "negative": 0
+      },
+      "steering": 0.0419897491
+    },
+    "after": {
+      "front": {
+        "contacts": 27560,
+        "max": 0.0015321182,
+        "worst": {
+          "road": "4 / 1",
+          "pos": -24.25,
+          "side": 1,
+          "wb": 2.78
+        },
+        "mean": 0.0000683285,
+        "rollingMax": 1.008e-7,
+        "rollingMean": 1.4e-9,
+        "bad": 0,
+        "negative": 0
+      },
+      "rear": {
+        "contacts": 27560,
+        "max": 0,
+        "worst": {
+          "road": "4 / -1",
+          "pos": 38.97,
+          "side": 1,
+          "wb": 2.78
+        },
+        "mean": 0,
+        "rollingMax": 0,
+        "rollingMean": 0,
+        "bad": 0,
+        "negative": 0
+      },
+      "steering": 0.0405139569
+    }
+  },
+  {
+    "fps": 20,
+    "roads": "main",
+    "before": {
+      "front": {
+        "contacts": 31792,
+        "max": 0.0704856396,
+        "worst": {
+          "road": "Teheran / 1",
+          "pos": 2554.0099999999,
+          "side": 1,
+          "wb": 2.78
+        },
+        "mean": 0.0018944521,
+        "rollingMax": 0.0834878836,
+        "rollingMean": 0.0132449012,
+        "bad": 1580,
+        "negative": 0
+      },
+      "rear": {
+        "contacts": 31792,
+        "max": 0.0705472847,
+        "worst": {
+          "road": "Teheran / 1",
+          "pos": 2554.0099999999,
+          "side": -1,
+          "wb": 2.78
+        },
+        "mean": 0.0018960222,
+        "rollingMax": 0.0834865645,
+        "rollingMean": 0.0132449001,
+        "bad": 1584,
+        "negative": 0
+      },
+      "steering": 0.0088095303
+    },
+    "after": {
+      "front": {
+        "contacts": 31792,
+        "max": 0.0006625651,
+        "worst": {
+          "road": "Teheran / -1",
+          "pos": 2537.99,
+          "side": -1,
+          "wb": 2.78
+        },
+        "mean": 0.0000138299,
+        "rollingMax": 1.37e-8,
+        "rollingMean": 1e-10,
+        "bad": 0,
+        "negative": 0
+      },
+      "rear": {
+        "contacts": 31792,
+        "max": 0,
+        "worst": {
+          "road": "Teheran / -1",
+          "pos": 2723.59,
+          "side": 1,
+          "wb": 2.712
+        },
+        "mean": 0,
+        "rollingMax": 0,
+        "rollingMean": 0,
+        "bad": 0,
+        "negative": 0
+      },
+      "steering": 0.0087457817
+    }
+  },
+  {
+    "fps": 30,
+    "roads": "side",
+    "before": {
+      "front": {
+        "contacts": 41360,
+        "max": 0.2442022496,
+        "worst": {
+          "road": "2 / 1",
+          "pos": 175.0766666667,
+          "side": 1,
+          "wb": 2.78
+        },
+        "mean": 0.0092510739,
+        "rollingMax": 0.1550424223,
+        "rollingMean": 0.0059249937,
+        "bad": 8208,
+        "negative": 0
+      },
+      "rear": {
+        "contacts": 41360,
+        "max": 0.2451611949,
+        "worst": {
+          "road": "2 / -1",
+          "pos": -174.8566666667,
+          "side": -1,
+          "wb": 2.78
+        },
+        "mean": 0.009254853,
+        "rollingMax": 0.1550206199,
+        "rollingMean": 0.0059249945,
+        "bad": 8210,
+        "negative": 0
+      },
+      "steering": 0.0419653306
+    },
+    "after": {
+      "front": {
+        "contacts": 41360,
+        "max": 0.0006821618,
+        "worst": {
+          "road": "4 / 1",
+          "pos": -24.0566666667,
+          "side": 1,
+          "wb": 2.78
+        },
+        "mean": 0.0000303789,
+        "rollingMax": 2e-8,
+        "rollingMean": 3e-10,
+        "bad": 0,
+        "negative": 0
+      },
+      "rear": {
+        "contacts": 41360,
+        "max": 0,
+        "worst": {
+          "road": "4 / 1",
+          "pos": 19.25,
+          "side": -1,
+          "wb": 2.712
+        },
+        "mean": 0,
+        "rollingMax": 0,
+        "rollingMean": 0,
+        "bad": 0,
+        "negative": 0
+      },
+      "steering": 0.0405214793
+    }
+  },
+  {
+    "fps": 30,
+    "roads": "main",
+    "before": {
+      "front": {
+        "contacts": 47696,
+        "max": 0.0705510292,
+        "worst": {
+          "road": "Teheran / 1",
+          "pos": 2554.2766666666,
+          "side": 1,
+          "wb": 2.78
+        },
+        "mean": 0.0018955465,
+        "rollingMax": 0.0834928121,
+        "rollingMean": 0.0132445872,
+        "bad": 2368,
+        "negative": 0
+      },
+      "rear": {
+        "contacts": 47696,
+        "max": 0.0705799198,
+        "worst": {
+          "road": "Teheran / 1",
+          "pos": 2554.2766666666,
+          "side": 1,
+          "wb": 2.78
+        },
+        "mean": 0.0018957071,
+        "rollingMax": 0.0834922234,
+        "rollingMean": 0.0132445867,
+        "bad": 2368,
+        "negative": 0
+      },
+      "steering": 0.0088095303
+    },
+    "after": {
+      "front": {
+        "contacts": 47696,
+        "max": 0.0002968285,
+        "worst": {
+          "road": "Teheran / -1",
+          "pos": 2537.99,
+          "side": -1,
+          "wb": 2.78
+        },
+        "mean": 0.0000061457,
+        "rollingMax": 2.8e-9,
+        "rollingMean": 0,
+        "bad": 0,
+        "negative": 0
+      },
+      "rear": {
+        "contacts": 47696,
+        "max": 0,
+        "worst": {
+          "road": "Teheran / -1",
+          "pos": 2710.2566666667,
+          "side": 1,
+          "wb": 2.712
+        },
+        "mean": 0,
+        "rollingMax": 0,
+        "rollingMean": 0,
+        "bad": 0,
+        "negative": 0
+      },
+      "steering": 0.0087446658
+    }
+  },
+  {
+    "fps": 60,
+    "roads": "side",
+    "before": {
+      "front": {
+        "contacts": 82720,
+        "max": 0.2447704439,
+        "worst": {
+          "road": "2 / -1",
+          "pos": -174.8566666667,
+          "side": -1,
+          "wb": 2.78
+        },
+        "mean": 0.0092529836,
+        "rollingMax": 0.1551977288,
+        "rollingMean": 0.00592511,
+        "bad": 16420,
+        "negative": 0
+      },
+      "rear": {
+        "contacts": 82720,
+        "max": 0.2454017326,
+        "worst": {
+          "road": "2 / 1",
+          "pos": 175.0766666667,
+          "side": 1,
+          "wb": 2.78
+        },
+        "mean": 0.0092550376,
+        "rollingMax": 0.155184074,
+        "rollingMean": 0.0059251106,
+        "bad": 16416,
+        "negative": 0
+      },
+      "steering": 0.0419897491
+    },
+    "after": {
+      "front": {
+        "contacts": 82720,
+        "max": 0.0001706433,
+        "worst": {
+          "road": "4 / 1",
+          "pos": -24.0566666667,
+          "side": 1,
+          "wb": 2.78
+        },
+        "mean": 0.0000076005,
+        "rollingMax": 1.3e-9,
+        "rollingMean": 0,
+        "bad": 0,
+        "negative": 0
+      },
+      "rear": {
+        "contacts": 82720,
+        "max": 0,
+        "worst": {
+          "road": "4 / 1",
+          "pos": 183.1966666667,
+          "side": 1,
+          "wb": 2.712
+        },
+        "mean": 0,
+        "rollingMax": 0,
+        "rollingMean": 0,
+        "bad": 0,
+        "negative": 0
+      },
+      "steering": 0.0405090954
+    }
+  },
+  {
+    "fps": 60,
+    "roads": "main",
+    "before": {
+      "front": {
+        "contacts": 95392,
+        "max": 0.0705755978,
+        "worst": {
+          "road": "Teheran / 1",
+          "pos": 2554.0099999999,
+          "side": 1,
+          "wb": 2.78
+        },
+        "mean": 0.0018955404,
+        "rollingMax": 0.0835012275,
+        "rollingMean": 0.0132446602,
+        "bad": 4736,
+        "negative": 0
+      },
+      "rear": {
+        "contacts": 95392,
+        "max": 0.0705848652,
+        "worst": {
+          "road": "Teheran / 1",
+          "pos": 2554.0099999999,
+          "side": -1,
+          "wb": 2.78
+        },
+        "mean": 0.0018957097,
+        "rollingMax": 0.083501078,
+        "rollingMean": 0.0132446601,
+        "bad": 4738,
+        "negative": 0
+      },
+      "steering": 0.0088095303
+    },
+    "after": {
+      "front": {
+        "contacts": 95392,
+        "max": 0.000074775,
+        "worst": {
+          "road": "Teheran / 1",
+          "pos": 2538.2766666665,
+          "side": -1,
+          "wb": 2.712
+        },
+        "mean": 0.0000015365,
+        "rollingMax": 2e-10,
+        "rollingMean": 0,
+        "bad": 0,
+        "negative": 0
+      },
+      "rear": {
+        "contacts": 95392,
+        "max": 0,
+        "worst": {
+          "road": "Teheran / -1",
+          "pos": 2736.9233333333,
+          "side": -1,
+          "wb": 2.712
+        },
+        "mean": 0,
+        "rollingMax": 1e-10,
+        "rollingMean": 0,
+        "bad": 0,
+        "negative": 0
+      },
+      "steering": 0.0087434544
+    }
+  },
+  {
+    "fps": 120,
+    "roads": "side",
+    "before": {
+      "front": {
+        "contacts": 165480,
+        "max": 0.2451225375,
+        "worst": {
+          "road": "2 / 1",
+          "pos": 175.0766666667,
+          "side": 1,
+          "wb": 2.78
+        },
+        "mean": 0.0092513975,
+        "rollingMax": 0.1552765836,
+        "rollingMean": 0.0059237658,
+        "bad": 32818,
+        "negative": 0
+      },
+      "rear": {
+        "contacts": 165480,
+        "max": 0.2455311712,
+        "worst": {
+          "road": "2 / -1",
+          "pos": -174.9533333333,
+          "side": 1,
+          "wb": 2.78
+        },
+        "mean": 0.0092529365,
+        "rollingMax": 0.1552673247,
+        "rollingMean": 0.0059237664,
+        "bad": 32818,
+        "negative": 0
+      },
+      "steering": 0.0420198387
+    },
+    "after": {
+      "front": {
+        "contacts": 165480,
+        "max": 0.0000426741,
+        "worst": {
+          "road": "4 / 1",
+          "pos": -24.0566666667,
+          "side": 1,
+          "wb": 2.78
+        },
+        "mean": 0.0000019008,
+        "rollingMax": 1e-10,
+        "rollingMean": 0,
+        "bad": 0,
+        "negative": 0
+      },
+      "rear": {
+        "contacts": 165480,
+        "max": 1e-10,
+        "worst": {
+          "road": "4 / -1",
+          "pos": 126.7433333333,
+          "side": 1,
+          "wb": 2.78
+        },
+        "mean": 0,
+        "rollingMax": 0,
+        "rollingMean": 0,
+        "bad": 0,
+        "negative": 0
+      },
+      "steering": 0.0405060064
+    }
+  },
+  {
+    "fps": 120,
+    "roads": "main",
+    "before": {
+      "front": {
+        "contacts": 190792,
+        "max": 0.0705832477,
+        "worst": {
+          "road": "Teheran / 1",
+          "pos": 2554.0100000005,
+          "side": 1,
+          "wb": 2.78
+        },
+        "mean": 0.0018955685,
+        "rollingMax": 0.0835023158,
+        "rollingMean": 0.0132446032,
+        "bad": 9478,
+        "negative": 0
+      },
+      "rear": {
+        "contacts": 190792,
+        "max": 0.0705876073,
+        "worst": {
+          "road": "Teheran / 1",
+          "pos": 2554.0100000005,
+          "side": -1,
+          "wb": 2.78
+        },
+        "mean": 0.0018956306,
+        "rollingMax": 0.0835023388,
+        "rollingMean": 0.0132446032,
+        "bad": 9478,
+        "negative": 0
+      },
+      "steering": 0.0088095391
+    },
+    "after": {
+      "front": {
+        "contacts": 190792,
+        "max": 0.0000187721,
+        "worst": {
+          "road": "Teheran / 1",
+          "pos": 2538.1433333339,
+          "side": -1,
+          "wb": 2.78
+        },
+        "mean": 3.841e-7,
+        "rollingMax": 1e-10,
+        "rollingMean": 0,
+        "bad": 0,
+        "negative": 0
+      },
+      "rear": {
+        "contacts": 190792,
+        "max": 0,
+        "worst": {
+          "road": "Teheran / -1",
+          "pos": 2707.1899999999,
+          "side": 1,
+          "wb": 2.712
+        },
+        "mean": 0,
+        "rollingMax": 1e-10,
+        "rollingMean": 0,
+        "bad": 0,
+        "negative": 0
+      },
+      "steering": 0.0087434584
+    }
+  }
+]

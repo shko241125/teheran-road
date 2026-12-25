@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#11121d" />
+    <title>도로 카메라 · 테헤란로 심야선</title>
+    <link rel="icon" href="data:," />
+    <style>
+      /*STYLE*/
+    </style>
+    <!--RIGHTS-->
+  </head>
+  <body>
+    <svg aria-hidden="true" width="0" height="0">
+      <symbol id="bolt" viewBox="0 0 24 24">
+        <path fill="currentColor" stroke="none" d="m3 3 20-1-10 9h6L5 23l5-11H5l4-5H2z" />
+      </symbol>
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" /></symbol>
+      <symbol id="start" viewBox="0 0 24 24">
+        <path fill="currentColor" stroke="none" d="M5 3v18l16-9z" />
+      </symbol>
+      <symbol id="wait" viewBox="0 0 24 24"><path stroke-width="4" d="M8 4v16M16 4v16" /></symbol>
+      <symbol id="circle" viewBox="0 0 24 24"><path d="m8 3-5 5 5 5M3 8h11a6 6 0 0 1 0 12H8" /></symbol>
+      <symbol id="route" viewBox="0 0 24 24">
+        <path d="m4 21 2-9a9 9 0 0 1 4-6l5-3M20 20l-1-5c-.4-2-.3-4 1-6l2-3M12 21v-4m.5-4 1-4m2-3 2-2" />
+      </symbol>
+      <symbol id="chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></symbol>
+      <symbol id="lens" viewBox="0 0 24 24">
+        <circle cx="12" cy="13" r="4" />
+        <path d="M2 6h5l2-3h6l2 3h5v14H2z" />
+      </symbol>
+    </svg>
+    <main aria-label="심야선 도로 카메라">
+      <canvas
+        id="city"
+        tabindex="0"
+        aria-label="3D 주행 관찰 화면. 드래그로 회전하고 두 손가락 또는 마우스 휠로 확대할 수 있습니다."
+      ></canvas>
+      <div id="vignette"></div>
+      <header>
+        <a class="brand" href="../../index.html#build-26" aria-label="심야선 개발 기록으로"
+          ><svg><use href="#bolt" /></svg>테헤란로 <b>심야선</b></a
+        >
+        <span class="crumb">도로 카메라</span>
+        <a id="drive" href="../../Nightline.html"
+          >직접 운전하기<svg><use href="#arrow" /></svg
+        ></a>
+      </header>
+      <div class="top">
+        <div class="choices">
+          <label class="place"
+            ><span>위치</span
+            ><select id="street" aria-label="도로 선택">
+              <option value="0">논현로</option>
+              <option value="1">언주로</option>
+              <option value="2" selected>선릉로</option>
+              <option value="3">삼성로</option>
+              <option value="4">영동대로</option></select
+            ><svg><use href="#chev" /></svg
+          ></label>
+          <label class="weather"
+            ><select id="light" aria-label="시간과 날씨">
+              <option value="0">노을</option>
+              <option value="1">이슬비</option>
+              <option value="2">심야</option></select
+            ><svg><use href="#chev" /></svg
+          ></label>
+        </div>
+        <div class="views">
+          <button id="camera" title="시점 전환 (C)">
+            <svg><use href="#lens" /></svg><span>차체</span>
+          </button>
+          <button id="marks" aria-pressed="false" title="경로 표시 (G)">
+            <svg><use href="#route" /></svg>궤적
+          </button>
+        </div>
+      </div>
+      <footer>
+        <div class="readouts">
+          <div class="model">
+            <span id="tag"></span>
+            <h1 id="label"></h1>
+          </div>
+          <div class="data">
+            <div><span>속도</span><strong id="speed">0</strong><small> km/h</small></div>
+            <div><span>앞바퀴 조향</span><strong id="angle">0</strong><small>°</small></div>
+          </div>
+        </div>
+        <div class="tray">
+          <nav aria-label="차종 선택" id="models">
+            <button>택시</button><button>승용차</button><button>왜건</button><button>화물차</button>
+          </nav>
+          <div class="playback">
+            <button id="play" title="재생 또는 정지 (Space)" aria-label="재생">
+              <svg><use href="#start" /></svg>
+            </button>
+            <input type="range" id="timeline" aria-label="주행 시점" min="0" max="480" step="1" />
+            <time id="clock">0.0 s</time>
+            <label class="tempo"
+              ><select id="pace" aria-label="재생 속도">
+                <option value=".25">¼배속</option>
+                <option value=".5" selected>½배속</option>
+                <option value="1">1배속</option></select
+              ><svg><use href="#chev" /></svg
+            ></label>
+          </div>
+        </div>
+        <div class="notes">
+          <span>드래그로 회전 · 휠이나 두 손가락으로 확대</span
+          ><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener"
+            >© OpenStreetMap 기여자</a
+          >
+        </div>
+      </footer>
+    </main>
+    <div id="cover" role="status">
+      <svg><use href="#bolt" /></svg><span>도로를 불러오고 있습니다</span>
+    </div>
+    <script>
+      if (location.protocol !== 'file:')
+        document.getElementById('drive').href = location.pathname.includes('/showcase/')
+          ? '../../../index.html'
+          : '../../play/'
+      function fail() {
+        document.querySelector('#cover span').textContent =
+          '화면을 열 수 없습니다. WebGL 2와 연결을 확인한 뒤 다시 시도해 주세요.'
+      }
+      window.addEventListener('error', fail)
+    </script>
+    <script defer src="observer.js" onerror="fail()"></script>
+  </body>
+</html>

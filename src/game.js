@@ -411,12 +411,45 @@ function clearTouch() {
   drag = null
   document.querySelectorAll('.held').forEach((b) => b.classList.remove('held'))
 }
+// Share the public entry even from a local file, a preview or a debug URL.
+// A denied clipboard permission must leave a selectable, visible address.
+const shareGame = $('shareGame')
+const address = document.querySelector('meta[property="og:url"]').content
+const shareLabel = shareGame.querySelector('span')
+let shareTimer,
+  shareRequest = 0
+function resetShare() {
+  shareRequest++
+  clearTimeout(shareTimer)
+  $('copyManually').hidden = true
+  shareLabel.textContent = '링크 복사'
+}
+shareGame.onclick = async () => {
+  resetShare()
+  const request = shareRequest
+  try {
+    await navigator.clipboard.writeText(address)
+    if (shareRequest !== request) return
+    shareLabel.textContent = '복사 완료'
+    shareTimer = setTimeout(resetShare, 2200)
+  } catch {
+    if (shareRequest !== request) return
+    const field = $('publicAddress')
+    $('copyManually').hidden = false
+    field.value = address
+    field.focus()
+    field.select()
+  }
+}
+$('publicAddress').onclick = (e) => e.currentTarget.select()
 function panel(mode = 'pause', heightMode = false) {
   if (mode === 'map' && !west.current) return kit.run(() => panel(mode, heightMode), undefined, true)
   paused = true
   clearInput()
   audioState()
   const map = mode === 'map'
+  resetShare()
+  shareGame.hidden = map
   $('settings').hidden = map
   $('atlas').hidden = !map
   $('panel').classList.toggle('wide', map)
@@ -524,6 +557,7 @@ function panel(mode = 'pause', heightMode = false) {
   $('panel').scrollTop = 0
 }
 function resume() {
+  resetShare()
   $('panel').close()
   paused = false
   last = performance.now()

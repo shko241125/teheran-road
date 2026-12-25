@@ -1,0 +1,68 @@
+{
+  "seconds": 1200,
+  "steps": 72000,
+  "mode": "Rust / Wasm",
+  "vehicles": 168,
+  "crossings": [
+    46,
+    580,
+    1189,
+    1913,
+    2528
+  ],
+  "main": {
+    "crossed": [
+      2808,
+      32,
+      0
+    ],
+    "stopEvents": 629,
+    "creeps": 0,
+    "restarts": 0,
+    "rollbacks": 0,
+    "peakAcceleration": 4,
+    "peakBrake": 12,
+    "nearMiss": 0,
+    "minGap": 5.000002,
+    "passedOnOpposingGreen": 0
+  },
+  "side": {
+    "crossed": [
+      1129,
+      0,
+      0
+    ],
+    "stopEvents": 314,
+    "creeps": 0,
+    "restarts": 0,
+    "rollbacks": 0,
+    "peakAcceleration": 4.28,
+    "peakBrake": 11,
+    "nearMiss": 0,
+    "minGap": 6.18,
+    "passedOnOpposingGreen": 0
+  },
+  "green": [
+    {
+      "road": 37871,
+      "branch": 16800
+    },
+    {
+      "road": 37173,
+      "branch": 17400
+    },
+    {
+      "road": 37428,
+      "branch": 17221
+    },
+    {
+      "road": 37780,
+      "branch": 16832
+    },
+    {
+      "road": 37638,
+      "branch": 16563
+    }
+  ],
+  "examples": {}
+}

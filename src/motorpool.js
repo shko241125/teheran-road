@@ -1,6 +1,7 @@
+import { rollingPose, rollTo } from './tire-track.js'
 import * as T from 'three'
-import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js'
-import { loft } from './models.js'
+import { joinParts } from './mesh-buffers.js'
+import { fleetBody } from './fleet-body.js'
 import { center, bearing, roadSteering, hash } from './world.js'
 import { night, airShader } from './weather.js'
 import { finish } from './sky.js'
@@ -18,6 +19,30 @@ const paint = 1,
   trim = 0x222334
 const box = new T.BoxGeometry(1, 1, 1)
 const wheel = new T.CylinderGeometry(1, 1, 1, 14).rotateZ(Math.PI / 2)
+const tread = new T.LatheGeometry(
+  [
+    [0.21, -0.092],
+    [0.289, -0.107],
+    [0.334, -0.1],
+    [0.351, -0.079],
+    [0.351, 0.079],
+    [0.334, 0.1],
+    [0.289, 0.107],
+    [0.21, 0.092],
+  ].map((p) => new T.Vector2(...p)),
+  22
+).rotateZ(-Math.PI / 2)
+const rim = new T.LatheGeometry(
+  [
+    [0.189, -0.008],
+    [0.207, -0.008],
+    [0.221, 0],
+    [0.218, 0.007],
+    [0.205, 0.013],
+    [0.189, 0.009],
+  ].map((p) => new T.Vector2(...p)),
+  24
+).rotateZ(-Math.PI / 2)
 const styles = ['saloon', 'taxi', 'estate', 'van', 'retriever']
 // Model along -Z in metres. Horizontal lofts, glasshouse and surface codes
 // are authored locally. A whole style, including windows and lamps, draws once.
@@ -26,7 +51,7 @@ function buildBody(model, detail) {
   const list = [],
     tool = new T.Object3D()
   function part(shape, color, code = 0, x = 0, y = 0, z = 0, w = 1, h = 1, d = 1, rx = 0, ry = 0, rz = 0) {
-    const geom = shape.index ? shape.toNonIndexed() : shape.clone()
+    const geom = shape.clone()
     geom.deleteAttribute('uv')
     const attr = geom.attributes.position
     const data = new Float32Array(attr.count * 4)
@@ -47,77 +72,28 @@ function buildBody(model, detail) {
   }
   const b = (x, y, z, w, h, d, color, code = 0, a = 0, yaw = 0, roll = 0) =>
     part(box, color, code, x, y, z, w, h, d, a, yaw, roll)
-  const body = (rows, c = 0xffffff, code = paint) => part(loft(rows).geometry, c, code)
   const van = model === 'van',
     taxi = model === 'taxi',
     agent = model === 'retriever'
-  const long = model === 'estate' || agent
-  const high = van || long
-  const hood = van ? 0.966 : long ? 0.927 : 0.825
-  const roof = van ? 2.022 : long ? 1.667 : 1.465
-  const front = -2.255,
-    rear = van ? 2.263 : 2.221
-  const nose = van ? 0.899 : agent ? 0.934 : 0.825
-  const drop = van ? 0.066 : 0.105
+  const roof = fleetBody(model, detail, part, b)
   const wheelbase = van ? 1.39 : 1.356
-  // Stamped lower body. Broad shoulders and a shorter commercial bonnet.
-  body([
-    [front, nose, 0.224, hood - drop, nose * 0.895],
-    [-2.068, 0.941, 0.147, hood - 0.037, 0.839],
-    ...(detail
-      ? [
-          [-1.507, 0.951, 0.164, hood, 0.834],
-          [-1.021, 0.936, 0.139, hood + 0.025, 0.833],
-        ]
-      : []),
-    [0.57, 0.939, 0.146, hood + 0.08, 0.845],
-    [1.702, 0.963, 0.168, hood + 0.126, 0.847],
-    [rear - 0.125, 0.948, 0.209, hood + 0.083, 0.85],
-    [rear, 0.876, 0.233, hood + 0.031, 0.812],
-  ])
-  const start = van ? -1.967 : -1.361,
-    arch = van ? -1.361 : -0.563,
-    tailEnd = high ? 2.148 : 1.685
-  const slope = high ? 1.616 : 0.868
-  body(
-    [
-      [start, 0.831, hood - 0.08, hood + 0.047, 0.777],
-      [arch, 0.812, hood - 0.08, roof - 0.027, 0.692],
-      [arch + 0.234, 0.813, hood - 0.064, roof, 0.702],
-      [slope, high ? 0.84 : 0.804, hood - 0.049, roof - 0.027, high ? 0.777 : 0.694],
-      [tailEnd, high ? 0.875 : 0.865, hood, hood + 0.135, 0.793],
-    ],
-    (Math.round(roof * 100) << 16) | (Math.round(hood * 100) << 8) | (van ? 255 : 0),
-    glass
-  )
-  b(0, roof - 0.013, (arch + slope) / 2, van ? 1.738 : 1.443, 0.086, slope - arch + 0.11, 0xffffff, paint)
-  if (van) {
-    b(0, (roof + hood) / 2, 0.952, 1.805, roof - hood, 2.512, 0xffffff, paint)
-    b(0, 1.428, 2.193, 1.802, 1.157, 0.108, 0xc3c9d0)
-    if (detail) {
-      for (const sign of [-1, 1]) {
-        b(sign * 0.429, 1.535, 2.254, 0.759, 0.878, 0.031, 0xf5f4ec)
-        b(sign * 0.429, 1.275, 2.28, 0.349, 0.039, 0.042, trim)
-        b(sign * 0.916, 1.272, 0.894, 0.033, 0.16, 2.485, 0x3b6979)
-        b(sign * 0.916, 1.502, 0.894, 0.025, 0.145, 2.485, 0x19b196)
-        b(sign * 0.918, 1.47, 1.286, 0.038, 0.591, 0.438, 0xe6e9d7)
-        b(sign * 0.919, 1.448, 1.313, 0.04, 0.289, 0.4, 0x348a79)
-        b(sign * 0.896, 1.091, 2.15, 0.088, 0.613, 0.115, 0xc42920, tail)
-      }
-      b(0, 1.482, 2.286, 0.026, 1.044, 0.021, trim)
-      b(0, 1.953, 2.269, 0.54, 0.069, 0.034, 0xd44027, tail)
-    }
-  }
   if (taxi) {
-    b(0, roof + 0.138, 0.032, 0.722, 0.173, 0.261, 0xfff7ce, lamp)
-    b(0, roof + 0.067, 0.033, 0.781, 0.06, 0.293, trim)
-    if (detail) {
+    b(0, roof - 0.008, 0.06, 0.574, 0.028, 0.25, trim)
+    b(0, roof + 0.019, 0.04, 0.724, 0.043, 0.271, trim)
+    b(0, roof + 0.095, 0.04, 0.663, 0.132, 0.246, 0xffe5a4, lamp)
+    if (detail)
       for (const face of [-1, 1]) {
-        b(0, roof + 0.144, 0.034 + 0.133 * face, 0.529, 0.111, 0.019, 0x163541)
-        for (const k of [-1, 0, 1])
-          b(k * 0.142, roof + 0.153, 0.031 + 0.151 * face, 0.098, 0.054, 0.013, 0xffe8bb, lamp)
+        b(0, roof + 0.095, 0.04 + 0.124 * face, 0.563, 0.113, 0.012, 0x173147)
+        const mark = (x, y, w, h, a = 0) =>
+          b(face * x, roof + 0.096 + y, 0.04 + 0.134 * face, w, h, 0.006, 0xffe5a4, lamp, 0, 0, a * face)
+        mark(-0.185, 0.035, 0.092, 0.016)
+        mark(-0.185, 0, 0.019, 0.072)
+        mark(-0.084, 0, 0.019, 0.091, -0.381)
+        mark(-0.054, 0, 0.019, 0.091, 0.381)
+        mark(-0.069, -0.016, 0.044, 0.014)
+        for (const d of [-1, 1]) mark(0.062, 0, 0.022, 0.099, d * 0.672)
+        mark(0.179, 0, 0.021, 0.085)
       }
-    }
   }
   if (agent) {
     b(0, roof + 0.065, 0.096, 1.536, 0.103, 0.487, trim)
@@ -140,86 +116,32 @@ function buildBody(model, detail) {
     b(0, 0.259, -2.352, 1.892, 0.152, 0.147, 0x222236)
     b(0, 0.352, 2.236, 1.883, 0.211, 0.134, 0x161b2a)
   }
-  const white = agent ? 0xeab5f2 : 0xffedd3
-  b(0, hood - 0.341, front - 0.026, agent ? 1.636 : 1.105, 0.331, 0.049, trim)
-  b(0, hood - 0.32, rear + 0.023, 1.762, 0.209, 0.049, 0x2a1a2b)
-  b(0, hood - 0.26, rear + 0.058, 0.445, 0.141, 0.028, taxi ? 0xffcc3d : 0xebead9, 4)
-  if (detail) {
-    b(0, hood - 0.401, front - 0.066, 0.526, 0.146, 0.043, taxi ? 0xf9c844 : 0xe9e7da, lamp)
-    for (let i of [-2, -1, 0, 1, 2]) b(i * 0.062, hood - 0.258, rear + 0.079, 0.034, 0.072, 0.01, 0x172234)
-    for (let i = 0; i < 4; i++)
-      b(0, hood - 0.219 - i * 0.054, front - 0.051, 0.842, 0.014, 0.019, 0x828992, alloy)
-    b(0, hood - 0.556, front - 0.058, 1.615, 0.076, 0.089, 0x2a3040)
-    b(0, 0.304, rear + 0.038, 1.739, 0.124, 0.081, 0x242233)
-    b(0, 0.639, rear + 0.084, 1.113, 0.03, 0.016, 0xea242b, tail)
-    for (const side of [-1, 1]) {
-      const x = side * 0.846
-      // Side frames and mirrors follow the angle of the windscreen.
-      b(side * 0.825, hood + 0.074, 0.22, 0.065, 0.068, 3.083, 0x99949b, alloy)
-      b(side * 0.816, (roof + hood) * 0.5, van ? -0.357 : 0.205, 0.085, roof - hood, 0.125, 0x171d26)
-      b(
-        x,
-        (roof + hood) * 0.5,
-        (start + arch) * 0.5,
-        0.078,
-        Math.hypot(arch - start, roof - hood),
-        0.073,
-        0xd3d3db,
-        paint,
-        Math.atan2(arch - start, roof - hood)
-      )
-      if (!van)
-        b(
-          x,
-          (roof + hood) * 0.5,
-          (slope + tailEnd) * 0.5,
-          0.08,
-          Math.hypot(tailEnd - slope, roof - hood),
-          0.16,
-          0xbec8ce,
-          paint,
-          -Math.atan2(tailEnd - slope, roof - hood)
-        )
-      b(side * 0.909, hood + 0.127, arch + 0.02, 0.255, 0.087, 0.197, trim)
-      b(side * 0.966, hood + 0.184, arch + 0.045, 0.221, 0.111, 0.189, 0xd7d7df, paint)
-      b(side * 0.968, hood + 0.19, arch + 0.143, 0.181, 0.076, 0.034, 0x62727f, alloy)
-      b(side * 0.942, 0.287, 0.085, 0.045, 0.068, 2.096, trim)
-      b(side * 0.946, 0.581, 0.228, 0.024, 0.467, 0.021, 0x554f5a)
-      for (let h of [-0.05, 1.015]) b(side * 0.95, hood - 0.085, h, 0.026, 0.029, 0.218, 0xb0b2bb, alloy)
-      if (taxi) for (let j of [-1, 1]) b(side * 0.952, 0.567, j * 0.683, 0.02, 0.117, 0.837, 0xffd36d)
-      if (long && !agent) b(side * 0.663, roof + 0.053, 0.661, 0.046, 0.104, 2.092, trim)
-    }
-  }
-  for (const side of [-1, 1]) {
-    const x = side * (agent ? 0.567 : 0.632)
-    const turn = side < 0 ? amberL : amberR
-    b(x, hood - 0.153, front - 0.047, agent ? 0.491 : 0.384, long ? 0.104 : 0.089, 0.074, white, lamp)
-    b(side * 0.641, hood - 0.107, rear + 0.046, van ? 0.288 : 0.48, 0.127, 0.077, 0xe01c27, tail)
-    if (detail) {
-      b(side * 0.626, hood - 0.065, rear + 0.06, 0.461, 0.028, 0.072, 0xff6476, tail)
-      b(side * 0.618, hood - 0.093, front - 0.043, 0.458, 0.034, 0.067, 0xd9fbff, lamp)
-      b(side * 0.838, hood - 0.281, front - 0.063, 0.132, 0.059, 0.056, trim, turn)
-      b(side * 0.783, hood - 0.212, rear + 0.062, 0.178, 0.061, 0.048, trim, turn)
-      b(side * 0.682, 0.335, rear + 0.088, 0.194, 0.044, 0.04, 0x882337)
-      b(side * 0.697, 0.364, front - 0.069, 0.197, 0.05, 0.039, 0xf3f8ff, lamp)
-    }
-  }
   for (const end of [-1, 1]) {
     const z = end * wheelbase
     wheelZ = z
     // Wheels have independent kingpins. A single full-width cylinder
     // would swing the whole front axle like a door.
-    for (const side of [-1, 1]) part(wheel, rubber, 0, side * 0.879, 0.352, z, 0.236, 0.351, 0.351)
+    for (const side of [-1, 1]) {
+      if (detail) part(tread, rubber, 0, side * 0.813, 0.352, z)
+      else part(wheel, rubber, 0, side * 0.813, 0.352, z, 0.214, 0.351, 0.351)
+    }
     if (detail)
       for (const side of [-1, 1]) {
-        part(wheel, 0xa6a7ac, alloy, side * 1.005, 0.352, z, 0.031, 0.226, 0.226)
-        part(wheel, trim, 0, side * 1.028, 0.352, z, 0.021, 0.166, 0.166)
-        part(wheel, 0x9e9ca7, alloy, side * 1.045, 0.352, z, 0.023, 0.084, 0.084)
-        for (let k = 0; k < 3; k++)
-          b(side * 1.048, 0.352, z, 0.025, 0.045, 0.351, 0x9c9aa3, van ? 10 : 9, (k * Math.PI) / 3)
+        part(wheel, 0x272634, 0, side * 0.813, 0.352, z, 0.191, 0.221, 0.221)
+        part(rim, 0xd4d8e2, alloy, side * 0.916, 0.352, z, 1, 1, 1, 0, side < 0 ? Math.PI : 0)
+        part(wheel, 0x545565, alloy, side * 0.91, 0.352, z, 0.009, 0.154, 0.154)
+        part(wheel, 0x242934, alloy, side * 0.932, 0.352, z, 0.026, 0.054, 0.054)
+        const spokes = van ? 6 : taxi ? 7 : 5
+        for (let k = 0; k < spokes; k++) {
+          const q = (2 * k * Math.PI) / spokes
+          const y = 0.352 + 0.121 * Math.cos(q),
+            dz = z + 0.121 * Math.sin(q)
+          b(side * 0.926, y, dz, 0.018, 0.179, 0.032, 0xbfc1cb, 9, q + 0.157 * side)
+          if (!van) b(side * 0.935, y, dz, 0.009, 0.175, 0.014, 0x878b98, 10, q - 0.272 * side)
+        }
       }
   }
-  const merged = mergeGeometries(list)
+  const merged = joinParts(list)
   return merged
 }
 
@@ -230,11 +152,13 @@ const carVertex = `
  attribute float wheelZ;
  attribute vec4 surface;
  attribute vec4 report;
+ attribute vec4 rotationAtWheel;
  varying vec3 P;
  varying vec3 norm;
  varying vec3 localPosition;
  varying vec3 incoming;
  varying vec4 skin;
+ varying vec3 enamel;
  varying float flash;
  varying float opacity;
  void main(){
@@ -251,15 +175,16 @@ const carVertex = `
    vec3 local=position;
    vec3 n=normal;
    if(abs(wheelZ)>.01){
-      vec3 pivot=vec3(sign(position.x)*.879,.352,wheelZ);
+      vec3 pivot=vec3(sign(position.x)*.813,.352,wheelZ);
       local-=pivot;
-      float a=-report.w;
+      vec2 axle=wheelZ<0.?rotationAtWheel.xy:rotationAtWheel.zw;
+      float a=position.x<0.?-axle.x:-axle.y;
       mat2 rolling=mat2(cos(a),sin(a),-sin(a),cos(a));
       local.yz=rolling*local.yz;
       n.yz=rolling*n.yz;
       if(wheelZ<0.){
          float angle=report.z;
-         angle=atan(tan(angle)/(1.-sign(position.x)*.879*tan(angle)/(-2.*wheelZ)));
+         angle=atan(tan(angle)/(1.-sign(position.x)*.813*tan(angle)/(-2.*wheelZ)));
          mat2 yaw=mat2(cos(angle),sin(angle),-sin(angle),cos(angle));
          local.xz=yaw*local.xz;
          n.xz=yaw*n.xz;
@@ -272,6 +197,7 @@ const carVertex = `
    P=world.xyz;
    norm=normalize(mat3(instanceMatrix)*n);
    skin=surface;
+   enamel=instanceColor;
    float code=floor(skin.a+.5);
    if(code>=9.)skin.a=3.;
    flash=0.;
@@ -289,6 +215,7 @@ const carFragment =
  varying vec3 localPosition;
  varying vec3 incoming;
  varying vec4 skin;
+ varying vec3 enamel;
  varying float flash;
  varying float opacity;
  void main(){
@@ -304,7 +231,14 @@ const carFragment =
        float fade=pow(clamp(1.-abs(dot(n,dir)),0.,1.),2.25);
        float highrise=smoothstep(.08,.125,fract(.003*P.z+.017*P.x+r.x*3.5-r.z*2.37));
        float sheen=step(.877,fract(r.y*9.+P.y*.021));
-       vec3 front=mix(vec3(.157,.131,.21),vec3(.811,.46,.5),sky)*(.45+.27*highrise+.17*sheen);
+       vec3 front=mix(vec3(.085,.104,.158),vec3(.768,.502,.548),sky)*(.37+.41*highrise+.12*sheen);
+       float tower=.5+.5*sin(29.*r.x-16.*r.z+.23*P.x-.02*P.z);
+       float mullion=smoothstep(.76,.88,fract(r.x*17.+r.z*25.+P.y*.035));
+       float lineY=1.-smoothstep(.015,.081,abs(r.y-.071-.19*tower));
+       float clouds=smoothstep(.06,.31,r.y-tower*.23);
+       float edgeLight=pow(clamp(1.-abs(dot(n,dir)),0.,1.),3.);
+       front+=vec3(.21,.25,.36)*clouds+vec3(.26,.19,.129)*lineY*(1.-mullion);
+       vec3 enamelLight=skin.rgb*light+front*(.055+.31*edgeLight)+vec3(.078,.069,.072)*clouds;
        if(code==2.){
           float roof=skin.r*2.55;
           float sill=skin.g*2.55;
@@ -312,7 +246,7 @@ const carFragment =
           vec3 q=localPosition;
           bool facing=ray.z>0.;
           float facingZ=abs(ray.z);
-          float depth=facing?(skin.b>.5?-.912:-.084):.957;
+          float depth=facing?(skin.b>.6?-.912:-.084):.957;
           vec3 mid=q+ray*clamp((depth-q.z)/(sign(ray.z)*max(.046,facingZ)+.0001),.05,3.);
           vec2 seat=mid.xy-vec2(sign(mid.x)*.406,roof-.334);
           float sun=smoothstep(sill+.15,roof,q.y);
@@ -329,7 +263,36 @@ const carFragment =
           float dash=1.-smoothstep(sill+.144,sill+.212,q.y);
           interior*=1.-(.62*dash+.29*border);
           col=interior*.82+front*(.32+fade*.27);
-          if(facing&&q.z<-.31){
+          bool sideWindow=mod(floor(skin.b*255./32.+.5),3.)>.5;
+          bool cargo=skin.b>.6;
+          bool high=skin.b>.3;
+          if(sideWindow){
+             float rise=q.y-.898;
+             float limit=high?1.72-.433*rise:1.278-1.635*rise;
+             float start=cargo?-1.59+.81*rise:-.977+(high?1.018:1.39)*rise;
+             float edge=max(start-q.z,q.z-limit);
+             float post=abs(q.z-(cargo?-.426:.15)-rise*.226);
+             float divider=1.-smoothstep(.048,.073,post);
+             float tint=1.-smoothstep(.19,.44,abs(q.z-.74));
+             vec3 glassSkin=vec3(.043,.067,.105)+front*.414+vec3(.079,.076,.092)*tint;
+             col=mix(glassSkin,vec3(.037,.044,.059)+.11*front,divider);
+             col*=1.-.61*smoothstep(-.048,-.032,edge);
+             float panel=smoothstep(-.016,0.,edge);
+             if(cargo)panel=max(panel,smoothstep(-.397,-.31,q.z));
+             col=mix(col,enamel*light+front*(.107+.28*fade),panel);
+             if(high&&q.z>1.24&&q.z<1.3&&!cargo)col*=.44;
+             if(cargo&&q.z>-.356){
+                float strip=abs(q.y-1.321+.048*q.z);
+                col=mix(col,vec3(.093,.392,.433),1.-smoothstep(.047,.054,strip));
+                col=mix(col,vec3(.128,.792,.734),1.-smoothstep(.014,.023,abs(strip-.088)));
+                col*=1.-.42*(1.-smoothstep(.004,.013,abs(q.z-.719)));
+             }
+          }else if(cargo&&q.z>0.){
+             float pane=max(abs(q.y-1.537)-.221,abs(abs(q.x)-.363)-.285);
+             col=mix(enamel*light+front*.118,vec3(.046,.064,.095)+front*.29,1.-smoothstep(-.014,.033,pane));
+             col*=1.-.68*(1.-smoothstep(.006,.014,abs(q.x)));
+             if(abs(q.x)<.28&&q.y>1.771&&q.y<1.814)col=vec3(.84,.06,.073);
+          }else if(facing&&q.z<-.31){
              float h=q.y-sill;
              float wiper=(1.-smoothstep(.006,.014,abs(h-.107-q.x*.033)))*step(abs(q.x),.721);
              float rearMirror=step(abs(q.x),.127)*step(abs(q.y-roof+.124),.038);
@@ -338,7 +301,33 @@ const carFragment =
              col+=vec3(.083,.043,.033)*step(.905,fract(q.y*14.))*visible;
           }
        }
-       else col=mix(col,front,.122+.4*fade);
+       else if(code==1.){
+          vec3 q=localPosition;
+          col=enamelLight;
+          if(abs(q.x)>.832&&q.y<.971){
+            float belt=.761+q.z*.037;
+            float shoulder=q.y-belt;
+            float lineSun=exp(-abs(shoulder)*42.);
+            float t=clamp((q.y-.347)/.64,0.,1.);
+            float frontEdge=abs(q.z+.868+.042*t-.049*t*t);
+            float backEdge=abs(q.z-.928-.31*t*t);
+            float split=abs(q.z-.137-.032*t);
+            float lane=min(frontEdge,min(backEdge,split));
+            float aa=min(.036,max(.002,.62*fwidth(q.z)));
+            float groove=(1.-smoothstep(.002,.005+aa,lane))*min(1.,.009/aa);
+            col*=1.-.55*groove*smoothstep(.217,.254,q.y);
+            col+=vec3(.118,.101,.1)*lineSun;
+            col*=.817+.193*smoothstep(.21,.4,q.y);
+            col+=vec3(.055,.048,.036)*exp(-abs(q.y-.332-.045*q.z)*37.);
+            if(enamel.r>.957&&enamel.g>.37&&enamel.g<.706&&abs(q.z)<.884){
+               float dash=q.y-.516-.043*sin(4.*q.z+.76);
+               float ink=1.-smoothstep(.009,.016,abs(dash));
+               float dotLine=1.-smoothstep(.038,.047,length(vec2(abs(q.z)-.53,dash)));
+               col=mix(col,vec3(.985,.839,.629),max(ink,dotLine));
+               col=mix(col,vec3(.334,.167,.113),1.-smoothstep(.016,.028,length(vec2(abs(q.z)-.53,dash))));
+            }
+          }
+       }else col=mix(col,front,.212+.32*fade);
        col+=vec3(.174,.176,.244)*pow(max(0.,dot(r,normalize(vec3(.089,.268,-1.)))),33.);
     }else if(code>3.5&&code<4.5)col=skin.rgb;
     else if(code>4.5&&code<5.5)col=mix(skin.rgb*.865,vec3(1.2,.195,.165),flash);
@@ -368,22 +357,24 @@ function underbody() {
       varying vec3 tone;
       void main(){
          vec2 r=abs(q);
-         float shadow=(1.-smoothstep(.57,1.44,r.x))*(1.-smoothstep(1.877,2.93,r.y));
+         float shoulder=(1.-smoothstep(.67,1.43,r.x))*(1.-smoothstep(1.741,2.836,r.y));
+         float contact=1.-smoothstep(.22,1.22,length((r-vec2(.813,1.36))/vec2(.238,.457)));
+         float shadow=shoulder+.58*contact;
          float rear=exp(-abs(r.x-.66)*5.4-abs(q.y-2.546)*1.75)*(.36+.45*tone.x);
          float front=exp(-abs(r.x-.69)*3.05-abs(q.y+2.84)*1.126)*.36;
          vec3 col=vec3(.002,.003,.009);
-         col+=vec3(.532,.008,.004)*rear+vec3(.43,.352,.281)*front;
-         gl_FragColor=vec4(col,clamp(.81*shadow+.89*rear+front,0.,.936));
+         col+=(vec3(.532,.008,.004)*rear+vec3(.43,.352,.281)*front)*(1.-.986*contact);
+         gl_FragColor=vec4(col,clamp(.868*shadow+.89*rear+front,0.,.99));
          #include <colorspace_fragment>
       }`,
   })
 }
 const colors = [0xf3ece6, 0x8e9aaf, 0x294376, 0x24223a, 0x6d1f3c, 0xe9eef2, 0xd6d0c6, 0x275750, 0x535166]
-function identity(i) {
+export function identity(i) {
   const vehicle = hash(i * 163 + 41)
   const style = vehicle < 0.245 ? 1 : vehicle < 0.478 ? 2 : vehicle < 0.61 ? 3 : 0
   const hex =
-    style === 1 ? 0xff9436 : style === 3 ? 0xdeeaed : colors[Math.floor(hash(i + 26) * colors.length)]
+    style === 1 ? 0xfb8235 : style === 3 ? 0xdeeaed : colors[Math.floor(hash(i + 26) * colors.length)]
   return { style, color: new T.Color(hex).convertLinearToSRGB() }
 }
 export function traffic(scene) {
@@ -399,6 +390,7 @@ export function traffic(scene) {
   })
   const pool = []
   const movers = Array.from({ length: N + 40 }, (_, i) => identity(i))
+  const tyres = Array.from({ length: N + 41 }, rollingPose)
   const agent = new T.Color(0x302b4c).convertLinearToSRGB()
   const target = new T.Object3D()
   for (let i = 0; i < styles.length; i++)
@@ -415,8 +407,11 @@ export function traffic(scene) {
       const signal = new T.InstancedBufferAttribute(new Float32Array(count * 4), 4)
       signal.setUsage(T.DynamicDrawUsage)
       geo.setAttribute('report', signal)
+      const rotation = new T.InstancedBufferAttribute(new Float32Array(count * 4), 4)
+      rotation.setUsage(T.DynamicDrawUsage)
+      geo.setAttribute('rotationAtWheel', rotation)
       scene.add(mesh)
-      pool[i * 2 + (near ? 0 : 1)] = { mesh, signal }
+      pool[i * 2 + (near ? 0 : 1)] = { mesh, signal, rotation }
     }
   const plane = new T.PlaneGeometry(3.26, 9.4)
   const shadow = new T.InstancedMesh(plane, underbody(), N + 41)
@@ -451,7 +446,7 @@ export function traffic(scene) {
       const a = alert ? pursuer.a : side ? side.a : bearing(z) + (s[j + 1] > 0 ? Math.PI : 0)
       let stop = 0,
         indicator = 0
-      if (side) stop = +side.stop
+      if (side) stop = Number(!!side.stop)
       else if (!alert) {
         if (s[j + 3] < previous[i] - 0.059) brakes[i] = time + 0.384
         previous[i] = s[j + 3]
@@ -468,21 +463,17 @@ export function traffic(scene) {
         : side
           ? Math.atan(wb * side.curvature)
           : roadSteering(z, Math.sign(s[j + 1]), wb)
+      const tyresHere = side?.recordedAxles || rollTo(tyres[i], x, z, a, steering, wb)
       const batch = pool[who * 2 + (alert || d < high * high ? 0 : 1)]
       const mesh = batch.mesh,
         k = mesh.count++
       target.position.set(x, 0.021, z)
-      target.rotation.set(0, -a, 0, 'YXZ')
+      target.rotation.set(0, -tyresHere.yaw, 0, 'YXZ')
       target.updateMatrix()
       mesh.setMatrixAt(k, target.matrix)
       mesh.setColorAt(k, alert ? agent : car.color)
-      batch.signal.setXYZW(
-        k,
-        stop,
-        indicator,
-        steering,
-        (alert ? (pursuer.travel ?? -z) : side ? (side.travel ?? side.u) : z * Math.sign(s[j + 1])) / 0.351
-      )
+      batch.signal.setXYZW(k, stop, indicator, tyresHere.angle, tyresHere.rl)
+      batch.rotation.setXYZW(k, tyresHere.fl, tyresHere.fr, tyresHere.rl, tyresHere.rr)
       if (d < (quality ? 170 : 90) ** 2) {
         const ix = shadow.count++
         target.position.y = 0.061
@@ -492,12 +483,13 @@ export function traffic(scene) {
         tint.setXYZ(ix, stop, 0, 0)
       }
     }
-    for (const { mesh, signal } of pool) {
+    for (const { mesh, signal, rotation } of pool) {
       mesh.visible = !!mesh.count
       if (!mesh.visible) continue
       mesh.instanceColor.needsUpdate = true
       mesh.instanceMatrix.needsUpdate = true
       signal.needsUpdate = true
+      rotation.needsUpdate = true
     }
     shadow.visible = !!shadow.count
     shadow.instanceMatrix.needsUpdate = true

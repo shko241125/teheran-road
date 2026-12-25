@@ -1,3 +1,5 @@
+import { observerQA } from './observer-qa.mjs'
+import { tyresQA } from './tyres-qa.mjs'
 import { paceGalleryQA } from './pace-gallery-qa.mjs'
 import { signalQA } from './signal-qa.mjs'
 import { turnsQA } from './turns-qa.mjs'
@@ -47,7 +49,11 @@ import { gearQA } from './gear-qa.mjs'
 import { arrivalQA } from './arrival-qa.mjs'
 import { zoneQA } from './zone-qa.mjs'
 import { firstRoad } from './first-road.mjs'
+import { shareQA } from './share-qa.mjs'
 const suites = {
+  share: shareQA,
+  observer: observerQA,
+  tyres: tyresQA,
   signal: signalQA,
   paceGallery: paceGalleryQA,
   firstRoad,

@@ -470,6 +470,63 @@ h2 {
   font-size: 26px;
   letter-spacing: -1px;
 }
+#shareGame {
+  color: var(--accent);
+  font-size: 14px;
+  height: 44px;
+  padding: 0 12px;
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 6px;
+  margin: 0 9px 0 auto;
+}
+#shareGame svg {
+  width: 17px;
+  height: 17px;
+}
+#copyManually {
+  display: block;
+  margin-top: 12px;
+  font-size: 13px;
+  color: #dee6f5;
+}
+#publicAddress {
+  display: block;
+  resize: none;
+  overflow-wrap: anywhere;
+  word-break: break-all;
+  width: 100%;
+  margin-top: 6px;
+  padding: 10px 8px;
+  border: var(--line);
+  border-radius: 8px;
+  color: white;
+  background: #080f1d;
+  font:
+    16px ui,
+    sans-serif;
+  line-height: 1.45;
+  touch-action: manipulation;
+  user-select: text;
+  -webkit-user-select: text;
+}
+@media (max-width: 440px) {
+  #panelTop h2 {
+    font-size: clamp(17px, 5vw, 22px);
+  }
+  #shareGame {
+    font-size: 13px;
+    padding: 0 9px;
+    margin-right: 6px;
+    gap: 4px;
+  }
+}
+@media (max-width: 360px) {
+  #shareGame svg {
+    display: none;
+  }
+}
 #close {
   font-size: 22px;
   width: 36px;

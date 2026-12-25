@@ -1,0 +1,9 @@
+{
+  "version": "159.0.8154.113",
+  "timing": [],
+  "checks": [
+    "Share the canonical URL without query, hash or file path and recover when clipboard access is denied"
+  ],
+  "result": [],
+  "errors": []
+}

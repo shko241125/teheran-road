@@ -9,6 +9,24 @@
     <meta name="theme-color" content="#10131e" />
     <link rel="icon" href="data:," />
     <title>테헤란로 심야선</title>
+    <meta
+      name="description"
+      content="삼성역에서 역삼역까지 사라진 219번 셔틀을 추적하세요. 휴대폰과 컴퓨터에서 바로 달리는 서울 3D 드라이빙 게임."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ko_KR" />
+    <meta property="og:title" content="테헤란로 심야선" />
+    <meta
+      property="og:description"
+      content="사라진 219번 셔틀을 찾아 삼성역에서 역삼역까지 달리세요. 터치와 키보드로 바로 플레이할 수 있습니다."
+    />
+    <meta property="og:url" content="https://shko241125.github.io/teheran-road/play/" />
+    <meta
+      property="og:image"
+      content="https://shko241125.github.io/teheran-road/gallery/v19/gt19-street-0.jpg"
+    />
+    <meta property="og:image:alt" content="서울 테헤란로의 노을 아래 해태 GT" />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="preload" href="game.js" as="script" fetchpriority="high" />
     <link rel="stylesheet" href="style.css" />
   </head>
@@ -308,8 +326,26 @@
     <dialog id="panel">
       <div id="panelTop">
         <h2>일시정지</h2>
+        <button id="shareGame" title="공개 게임 주소 복사" type="button" aria-controls="copyManually">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M10 14a5 5 0 0 0 7.2.2L21 10.4a5 5 0 0 0-7-7L11.8 5.6M14 10a5 5 0 0 0-7.2-.2L3 13.6a5 5 0 0 0 7 7l2.2-2.2"
+            />
+          </svg>
+          <span aria-live="polite">링크 복사</span>
+        </button>
         <button id="close" aria-label="닫기">×</button>
       </div>
+      <label id="copyManually" hidden
+        >아래 주소를 길게 누르거나 선택해 복사하세요.
+        <textarea
+          id="publicAddress"
+          aria-label="공개 플레이 주소"
+          rows="2"
+          readonly
+          spellcheck="false"
+        ></textarea>
+      </label>
       <div id="settings">
         <p id="story">야간 셔틀 219번과 연락이 끊겼습니다. 윤해솔이 되어 동생 별이 탄 셔틀을 찾으세요.</p>
         <button id="continueRun" hidden></button
