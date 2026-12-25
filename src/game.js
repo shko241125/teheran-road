@@ -293,6 +293,7 @@ function getVehicle(id, build = true) {
   }
   return vehicles[id]
 }
+let cabinDetail = null
 let player = getVehicle(game.vehicleId)
 performance.mark('vehicle')
 prime(renderer, scene, camera, quality, player.root)
@@ -690,7 +691,13 @@ $('minibtn').onclick = $('bigmap').onclick = () => panel('map')
 function changeView(driver = false) {
   cameraMode = driver && !game.walk ? (cameraMode === 3 ? 0 : 3) : (cameraMode + 1) % (game.walk ? 3 : 4)
   orbit = tilt = 0
-  toast(['기본 시점', '넓게 보기', game.walk ? '어깨 너머' : '낮은 추적 시점', '운전석 시점'][cameraMode])
+  if (cameraMode === 3) {
+    clearTimeout(notice)
+    $('toast').classList.remove('show')
+    text('toast', '운전석 시점')
+    return
+  }
+  toast(['기본 시점', '넓게 보기', game.walk ? '어깨 너머' : '낮은 추적 시점'][cameraMode])
 }
 $('viewBtn').onclick = () => changeView()
 $('cam').onclick = () => {
@@ -1110,6 +1117,14 @@ function frame(now) {
   const inside = !walk && cameraMode === 3 && !endingShot(game.echo) && rescue?.phase !== 'reunion'
   document.body.classList.toggle('inCabin', inside)
   const viewIndex = cameraMode === 3 ? 0 : cameraMode
+  if (kit.current) {
+    const cabin = inside ? player.root : null
+    if (cabinDetail !== cabin) {
+      if (cabinDetail) kit.current.equipWheel(cabinDetail, 0, false)
+      if (cabin) kit.current.equipWheel(cabin, game.vehicleId)
+      cabinDetail = cabin
+    }
+  }
   player.update(
     walk ? 0 : framePose.speed,
     rescue && !rescue.manual ? rescue.visualTurn : framePose.turn,
@@ -1311,6 +1326,11 @@ function frame(now) {
   camera.fov =
     (portrait ? 76 : 59) +
     (motion ? Math.min(8, Math.abs(framePose.speed) * 3.6 * 0.046) + Math.min(5, game.boostTime * 8) : 0)
+  // Restore the overlay if a sideways glance takes the physical cluster off screen.
+  document.body.classList.toggle(
+    'readDials',
+    inside && Math.abs(orbit) < (portrait ? 0.21 : 0.46) && tilt > -0.19
+  )
   if (game.interaction && walk) terminalShot(camera, game, t, motion)
   else if (camera.view?.enabled) camera.clearViewOffset()
   if (game.stage === 8 && drag === null && Math.abs(orbit) < 0.06)
@@ -1320,12 +1340,12 @@ function frame(now) {
     camera.position.fromArray(eyePoint(game.vehicleId))
     player.cabin.localToWorld(camera.position)
     camera.rotation.set(
-      -0.173 - tilt * 0.44,
+      (portrait ? -0.201 : -0.173) - tilt * 0.44,
       -car.a - clamp(orbit, -1.48, 1.48),
       motion ? player.cabin.rotation.z * 0.2 : 0,
       'YXZ'
     )
-    camera.fov = portrait ? 78 : clamp((Math.atan(1.074 / camera.aspect) * 360) / Math.PI, 61, 77)
+    camera.fov = portrait ? 81 : clamp((Math.atan(1.074 / camera.aspect) * 360) / Math.PI, 61, 77)
   }
   if (game.stage === 9 && !drawSummer)
     drawSummer = kit.current.summerScene(updateCity.steel, scene, renderer)
@@ -1372,6 +1392,9 @@ function frame(now) {
     ) {
       openGarage(true)
       garage.previewCharacter(studio)
+    } else if (studio === 'helm') {
+      openGarage(false, 0)
+      garage.previewWheel()
     } else if (studio === 'haetae') openGarage(false, 0)
     else if (studio === 'seolho' || studio === 'pair') openGarage(false, 2, studio === 'pair')
     else if (new URLSearchParams(location.search).get('atlas') === 'heights') panel('map', true)

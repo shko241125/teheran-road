@@ -1,3 +1,4 @@
+import { finishProfile } from './finish-profile.mjs'
 import { loadingShot } from './loading-shot.mjs'
 import { createFileServer } from './http.mjs'
 import { once } from 'node:events'
@@ -199,6 +200,7 @@ async function run(browser, checks, comparison = null) {
       )
       assert.equal(errors.length, 0)
     }
+    await finishProfile(cdp, p)
     await p.close()
   }
   if (!live) {

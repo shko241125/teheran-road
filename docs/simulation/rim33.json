@@ -1,0 +1,182 @@
+[
+  {
+    "spec": "haetae",
+    "name": "rim33-haetae-front-prior",
+    "previous": true,
+    "key": "front",
+    "angle": -1.1848697278779259,
+    "triangles": 4784,
+    "offset": [
+      0.039,
+      0.103,
+      0.466
+    ],
+    "fov": 53,
+    "gl": 0
+  },
+  {
+    "spec": "haetae",
+    "name": "rim33-haetae-seam-prior",
+    "previous": true,
+    "key": "seam",
+    "angle": 0,
+    "triangles": 4784,
+    "offset": [
+      -0.071,
+      0.097,
+      0.347
+    ],
+    "fov": 44,
+    "gl": 0
+  },
+  {
+    "spec": "haetae",
+    "name": "rim33-haetae-paddle-prior",
+    "previous": true,
+    "key": "paddle",
+    "angle": 0,
+    "triangles": 4784,
+    "offset": [
+      0.195,
+      0.118,
+      0.266
+    ],
+    "fov": 44,
+    "gl": 0
+  },
+  {
+    "spec": "seolho",
+    "name": "rim33-seolho-front-prior",
+    "previous": true,
+    "key": "front",
+    "angle": 0,
+    "triangles": 7828,
+    "offset": [
+      0.039,
+      0.103,
+      0.466
+    ],
+    "fov": 53,
+    "gl": 0
+  },
+  {
+    "spec": "seolho",
+    "name": "rim33-seolho-seam-prior",
+    "previous": true,
+    "key": "seam",
+    "angle": 0,
+    "triangles": 7828,
+    "offset": [
+      -0.071,
+      0.097,
+      0.347
+    ],
+    "fov": 44,
+    "gl": 0
+  },
+  {
+    "spec": "seolho",
+    "name": "rim33-seolho-paddle-prior",
+    "previous": true,
+    "key": "paddle",
+    "angle": 0,
+    "triangles": 7828,
+    "offset": [
+      0.195,
+      0.118,
+      0.266
+    ],
+    "fov": 44,
+    "gl": 0
+  },
+  {
+    "spec": "haetae",
+    "name": "rim33-haetae-front",
+    "previous": false,
+    "key": "front",
+    "angle": -1.1848697278779259,
+    "triangles": 27400,
+    "offset": [
+      0.039,
+      0.103,
+      0.466
+    ],
+    "fov": 53,
+    "gl": 0
+  },
+  {
+    "spec": "haetae",
+    "name": "rim33-haetae-seam",
+    "previous": false,
+    "key": "seam",
+    "angle": 0,
+    "triangles": 27400,
+    "offset": [
+      -0.071,
+      0.097,
+      0.347
+    ],
+    "fov": 44,
+    "gl": 0
+  },
+  {
+    "spec": "haetae",
+    "name": "rim33-haetae-paddle",
+    "previous": false,
+    "key": "paddle",
+    "angle": 0,
+    "triangles": 27400,
+    "offset": [
+      0.195,
+      0.118,
+      0.266
+    ],
+    "fov": 44,
+    "gl": 0
+  },
+  {
+    "spec": "seolho",
+    "name": "rim33-seolho-front",
+    "previous": false,
+    "key": "front",
+    "angle": 0,
+    "triangles": 27400,
+    "offset": [
+      0.039,
+      0.103,
+      0.466
+    ],
+    "fov": 53,
+    "gl": 0
+  },
+  {
+    "spec": "seolho",
+    "name": "rim33-seolho-seam",
+    "previous": false,
+    "key": "seam",
+    "angle": 0,
+    "triangles": 27400,
+    "offset": [
+      -0.071,
+      0.097,
+      0.347
+    ],
+    "fov": 44,
+    "gl": 0
+  },
+  {
+    "spec": "seolho",
+    "name": "rim33-seolho-paddle",
+    "previous": false,
+    "key": "paddle",
+    "angle": 0,
+    "triangles": 27400,
+    "offset": [
+      0.195,
+      0.118,
+      0.266
+    ],
+    "fov": 44,
+    "gl": 0
+  }
+]

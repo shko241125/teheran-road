@@ -1,3 +1,4 @@
+import { smoothPanels, normalField } from './stitched-normals.js'
 import * as T from 'three'
 import { rootDepth } from './hairline.js'
 import { clamp } from './sim.js'
@@ -71,7 +72,7 @@ export function construct() {
   g.setAttribute('land', new T.Float32BufferAttribute(info, 4))
   g.sheets = [{ vertex: 0, offset: 0, n: nx, m: rings.length - 1, reverse: true, chin: rings }]
   g.setIndex(ind)
-  g.computeVertexNormals()
+  smoothPanels(g)
   sculpt(g)
   return g
 }
@@ -84,86 +85,74 @@ export function sculpt(g) {
   g.morphTargetsRelative = true
   g.morphAttributes.position = []
   g.morphAttributes.normal = []
-  for (const mode of ['focus', 'relief', 'breath', 'round', 'spread']) {
-    const relief = mode === 'relief'
-    const pose = neutral.slice()
-    for (let i = 0; i < pose.length; i += 3) {
-      const x = neutral[i] * 1000,
-        y = neutral[i + 1] * 1000,
-        z = neutral[i + 2] * 1000,
-        u = Math.abs(x),
-        s = Math.sign(x)
-      const front = smooth(clamp((-z - 23) / 43, 0, 1))
-      if (mode === 'round' || mode === 'spread') {
-        const h = g.attributes.land.getY(i / 3)
-        if (h < 826 || h > 1060 || u > 45 || front < 0.001) continue
-        // Lip corners travel towards the philtrum on rounded vowels. A
-        // short ridge projects ahead of the jaw and rolls into each cheek.
-        // Keep the wet seam free to fold behind the fixed upper incisors.
-        const reach = smooth(clamp((45 - u) / 19, 0, 1))
-        const height = smooth(clamp(1 - Math.abs(h - 941) / 111, 0, 1))
-        const rim = reach * height * front
-        const side = smooth(clamp(u / 22, 0, 1))
-        const core = peaked(u / 22, (h - 941) / 48)
-        const lining = g.attributes.land.getZ(i / 3)
-        if (mode === 'round') {
-          pose[i] -= s * 4.68 * side * rim * 0.001
-          pose[i + 1] += (0.041 * (941 - h) * core - 0.8 * side) * rim * 0.001
-          pose[i + 2] -= (2.62 + 1.84 * core - 2.65 * lining) * rim * 0.001
-        } else {
-          pose[i] += s * 3.25 * side * rim * 0.001
-          pose[i + 1] += (1.33 * side - 0.026 * (941 - h) * core) * rim * 0.001
-          pose[i + 2] += (0.16 + 0.83 * side) * rim * 0.001
-        }
-        continue
-      }
-      if (mode === 'breath') {
-        const h = g.attributes.land.getY(i / 3)
-        const centre = smooth(clamp((23.8 - u) / 11.1, 0, 1))
-        const lower = smooth(clamp((h - 939) / 3, 0, 1))
-        // Consecutive contours at the lip seam separate. Chin and lower
-        // jaw move together, with the hinge just in front of the ear.
-        const jaw = smooth(clamp((h - 944) / 89, 0, 1)) * (0.39 + 0.61 * front)
-        const lip = centre * peaked(0, (h - 941) / 48) * front
-        pose[i] -= s * lip * 0.00063
-        pose[i + 1] += (lip * (0.84 - 6.54 * lower) - 3.87 * jaw) * 0.001
-        // Move the lining behind a fixed dental arch. Leave the
-        // vermilion ridges in front of it through every open syllable.
-        const lining = g.attributes.land.getZ(i / 3)
-        pose[i + 2] += (jaw * 1.83 - lip * 0.68 + 8.29 * lining * centre) * 0.001
-        continue
-      }
-      const corner = peaked((u - 21) / 12, (y + 71) / 11.5)
-      const mouth = peaked(u / 18, (y + 71.5) / 7)
-      const jaw = peaked(u / 34, (y + 92) / 19)
-      const apple = peaked((u - 36) / 18, (y + 32) / 16)
-      const brow = peaked((u - 18) / 18, (y - 17.5) / 8.2)
-      const arch = peaked((u - 38) / 16, (y - 24) / 8.3)
-      const ala = peaked((u - 11.2) / 7.7, (y + 43) / 9)
-      const temple = peaked((u - 47) / 12, (y + 3) / 13)
-      const dx = relief
-        ? 3.45 * corner + 0.82 * apple + 0.49 * ala
-        : -2.22 * brow - 0.62 * corner - 0.83 * arch
-      const dy = relief
-        ? (3.61 + 0.016 * x) * corner +
-          1.2 * mouth +
-          2.92 * apple +
-          0.84 * arch +
-          1.43 * temple +
-          0.77 * ala
-        : -3.43 * brow + 0.67 * arch - 1.65 * corner + 0.4 * jaw - 0.43 * temple
-      const dz = relief
-        ? 2.69 * corner - 0.84 * mouth - 1.83 * apple + 0.72 * jaw
-        : -1.11 * brow - 0.71 * mouth - 0.87 * arch
-      pose[i] += dx * s * front * 0.001
-      pose[i + 1] += dy * front * 0.001
-      pose[i + 2] += dz * front * 0.001
+  // One visit per vertex. Expressions share the falloffs at the corner of
+  // the mouth and cheek and the rounded/open vowels share a jaw and lip seam.
+  const targets = Array.from({ length: 5 }, () => neutral.slice())
+  const [focus, relief, breath, round, spread] = targets
+  for (let i = 0; i < neutral.length; i += 3) {
+    const x = neutral[i] * 1000,
+      y = neutral[i + 1] * 1000,
+      z = neutral[i + 2] * 1000,
+      u = Math.abs(x),
+      s = Math.sign(x)
+    const front = smooth(clamp((-z - 23) / 43, 0, 1))
+    const h = g.attributes.land.getY(i / 3)
+    const lining = g.attributes.land.getZ(i / 3)
+    if (h >= 826 && h <= 1060 && u <= 45 && front >= 0.001) {
+      // Lip corners travel towards the philtrum on rounded vowels. A
+      // short ridge projects ahead of the jaw and rolls into each cheek.
+      // Keep the wet seam free to fold behind the fixed upper incisors.
+      const reach = smooth(clamp((45 - u) / 19, 0, 1))
+      const height = smooth(clamp(1 - Math.abs(h - 941) / 111, 0, 1))
+      const rim = reach * height * front
+      const side = smooth(clamp(u / 22, 0, 1))
+      const core = peaked(u / 22, (h - 941) / 48)
+      round[i] -= s * 4.68 * side * rim * 0.001
+      round[i + 1] += (0.041 * (941 - h) * core - 0.8 * side) * rim * 0.001
+      round[i + 2] -= (2.62 + 1.84 * core - 2.65 * lining) * rim * 0.001
+      spread[i] += s * 3.25 * side * rim * 0.001
+      spread[i + 1] += (1.33 * side - 0.026 * (941 - h) * core) * rim * 0.001
+      spread[i + 2] += (0.16 + 0.83 * side) * rim * 0.001
     }
-    const m = new T.BufferGeometry()
-    m.setAttribute('position', new T.BufferAttribute(pose, 3))
-    m.setIndex(g.index)
-    m.computeVertexNormals()
-    const n = m.attributes.normal.array
+    {
+      const centre = smooth(clamp((23.8 - u) / 11.1, 0, 1))
+      const lower = smooth(clamp((h - 939) / 3, 0, 1))
+      // Consecutive contours at the lip seam separate. Chin and lower
+      // jaw move together, with the hinge just in front of the ear.
+      const jaw = smooth(clamp((h - 944) / 89, 0, 1)) * (0.39 + 0.61 * front)
+      const lip = centre * peaked(0, (h - 941) / 48) * front
+      breath[i] -= s * lip * 0.00063
+      breath[i + 1] += (lip * (0.84 - 6.54 * lower) - 3.87 * jaw) * 0.001
+      // Move the lining behind a fixed dental arch. Leave the
+      // vermilion ridges in front of it through every open syllable.
+      breath[i + 2] += (jaw * 1.83 - lip * 0.68 + 8.29 * lining * centre) * 0.001
+    }
+    if (!front) continue
+    const corner = peaked((u - 21) / 12, (y + 71) / 11.5)
+    const mouth = peaked(u / 18, (y + 71.5) / 7)
+    const jaw = peaked(u / 34, (y + 92) / 19)
+    const apple = peaked((u - 36) / 18, (y + 32) / 16)
+    const brow = peaked((u - 18) / 18, (y - 17.5) / 8.2)
+    const arch = peaked((u - 38) / 16, (y - 24) / 8.3)
+    const ala = peaked((u - 11.2) / 7.7, (y + 43) / 9)
+    const temple = peaked((u - 47) / 12, (y + 3) / 13)
+    focus[i] += (-2.22 * brow - 0.62 * corner - 0.83 * arch) * s * front * 0.001
+    focus[i + 1] += (-3.43 * brow + 0.67 * arch - 1.65 * corner + 0.4 * jaw - 0.43 * temple) * front * 0.001
+    focus[i + 2] += (-1.11 * brow - 0.71 * mouth - 0.87 * arch) * front * 0.001
+    relief[i] += (3.45 * corner + 0.82 * apple + 0.49 * ala) * s * front * 0.001
+    relief[i + 1] +=
+      ((3.61 + 0.016 * x) * corner +
+        1.2 * mouth +
+        2.92 * apple +
+        0.84 * arch +
+        1.43 * temple +
+        0.77 * ala) *
+      front *
+      0.001
+    relief[i + 2] += (2.69 * corner - 0.84 * mouth - 1.83 * apple + 0.72 * jaw) * front * 0.001
+  }
+  for (const pose of targets) {
+    const n = normalField(pose, g.index.array)
     for (let i = 0; i < pose.length; i++) {
       pose[i] -= neutral[i]
       n[i] -= rest.array[i]

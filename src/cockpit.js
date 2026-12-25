@@ -182,7 +182,7 @@ export function cockpit(parent, id, cabinMap = () => {}) {
   box(wheel, 0, 0, 0.006, 0.159, 0.126, 0.064, support, 0.03)
   box(wheel, 0, 0, 0.037, 0.077, 0.039, 0.019, trim, 0.009)
   box(wheel, 0, -0.003, 0.048, 0.053, 0.008, 0.005, accent, 0.002)
-  bar(g, [x, y - 0.048, -0.646], [x, y - 0.034, -0.409], 0.042, leather)
+  bar(g, [x, y - 0.157, -0.629], [x, y - 0.093, -0.396], 0.043, leather)
   for (const s of [-1, 1]) {
     box(wheel, s * 0.118, 0.007, 0.001, 0.087, 0.049, 0.024, trim, 0.009).rotation.z = 0.119 * s
     bar(wheel, [s * 0.069, -0.026, 0], [s * 0.025, -0.153, 0], 0.0123, brushed())
@@ -198,7 +198,6 @@ export function cockpit(parent, id, cabinMap = () => {}) {
         n === 0 ? accent : 0x647382,
         0.002
       )
-    box(g, x + s * 0.136, y - 0.054, -0.462, 0.084, 0.022, 0.02, leather, 0.009)
   }
   consoleDetails(g, id, x, y, accent)
   const clock = id === 2 ? touringDash(g, wheel, x, y) : null

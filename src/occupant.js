@@ -244,10 +244,10 @@ export function dressedSleeves(arms, driver, tilt, wheel) {
   return () => {
     for (const a of arms) {
       const { side, shoulder } = a
-      wrist
-        .set(side * 0.171, -0.02, 0.058)
-        .applyQuaternion(wheel.quaternion)
-        .applyQuaternion(tilt.quaternion)
+      const cuff = wheel.userData.wrist
+      if (cuff) wrist.set(side * cuff[0], cuff[1], cuff[2])
+      else wrist.set(side * 0.171, -0.02, 0.058)
+      wrist.applyQuaternion(wheel.quaternion).applyQuaternion(tilt.quaternion)
       wrist.add(tilt.position).sub(driver.position)
       wrist.y += 0.644
       axis.subVectors(shoulder.position, wrist)

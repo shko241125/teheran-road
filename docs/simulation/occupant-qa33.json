@@ -1,0 +1,108 @@
+{
+  "version": "159.0.8154.113",
+  "timing": [],
+  "checks": [
+    "External driver, hidden on foot and in cockpit, correct hands, mobile portrait and studio view"
+  ],
+  "result": [
+    {
+      "name": "gt-pilot",
+      "fps": 60,
+      "quality": 2,
+      "paused": true,
+      "draws": 71,
+      "triangles": 543481,
+      "x": 82.67195104991688,
+      "z": 2477,
+      "a": 0.031002531190756508,
+      "v": 0,
+      "stage": 0,
+      "walk": false
+    },
+    {
+      "name": "gt-controls",
+      "fps": 60,
+      "quality": 2,
+      "paused": true,
+      "draws": 48,
+      "triangles": 221553,
+      "x": 82.67195104991688,
+      "z": 2477,
+      "a": 0.031002531190756508,
+      "v": 0,
+      "stage": 0,
+      "walk": false
+    },
+    {
+      "name": "gt-rear-detail",
+      "fps": 60,
+      "quality": 2,
+      "paused": true,
+      "draws": 64,
+      "triangles": 259159,
+      "x": 82.67195104991688,
+      "z": 2477,
+      "a": 0.031002531190756508,
+      "v": 0,
+      "stage": 0,
+      "walk": false
+    },
+    {
+      "name": "moa-pilot",
+      "fps": 60,
+      "quality": 2,
+      "paused": true,
+      "draws": 67,
+      "triangles": 519486,
+      "x": 82.67195104991688,
+      "z": 2477,
+      "a": 0.031002531190756508,
+      "v": 0,
+      "stage": 0,
+      "walk": false
+    },
+    {
+      "name": "moa-controls",
+      "fps": 60,
+      "quality": 2,
+      "paused": true,
+      "draws": 44,
+      "triangles": 194568,
+      "x": 82.67195104991688,
+      "z": 2477,
+      "a": 0.031002531190756508,
+      "v": 0,
+      "stage": 0,
+      "walk": false
+    },
+    {
+      "name": "moa-rear-detail",
+      "fps": 60,
+      "quality": 2,
+      "paused": true,
+      "draws": 56,
+      "triangles": 218304,
+      "x": 82.67195104991688,
+      "z": 2477,
+      "a": 0.031002531190756508,
+      "v": 0,
+      "stage": 0,
+      "walk": false
+    },
+    {
+      "name": "gt-pilot-mobile",
+      "fps": 60,
+      "quality": 1,
+      "paused": true,
+      "draws": 76,
+      "triangles": 562033,
+      "x": 82.67195104991688,
+      "z": 2477,
+      "a": 0.031002531190756508,
+      "v": 0,
+      "stage": 0,
+      "walk": false
+    }
+  ],
+  "errors": []
+}

@@ -456,7 +456,7 @@ window.packageMesh = async (vehicle) => {
 }
 window.inspectMesh = (view) => {
   const camera = new T.PerspectiveCamera(28, 1, 0.004, 100)
-  const [x, y, z, h, clip, phase] = view
+  const [x, y, z, h, clip, phase, wheel] = view
   camera.position.set(x, y, z)
   camera.lookAt(0, h, 0)
   renderer.setSize(1120, 1120)
@@ -465,6 +465,14 @@ window.inspectMesh = (view) => {
     mixer = new T.AnimationMixer(group)
     mixer.clipAction(files.animations[clip]).play()
     mixer.setTime(files.animations[clip].duration * phase)
+  }
+  if (wheel) {
+    const rim = group.getObjectsByProperty('isMesh', true).find((o) => o.name.startsWith('Wrap_'))
+    const center = rim.getWorldPosition(new T.Vector3())
+    camera.position.copy(center).add(new T.Vector3(0.039, 0.103, 0.466))
+    camera.fov = 53
+    camera.updateProjectionMatrix()
+    camera.lookAt(center)
   }
   renderer.render(scene, camera)
   mixer?.stopAllAction()

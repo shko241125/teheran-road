@@ -1,3 +1,4 @@
+import { equipWheel, turnPreview } from './handwheel.js'
 import { inspection } from './inspection.js'
 import { withDriver, seatCentre } from './cockpit.js'
 import { dodgeFrame, evadeTicks } from './sidestep.js'
@@ -215,7 +216,10 @@ export function createGarage(renderer, game, getVehicle, crewKit, onFinish) {
     start = 0
   const playback = inspection()
   const area = $('turntable')
-  let driving
+  let driving,
+    steering,
+    handTime = 0
+  const wheels = []
   const actors = []
   let coupled = false
   let carView = 0
@@ -225,10 +229,16 @@ export function createGarage(renderer, game, getVehicle, crewKit, onFinish) {
     upAxis = new T.Vector3(0, 1, 0)
   function carFraming(i) {
     carView = i
-    spin = [0.82, Math.PI - 0.288, 1.934, -0.054, 0.329, 2.115][i]
-    height = [0.245, 0.157, 0.134, 0.286, 0.213, 0.089][i]
+    if (i === 6) handTime = 0
+    spin = [0.82, Math.PI - 0.288, 1.934, -0.054, 0.329, 2.115, 0][i]
+    height = [0.245, 0.157, 0.134, 0.286, 0.213, 0.089, 0.175][i]
     for (const [k, b] of carCams.entries()) b.setAttribute('aria-pressed', k === i ? 'true' : 'false')
-    $('dragText').textContent = i === 3 ? '드래그해서 실내 둘러보기' : '드래그해서 차량 둘러보기'
+    $('dragText').textContent =
+      i === 6
+        ? '좌우로 드래그  ·  A D 조향  ·  S 정렬'
+        : i === 3
+          ? '드래그해서 실내 둘러보기'
+          : '드래그해서 차량 둘러보기'
     start = performance.now()
   }
   for (const [i, b] of carCams.entries()) b.onclick = () => carFraming(i)
@@ -367,6 +377,8 @@ export function createGarage(renderer, game, getVehicle, crewKit, onFinish) {
     room.turntable.clear()
     driving = null
     const preview = v.root.clone(true)
+    equipWheel(preview, id)
+    steering = null
     preview.visible = true
     preview.traverse((m) => {
       if (
@@ -489,6 +501,11 @@ export function createGarage(renderer, game, getVehicle, crewKit, onFinish) {
   $('carNext').onclick = () => step(1)
   $('carChoose').onclick = () => finish(true)
   $('carBack').onclick = () => finish(false)
+  function turnBy(delta) {
+    if ($('poseHold').getAttribute('aria-pressed') !== 'true') playback.control('KeyP')
+    const angle = delta === 0 ? 0 : clamp(Math.sin(handTime * 1.28) + delta, -1, 1)
+    handTime = Math.asin(angle) / 1.28
+  }
   area.onpointerdown = (e) => {
     if (e.target.closest('button')) return
     area.setPointerCapture(e.pointerId)
@@ -496,6 +513,13 @@ export function createGarage(renderer, game, getVehicle, crewKit, onFinish) {
   }
   area.onpointermove = (e) => {
     if (!drag || e.pointerId !== drag.id) return
+    if (!crew && carView === 6) {
+      if (e.clientX !== drag.x) turnBy(((e.clientX - drag.x) * 3.4) / area.clientWidth)
+      height = clamp(height + (e.clientY - drag.y) * 0.002, -0.02, 0.38)
+      drag.x = e.clientX
+      drag.y = e.clientY
+      return
+    }
     spin += (e.clientX - drag.x) * 0.009
     const interior = !crew && carView === 3
     height = clamp(
@@ -516,6 +540,8 @@ export function createGarage(renderer, game, getVehicle, crewKit, onFinish) {
       }
   function command(k) {
     if (playback.control(k)) return
+    if (!crew && carView === 6 && ['KeyA', 'KeyD', 'KeyS'].includes(k))
+      return turnBy(k === 'KeyS' ? 0 : k === 'KeyA' ? -0.18 : 0.18)
     if (k === 'ArrowLeft' || k === 'KeyA') step(-1)
     if (k === 'ArrowRight' || k === 'KeyD') step(1)
     if (k === 'Escape' || k === 'KeyG') finish(false)
@@ -532,6 +558,8 @@ export function createGarage(renderer, game, getVehicle, crewKit, onFinish) {
     camera.aspect = aspect
     const focus = !crew && carView === 5
     room.scene.userData.occupant = focus
+    const handle = !crew && carView === 6
+    if (!handle && !crew && steering) steering(false, 0, climb)
     if (focus && !driving) driving = withDriver(turntable.children[0], selected, crewKit(), climb, actors)
     if (!crew && driving) driving(focus, dt, helmet, motion)
     if (crew) {
@@ -609,6 +637,23 @@ export function createGarage(renderer, game, getVehicle, crewKit, onFinish) {
       camera.position.y += d * Math.sin(height)
       camera.fov = (Math.atan(Math.max(0.31, 0.398 / aspect) / d) * 360) / Math.PI
       camera.lookAt(wheelPoint)
+    } else if (handle) {
+      steering ??= turnPreview(turntable.children[0], selected, wheels)
+      handTime += dt
+      const angle =
+        motion || drag || $('poseHold').getAttribute('aria-pressed') === 'true'
+          ? -1.204 * Math.sin(handTime * 1.28)
+          : 0
+      const center = steering(true, angle, climb)
+      const d = 0.494
+      wheelPoint.copy(center)
+      const margin = clamp((480 - rect.height) / 234, 0, 1)
+      wheelPoint.y += 0.029 - 0.021 * margin
+      camera.position.copy(wheelPoint)
+      camera.position.y += d * Math.sin(height)
+      camera.position.z += d * Math.cos(height)
+      camera.lookAt(wheelPoint)
+      camera.fov = (Math.atan(Math.max(0.234 + 0.051 * margin, 0.274 / aspect) / d) * 360) / Math.PI
     } else if (carView === 3) {
       camera.fov = clamp((Math.atan(1.228 / aspect) * 360) / Math.PI, 62, 94)
       camera.position.set(-0.071, selected === 1 ? 1.368 : selected === 2 ? 1.121 : 1.17, 0.303)
@@ -664,7 +709,7 @@ export function createGarage(renderer, game, getVehicle, crewKit, onFinish) {
     rim.intensity = crew ? 2.55 : 2.03
     fill.intensity = crew ? 2.07 : 1.24
     camera.updateProjectionMatrix()
-    turntable.rotation.y = !crew && carView === 3 ? 0 : spin
+    turntable.rotation.y = !crew && (carView === 3 || handle) ? 0 : spin
     shadow.rotation.set(-Math.PI / 2, 0, spin, 'YXZ')
     renderer.setViewport(0, innerHeight - rect.bottom, rect.width, rect.height)
     renderer.info.reset()
@@ -675,6 +720,9 @@ export function createGarage(renderer, game, getVehicle, crewKit, onFinish) {
     enter,
     command,
     draw,
+    previewWheel() {
+      carFraming(6)
+    },
     previewCharacter(studio) {
       if (!crew) return
       helmet = false

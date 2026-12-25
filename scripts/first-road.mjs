@@ -1,3 +1,4 @@
+import { finishProfile } from './finish-profile.mjs'
 import assert from 'node:assert/strict'
 import { createFileServer } from './http.mjs'
 import { resolve } from 'node:path'
@@ -167,6 +168,7 @@ export async function firstRoad({ browser, checks }) {
       assert.deepEqual(issues, [])
       assert.equal(data.backsteps, 0)
       assert.ok(data.distance > 41 && data.frames > 29 && data.west)
+      await finishProfile(cdp, p)
       await p.close()
     }
     writeFileSync('docs/simulation/first-' + tag + '.json', JSON.stringify(rows, null, 2) + '\n')

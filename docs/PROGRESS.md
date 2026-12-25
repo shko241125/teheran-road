@@ -355,3 +355,20 @@
 - 단위 테스트 192개, [게임 19항목과 151장](simulation/qa32.json), [조향과 추격](simulation/turns32.json), [터치 스틱](simulation/stick32.json), [지도 수신 지연](simulation/heldmap32.json), [이전 탭에서 하차](simulation/transition-local32.json), [공유와 주소 복사](simulation/share-local32.json), 갤러리 25개 검사를 통과했다.
 - 이전 판과 교대로 3회씩 측정했다. 429KiB를 받은 뒤 첫 조작 중앙값은 [8Mbps와 지연 60ms](simulation/start-normal32.json)에서 1.012→1.017초, [1Mbps와 지연 150ms에 CPU 4배 감속](simulation/start-slow32.json)에서 4.956→4.968초다. [느린 회선 첫 5.2초](simulation/first-heldslow32.json)에 30ms 초과 간격은 양쪽 모두 4번, 최대 37→41ms였다. [하차를 누른 뒤 첫 보행](simulation/boarding32.json)은 8Mbps에서 0.550→0.578초, 1Mbps에서 2.484→2.649초였다. 느린 회선에서 추가 전송 3,540바이트에 수신 시간은 34ms 늘고 수신 뒤 보행 화면 준비는 134ms 늘었다. 각각 따로 중앙값을 계산했다. 다음에는 얼굴과 장비 조립 시간을 나눠 측정하고 운전석의 손과 핸들을 개선한다. 모바일 수치는 Chrome 에뮬레이션 결과다.
 - 저속 주행에서 결과를 다 쓴 뒤 Chrome 종료가 25초를 넘겼다. [동일한 5.2초 주행을 다시 실행](simulation/first-repeatroad32.json)해 도로 90.33m, 304프레임, 30ms 초과 간격 3건, 역방향 이동 0건을 확인했다. 이때 종료도 정상이다.
+
+### 32판 공개 서버 확인
+
+- [9c36451 배포](https://github.com/shko241125/teheran-road/actions/runs/51776032228) 성공. [기본 주소](https://shko241125.github.io/teheran-road/play/), [무전](https://shko241125.github.io/teheran-road/play/?studio=radio), [사진과 기록](https://shko241125.github.io/teheran-road/)에서 각각 HTTP 200을 받았으며 HTML 세 개가 배포본과 일치한다. [실제 공개 무전](simulation/radio-live32.json)에서 1,380·390·568px로 자세와 자막, 인화를 확인했다.
+- [공유 버튼·주소 복사](simulation/share-public32.json), [초대 이미지 다운로드·QR](simulation/invite-public32.json), [31판 탭에서 하차](simulation/transition-public32.json), [네 가지 질감](simulation/pages-media32.json), [다운로드한 파일의 오프라인 실행과 빗길·광장 수거](simulation/online32.json)를 검사했다.
+- Chrome 휴대폰 에뮬레이션 3회 중앙값으로 [8Mbps·60ms](simulation/start-posted32.json) 첫 조작은 1.053초, 다시 열기는 0.465초였다. [1Mbps·150ms와 CPU 4배 감속](simulation/start-postedslow32.json)은 4.967초와 1.380초, 저사양 모드는 4.876초와 1.265초였다.
+
+## 33판 · 아홉 시와 세 시
+
+- [차고의 핸들](https://shko241125.github.io/teheran-road/play/?studio=helm)을 좌우로 끌어 세 차의 조향을 살펴볼 수 있다. 같은 위치에서 찍은 [전후 비교](https://shko241125.github.io/teheran-road/#build-33)와 [운전석 사진](../gallery/v33/cuff33-jacket-gt.jpg). 360mm 운전대, 가죽 구멍과 두 줄의 스티치, 양쪽 패들을 직접 모델링했다. [참고한 차량 자료와 구조](HELM.md). 패들은 외형 장식이며 실제 변속은 자동이다.
+- [여섯 장갑](simulation/contact33.json)의 손가락 30개에서 각 손가락과 핸들의 최소 거리는 0.1733~0.2967mm다. 검사한 장갑 정점 중 가죽을 뚫고 들어간 정점은 없었다. [작업복과 등강복](simulation/cuff33.json)으로 1,949프레임을 조향했을 때 소매 끝과 장갑 단면 중심은 0.434mm 미만으로 벌어졌다. [해태 GT](simulation/haetae33-asset.json)와 [설호 S](simulation/seolho33-asset.json)를 GLB로 다시 읽어 형상과 조향 각을 확인하고 [모델 전시실](simulation/studio33.json)에서도 조작했다.
+- 얼굴의 공통 곡선과 법선 계산, 머리카락과 작업복 배열 조립을 줄였다. [두 거리와 두 복장](simulation/tailor33.json)의 1,242개 배열 내용이 32판과 일치한다. [보행 전환](simulation/boarding33.json) 세 번의 중앙값은 8Mbps에서 580→503ms, 1Mbps에 CPU 4배 감속으로 2,662→2,354ms였다. 장비 묶음은 5,958바이트 늘었다. 저속 조건에서 수신 뒤 보행 화면까지는 1,452→1,096ms로 줄었다.
+- [8Mbps·60ms](simulation/start-normal33.json)에서 첫 실행 후 입력까지 1.018→1.028초, [1Mbps·150ms와 CPU 4배 감속](simulation/start-slow33.json)에서 4.959→4.964초, 저사양 설정 4.848→4.857초였다. 초기 전송량은 두 판 모두 429KiB다. 같은 Chrome에서 휴대폰의 화면과 입력을 모사해 교대로 각 세 번씩 측정했다.
+- [96장면](simulation/helm33.json)을 살피며 핸들 보기 직후 Enter가 선택 버튼을 한 번 더 누르던 오류를 수정했다. [회전과 승차, 운전석 전환과 야간 우천](simulation/chassis-qa33.json) 22장면을 다시 통과했다. [외부 운전자](simulation/occupant-qa33.json), [작은 화면 66조합](simulation/narrow-qa33.json), [원형 스틱](simulation/stick33.json), [바퀴와 추격](simulation/turns33.json), [장비 요청 지연과 실패](simulation/arrival33.json), [서쪽 도로 수신 전후 88,836곳](simulation/heldmap33.json)을 확인했다.
+- [처음 5.2초 동안 가속 유지](simulation/first-held33.json) 시 8Mbps에서는 30ms 이상 벌어진 프레임이 양쪽 모두 없었다. [1Mbps에서는](simulation/first-heldslow33.json) 두 판 모두 세 번이며 최대 간격은 36→40ms였다. [일반 실행 검사](simulation/qa33.json)는 19항목·151장, 평균 60fps이고 테스트 PC에서 기록한 값이다.
+- 단위 테스트 196개 통과. 빌드는 `13412c4ed6e1`, 단일 HTML은 8,533,196바이트다. 다음 구간은 두 개의 실제 보행로가 닿는 역삼 센터필드다. 외벽, 계단과 조경을 만들고 광장에서 테라스까지 걷기, 차량 복귀와 저속 통신 상태를 검증한다.
+- [32판에서 기다리던 하차](simulation/transition-local33.json), [진입 주소와 수동 복사](simulation/share-local33.json), [설치 경로에서 질감 네 개](simulation/mounted-media33.json), [갤러리와 비교 화면](showcase-qa.json)도 최종판으로 다시 검사했다.

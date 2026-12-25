@@ -1,0 +1,100 @@
+[
+  {
+    "version": "32",
+    "rows": [
+      {
+        "climb": false,
+        "street": false,
+        "meshes": 53,
+        "vertices": 273063,
+        "triangles": 490186,
+        "buffers": 277,
+        "bytes": 21919492,
+        "fingerprint": "11eab11002ce9e839f9d219fe076177ba720b11c0cae6c79d3ed2d6b59af401a",
+        "discrepancies": []
+      },
+      {
+        "climb": false,
+        "street": true,
+        "meshes": 53,
+        "vertices": 240788,
+        "triangles": 167946,
+        "buffers": 277,
+        "bytes": 14563852,
+        "fingerprint": "738b7db0122ba777232e7a79c401f0d0c798e97db2b6883c33941362a2c11b6c",
+        "discrepancies": []
+      },
+      {
+        "climb": true,
+        "street": false,
+        "meshes": 67,
+        "vertices": 297889,
+        "triangles": 531072,
+        "buffers": 344,
+        "bytes": 23920116,
+        "fingerprint": "9dd7c13d1a5b98247ac0d10ac82e11c909696ccca21dd4b78f27fcb0240a8252",
+        "discrepancies": []
+      },
+      {
+        "climb": true,
+        "street": true,
+        "meshes": 67,
+        "vertices": 265614,
+        "triangles": 196766,
+        "buffers": 344,
+        "bytes": 16492080,
+        "fingerprint": "582b5f10769acbd487336dcfaf5be0e916ec5a61e300d33f3384131a5c33ddd9",
+        "discrepancies": []
+      }
+    ]
+  },
+  {
+    "version": "current",
+    "rows": [
+      {
+        "climb": false,
+        "street": false,
+        "meshes": 53,
+        "vertices": 273063,
+        "triangles": 490186,
+        "buffers": 277,
+        "bytes": 21919492,
+        "fingerprint": "11eab11002ce9e839f9d219fe076177ba720b11c0cae6c79d3ed2d6b59af401a",
+        "discrepancies": []
+      },
+      {
+        "climb": false,
+        "street": true,
+        "meshes": 53,
+        "vertices": 240788,
+        "triangles": 167946,
+        "buffers": 277,
+        "bytes": 14563852,
+        "fingerprint": "738b7db0122ba777232e7a79c401f0d0c798e97db2b6883c33941362a2c11b6c",
+        "discrepancies": []
+      },
+      {
+        "climb": true,
+        "street": false,
+        "meshes": 67,
+        "vertices": 297889,
+        "triangles": 531072,
+        "buffers": 344,
+        "bytes": 23920116,
+        "fingerprint": "9dd7c13d1a5b98247ac0d10ac82e11c909696ccca21dd4b78f27fcb0240a8252",
+        "discrepancies": []
+      },
+      {
+        "climb": true,
+        "street": true,
+        "meshes": 67,
+        "vertices": 265614,
+        "triangles": 196766,
+        "buffers": 344,
+        "bytes": 16492080,
+        "fingerprint": "582b5f10769acbd487336dcfaf5be0e916ec5a61e300d33f3384131a5c33ddd9",
+        "discrepancies": []
+      }
+    ]
+  }
+]

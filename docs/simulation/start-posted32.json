@@ -1,0 +1,884 @@
+[
+  {
+    "kind": "public",
+    "cached": false,
+    "rateMbps": 8,
+    "run": 0,
+    "reference08": false,
+    "active": 1239,
+    "painted": 1252,
+    "fcp": 364,
+    "net": {
+      "path": "",
+      "duration": 1252,
+      "start": 0,
+      "finish": 262,
+      "transferred": 28263,
+      "encoded": 27963
+    },
+    "requests": [
+      {
+        "path": "engine-0729ff409292.js",
+        "duration": 500,
+        "start": 247,
+        "finish": 747,
+        "transferred": 140890,
+        "encoded": 140590
+      },
+      {
+        "path": "chunk-64TW7LA2.js",
+        "duration": 301,
+        "start": 272,
+        "finish": 572,
+        "transferred": 8114,
+        "encoded": 7814
+      },
+      {
+        "path": "chunk-7TDBZ6CV.js",
+        "duration": 237,
+        "start": 272,
+        "finish": 509,
+        "transferred": 150086,
+        "encoded": 149786
+      },
+      {
+        "path": "chunk-U2547Y4B.js",
+        "duration": 394,
+        "start": 272,
+        "finish": 666,
+        "transferred": 40939,
+        "encoded": 40639
+      },
+      {
+        "path": "game.js",
+        "duration": 464,
+        "start": 272,
+        "finish": 736,
+        "transferred": 69499,
+        "encoded": 69199
+      },
+      {
+        "path": "crew-kit-4C2NXD2O.js",
+        "duration": 192,
+        "start": 1251,
+        "finish": 1442,
+        "transferred": 123082,
+        "encoded": 122782
+      }
+    ],
+    "critical": 428,
+    "long": [
+      [
+        752,
+        344
+      ],
+      [
+        1096,
+        144
+      ]
+    ],
+    "marks": [
+      [
+        "nightline-2",
+        831
+      ],
+      [
+        "context",
+        842
+      ],
+      [
+        "nightline-3",
+        929
+      ],
+      [
+        "prime-begin",
+        929
+      ],
+      [
+        "prime-sent",
+        946
+      ],
+      [
+        "traffic",
+        995
+      ],
+      [
+        "vehicle",
+        1078
+      ],
+      [
+        "paint-begin",
+        1078
+      ],
+      [
+        "paint-sent",
+        1089
+      ],
+      [
+        "nightline-4",
+        1094
+      ],
+      [
+        "nightline-5",
+        1238
+      ],
+      [
+        "typefaces",
+        1446
+      ]
+    ]
+  },
+  {
+    "kind": "public",
+    "cached": true,
+    "rateMbps": 8,
+    "run": 0,
+    "reference08": false,
+    "active": 460,
+    "painted": 479,
+    "fcp": 472,
+    "net": {
+      "path": "",
+      "duration": 480,
+      "start": 0,
+      "finish": 65,
+      "transferred": 300,
+      "encoded": 27963
+    },
+    "requests": [
+      {
+        "path": "engine-0729ff409292.js",
+        "duration": 0,
+        "start": 85,
+        "finish": 85,
+        "transferred": 0,
+        "encoded": 140590
+      },
+      {
+        "path": "chunk-64TW7LA2.js",
+        "duration": 0,
+        "start": 85,
+        "finish": 85,
+        "transferred": 0,
+        "encoded": 7814
+      },
+      {
+        "path": "chunk-U2547Y4B.js",
+        "duration": 0,
+        "start": 85,
+        "finish": 85,
+        "transferred": 0,
+        "encoded": 40639
+      },
+      {
+        "path": "chunk-7TDBZ6CV.js",
+        "duration": 0,
+        "start": 86,
+        "finish": 86,
+        "transferred": 0,
+        "encoded": 149786
+      },
+      {
+        "path": "game.js",
+        "duration": 0,
+        "start": 86,
+        "finish": 86,
+        "transferred": 0,
+        "encoded": 69199
+      },
+      {
+        "path": "crew-kit-4C2NXD2O.js",
+        "duration": 0,
+        "start": 478,
+        "finish": 478,
+        "transferred": 0,
+        "encoded": 122782
+      },
+      {
+        "path": "west.json",
+        "duration": 224,
+        "start": 478,
+        "finish": 702,
+        "transferred": 36021,
+        "encoded": 35721
+      }
+    ],
+    "critical": 0,
+    "long": [
+      [
+        90,
+        268
+      ],
+      [
+        369,
+        93
+      ]
+    ],
+    "marks": [
+      [
+        "nightline-2",
+        132
+      ],
+      [
+        "context",
+        140
+      ],
+      [
+        "nightline-3",
+        192
+      ],
+      [
+        "prime-begin",
+        192
+      ],
+      [
+        "prime-sent",
+        206
+      ],
+      [
+        "traffic",
+        246
+      ],
+      [
+        "vehicle",
+        317
+      ],
+      [
+        "paint-begin",
+        317
+      ],
+      [
+        "paint-sent",
+        327
+      ],
+      [
+        "nightline-4",
+        357
+      ],
+      [
+        "nightline-5",
+        459
+      ],
+      [
+        "typefaces",
+        486
+      ],
+      [
+        "west-start",
+        709
+      ]
+    ]
+  },
+  {
+    "kind": "public",
+    "cached": false,
+    "rateMbps": 8,
+    "run": 1,
+    "reference08": false,
+    "active": 1033,
+    "painted": 1045,
+    "fcp": 132,
+    "net": {
+      "path": "",
+      "duration": 905,
+      "start": 0,
+      "finish": 112,
+      "transferred": 28263,
+      "encoded": 27963
+    },
+    "requests": [
+      {
+        "path": "engine-0729ff409292.js",
+        "duration": 435,
+        "start": 90,
+        "finish": 525,
+        "transferred": 140890,
+        "encoded": 140590
+      },
+      {
+        "path": "chunk-64TW7LA2.js",
+        "duration": 101,
+        "start": 126,
+        "finish": 226,
+        "transferred": 8114,
+        "encoded": 7814
+      },
+      {
+        "path": "chunk-U2547Y4B.js",
+        "duration": 234,
+        "start": 126,
+        "finish": 360,
+        "transferred": 40939,
+        "encoded": 40639
+      },
+      {
+        "path": "chunk-7TDBZ6CV.js",
+        "duration": 442,
+        "start": 126,
+        "finish": 568,
+        "transferred": 150086,
+        "encoded": 149786
+      },
+      {
+        "path": "game.js",
+        "duration": 323,
+        "start": 126,
+        "finish": 448,
+        "transferred": 69499,
+        "encoded": 69199
+      },
+      {
+        "path": "crew-kit-4C2NXD2O.js",
+        "duration": 225,
+        "start": 1044,
+        "finish": 1269,
+        "transferred": 123082,
+        "encoded": 122782
+      },
+      {
+        "path": "west.json",
+        "duration": 134,
+        "start": 1045,
+        "finish": 1179,
+        "transferred": 36021,
+        "encoded": 35721
+      }
+    ],
+    "critical": 428,
+    "long": [
+      [
+        533,
+        125
+      ],
+      [
+        662,
+        242
+      ],
+      [
+        904,
+        130
+      ]
+    ],
+    "marks": [
+      [
+        "body-start",
+        544
+      ],
+      [
+        "body-ready",
+        658
+      ],
+      [
+        "nightline-2",
+        710
+      ],
+      [
+        "context",
+        719
+      ],
+      [
+        "nightline-3",
+        800
+      ],
+      [
+        "prime-begin",
+        801
+      ],
+      [
+        "prime-sent",
+        817
+      ],
+      [
+        "traffic",
+        860
+      ],
+      [
+        "body-used",
+        861
+      ],
+      [
+        "vehicle",
+        861
+      ],
+      [
+        "paint-begin",
+        861
+      ],
+      [
+        "paint-sent",
+        872
+      ],
+      [
+        "nightline-4",
+        902
+      ],
+      [
+        "nightline-5",
+        1032
+      ],
+      [
+        "west-start",
+        1195
+      ],
+      [
+        "typefaces",
+        1272
+      ]
+    ]
+  },
+  {
+    "kind": "public",
+    "cached": true,
+    "rateMbps": 8,
+    "run": 1,
+    "reference08": false,
+    "active": 490,
+    "painted": 509,
+    "fcp": 500,
+    "net": {
+      "path": "",
+      "duration": 510,
+      "start": 0,
+      "finish": 87,
+      "transferred": 300,
+      "encoded": 27963
+    },
+    "requests": [
+      {
+        "path": "engine-0729ff409292.js",
+        "duration": 0,
+        "start": 111,
+        "finish": 111,
+        "transferred": 0,
+        "encoded": 140590
+      },
+      {
+        "path": "chunk-64TW7LA2.js",
+        "duration": 0,
+        "start": 111,
+        "finish": 111,
+        "transferred": 0,
+        "encoded": 7814
+      },
+      {
+        "path": "chunk-U2547Y4B.js",
+        "duration": 0,
+        "start": 112,
+        "finish": 112,
+        "transferred": 0,
+        "encoded": 40639
+      },
+      {
+        "path": "chunk-7TDBZ6CV.js",
+        "duration": 0,
+        "start": 112,
+        "finish": 112,
+        "transferred": 0,
+        "encoded": 149786
+      },
+      {
+        "path": "game.js",
+        "duration": 0,
+        "start": 112,
+        "finish": 112,
+        "transferred": 0,
+        "encoded": 69199
+      },
+      {
+        "path": "crew-kit-4C2NXD2O.js",
+        "duration": 0,
+        "start": 508,
+        "finish": 508,
+        "transferred": 0,
+        "encoded": 122782
+      },
+      {
+        "path": "west.json",
+        "duration": 1,
+        "start": 509,
+        "finish": 509,
+        "transferred": 0,
+        "encoded": 35721
+      },
+      {
+        "path": "skyline.json",
+        "duration": 149,
+        "start": 516,
+        "finish": 665,
+        "transferred": 41367,
+        "encoded": 41067
+      },
+      {
+        "path": "speed.woff2",
+        "duration": 177,
+        "start": 521,
+        "finish": 698,
+        "transferred": 24096,
+        "encoded": 23796
+      }
+    ],
+    "critical": 0,
+    "long": [
+      [
+        116,
+        270
+      ],
+      [
+        386,
+        106
+      ]
+    ],
+    "marks": [
+      [
+        "nightline-2",
+        158
+      ],
+      [
+        "context",
+        165
+      ],
+      [
+        "nightline-3",
+        217
+      ],
+      [
+        "prime-begin",
+        217
+      ],
+      [
+        "prime-sent",
+        232
+      ],
+      [
+        "traffic",
+        273
+      ],
+      [
+        "vehicle",
+        343
+      ],
+      [
+        "paint-begin",
+        343
+      ],
+      [
+        "paint-sent",
+        353
+      ],
+      [
+        "nightline-4",
+        384
+      ],
+      [
+        "nightline-5",
+        490
+      ],
+      [
+        "typefaces",
+        516
+      ],
+      [
+        "west-start",
+        524
+      ],
+      [
+        "perimeter",
+        672
+      ],
+      [
+        "west-ready",
+        689
+      ]
+    ]
+  },
+  {
+    "kind": "public",
+    "cached": false,
+    "rateMbps": 8,
+    "run": 2,
+    "reference08": false,
+    "active": 1053,
+    "painted": 1066,
+    "fcp": 152,
+    "net": {
+      "path": "",
+      "duration": 924,
+      "start": 0,
+      "finish": 113,
+      "transferred": 28263,
+      "encoded": 27963
+    },
+    "requests": [
+      {
+        "path": "engine-0729ff409292.js",
+        "duration": 453,
+        "start": 91,
+        "finish": 544,
+        "transferred": 140890,
+        "encoded": 140590
+      },
+      {
+        "path": "chunk-64TW7LA2.js",
+        "duration": 101,
+        "start": 114,
+        "finish": 215,
+        "transferred": 8114,
+        "encoded": 7814
+      },
+      {
+        "path": "chunk-U2547Y4B.js",
+        "duration": 234,
+        "start": 114,
+        "finish": 348,
+        "transferred": 40939,
+        "encoded": 40639
+      },
+      {
+        "path": "chunk-7TDBZ6CV.js",
+        "duration": 458,
+        "start": 114,
+        "finish": 572,
+        "transferred": 150086,
+        "encoded": 149786
+      },
+      {
+        "path": "game.js",
+        "duration": 323,
+        "start": 114,
+        "finish": 437,
+        "transferred": 69499,
+        "encoded": 69199
+      },
+      {
+        "path": "west.json",
+        "duration": 140,
+        "start": 1065,
+        "finish": 1205,
+        "transferred": 36021,
+        "encoded": 35721
+      }
+    ],
+    "critical": 428,
+    "long": [
+      [
+        552,
+        126
+      ],
+      [
+        682,
+        241
+      ],
+      [
+        923,
+        131
+      ]
+    ],
+    "marks": [
+      [
+        "body-start",
+        563
+      ],
+      [
+        "body-ready",
+        679
+      ],
+      [
+        "nightline-2",
+        729
+      ],
+      [
+        "context",
+        738
+      ],
+      [
+        "nightline-3",
+        820
+      ],
+      [
+        "prime-begin",
+        820
+      ],
+      [
+        "prime-sent",
+        836
+      ],
+      [
+        "traffic",
+        880
+      ],
+      [
+        "body-used",
+        881
+      ],
+      [
+        "vehicle",
+        881
+      ],
+      [
+        "paint-begin",
+        881
+      ],
+      [
+        "paint-sent",
+        891
+      ],
+      [
+        "nightline-4",
+        921
+      ],
+      [
+        "nightline-5",
+        1053
+      ],
+      [
+        "west-start",
+        1220
+      ]
+    ]
+  },
+  {
+    "kind": "public",
+    "cached": true,
+    "rateMbps": 8,
+    "run": 2,
+    "reference08": false,
+    "active": 465,
+    "painted": 485,
+    "fcp": 480,
+    "net": {
+      "path": "",
+      "duration": 486,
+      "start": 0,
+      "finish": 62,
+      "transferred": 300,
+      "encoded": 27963
+    },
+    "requests": [
+      {
+        "path": "engine-0729ff409292.js",
+        "duration": 0,
+        "start": 83,
+        "finish": 83,
+        "transferred": 0,
+        "encoded": 140590
+      },
+      {
+        "path": "chunk-64TW7LA2.js",
+        "duration": 0,
+        "start": 84,
+        "finish": 84,
+        "transferred": 0,
+        "encoded": 7814
+      },
+      {
+        "path": "chunk-U2547Y4B.js",
+        "duration": 0,
+        "start": 84,
+        "finish": 84,
+        "transferred": 0,
+        "encoded": 40639
+      },
+      {
+        "path": "chunk-7TDBZ6CV.js",
+        "duration": 0,
+        "start": 84,
+        "finish": 84,
+        "transferred": 0,
+        "encoded": 149786
+      },
+      {
+        "path": "game.js",
+        "duration": 0,
+        "start": 84,
+        "finish": 84,
+        "transferred": 0,
+        "encoded": 69199
+      },
+      {
+        "path": "crew-kit-4C2NXD2O.js",
+        "duration": 0,
+        "start": 484,
+        "finish": 484,
+        "transferred": 0,
+        "encoded": 122782
+      },
+      {
+        "path": "west.json",
+        "duration": 1,
+        "start": 484,
+        "finish": 485,
+        "transferred": 0,
+        "encoded": 35721
+      }
+    ],
+    "critical": 0,
+    "long": [
+      [
+        88,
+        276
+      ],
+      [
+        365,
+        102
+      ]
+    ],
+    "marks": [
+      [
+        "nightline-2",
+        135
+      ],
+      [
+        "context",
+        142
+      ],
+      [
+        "nightline-3",
+        195
+      ],
+      [
+        "prime-begin",
+        195
+      ],
+      [
+        "prime-sent",
+        206
+      ],
+      [
+        "traffic",
+        247
+      ],
+      [
+        "vehicle",
+        319
+      ],
+      [
+        "paint-begin",
+        319
+      ],
+      [
+        "paint-sent",
+        330
+      ],
+      [
+        "nightline-4",
+        363
+      ],
+      [
+        "nightline-5",
+        465
+      ],
+      [
+        "typefaces",
+        495
+      ],
+      [
+        "west-start",
+        510
+      ],
+      [
+        "west-ready",
+        662
+      ]
+    ]
+  }
+]

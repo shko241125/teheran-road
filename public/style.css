@@ -2925,10 +2925,12 @@ html:not(.portraits) .portrait {
   }
 }
 
-@media (min-width: 821px) {
-  body.inCabin #cluster :is(#tach, #speedrow, #model) {
-    display: none;
-  }
+body.readDials #cluster :is(#tach, #speedrow, #model) {
+  display: none;
+}
+body.inCabin #viewBtn {
+  color: var(--ice);
+  border-color: var(--ice);
 }
 @media (orientation: portrait) {
   body.inCabin #toast.show {
@@ -4188,5 +4190,20 @@ html:not(.portraits) .portrait {
   #airSay {
     font-size: 14px;
     min-width: min(142px, 40vw);
+  }
+}
+
+#carView {
+  gap: 3px;
+}
+#carView button {
+  padding-inline: 1px;
+}
+@media (max-width: 390px), (orientation: landscape) and (max-height: 620px) {
+  #carView {
+    gap: 2px;
+  }
+  #carView button {
+    font-size: 11.5px;
   }
 }

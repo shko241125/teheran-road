@@ -54,6 +54,10 @@ import { textureQA } from './texture-qa.mjs'
 import { hostedQA } from './hosted-qa.mjs'
 const suites = {
   voices: async (s) => (await import('./voices-qa.mjs')).voicesQA(s),
+  tailor: async (s) => (await import('./tailor-qa.mjs')).tailorQA(s),
+  cuffs: async (s) => (await import('./cuff-qa.mjs')).cuffQA(s),
+  rim: async (s) => (await import('./rim-qa.mjs')).rimQA(s),
+  helm: async (s) => (await import('./helm-qa.mjs')).helmQA(s),
   fibres: async (s) => (await import('./fibre-study.mjs')).fibreStudy(s),
   radio: async (s) => (await import('./radio-qa.mjs')).radioQA(s),
   queue: async (s) => (await import('./queue-qa.mjs')).queueQA(s),
@@ -530,18 +534,39 @@ try {
   errors.push(e.message)
   throw e
 } finally {
-  // Do not leave a hung browser shutdown waiting silently beyond the suite.
+  // The bundled launcher owns its private browser process. Let its 30 s
+  // close/cleanup deadline run before applying our outer failure deadline.
+  const then = performance.now()
+  const warn = setTimeout(() => console.warn('QA browser cleanup still pending after 25 s'), 25000)
   const closing = setTimeout(() => {
-    console.error('Browser failed to close within 25 seconds')
+    console.error('QA browser cleanup exceeded 45 seconds')
     process.exit(1)
-  }, 25000)
+  }, 45000)
+  warn.unref()
   closing.unref()
-  await browser.close()
-  clearTimeout(closing)
+  try {
+    await browser.close()
+  } finally {
+    clearTimeout(warn)
+    clearTimeout(closing)
+  }
+  const cleanup = Math.round(performance.now() - then)
+  if (cleanup >= 25000) console.warn('Slow QA browser cleanup in ms', cleanup)
   console.log('Errors', errors.length)
   fs.writeFileSync(
     reportFile ? 'docs/' + reportFile + '.json' : '.tools/online.json',
-    JSON.stringify({ version: browser.version(), timing, checks, result, errors }, null, 2)
+    JSON.stringify(
+      {
+        version: browser.version(),
+        timing,
+        checks,
+        result,
+        errors,
+        ...(cleanup >= 25000 ? { slowBrowserCleanupMs: cleanup } : {}),
+      },
+      null,
+      2
+    )
   )
   if (errors.length) process.exitCode = 1
 }

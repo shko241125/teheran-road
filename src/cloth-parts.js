@@ -1,3 +1,4 @@
+import { smoothPanels } from './stitched-normals.js'
 import * as T from 'three'
 // Millimetre-space surfaces for flexible gear. Emit all pieces of a
 // garment into one indexed mesh. Share the normals across closed seams.
@@ -135,7 +136,7 @@ export function parts(sign = 1) {
     geometry.setAttribute('color', new T.Float32BufferAttribute(tint, 3))
     geometry.sheets = sheets
     geometry.setIndex(ids)
-    geometry.computeVertexNormals()
+    smoothPanels(geometry)
     const normal = geometry.attributes.normal,
       u = new T.Vector3(),
       v = new T.Vector3()

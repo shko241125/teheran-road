@@ -97,7 +97,7 @@ export function createSleeves(cabin, tilt, wheel, seat, height) {
     [-1, 1].map((sign) => ({
       sign,
       upper: makeSegment(rig, false, sign, climb),
-      fore: makeSegment(rig, true, sign, climb),
+      fore: wheel.makeCuff?.(sign, climb) ?? makeSegment(rig, true, sign, climb),
       shoulder: new T.Vector3(seat + sign * 0.194, height + 0.065, 0.163),
     }))
   const wrist = new T.Vector3(),
@@ -108,19 +108,19 @@ export function createSleeves(cabin, tilt, wheel, seat, height) {
   return (inside, climb = false) => {
     rig.visible = inside
     if (!inside) return
-    if (active !== climb) {
-      active = climb
+    const pattern = (wheel.makeCuff ? 2 : 0) + Number(climb)
+    if (active !== pattern) {
+      active = pattern
       rig.clear()
-      sides = sets[+climb] ??= makeSides(climb)
+      sides = sets[pattern] ??= makeSides(climb)
       for (const pair of sides) rig.add(pair.upper, pair.fore)
     }
     for (const item of sides) {
       const { sign, shoulder } = item
-      wrist
-        .set(sign * 0.171, -0.019, 0.038)
-        .applyQuaternion(wheel.quaternion)
-        .applyQuaternion(tilt.quaternion)
-        .add(tilt.position)
+      const cuff = wheel.userData.wrist
+      if (cuff) wrist.set(sign * cuff[0], cuff[1], cuff[2])
+      else wrist.set(sign * 0.171, -0.019, 0.038)
+      wrist.applyQuaternion(wheel.quaternion).applyQuaternion(tilt.quaternion).add(tilt.position)
       axis.subVectors(shoulder, wrist)
       const d = Math.max(0.001, axis.length())
       axis.divideScalar(d)

@@ -1,3 +1,4 @@
+import { finishProfile } from './finish-profile.mjs'
 import { createFileServer } from './http.mjs'
 import { loadingShot } from './loading-shot.mjs'
 import { once } from 'node:events'
@@ -395,6 +396,7 @@ export async function queueQA({ browser, checks }) {
                 await wait(p, () => !nightline.game.walk && !document.body.classList.contains('onFoot'))
               } else if (!previous) assert.equal(result.changes.length, 1)
               assert.deepEqual(errors, [])
+              await finishProfile(cdp, p)
             } finally {
               await p.close()
             }

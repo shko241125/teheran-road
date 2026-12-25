@@ -1,0 +1,9 @@
+{
+  "version": "159.0.8154.113",
+  "timing": [],
+  "checks": [
+    "Face, brows, apparel, hair and both distances produce the same model buffers"
+  ],
+  "result": [],
+  "errors": []
+}

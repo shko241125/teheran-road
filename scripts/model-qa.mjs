@@ -71,7 +71,18 @@ export async function modelQA({ open, checks }) {
   console.log('Khronos GLB validation', numErrors, numWarnings, numInfos, problems.slice(0, 2))
   assert.equal(numErrors + numWarnings, 0)
   const json = JSON.parse(binary.toString('utf8', 20, 20 + binary.readUInt32LE(12)))
-  if (!vehicle) {
+  if (vehicle) {
+    const named = (prefix) => json.nodes.findIndex((n) => n.name?.startsWith(prefix + '_'))
+    const shaft = named('steering'),
+      hub = named('Fitted_wheel'),
+      rim = named('Wrap')
+    assert.ok(shaft >= 0 && hub >= 0 && rim >= 0 && named('Relay_crest') >= 0)
+    assert.ok(json.nodes[shaft].children.includes(hub) && json.nodes[hub].children.includes(rim))
+    assert.equal(named('Grip_pads'), -1, 'Empty display cars must not include driver gloves')
+    assert.ok(
+      json.animations[0].channels.some((c) => c.target.node === shaft && c.target.path === 'rotation')
+    )
+  } else {
     const rig = json.skins.find((s) => s.joints.length === 6)
     assert.ok(rig, 'bound hair must retain all six joints')
     const hands = json.skins.filter((s) => s.joints.length === 16),
@@ -104,6 +115,7 @@ export async function modelQA({ open, checks }) {
           'radio32-asset': [0.37, 1.57, -0.904, 1.522, 2, 0.277],
           'climb-asset-sprint': [-3.7, 1.1, -1.59, 0.875, 1, 0.35],
         }
+  if (vehicle) views[gt ? 'helm33-gt-asset' : 'helm33-s-asset'] = [0, 0, 0, 0, 0, gt ? 0.222 : 0, true]
   for (const [key, view] of Object.entries(views)) {
     const jpg = await p.evaluate((v) => window.inspectMesh(v), view)
     fs.writeFileSync('docs/screens/' + key + '.jpg', Buffer.from(jpg.split(',')[1], 'base64'))

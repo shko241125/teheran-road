@@ -30,99 +30,120 @@ function shell(panel, nu, nv) {
   return g
 }
 function strands(moving = false) {
-  const joint = [],
-    weight = [],
-    fibre = [],
-    brush = [],
-    wisp = []
-  const p = [],
-    norm = [],
-    tint = [],
-    index = []
-  const sheets = []
-  let id = 0
+  // Collect the guide curves before allocating. A salon or driving camera can
+  // use this mesh at full resolution. Fill the GPU arrays directly so that a
+  // first dismount need not grow, scan and copy millions of JS numbers.
+  const lines = []
+  let vertices = 0,
+    indices = 0
   function line(points, base, root = 0.92, tip = 0.015, color = null, w = 1.17, res = 12, rad = 6) {
-    const path = curve(points),
-      fs = path.computeFrenetFrames(res, false)
-    const distance = path.getLength()
-    const origin = p.length / 3
-    sheets.push({ vertex: origin, offset: index.length, n: rad, m: res, wrap: true, radius: base })
-    id++
-    const col = new T.Color(color || colors[Math.floor(hash(id * 18) * colors.length)])
-    const hue = hash(id * 74.31)
-    for (let i = 0; i <= res; i++) {
-      const t = i / res,
-        r = base * (root + (0.99 - root) * Math.sin(Math.PI * t)) * (1 - (1 - tip) * t ** 2.62)
-      const a = path.getPointAt(t),
-        n = fs.normals[i],
-        b = fs.binormals[i]
-      const strand = fs.tangents[i]
-      const link = moving ? weightsAt(t * distance) : null
-      for (let j = 0; j < rad; j++) {
-        const angle = (j * 2 * Math.PI) / rad,
-          cs = Math.cos(angle),
-          sn = Math.sin(angle)
-        const dx = cs / w,
-          width = cs * r * w,
-          depth = sn * r
-        const gain = 1 / Math.sqrt(dx * dx + sn * sn)
-        p.push(
-          a.x + n.x * width + b.x * depth,
-          a.y + n.y * width + b.y * depth,
-          a.z + n.z * width + b.z * depth
-        )
-        norm.push((n.x * dx + b.x * sn) * gain, (n.y * dx + b.y * sn) * gain, (n.z * dx + b.z * sn) * gain)
-        fibre.push(strand.x, strand.y, strand.z, hue)
-        wisp.push(cs, sn, t)
-        // Offset from the centreline and area-equivalent radius in metres.
-        if (!moving)
-          brush.push(
-            n.x * width + b.x * depth,
-            n.y * width + b.y * depth,
-            n.z * width + b.z * depth,
-            r * Math.sqrt(w)
-          )
-        if (moving) {
-          joint.push(link[0], link[1], 0, 0)
-          weight.push(1 - link[2], link[2], 0, 0)
-        }
-        const m = 0.61 + 0.34 * t + 0.19 * hash(id * 34 + j)
-        tint.push(col.r * m, col.g * m, col.b * m)
-        if (i) {
-          const u = origin + i * rad + j,
-            vv = origin + i * rad + ((j + 1) % rad)
-          index.push(u - rad, vv - rad, vv, vv, u, u - rad)
-        }
-      }
-    }
+    lines.push({ points, base, root, tip, color, w, res, rad })
+    vertices += (res + 1) * rad
+    indices += res * rad * 6
   }
   function make(parent) {
     const g = new T.BufferGeometry()
-    for (const [k, v] of [
-      ['position', p],
-      ['normal', norm],
-      ['color', tint],
-    ])
-      g.setAttribute(k, new T.Float32BufferAttribute(v, 3))
-    g.sheets = sheets
-    g.setIndex(index)
-    g.setAttribute('fibre', new T.Float32BufferAttribute(fibre, 4))
-    g.setAttribute('wisp', new T.Float32BufferAttribute(wisp, 3))
-    const mat = strandSurface(!moving)
-    if (moving) {
-      g.setAttribute('skinIndex', new T.Uint16BufferAttribute(joint, 4))
-      g.setAttribute('skinWeight', new T.Float32BufferAttribute(weight, 4))
-      return tieHair(parent, g, mat)
+    const stream = (key, size, Type = Float32Array, normalize = false) => {
+      const values = new Type(vertices * size)
+      g.setAttribute(key, new T.BufferAttribute(values, size, normalize))
+      return values
     }
-    // Normalized signed shorts span ±2 mm with 61 nm steps.
-    g.setAttribute(
-      'brush',
-      new T.BufferAttribute(
-        Int16Array.from(brush, (v) => Math.round(v * (32767 / 0.002))),
-        4,
-        true
-      )
-    )
+    const p = stream('position', 3),
+      norm = stream('normal', 3),
+      tint = stream('color', 3),
+      fibre = stream('fibre', 4),
+      wisp = stream('wisp', 3),
+      joint = moving && stream('skinIndex', 4, Uint16Array),
+      weight = moving && stream('skinWeight', 4),
+      brush = !moving && stream('brush', 4, Int16Array, true)
+    const index = vertices > 65535 ? new Uint32Array(indices) : new Uint16Array(indices)
+    g.setIndex(new T.BufferAttribute(index, 1))
+    const sheets = (g.sheets = [])
+    const unit = 32767 / 0.002,
+      col = new T.Color()
+    let k = 0,
+      l = 0,
+      id = 0
+    const cs = [],
+      sn = [],
+      gain = [],
+      noise = []
+    for (const { points, base, root, tip, color, w, res, rad } of lines) {
+      const path = curve(points),
+        fs = path.computeFrenetFrames(res, false)
+      const distance = path.getLength()
+      sheets.push({ vertex: k, offset: l, n: rad, m: res, wrap: true, radius: base })
+      id++
+      col.set(color || colors[Math.floor(hash(id * 18) * colors.length)])
+      const hue = hash(id * 74.31),
+        span = Math.sqrt(w)
+      for (let j = 0; j < rad; j++) {
+        const angle = (j * 2 * Math.PI) / rad
+        cs[j] = Math.cos(angle)
+        sn[j] = Math.sin(angle)
+        const dx = cs[j] / w
+        gain[j] = 1 / Math.sqrt(dx * dx + sn[j] * sn[j])
+        noise[j] = 0.19 * hash(id * 34 + j)
+      }
+      for (let i = 0; i <= res; i++) {
+        const t = i / res,
+          r = base * (root + (0.99 - root) * Math.sin(Math.PI * t)) * (1 - (1 - tip) * t ** 2.62)
+        const a = path.getPointAt(t),
+          n = fs.normals[i],
+          b = fs.binormals[i],
+          strand = fs.tangents[i]
+        const link = moving ? weightsAt(t * distance) : null
+        for (let j = 0; j < rad; j++, k++) {
+          const u = 3 * k,
+            v = 4 * k,
+            c = cs[j],
+            s = sn[j]
+          const dx = c / w,
+            width = c * r * w,
+            depth = s * r
+          p[u] = a.x + n.x * width + b.x * depth
+          p[u + 1] = a.y + n.y * width + b.y * depth
+          p[u + 2] = a.z + n.z * width + b.z * depth
+          norm[u] = (n.x * dx + b.x * s) * gain[j]
+          norm[u + 1] = (n.y * dx + b.y * s) * gain[j]
+          norm[u + 2] = (n.z * dx + b.z * s) * gain[j]
+          fibre[v] = strand.x
+          fibre[v + 1] = strand.y
+          fibre[v + 2] = strand.z
+          fibre[v + 3] = hue
+          wisp[u] = c
+          wisp[u + 1] = s
+          wisp[u + 2] = t
+          if (moving) {
+            joint[v] = link[0]
+            joint[v + 1] = link[1]
+            weight[v] = 1 - link[2]
+            weight[v + 1] = link[2]
+          } else {
+            // Offset from centreline and radius. Signed shorts span ±2 mm.
+            brush[v] = Math.round((n.x * width + b.x * depth) * unit)
+            brush[v + 1] = Math.round((n.y * width + b.y * depth) * unit)
+            brush[v + 2] = Math.round((n.z * width + b.z * depth) * unit)
+            brush[v + 3] = Math.round(r * span * unit)
+          }
+          const m = 0.61 + 0.34 * t + noise[j]
+          tint[u] = col.r * m
+          tint[u + 1] = col.g * m
+          tint[u + 2] = col.b * m
+          if (i) {
+            const v2 = j + 1 === rad ? k + 1 - rad : k + 1
+            index[l++] = k - rad
+            index[l++] = v2 - rad
+            index[l++] = v2
+            index[l++] = v2
+            index[l++] = k
+            index[l++] = k - rad
+          }
+        }
+      }
+    }
+    const mat = strandSurface(!moving)
+    if (moving) return tieHair(parent, g, mat)
     const m = mesh(parent, g, mat)
     const viewport = new T.Vector4()
     m.onBeforeRender = (renderer) => {

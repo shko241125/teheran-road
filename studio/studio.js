@@ -34,6 +34,7 @@ const views = [
       휠: [0.782, 0.356, -1.233, 1.872, 0.26, -0.7, 1.02],
       등화: [0.512, 0.613, -1.862, 1.12, 0.46, -1.54, 1.33],
       후면: [0, 0.664, 0.1, -5.46, 2.486, 7.86, 5.52],
+      핸들: [0, 0, 0, 0, 0.095, 0.462, 0.46],
     },
     details: ['빙하', '옥빛', '단풍', '자정', '유자'],
     actions: ['정차', '주행 장치'],
@@ -49,6 +50,7 @@ const views = [
       휠: [0.868, 0.365, -1.485, 1.868, 0.26, -0.58, 1.02],
       등화: [0.637, 0.657, -2.066, 1.13, 0.77, -1.58, 1.433],
       후면: [0, 0.629, 0.17, -5.716, 2.03, 8.36, 5.75],
+      핸들: [0, 0, 0, 0, 0.095, 0.462, 0.46],
     },
     colors: [0xff620c, 0x232451, 0xf1eee5, 0xeb2e71, 0xb2e230],
     details: ['일몰', '남색', '자작', '진달래', '라임'],
@@ -255,11 +257,15 @@ function metric(enabled) {
   metricCamera = enabled ? engineeringView($('scale'), current.measures, renderer.getPixelRatio()) : null
 }
 function frame(i, instant = false) {
+  const cabin = active > 0 && i === 5,
+    previousCabin = camera.fov !== 28
   view = i
   mark($('camera'), i)
   spin(false)
   tween = null
-  if (i === 5) {
+  camera.fov = cabin ? Math.min(98, Math.max(53, (Math.atan(0.5 / camera.aspect) * 360) / Math.PI)) : 28
+  camera.updateProjectionMatrix()
+  if (i === Object.keys(views[active].cameras).length) {
     animate(0)
     current.measures ??= measurements(current.group, active > 0)
     metric(true)
@@ -268,18 +274,22 @@ function frame(i, instant = false) {
   metric(false)
   const v = Object.values(views[active].cameras)[i]
   const target = new T.Vector3(...v.slice(0, 3))
+  if (cabin) {
+    current.wheel.getWorldPosition(target)
+    target.y += 0.01
+  }
   const offset = new T.Vector3(...v.slice(3, 6))
   const fit = Math.max(offset.length(), v[6] / (camera.aspect * 2 * Math.tan((camera.fov * Math.PI) / 360)))
-  offset.setLength(fit)
+  offset.setLength(cabin ? Math.min(0.529, fit) : fit)
   const destination = new T.Spherical().setFromVector3(offset)
-  controls.minDistance = active ? 0.34 : 0.18
-  controls.maxDistance = Math.max(active ? 17 : 8, fit * 1.55)
+  controls.minDistance = cabin ? 0.15 : active ? 0.34 : 0.18
+  controls.maxDistance = cabin ? 0.554 : Math.max(active ? 17 : 8, fit * 1.55)
   // Reset residual inertial movement at a camera cut.
   controls.enableDamping = false
   controls.update()
   controls.enableDamping = !motion.matches
   tween = null
-  if (instant || motion.matches) {
+  if (instant || motion.matches || cabin || previousCabin) {
     controls.target.copy(target)
     camera.position.copy(target).add(offset)
     controls.update()
@@ -433,12 +443,13 @@ async function acquire(id, signal) {
     return null
   }
   const face = []
-  let paint, glove
+  let paint, glove, wheel
   group.traverse((m) => {
     if (!m.isMesh) return
     // Bounds from the resting pose exclude the raised glove in a face crop.
     if (m.isSkinnedMesh) m.frustumCulled = false
     m.castShadow = !m.material.transparent
+    if (m.name.startsWith('Wrap_')) wheel = m
     if (m.name.startsWith('Right_glove_') && location.search.includes('qa')) {
       glove = m
       m.onBeforeRender = () => {
@@ -451,6 +462,7 @@ async function acquire(id, signal) {
   const asset = {
     group,
     glove,
+    wheel,
     clips,
     mixer: new T.AnimationMixer(group),
     face,
@@ -536,6 +548,8 @@ async function choose(id) {
         face: current?.face.map((f) => f.morphTargetInfluences.slice()),
         measured: metricCamera ? current.measures.labels : null,
         camera: camera.position.toArray(),
+        wheel: current?.wheel ? current.wheel.getWorldPosition(new T.Vector3()).toArray() : null,
+        wheelMotion: current?.wheel ? current.wheel.parent.parent.rotation.z : null,
       })
   } catch (e) {
     if (token !== sequence || e.name === 'AbortError') return

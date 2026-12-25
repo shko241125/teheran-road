@@ -67,16 +67,18 @@ export function consoleDetails(g, id, driver, y, accent) {
       box(g, px - s * 0.008, y - 0.161, -0.477 + 0.009 * i, 0.016, 0.085, 0.004, i % 3 ? trim : alloy)
     for (let i = 0; i < 28; i++)
       box(g, s * 0.685, y - 0.059, -0.56 + 0.038 * i, 0.002, 0.002, 0.023, accent)
-    const x = driver + s * 0.13
+    // Mount each stalk on the column. Its end stays behind the paddle
+    // even at full lock when the rim and the thumb cross its silhouette.
+    const x = driver + s * 0.18
     const cable = [
-      [x, y - 0.067, -0.527],
-      [x, y - 0.056, -0.391],
-      [x + 0.063 * s, y - 0.011, -0.371],
+      [driver + s * 0.024, y - 0.104, -0.487],
+      [driver + s * 0.097, y - 0.087, -0.497],
+      [x, y - 0.057, -0.486],
     ]
-    cord(g, cable, 0.009, ink, 9)
-    box(g, x + s * 0.064, y - 0.013, -0.369, 0.062, 0.018, 0.023, trim, 0.008)
+    cord(g, cable, 0.008, ink, 9)
+    box(g, x, y - 0.057, -0.486, 0.077, 0.022, 0.026, trim, 0.008).rotation.z = 0.061 * s
     for (let j = 0; j < 3; j++)
-      box(g, x + s * (0.05 + j * 0.012), y - 0.002, -0.367, 0.004, 0.003, 0.012, alloy)
+      box(g, x + s * (0.003 + j * 0.009), y - 0.057, -0.473, 0.002, 0.011, 0.001, j === 1 ? light : alloy)
   }
   // Footwell, ribbed aluminium brake and accelerator, anchored to the floor.
   for (const x of [driver, -driver]) {

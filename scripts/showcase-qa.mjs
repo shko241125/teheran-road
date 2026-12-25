@@ -50,6 +50,14 @@ export async function showcaseQA({ open, checks }) {
       return fail
     })
     assert.deepEqual(all, [])
+    await p.getByRole('button', { name: '핸들', exact: true }).click()
+    assert.match(await p.locator('#sceneLink').getAttribute('href'), /\?studio=helm$/)
+    await p.locator('#strip button').nth(2).click()
+    await p.waitForFunction(() =>
+      ['mainImage', 'old'].every((id) => document.getElementById(id).naturalWidth === 1120)
+    )
+    assert.ok(await p.locator('.frame .compare input').isVisible())
+    await snap('helm')
     await p.getByRole('button', { name: '무전', exact: true }).click()
     assert.match(await p.locator('#sceneLink').getAttribute('href'), /\?studio=radio$/)
     await p.locator('#strip button').nth(2).click()

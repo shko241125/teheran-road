@@ -1,3 +1,4 @@
+import { smoothPanels } from './stitched-normals.js'
 import { portraitMap } from './texture-levels.js'
 import preview from './gear-mip.webp'
 import { radioBag, rigStraps } from './field-pack.js'
@@ -112,12 +113,13 @@ function pattern(
     tags = [],
     index = []
   const tone = new T.Color()
-  function at(h, a, offset = 0) {
-    const [r, f, b, x, z] = interpolate(rows, h)
+  const direction = (a) => {
     const co = Math.cos(a),
       sn = Math.sin(a)
-    const across = signpow(sn, power),
-      depth = signpow(co, power)
+    return { a, co, sn, across: signpow(sn, power), depth: signpow(co, power) }
+  }
+  function at(h, { a, co, sn, across, depth }, offset = 0, row = interpolate(rows, h)) {
+    const [r, f, b, x, z] = row
     const ripple =
       crease *
       (0.43 * Math.sin(h * 0.171 + sn * 2.91 + co * 5.4) +
@@ -133,14 +135,16 @@ function pattern(
     finish = rows.at(-1)[0]
   for (let face = 0; face < 2; face++) {
     const front = face === 0
+    // Every horizontal ring samples the same angular columns.
+    const columns = Array.from({ length: nu + 1 }, (_, i) => direction((i / nu - 0.5 + face) * Math.PI))
     for (let j = 0; j <= nv; j++) {
       const h = start + ((finish - start) * j) / nv
+      const row = interpolate(rows, h)
       for (let i = 0; i <= nu; i++) {
-        const angle = (i / nu - 0.5 + face) * Math.PI
-        const co = Math.cos(angle),
-          across = signpow(Math.sin(angle), power)
+        const angle = columns[i]
+        const { co, across } = angle
         const v = panels?.(h, across, front, co) || {}
-        const [x, y, z] = at(h, angle)
+        const [x, y, z] = at(h, angle, 0, row)
         positions.push(x, y, z)
         uv.push((v.x || 354) / 1246, 1 - (v.y ?? h) / 1263)
         tone.setHex(v.color ?? color)
@@ -180,7 +184,7 @@ function pattern(
       const [drop, offset, dy, col] = sections[j]
       for (let i = 0; i <= loops; i++) {
         const theta = (i / nu - 0.5) * Math.PI
-        const p = at(start + drop, theta, offset)
+        const p = at(start + drop, direction(theta), offset)
         positions.push(p[0], p[1] + dy, p[2])
         uv.push((i / loops) * 0.66, j * 0.121)
         tone.setHex(col)
@@ -245,7 +249,7 @@ function pattern(
     reverse: side < 0,
   }))
   geo.setIndex(index)
-  geo.computeVertexNormals()
+  smoothPanels(geo)
   // The two UV islands share the same physical seam. Average their
   // normals after closing both sides, keeping separate UV coordinates.
   const normal = geo.attributes.normal,
@@ -270,7 +274,7 @@ function pattern(
   return (h, x, dist = 0.0018, rear = false) => {
     const [r, , , mid] = interpolate(rows, h)
     const a = Math.asin(signpow(clamp((x - mid) / r, -1, 1), 1 / power))
-    return at(h, rear ? Math.PI - a : a, dist)
+    return at(h, direction(rear ? Math.PI - a : a), dist)
   }
 }
 function braid(parent, path, r, c, n = 18) {

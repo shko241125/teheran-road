@@ -1,9 +1,9 @@
 {
-  "bytes": 5197676,
+  "bytes": 5651780,
   "original": {
-    "meshes": 39,
-    "vertices": 137761,
-    "triangles": 209187,
+    "meshes": 42,
+    "vertices": 147091,
+    "triangles": 228159,
     "morphs": 0,
     "skins": 0,
     "mm": [
@@ -13,9 +13,9 @@
     ]
   },
   "restored": {
-    "meshes": 39,
-    "vertices": 137761,
-    "triangles": 209187,
+    "meshes": 42,
+    "vertices": 147091,
+    "triangles": 228159,
     "morphs": 0,
     "skins": 0,
     "mm": [
@@ -29,7 +29,7 @@
       "name": "Running gear",
       "duration": 4,
       "tracks": 11,
-      "moving": 24
+      "moving": 28
     }
   ],
   "validation": {

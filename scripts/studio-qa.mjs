@@ -131,6 +131,10 @@ export async function studioQA({ browser, checks }) {
     await press('#looks button', 1)
     await snap('profile')
     await press('#camera button', 5)
+    await snap('steering')
+    const hub = await state()
+    assert.ok(hub.wheel && hub.view === 5 && !hub.measured)
+    await press('#camera button', 6)
     await snap('size')
     const vehicle = (await state()).measured
     assert.deepEqual(vehicle, { length: 4542, height: 1298, axles: 2450 })
@@ -166,6 +170,12 @@ export async function studioQA({ browser, checks }) {
     await snap('gt')
     await press('#looks button', 1)
     await press('#camera button', 5)
+    await press('#motion button', 1)
+    await page.locator('#phase').fill('221')
+    await snap('gt-steering')
+    const steering = await state()
+    assert.ok(steering.wheel && !steering.measured && Math.abs(steering.wheelMotion) > 0.01)
+    await press('#camera button', 6)
     await snap('gt-size')
     const gt = (await state()).measured
     assert.deepEqual(gt, { length: 4825, height: 1360, axles: 2955 })
