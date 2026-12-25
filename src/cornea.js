@@ -1,3 +1,4 @@
+import { physicalX, vertical } from './cranium.js'
 import * as T from 'three'
 import { aperture, fixation, centre, orbital } from './eye-motion.js'
 import { night } from './weather.js'
@@ -39,7 +40,10 @@ const fragmentShader = `
    // A shallow convex lens over the stroma. The iris sits back from the
    // surface, so it appears to shift with respect to the reflected light.
    vec2 view=viewFacing*vec2(1.,-1.);
-   vec2 disk=(locationPx-gaze-view*3.85)*vec2(.0316,.03185);
+   vec2 relative = locationPx-gaze;
+   float dome = 1.-smoothstep(24.,47.,length(relative));
+   vec2 disk=(relative-view*(2.63+1.23*dome))*vec2(.03335,.0333);
+   disk.x*=1.-.038*abs(view.x);
    disk*=1.-.066*min(1.,dot(disk,disk));
    float r=length(disk),b=atan(disk.y,disk.x+.0001);
    float aa=clamp(fwidth(r)*.51,.016,.19);
@@ -50,13 +54,13 @@ const fragmentShader = `
    float spokes=fibre(angle,17.,pixel)+.72*fibre(angle-r*.11,31.,pixel)+.28*fibre(angle+r*.101,49.,pixel);
    float collarette=exp(-square((r-.56-.043*cos(11.*b)-.017*sin(19.*b))*17.));
    float sun=.34+.187*disk.y+.385*spokes+.16*collarette+.083*cos(19.*r+2.77*sin(9.*b));
-   vec3 brown=mix(vec3(.124,.068,.052),vec3(.518,.302,.143),clamp(sun,0.,1.));
+   vec3 brown=mix(vec3(.098,.059,.053),vec3(.413,.26,.169),clamp(sun,0.,1.));
    brown*=.59+.44*burn;
    brown=mix(brown,vec3(.072,.046,.042),smoothstep(.754,.969,r));
-   float pupil=.414+irisMotion.z;
+   float pupil=.441+irisMotion.z;
    vec3 iris=mix(vec3(.018,.016,.022),brown,smoothstep(pupil-aa,pupil+.044+aa,r));
-   vec3 white=mix(vec3(.55,.338,.312),vec3(.761,.706,.684),smoothstep(.01,.302,u));
-   white=mix(white,vec3(.481,.351,.338),smoothstep(.554,1.,u));
+   vec3 white=mix(vec3(.55,.338,.312),vec3(.727,.699,.677),smoothstep(.01,.302,u));
+   white=mix(white,vec3(.521,.399,.377),smoothstep(.583,1.,u));
    float tearDuct=exp(-square((u-.076)/.081)-square((v-.53)/.34));
    white=mix(white,vec3(.63,.283,.21),tearDuct*.83);
    float veins=0.;
@@ -68,8 +72,9 @@ const fragmentShader = `
    white*=1.-vec3(.03,.177,.205)*veins*(1.-smoothstep(.11,.33,min(u,1.-u)));
    white*=1.-.085*(1.-smoothstep(.944,1.171,r));
    vec3 c=mix(white,iris,limbus);
-   float occlusion=1.-.546*exp(-5.65*aperture)-.146*exp(-13.*(1.-aperture));
-   c*=occlusion*(.951-.128*evening);
+   float occlusion=1.-.462*exp(-5.41*aperture)-.127*exp(-12.*(1.-aperture));
+   float warm = 1.-.156*pow(abs(2.*u-1.),1.52);
+   c*=occlusion*(.957-.11*evening)*warm;
    c*=1.-.216*shield;
    // Horizon strip and two distinct reflected sources at eye height.
    vec2 cornea=locationPx-gaze*.45-view*14.25;
@@ -79,10 +84,13 @@ const fragmentShader = `
    lamp.x-=lamp.y*.31;
    vec2 reach=abs(lamp);
    float lowpass=aa*14.;
-   float catchlight=(1.-smoothstep(1.46,3.16+lowpass,max(reach.x*.8,reach.y)))*.654;
+   float catchlight=(1.-smoothstep(.86,2.29+lowpass,max(reach.x*.65,reach.y)))*.68;
+   vec2 streak=vec2(lamp.x-4.4,lamp.y+1.12);
+   catchlight+=.36*exp(-dot(streak,streak)*.34);
+   catchlight+=.1*exp(-square((cornea.y-12.+.022*cornea.x*cornea.x)*.524))*limbus;
    catchlight+=.125*exp(-dot(lamp,lamp)*.021);
    vec2 second=cornea+vec2(11.46,5.2);
-   catchlight+=.489*exp(-dot(second,second)*.157);
+   catchlight+=.41*exp(-dot(second,second)*.219);
    c+=vec3(.96,.994,1.)*catchlight*smoothstep(.017,.148,aperture);
    float water=exp(-square((aperture-.952)*24.))*(.65+.19*sin(23.*u)+.14*cos(72.*u));
    c+=vec3(.13,.142,.158)*water*smoothstep(.032,.19,u)*(1.-smoothstep(.68,.95,u));
@@ -110,12 +118,17 @@ export function eyes(parent, eyeline, scale) {
         const n = points.length / 3
         const bulge = edge * Math.sin(Math.PI * v)
         points.push(
-          x * scale * 0.001,
-          (565 - h) * scale * 0.001,
+          physicalX(x * scale, h) * 0.001,
+          vertical(h) * 0.001,
           eyeline(x, h) - 0.000315 - 0.000764 * bulge
         )
         st.push(u, v)
-        region.push(x - centre(s), h - (s > 0 ? 564 : 565))
+        // Evaluate the disk in physical space. A horizontal adjustment to
+        // the socket must not compress the circular iris with the skin UVs.
+        region.push(
+          (physicalX(x * scale, h) - physicalX(centre(s) * scale, 565)) / scale,
+          (vertical(s > 0 ? 568.1 : 568.9) - vertical(h)) / scale
+        )
         if (i && j) ids.push(n - cols - 2, n - 1, n, n, n - cols - 1, n - cols - 2)
       }
   }
@@ -153,8 +166,10 @@ export function eyes(parent, eyeline, scale) {
     gaze.value.set(...fixation(time, look, feeling))
     const light = (cover ? 0.046 : 0) + evening.value * 0.076 + 0.018 * Math.sin(0.914 * time)
     pupil += (light - pupil) * (1 - Math.exp(-dt * 4.67))
-    irisMotion.value.set(...aperture(feeling, shut), pupil)
+    const margin = aperture(feeling, shut, gaze.value.y)
+    irisMotion.value.set(...margin, pupil)
     shield.value = cover ? 1 : 0
     eyes.visible = shut < 0.934
+    return margin
   }
 }

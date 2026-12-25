@@ -33,7 +33,7 @@
 
 ## GLB 재생과 검증
 
-[파일을 다시 불러온 얼굴](screens/climb-asset-face.jpg) · [전신](screens/climb-asset.jpg) · [질주](screens/climb-asset-sprint.jpg) · [규격과 형상 비교](simulation/ascent-asset.json)
+[파일을 다시 불러온 얼굴](screens/climb-asset-face.jpg) · [전신](screens/climb-asset.jpg) · [질주](screens/climb-asset-sprint.jpg) · [규격과 형상 비교](simulation/ascent20-asset.json)
 
 같은 컴퓨터에서 `npm start`를 실행해 둔 다음 아래 명령을 사용한다. Chrome이 필요하다. `models/Haesol-Ascent.glb`는 게임과 분리해 생성하며 초기 다운로드에 포함되지 않는다.
 
@@ -43,7 +43,7 @@ npm run qa -- --ascent --boots=ascent12 --range
 node scripts/stride.mjs docs/simulation/heel-fit12.json --range
 ```
 
-[제작 도구](../scripts/export-glb.js)는 게임에서 생성한 메시를 내보내며, 얼굴의 투영과 홍채 셰이더를 정면 시선의 UV 텍스처로 굽는다. 정점 230,379개와 삼각형 403,922개를 가진 62개 메시가 다시 로드됐다. 관절 계층, 양팔의 스키닝, 얼굴·눈썹 각각의 Focus, Relief, Breath 변형 및 제자리 Walk, Sprint 두 클립을 담았다. 각 클립 31개 변환 채널을 보존했다. 게임 내 실시간 눈동자, 눈꺼풀, 특수 재질, 관성 계산은 뷰어에서 근사하거나 고정한다. 삼각형 수가 많아 원본 GLB는 감상·편집용이다.
+[제작 도구](../scripts/export-glb.js)는 게임에서 생성한 메시를 내보내며, 얼굴의 투영과 홍채 셰이더를 정면 시선의 UV 텍스처로 굽는다. [12판](simulation/ascent12-asset.json)은 정점 230,379개와 삼각형 403,922개를 가진 62개 메시로 구성됐다. 관절 계층, 양팔의 스키닝, 얼굴·눈썹 각각의 Focus, Relief, Breath 변형 및 제자리 Walk, Sprint 두 클립을 담았다. 12판은 각 클립 31개 변환 채널을 보존했다. [20판의 얼굴과 머리](PORTRAIT.md)에서는 머리카락 스킨과 관절 6개를 추가했다. 63개 메시와 삼각형 447,718개로 구성된 [20판 파일 검사](simulation/ascent20-asset.json)에서 각 클립 36개 채널이 유지됐다. 게임 내 실시간 눈동자, 눈꺼풀, 특수 재질, 관성 계산은 뷰어에서 근사하거나 고정한다. 삼각형 수가 많아 원본 GLB는 감상·편집용이다.
 
 연구 자료 재계산은 Figshare의 같은 버전에서 처리된 텍스트 24개를 .tools/pose-ref에 준비한 개발 환경에서 실행할 수 있다.
 

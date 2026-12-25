@@ -1,0 +1,568 @@
+{
+  "description": "Approximate rest-surface design markers. Landmarks on the drawing are estimates. Distances are millimetres, angles are degrees. These are not clinical measurements.",
+  "reference": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7875215/",
+  "crowns": "https://pubmed.ncbi.nlm.nih.gov/28875000/",
+  "upperArch": "Visible enamel area in square mm with parallel projection at 7 samples per mm. Outside counts visible samples beyond the moving lip seam.",
+  "marks": {
+    "Tr": 191,
+    "G": 465,
+    "N": 550,
+    "Pn": 761,
+    "Sn": 831,
+    "Ls": 897,
+    "Stm": 940.5,
+    "Li": 989,
+    "B": 1015,
+    "Pg": 1084,
+    "Me": 1176
+  },
+  "points": {
+    "Tr": [
+      71.80665603154027,
+      -81.74482312691356
+    ],
+    "G": [
+      19.59572111676674,
+      -90.49896913421414
+    ],
+    "N": [
+      2.9399467033369215,
+      -87.31862206919993
+    ],
+    "Pn": [
+      -38.23725155483705,
+      -106.27226928348789
+    ],
+    "Sn": [
+      -51.30374091412806,
+      -89.75020539175055
+    ],
+    "Ls": [
+      -63.32924165094873,
+      -94.28939180326911
+    ],
+    "Stm": [
+      -71.17010652780604,
+      -91.30799928906882
+    ],
+    "Li": [
+      -79.8912387398512,
+      -88.91861997377895
+    ],
+    "B": [
+      -84.57639920211683,
+      -86.25486646295033
+    ],
+    "Pg": [
+      -97.12193117036436,
+      -87.52027318192569
+    ],
+    "Me": [
+      -114.33254205396115,
+      -70.97316447257951
+    ]
+  },
+  "measurements": {
+    "facialHeight": {
+      "value": 186.45,
+      "mean": 187.05,
+      "sd": 8.2
+    },
+    "noseHeight": {
+      "value": 54.3,
+      "mean": 51.88,
+      "sd": 2.74
+    },
+    "lowerFace": {
+      "value": 65.77,
+      "mean": 62.6,
+      "sd": 4.27
+    },
+    "philtrum": {
+      "value": 12.85,
+      "mean": 12.94,
+      "sd": 2.09
+    },
+    "intercanthal": {
+      "value": 36.01,
+      "mean": 36.29,
+      "sd": 3.17
+    },
+    "pupils": {
+      "value": 61.63,
+      "mean": 61.28,
+      "sd": 2.99
+    },
+    "binocular": {
+      "value": 91.16,
+      "mean": 88.81,
+      "sd": 4.11
+    },
+    "aperture": {
+      "value": 9.16,
+      "mean": 9.16,
+      "sd": 1.18
+    },
+    "upperLip": {
+      "value": 8.39,
+      "mean": 6.91,
+      "sd": 1.26
+    },
+    "lowerLip": {
+      "value": 9.04,
+      "mean": 9.58,
+      "sd": 1.41
+    },
+    "bridgeAngle": {
+      "value": 144.47,
+      "mean": 145.61,
+      "sd": 5.02
+    },
+    "noseAngle": {
+      "value": 107.66,
+      "mean": 108.32,
+      "sd": 8.79
+    },
+    "chinAngle": {
+      "value": 144.62,
+      "mean": 143.58,
+      "sd": 10.48
+    }
+  },
+  "checks": 54,
+  "outside": 0,
+  "poses": [
+    {
+      "yaw": 0,
+      "expression": -1,
+      "jaw": 0,
+      "mm2": 0,
+      "outside": 0
+    },
+    {
+      "yaw": 0,
+      "expression": -1,
+      "jaw": 0.1,
+      "mm2": 0,
+      "outside": 0
+    },
+    {
+      "yaw": 0,
+      "expression": -1,
+      "jaw": 0.25,
+      "mm2": 0,
+      "outside": 0
+    },
+    {
+      "yaw": 0,
+      "expression": -1,
+      "jaw": 0.5,
+      "mm2": 3.84,
+      "outside": 0,
+      "min": 939.9381713867188,
+      "max": 940.4005126953125
+    },
+    {
+      "yaw": 0,
+      "expression": -1,
+      "jaw": 0.75,
+      "mm2": 20.47,
+      "outside": 0,
+      "min": 939.5328979492188,
+      "max": 940.461181640625
+    },
+    {
+      "yaw": 0,
+      "expression": -1,
+      "jaw": 1,
+      "mm2": 28.43,
+      "outside": 0,
+      "min": 939.2861328125,
+      "max": 940.28955078125
+    },
+    {
+      "yaw": 0,
+      "expression": 0,
+      "jaw": 0,
+      "mm2": 0,
+      "outside": 0
+    },
+    {
+      "yaw": 0,
+      "expression": 0,
+      "jaw": 0.1,
+      "mm2": 0,
+      "outside": 0
+    },
+    {
+      "yaw": 0,
+      "expression": 0,
+      "jaw": 0.25,
+      "mm2": 0,
+      "outside": 0
+    },
+    {
+      "yaw": 0,
+      "expression": 0,
+      "jaw": 0.5,
+      "mm2": 21.73,
+      "outside": 0,
+      "min": 939.745361328125,
+      "max": 940.8551025390625
+    },
+    {
+      "yaw": 0,
+      "expression": 0,
+      "jaw": 0.75,
+      "mm2": 32.08,
+      "outside": 0,
+      "min": 939.38720703125,
+      "max": 940.5214233398438
+    },
+    {
+      "yaw": 0,
+      "expression": 0,
+      "jaw": 1,
+      "mm2": 43.53,
+      "outside": 0,
+      "min": 939.18212890625,
+      "max": 940.3392944335938
+    },
+    {
+      "yaw": 0,
+      "expression": 1,
+      "jaw": 0,
+      "mm2": 0,
+      "outside": 0
+    },
+    {
+      "yaw": 0,
+      "expression": 1,
+      "jaw": 0.1,
+      "mm2": 0,
+      "outside": 0
+    },
+    {
+      "yaw": 0,
+      "expression": 1,
+      "jaw": 0.25,
+      "mm2": 0,
+      "outside": 0
+    },
+    {
+      "yaw": 0,
+      "expression": 1,
+      "jaw": 0.5,
+      "mm2": 61.55,
+      "outside": 0,
+      "min": 939.5873413085938,
+      "max": 941.3176879882812
+    },
+    {
+      "yaw": 0,
+      "expression": 1,
+      "jaw": 0.75,
+      "mm2": 114.39,
+      "outside": 0,
+      "min": 939.2732543945312,
+      "max": 941.3030395507812
+    },
+    {
+      "yaw": 0,
+      "expression": 1,
+      "jaw": 1,
+      "mm2": 138.98,
+      "outside": 0,
+      "min": 939.0944213867188,
+      "max": 941.2427978515625
+    },
+    {
+      "yaw": -0.6,
+      "expression": -1,
+      "jaw": 0,
+      "mm2": 0,
+      "outside": 0
+    },
+    {
+      "yaw": -0.6,
+      "expression": -1,
+      "jaw": 0.1,
+      "mm2": 0,
+      "outside": 0
+    },
+    {
+      "yaw": -0.6,
+      "expression": -1,
+      "jaw": 0.25,
+      "mm2": 0,
+      "outside": 0
+    },
+    {
+      "yaw": -0.6,
+      "expression": -1,
+      "jaw": 0.5,
+      "mm2": 3.37,
+      "outside": 0,
+      "min": 939.9427490234375,
+      "max": 940.4010620117188
+    },
+    {
+      "yaw": -0.6,
+      "expression": -1,
+      "jaw": 0.75,
+      "mm2": 17.69,
+      "outside": 0,
+      "min": 939.5331420898438,
+      "max": 940.4549560546875
+    },
+    {
+      "yaw": -0.6,
+      "expression": -1,
+      "jaw": 1,
+      "mm2": 25.1,
+      "outside": 0,
+      "min": 939.2960205078125,
+      "max": 940.2645263671875
+    },
+    {
+      "yaw": -0.6,
+      "expression": 0,
+      "jaw": 0,
+      "mm2": 0,
+      "outside": 0
+    },
+    {
+      "yaw": -0.6,
+      "expression": 0,
+      "jaw": 0.1,
+      "mm2": 0,
+      "outside": 0
+    },
+    {
+      "yaw": -0.6,
+      "expression": 0,
+      "jaw": 0.25,
+      "mm2": 0,
+      "outside": 0
+    },
+    {
+      "yaw": -0.6,
+      "expression": 0,
+      "jaw": 0.5,
+      "mm2": 18.63,
+      "outside": 0,
+      "min": 939.7465209960938,
+      "max": 940.84033203125
+    },
+    {
+      "yaw": -0.6,
+      "expression": 0,
+      "jaw": 0.75,
+      "mm2": 28.65,
+      "outside": 0,
+      "min": 939.3961791992188,
+      "max": 940.4955444335938
+    },
+    {
+      "yaw": -0.6,
+      "expression": 0,
+      "jaw": 1,
+      "mm2": 39.02,
+      "outside": 0,
+      "min": 939.1792602539062,
+      "max": 940.2928466796875
+    },
+    {
+      "yaw": -0.6,
+      "expression": 1,
+      "jaw": 0,
+      "mm2": 0,
+      "outside": 0
+    },
+    {
+      "yaw": -0.6,
+      "expression": 1,
+      "jaw": 0.1,
+      "mm2": 0,
+      "outside": 0
+    },
+    {
+      "yaw": -0.6,
+      "expression": 1,
+      "jaw": 0.25,
+      "mm2": 0,
+      "outside": 0
+    },
+    {
+      "yaw": -0.6,
+      "expression": 1,
+      "jaw": 0.5,
+      "mm2": 51.76,
+      "outside": 0,
+      "min": 939.587890625,
+      "max": 941.31640625
+    },
+    {
+      "yaw": -0.6,
+      "expression": 1,
+      "jaw": 0.75,
+      "mm2": 95.86,
+      "outside": 0,
+      "min": 939.2739868164062,
+      "max": 941.2727661132812
+    },
+    {
+      "yaw": -0.6,
+      "expression": 1,
+      "jaw": 1,
+      "mm2": 116.1,
+      "outside": 0,
+      "min": 939.0925903320312,
+      "max": 941.2240600585938
+    },
+    {
+      "yaw": 0.6,
+      "expression": -1,
+      "jaw": 0,
+      "mm2": 0,
+      "outside": 0
+    },
+    {
+      "yaw": 0.6,
+      "expression": -1,
+      "jaw": 0.1,
+      "mm2": 0,
+      "outside": 0
+    },
+    {
+      "yaw": 0.6,
+      "expression": -1,
+      "jaw": 0.25,
+      "mm2": 0,
+      "outside": 0
+    },
+    {
+      "yaw": 0.6,
+      "expression": -1,
+      "jaw": 0.5,
+      "mm2": 2.98,
+      "outside": 0,
+      "min": 939.9437255859375,
+      "max": 940.4010009765625
+    },
+    {
+      "yaw": 0.6,
+      "expression": -1,
+      "jaw": 0.75,
+      "mm2": 17.18,
+      "outside": 0,
+      "min": 939.532470703125,
+      "max": 940.4677734375
+    },
+    {
+      "yaw": 0.6,
+      "expression": -1,
+      "jaw": 1,
+      "mm2": 24.69,
+      "outside": 0,
+      "min": 939.291748046875,
+      "max": 940.297119140625
+    },
+    {
+      "yaw": 0.6,
+      "expression": 0,
+      "jaw": 0,
+      "mm2": 0,
+      "outside": 0
+    },
+    {
+      "yaw": 0.6,
+      "expression": 0,
+      "jaw": 0.1,
+      "mm2": 0,
+      "outside": 0
+    },
+    {
+      "yaw": 0.6,
+      "expression": 0,
+      "jaw": 0.25,
+      "mm2": 0,
+      "outside": 0
+    },
+    {
+      "yaw": 0.6,
+      "expression": 0,
+      "jaw": 0.5,
+      "mm2": 17.39,
+      "outside": 0,
+      "min": 939.7467041015625,
+      "max": 940.8579711914062
+    },
+    {
+      "yaw": 0.6,
+      "expression": 0,
+      "jaw": 0.75,
+      "mm2": 27.06,
+      "outside": 0,
+      "min": 939.3982543945312,
+      "max": 940.5608520507812
+    },
+    {
+      "yaw": 0.6,
+      "expression": 0,
+      "jaw": 1,
+      "mm2": 36.51,
+      "outside": 0,
+      "min": 939.1863403320312,
+      "max": 940.3818359375
+    },
+    {
+      "yaw": 0.6,
+      "expression": 1,
+      "jaw": 0,
+      "mm2": 0,
+      "outside": 0
+    },
+    {
+      "yaw": 0.6,
+      "expression": 1,
+      "jaw": 0.1,
+      "mm2": 0,
+      "outside": 0
+    },
+    {
+      "yaw": 0.6,
+      "expression": 1,
+      "jaw": 0.25,
+      "mm2": 0,
+      "outside": 0
+    },
+    {
+      "yaw": 0.6,
+      "expression": 1,
+      "jaw": 0.5,
+      "mm2": 51.51,
+      "outside": 0,
+      "min": 939.5847778320312,
+      "max": 941.31640625
+    },
+    {
+      "yaw": 0.6,
+      "expression": 1,
+      "jaw": 0.75,
+      "mm2": 93.39,
+      "outside": 0,
+      "min": 939.2737426757812,
+      "max": 941.3251342773438
+    },
+    {
+      "yaw": 0.6,
+      "expression": 1,
+      "jaw": 1,
+      "mm2": 112.69,
+      "outside": 0,
+      "min": 939.0955810546875,
+      "max": 941.279052734375
+    }
+  ]
+}

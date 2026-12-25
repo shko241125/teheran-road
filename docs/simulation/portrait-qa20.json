@@ -1,0 +1,122 @@
+{
+  "version": "159.0.8154.113",
+  "timing": [],
+  "checks": [
+    "3D neutral, full blink, articulation with relief, concentration, ear and hairline"
+  ],
+  "result": [
+    {
+      "name": "portrait-front",
+      "fps": 60,
+      "quality": 2,
+      "paused": true,
+      "draws": 32,
+      "triangles": 289386,
+      "x": 82.67195104991688,
+      "z": 2477,
+      "a": 0.031002531190756508,
+      "v": 0,
+      "stage": 0,
+      "walk": false
+    },
+    {
+      "name": "portrait-gaze",
+      "fps": 60,
+      "quality": 2,
+      "paused": true,
+      "draws": 28,
+      "triangles": 272726,
+      "x": 82.67195104991688,
+      "z": 2477,
+      "a": 0.031002531190756508,
+      "v": 0,
+      "stage": 0,
+      "walk": false
+    },
+    {
+      "name": "portrait-half",
+      "fps": 60,
+      "quality": 2,
+      "paused": true,
+      "draws": 28,
+      "triangles": 272726,
+      "x": 82.67195104991688,
+      "z": 2477,
+      "a": 0.031002531190756508,
+      "v": 0,
+      "stage": 0,
+      "walk": false
+    },
+    {
+      "name": "portrait-blink",
+      "fps": 60,
+      "quality": 2,
+      "paused": true,
+      "draws": 31,
+      "triangles": 284906,
+      "x": 82.67195104991688,
+      "z": 2477,
+      "a": 0.031002531190756508,
+      "v": 0,
+      "stage": 0,
+      "walk": false
+    },
+    {
+      "name": "portrait-reply",
+      "fps": 60,
+      "quality": 2,
+      "paused": true,
+      "draws": 32,
+      "triangles": 289386,
+      "x": 82.67195104991688,
+      "z": 2477,
+      "a": 0.031002531190756508,
+      "v": 0,
+      "stage": 0,
+      "walk": false
+    },
+    {
+      "name": "portrait-radio",
+      "fps": 60,
+      "quality": 2,
+      "paused": true,
+      "draws": 32,
+      "triangles": 289386,
+      "x": 82.67195104991688,
+      "z": 2477,
+      "a": 0.031002531190756508,
+      "v": 0,
+      "stage": 0,
+      "walk": false
+    },
+    {
+      "name": "portrait-brow",
+      "fps": 60,
+      "quality": 2,
+      "paused": true,
+      "draws": 32,
+      "triangles": 294626,
+      "x": 82.67195104991688,
+      "z": 2477,
+      "a": 0.031002531190756508,
+      "v": 0,
+      "stage": 0,
+      "walk": false
+    },
+    {
+      "name": "portrait-ear",
+      "fps": 60,
+      "quality": 2,
+      "paused": true,
+      "draws": 33,
+      "triangles": 295430,
+      "x": 82.67195104991688,
+      "z": 2477,
+      "a": 0.031002531190756508,
+      "v": 0,
+      "stage": 0,
+      "walk": false
+    }
+  ],
+  "errors": []
+}

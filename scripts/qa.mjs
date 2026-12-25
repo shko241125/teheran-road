@@ -34,7 +34,11 @@ import { showcaseQA, onlineQA } from './showcase-qa.mjs'
 import { startQA } from './start-qa.mjs'
 import { gtQA } from './gt-qa.mjs'
 import { coachProfile } from './coach-profile.mjs'
+import { headStudy } from './head-study.mjs'
+import { hairQA } from './hair-qa.mjs'
 const suites = {
+  hair: hairQA,
+  headStudy,
   coach: coachProfile,
   gt: gtQA,
   turns: turnsQA,
@@ -261,7 +265,7 @@ async function driveBranch(p, route) {
   }, route)
 }
 try {
-  const suite = { open, snap, checks, browser }
+  const suite = { open, snap, checks, browser, measure }
   if (testName) await suites[testName](suite)
   else {
     await skyQA(suite)

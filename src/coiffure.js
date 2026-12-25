@@ -1,43 +1,10 @@
 import * as T from 'three'
-import { skinPoint } from './face.js'
+import { skinPoint, profile, scale, smooth } from './cranium.js'
 import { hash } from './world.js'
 import { clamp } from './sim.js'
-const { sin, cos, PI, abs } = Math
+import { rootDepth } from './hairline.js'
+const { sin, cos, PI } = Math
 
-// Circumferential landmarks on the *same* surface as the skin. A straight
-// trimmed ellipsoid left a triangular opening at the temples.
-const arc = [
-  [0, 124],
-  [0.19, 136],
-  [0.43, 141],
-  [0.65, 165],
-  [0.8, 196],
-  [0.97, 249],
-  [1.093, 314],
-  [1.16, 378],
-  [1.205, 436],
-  [1.223, 520],
-  [1.262, 608],
-  [1.315, 571],
-  [1.409, 514],
-  [1.55, 482],
-  [1.677, 503],
-  [1.765, 551],
-  [1.792, 658],
-  [1.875, 740],
-  [2.038, 823],
-  [2.37, 901],
-  [2.66, 944],
-  [Math.PI, 955],
-]
-function rootDepth(angle) {
-  const a = abs(angle)
-  let i = 1
-  while (i < arc.length - 1 && a > arc[i][0]) i++
-  const [x, y] = arc[i - 1],
-    [x1, y1] = arc[i]
-  return y + ((a - x) / (x1 - x)) * (y1 - y) + 3.6 * sin(angle * 23) + 2.7 * cos(angle * 31.6)
-}
 // A continuous family of swept curves from forehead, temples and nape
 // to one common tie. Use ellipsoid angles so no chord cuts into the skull.
 function lock(angle, h) {
@@ -57,15 +24,39 @@ function lock(angle, h) {
     const amp = (1.026 + swell * (1 - t)) * ease + r0 * (1 - ease) + extra
     const stand = amp * sin(bend)
     const rise = 0.009 * sin(PI * t) * Math.max(0, cos(angle))
-    return [
-      0.079 * stand * sin(phase),
+    let x = 0.079 * stand * sin(phase)
+    let z = 0.006 - 0.112 * amp * cos(bend)
+    const y =
       0.004 +
-        0.126 * stand * cos(phase) +
-        rise * 0.47 -
-        0.037 * t ** 3 +
-        0.017 * Math.max(0, -Math.cos(phase)) * Math.sin(Math.PI * t),
-      0.006 - 0.112 * amp * cos(bend),
-    ]
+      0.126 * stand * cos(phase) +
+      rise * 0.47 -
+      0.037 * t ** 3 +
+      0.017 * Math.max(0, -Math.cos(phase)) * Math.sin(Math.PI * t)
+    // Above the ear, the cranium is broader than a swept ellipsoid.
+    // Solve for the exterior envelope at each section, preserving each
+    // fibre's height over it. Ease into the anchor to avoid a socket.
+    if (y > 0.022 && y < 0.129) {
+      const h = 565 - (y * 1000 + 1.27 * Math.exp(-(((y - 0.071) / 0.022) ** 2))) / scale
+      const [w, front, back] = profile(h)
+      const height = 0.0031 + 0.056 * swell + 0.092 * extra
+      const lateral = Math.abs(x) / (0.001 * w * scale + height)
+      const along = z / (0.001 * (z > 0 ? back : front) + height)
+      const norm = lateral ** (z > 0 ? 2 : 2.31) + along * along
+      const gain = Math.min(1.58, 1 / Math.sqrt(Math.max(1e-6, norm))) - 1
+      const fit = 0.5 * (gain + Math.sqrt(gain * gain + 0.0016))
+      const edge =
+        smooth(Math.min(1, t * 9.3)) *
+        smooth(Math.min(1, (y - 0.022) / 0.034)) *
+        smooth(Math.min(1, (0.129 - y) / 0.018))
+      x *= 1 + edge * fit
+      z *= 1 + edge * fit
+    }
+    // Press the gathered hair behind the helix. Use a continuous falloff
+    // around the front and top of the ear instead of clipping whole locks.
+    const under =
+      smooth(clamp((0.021 - y) / 0.013, 0, 1)) * smooth(clamp((0.031 - Math.abs(z - 0.002)) / 0.015, 0, 1))
+    x -= Math.sign(x) * under * Math.max(0, Math.abs(x) - 0.0712)
+    return [x, y, z]
   }
 }
 let scalp
@@ -73,8 +64,8 @@ function crown() {
   const pos = [],
     uv = [],
     indices = []
-  const rings = 234,
-    steps = 34
+  const rings = 287,
+    steps = 44
   for (let i = 0; i <= rings; i++) {
     const az = ((2 * i) / rings - 1) * PI
     const sweep = lock(az, rootDepth(az))
@@ -144,8 +135,8 @@ export function coiffure(hair, roots) {
   hair.add(new T.Mesh(g, m))
   // Sweep a group of tapered filaments over the scalp. Temple wisps start
   // slightly below the main edge and enter along the tangent, not radially.
-  for (let i = 0; i < 348; i++) {
-    const a = (((i + hash(i + 191) * 0.97) / 348) * 2 - 1) * PI
+  for (let i = 0; i < 367; i++) {
+    const a = (((i + hash(i + 191) * 0.97) / 367) * 2 - 1) * PI
     const r = hash(121 + i * 17.3),
       b = hash(34 + i * 91),
       w = hash(915 + i)
@@ -167,7 +158,7 @@ export function coiffure(hair, roots) {
     }
     roots.line(
       points,
-      wispy ? 0.00011 + 0.00011 * b : 0.00028 + 0.00054 * w,
+      wispy ? 0.00011 + 0.00011 * b : 0.000184 + 0.000323 * w,
       0.18,
       0.028,
       null,

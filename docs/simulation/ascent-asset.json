@@ -1,41 +1,41 @@
 {
-  "bytes": 16357556,
+  "bytes": 18227720,
   "original": {
-    "meshes": 62,
-    "vertices": 230379,
-    "triangles": 403922,
+    "meshes": 63,
+    "vertices": 253158,
+    "triangles": 447718,
     "morphs": 6,
-    "skins": 2,
+    "skins": 3,
     "mm": [
       558,
       1700,
-      701
+      703
     ]
   },
   "restored": {
-    "meshes": 62,
-    "vertices": 230379,
-    "triangles": 403922,
+    "meshes": 63,
+    "vertices": 253158,
+    "triangles": 447718,
     "morphs": 6,
-    "skins": 2,
+    "skins": 3,
     "mm": [
       558,
       1700,
-      701
+      703
     ]
   },
   "channels": [
     {
       "name": "Walk",
       "duration": 0.6072340607643127,
-      "tracks": 31,
-      "moving": 89
+      "tracks": 36,
+      "moving": 95
     },
     {
       "name": "Sprint",
       "duration": 0.4913385808467865,
-      "tracks": 31,
-      "moving": 89
+      "tracks": 36,
+      "moving": 95
     }
   ],
   "validation": {

@@ -46,7 +46,7 @@ export async function modelQA({ open, checks }) {
   } else {
     assert.equal(data.channels.length, 2)
     assert.equal(data.original.morphs, 6)
-    assert.equal(data.original.skins, 2)
+    assert.equal(data.original.skins, 3)
     assert.ok(data.channels.every((c) => c.moving > 16 && c.tracks > 15))
   }
   const target = resolve(workspace, 'models', name)
@@ -61,6 +61,17 @@ export async function modelQA({ open, checks }) {
   console.log('Khronos GLB validation', numErrors, numWarnings, numInfos, problems.slice(0, 2))
   assert.equal(numErrors + numWarnings, 0)
   const json = JSON.parse(binary.toString('utf8', 20, 20 + binary.readUInt32LE(12)))
+  if (!vehicle) {
+    const rig = json.skins.find((s) => s.joints.length === 6)
+    assert.ok(rig, 'bound hair must retain all six joints')
+    for (const clip of json.animations) {
+      const animated = new Set(
+        clip.channels.filter((c) => c.target.path === 'rotation').map((c) => c.target.node)
+      )
+      // The tie itself follows the head, with five secondary hinges.
+      assert.equal(rig.joints.filter((j) => animated.has(j)).length, 5)
+    }
+  }
   assert.ok((json.images || []).every((image) => !image.uri && image.bufferView != null))
   assert.ok(json.buffers.every((b) => !b.uri))
   const views = gt
@@ -70,6 +81,7 @@ export async function modelQA({ open, checks }) {
       : {
           'climb-asset': [1.41, 1.22, -3.57, 0.879],
           'climb-asset-face': [0.216, 1.559, -0.733, 1.536],
+          'head20-asset-hair': [-0.533, 1.6, 0.59, 1.422, 1, 0.17],
           'climb-asset-step': [3.65, 1.54, -1.62, 0.875, 0, 0.27],
           'climb-asset-sprint': [-3.7, 1.1, -1.59, 0.875, 1, 0.35],
         }

@@ -8,7 +8,7 @@ const signature = `
  uniform float cover;
  uniform float field;
  uniform vec2 expression;
- varying vec3 outline;
+ varying vec4 outline;
  varying vec3 mm;
  float cellhash(vec2 p) {
    vec3 q=fract(p.xyx*vec3(.1073,.1031,.0973));
@@ -31,18 +31,22 @@ const tint = `
  float h=outline.y;
  float ax=abs(mm.x);
  float cheek=smoothstep(786.,1040.,h);
- float side=1.-smoothstep(.25+.14*cheek,.48+.19*cheek,outline.x);
- float hairline=mix(516.,272.,smoothstep(.09,.788,outline.x));
- hairline+=9.*sin(mm.y*.24+mm.x*.21);
- float hair=1.-smoothstep(hairline-89.,hairline+41.,h);
+ float side=1.-smoothstep(.21+.075*cheek,.51+.27*cheek,outline.x);
+ float temple=smoothstep(.03,.31,outline.x)*(1.-smoothstep(.32,.71,outline.x));
+ float trace=mm.y-.084*mm.z+.0015*mm.z*mm.z;
+ float flock=pore(vec2(trace*2.63,mm.z*.17))-.5;
+ float hairline=outline.w+12.+11.*sin(mm.y*.284+mm.z*.24)+31.*flock;
+ float hair=1.-smoothstep(hairline-41.,hairline+49.+22.*temple,h);
  // The temporal hairline runs behind the ear. Pigment and occlusion
  // change gradually so the skin can be lit from the back or side.
  float edge=smoothstep(-.05,.25,outline.x);
  vec3 sideSkin=mix(vec3(.337,.138,.089),vec3(.503,.246,.161),edge);
  float warmth=patchAt(vec2((ax-45.)/27.,(h-727.)/143.));
- sideSkin*=1.-.24*smoothstep(906.,1160.,h);
- vec3 mid=mix(sideSkin,vec3(.022,.012,.014),hair);
- diffuseColor.rgb=mix(diffuseColor.rgb,mid,side);
+ sideSkin*=1.-.28*smoothstep(888.,1151.,h);
+ float earpad=patchAt(vec2((mm.y+19.)/27.,(mm.z-3.)/16.8));
+ sideSkin*=1.-.48*earpad;
+ vec3 mid=mix(sideSkin,vec3(.015,.009,.012)*(.91+flock*.91),hair);
+ diffuseColor.rgb=mix(diffuseColor.rgb,mid,max(side,hair*(1.-smoothstep(.38,.58,outline.x))));
  float brow=smoothstep(345.,726.,h);
  diffuseColor.rgb*=1.-cover*(.29-.29*brow);
  float skinOnly=(1.-hair)*smoothstep(-.64,.12,outline.x);
@@ -84,7 +88,7 @@ const tint = `
  diffuseColor.rgb*=1.-socket*(browOcclusion*(.075+.185*focus)+nostrils*.67+dimple*(.18+.38*smile));
  diffuseColor.rgb*=1.+vec3(.084,-.05,-.058)*mouth;
  // Mouth cavity is a narrow strip between the two actual lip ridges.
- // A crescent of the upper teeth appears only on an open syllable.
+ // The static upper arch behind the lining is real geometry.
  float creasePath=14.46+.083*(h-788.)-.00021*(h-808.)*(h-808.);
  float fold=patchAt(vec2((ax-creasePath)/1.13,(h-867.)/83.));
  float foldShadow=patchAt(vec2((ax-creasePath+.78)/2.75,(h-873.)/85.));
@@ -98,9 +102,8 @@ const tint = `
  diffuseColor.rgb*=1.-.26*jaw;
  float gap=smoothstep(.12,.74,inner);
  vec3 oral=mix(vec3(.059,.011,.014),vec3(.018,.003,.006),smoothstep(.16,.87,inner));
- float tooth=smoothstep(.52,.87,expression.y)*(1.-smoothstep(9.8,15.2,ax))
-   *(1.-smoothstep(940.,940.67,h))*smoothstep(938.9,939.6,h);
- oral=mix(oral,vec3(.315,.246,.206)*(.915+.085*cos(mm.x*.818+3.14)),tooth);
+ float tongue=patchAt(vec2((h-941.18)*2.06,ax/9.96))*smoothstep(.33,.94,expression.y);
+ oral+=vec3(.063,.009,.012)*tongue;
  diffuseColor.rgb=mix(diffuseColor.rgb,oral,gap);
 `
 const surface = `
@@ -162,7 +165,7 @@ export function skinSurface(field = false) {
     s.uniforms.field = { value: field ? 1 : 0 }
     s.uniforms.expression = expression
     s.vertexShader =
-      'attribute vec3 land; varying vec3 outline; varying vec3 mm;\n' +
+      'attribute vec4 land; varying vec4 outline; varying vec3 mm;\n' +
       s.vertexShader.replace(
         '#include <begin_vertex>',
         '#include <begin_vertex>\noutline=land;mm=position*1000.;'

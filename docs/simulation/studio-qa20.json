@@ -1,0 +1,10 @@
+{
+  "version": "159.0.8154.113",
+  "timing": [],
+  "checks": [
+    "Partial GLB retry, in-flight switch cancellation, new visit without a stale model",
+    "3D studio web and self-contained HTML, portrait and landscape, motion, camera, paint, morph targets, files and requests"
+  ],
+  "result": [],
+  "errors": []
+}

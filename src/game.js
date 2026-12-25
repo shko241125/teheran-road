@@ -1110,9 +1110,9 @@ function frame(now) {
       requestAnimationFrame(fillDistrict)
     }
     const studio = new URLSearchParams(location.search).get('studio')
-    if (studio === 'ascent') {
+    if (studio === 'ascent' || studio === 'haesol' || studio === 'eyes') {
       openGarage(true)
-      garage.previewAscent()
+      garage.previewCharacter(studio)
     } else if (studio === 'haetae') openGarage(false, 0)
     else if (studio === 'seolho' || studio === 'pair') openGarage(false, 2, studio === 'pair')
   }

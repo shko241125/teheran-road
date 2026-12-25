@@ -1,3 +1,5 @@
+import { weightsAt } from './hair-motion.js'
+import { tieHair, strandSurface } from './hair-rig.js'
 import { pinnae } from './pinna.js'
 import { coiffure } from './coiffure.js'
 import * as T from 'three'
@@ -27,7 +29,11 @@ function shell(panel, nu, nv) {
   g.computeVertexNormals()
   return g
 }
-function strands() {
+function strands(moving = false) {
+  const joint = [],
+    weight = [],
+    fibre = [],
+    wisp = []
   const p = [],
     norm = [],
     tint = [],
@@ -36,30 +42,39 @@ function strands() {
   function line(points, base, root = 0.92, tip = 0.015, color = null, w = 1.17, res = 12, rad = 6) {
     const path = curve(points),
       fs = path.computeFrenetFrames(res, false)
+    const distance = path.getLength()
     let origin = p.length / 3
     id++
     const col = new T.Color(color || colors[Math.floor(hash(id * 18) * colors.length)])
+    const hue = hash(id * 74.31)
     for (let i = 0; i <= res; i++) {
       const t = i / res,
         r = base * (root + (0.99 - root) * Math.sin(Math.PI * t)) * (1 - (1 - tip) * t ** 2.62)
       const a = path.getPointAt(t),
         n = fs.normals[i],
         b = fs.binormals[i]
+      const strand = fs.tangents[i]
+      const link = moving ? weightsAt(t * distance) : null
       for (let j = 0; j < rad; j++) {
         const angle = (j * 2 * Math.PI) / rad,
           cs = Math.cos(angle),
           sn = Math.sin(angle)
-        const l = n
-          .clone()
-          .multiplyScalar(cs / w)
-          .addScaledVector(b, sn)
-          .normalize()
-        const v = a
-          .clone()
-          .addScaledVector(n, cs * r * w)
-          .addScaledVector(b, sn * r)
-        p.push(v.x, v.y, v.z)
-        norm.push(l.x, l.y, l.z)
+        const dx = cs / w,
+          width = cs * r * w,
+          depth = sn * r
+        const gain = 1 / Math.sqrt(dx * dx + sn * sn)
+        p.push(
+          a.x + n.x * width + b.x * depth,
+          a.y + n.y * width + b.y * depth,
+          a.z + n.z * width + b.z * depth
+        )
+        norm.push((n.x * dx + b.x * sn) * gain, (n.y * dx + b.y * sn) * gain, (n.z * dx + b.z * sn) * gain)
+        fibre.push(strand.x, strand.y, strand.z, hue)
+        wisp.push(cs, sn, t)
+        if (moving) {
+          joint.push(link[0], link[1], 0, 0)
+          weight.push(1 - link[2], link[2], 0, 0)
+        }
         const m = 0.61 + 0.34 * t + 0.19 * hash(id * 34 + j)
         tint.push(col.r * m, col.g * m, col.b * m)
         if (i) {
@@ -79,12 +94,14 @@ function strands() {
     ])
       g.setAttribute(k, new T.Float32BufferAttribute(v, 3))
     g.setIndex(index)
-    const mat = new T.MeshPhongMaterial({
-      vertexColors: true,
-      shininess: 17,
-      specular: 0x28202d,
-      side: T.DoubleSide,
-    })
+    g.setAttribute('fibre', new T.Float32BufferAttribute(fibre, 4))
+    g.setAttribute('wisp', new T.Float32BufferAttribute(wisp, 3))
+    const mat = strandSurface()
+    if (moving) {
+      g.setAttribute('skinIndex', new T.Uint16BufferAttribute(joint, 4))
+      g.setAttribute('skinWeight', new T.Float32BufferAttribute(weight, 4))
+      return tieHair(parent, g, mat)
+    }
     const m = mesh(parent, g, mat)
     m.userData.keep = true
     return m
@@ -94,7 +111,7 @@ function strands() {
 function hair(parent, field = false) {
   const hair = group(parent)
   const roots = strands(),
-    tail = strands()
+    tail = strands(true)
   coiffure(hair, roots)
   // Short flyaways from two separate temple anchors. The asymmetric forelock
   // leaves the radio on her right clear and follows the head even on a dive.
@@ -133,49 +150,49 @@ function hair(parent, field = false) {
   // with the head as its rest frame. Separate strands taper into flyaways.
   const pony = group(parent)
   pony.position.set(0, field ? -0.012 : -0.033, 0.111)
-  for (let i = 0; i < 62; i++) {
+  // Tied locks share a centreline but fan, twist and taper at different
+  // rates. The narrow surface filaments soften the silhouette at the tie.
+  const layers = 48
+  for (let i = 0; i < layers + 112; i++) {
+    const fine = i >= layers
     const a = i * 2.39995,
-      cs = Math.cos(a),
-      sn = Math.sin(a),
-      r = Math.sqrt((i + 1) / 62)
-    const d = hash(i + 231),
-      f = hash(i * 9 - 12)
+      b = hash(i + 614),
+      f = hash(i * 9 - 12),
+      d = hash(i + 231)
+    const r = fine ? 1.05 + 0.226 * b : Math.sqrt((i + 1) / layers)
+    const roll = 0.32 * (d - 0.37)
+    const bow = 0.002 + 0.007 * b
+    const offset = (Math.sin(a) * 0.5 + 0.5) * 0.58 + 0.42 * f
+    const points = [
+      [0, 0, 0, 0.013, 0.014],
+      [0.007, 0.007, 0.031, 0.018, 0.019],
+      [0.018, 0.013, 0.061, 0.026, 0.03],
+      [0.043, -0.018, 0.116, 0.034, 0.036],
+      [0.066, -0.082, 0.159, 0.038, 0.034],
+      [0.07, -0.144, 0.19, 0.033, 0.043],
+      [0.055, -0.207, 0.206, 0.037, 0.039],
+      [0.024 + f * 0.03, -0.238 - d * 0.079, 0.213 + 0.031 * b, 0.039, 0.044],
+    ].map(([x, y, z, rx, ry], j) => {
+      const t = j / 7
+      const angle = a + roll * j + 0.23 * Math.sin(t * 6.4 + f)
+      const cs = Math.cos(angle) * r,
+        sn = Math.sin(angle) * r
+      const shake = bow * t * Math.sin(11 * t + a)
+      return [
+        x + rx * cs + shake,
+        y + ry * sn * (1 - t * t * 0.9) - offset * 0.013 * t * t,
+        z + ry * sn * t + shake * 0.44,
+      ]
+    })
     tail.line(
-      [
-        [cs * 0.015 * r, sn * 0.018 * r, 0],
-        [0.016 + cs * 0.028 * r, 0.013 + sn * 0.033 * r, 0.053],
-        [0.041 + cs * 0.037 * r, -0.018 + sn * 0.035 * r, 0.116],
-        [0.07 + cs * 0.043 * r, -0.086 + sn * 0.034 * r, 0.156],
-        [0.072 + cs * 0.035 * r, -0.137 + sn * 0.044 * r, 0.192],
-        [0.032 + cs * 0.039 * r + f * 0.032, -0.201 - d * 0.085, 0.224 + sn * 0.041 * r],
-      ],
-      0.005 + f * 0.009,
-      0.51,
-      0.02,
-      null,
-      1.39,
-      18,
-      6
-    )
-  }
-  for (let i = 0; i < 40; i++) {
-    const s = hash(i + 75) - 0.5,
-      f = hash(i * 7)
-    tail.line(
-      [
-        [0, 0, 0.009],
-        [s * 0.063 + 0.019, 0.03, 0.079],
-        [s * 0.141 + 0.077, -0.013 - f * 0.051, 0.156],
-        [0.079 + s * 0.11, -0.152, 0.242 + s * 0.077],
-        [s * 0.134 + 0.03, -0.19 - f * 0.144, 0.205 + 0.076 * f],
-      ],
-      0.00032 + f * 0.00049,
-      1,
-      0.001,
-      null,
-      1.09,
-      18,
-      4
+      points,
+      fine ? 0.000169 + f * 0.000465 : 0.00624 + 0.0054 * f,
+      fine ? 0.31 : 0.535,
+      0.009,
+      i % 19 === 11 ? 0x4a2824 : null,
+      fine ? 1.1 : 1.358,
+      fine ? 22 : 32,
+      fine ? 4 : 7
     )
   }
   if (field) {
@@ -213,29 +230,27 @@ function hair(parent, field = false) {
       t.rotation.y = 0.16
     }
   }
-  tail.make(pony)
-  oval(pony, 0, 0.001, 0.013, 0.029, 0.027, 0.016, 0x603d31)
-  oval(pony, 0, 0.001, 0.018, 0.028, 0.026, 0.012, 0xe79145)
+  const motion = tail.make(pony)
+  oval(pony, 0.003, 0.004, 0.013, 0.0248, 0.0242, 0.018, 0x461f20)
+  for (let i = 0; i < 6; i++) {
+    const thread = mesh(
+      pony,
+      new T.TorusGeometry(0.0208 + 0.0004 * i, 0.00269, 9, 46),
+      material(i === 1 || i === 5 ? 0xbd5b28 : i % 2 ? 0x522b25 : 0x713929),
+      0.0011 * i,
+      0.0015 + 0.00131 * i,
+      0.002 + 0.0046 * i
+    )
+    thread.rotation.set(-0.193, 0.164 + 0.091 * Math.sin(i * 3.23), 0)
+    thread.scale.y = 0.963
+  }
   bake(pony)
-  let swing = 0,
-    rate = 0,
-    nod = 0,
-    velocity = 0
   return function (t, dt, gait, amp, yaw, crouch) {
-    let left = Math.min(0.094, dt)
-    while (left > 0) {
-      const d = Math.min(left, 0.011)
-      const target =
-        -yaw * 0.57 + Math.sin(gait - 0.96) * 0.218 * amp + 0.028 * Math.sin(t * 2.31) + 0.31 * crouch
-      rate += ((target - swing) * 123 - rate * 12) * d
-      swing += rate * d
-      const pitch =
-        Math.sin(gait * 2 - 1) * 0.204 * amp - 0.04 * Math.cos(t * 2) - 0.252 * amp - 0.32 * crouch
-      velocity += ((pitch - nod) * 167 - velocity * 15) * d
-      nod += velocity * d
-      left -= d
-    }
-    pony.rotation.set(nod, swing, 0, 'YXZ')
+    const side =
+      -yaw * 0.503 + Math.sin(gait - 0.96) * 0.211 * amp + 0.031 * Math.sin(t * 2.31) + 0.27 * crouch
+    const pitch =
+      Math.sin(gait * 2 - 1) * 0.185 * amp - 0.028 * Math.cos(t * 2) - 0.207 * amp - 0.289 * crouch
+    motion(dt, side, pitch)
   }
 }
 function helmet(parent) {
@@ -365,8 +380,8 @@ export function createHead(parent, field = false) {
   const ears = group(parent),
     radio = group(parent)
   for (const s of [-1, 1]) {
-    oval(ears, s * 0.0776, -0.039, -0.0039, 0.00185, 0.00235, 0.00208, 0xe9b671)
-    oval(ears, s * 0.07854, -0.03864, -0.004, 0.00133, 0.00148, 0.00145, 0xffe9cb)
+    oval(ears, s * 0.07688, -0.039, -0.0039, 0.00185, 0.00235, 0.00208, 0xe9b671)
+    oval(ears, s * 0.07789, -0.03864, -0.004, 0.00133, 0.00148, 0.00145, 0xffe9cb)
   }
   pinnae(parent)
   const comm = 0x151523

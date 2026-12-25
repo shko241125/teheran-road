@@ -1,0 +1,159 @@
+{
+  "version": "159.0.8154.113",
+  "timing": [
+    {
+      "name": "studio haesol",
+      "width": 1432,
+      "height": 932,
+      "frames": 150,
+      "avgFPS": 60,
+      "p50ms": 16.7,
+      "p95ms": 16.7,
+      "quality": 2
+    },
+    {
+      "name": "street sprint haesol",
+      "width": 1432,
+      "height": 932,
+      "frames": 150,
+      "avgFPS": 60,
+      "p50ms": 16.7,
+      "p95ms": 16.8,
+      "quality": 2
+    },
+    {
+      "name": "studio eyes",
+      "width": 844,
+      "height": 390,
+      "frames": 150,
+      "avgFPS": 60,
+      "p50ms": 16.7,
+      "p95ms": 16.8,
+      "quality": 1
+    },
+    {
+      "name": "studio ascent",
+      "width": 844,
+      "height": 390,
+      "frames": 150,
+      "avgFPS": 60,
+      "p50ms": 16.7,
+      "p95ms": 16.8,
+      "quality": 1
+    },
+    {
+      "name": "street sprint ascent",
+      "width": 844,
+      "height": 390,
+      "frames": 150,
+      "avgFPS": 60,
+      "p50ms": 16.7,
+      "p95ms": 16.8,
+      "quality": 1
+    }
+  ],
+  "checks": [
+    "Direct portrait, eyes and offline Ascent. Skin weights, tip lag, preview and field display intervals after warming up."
+  ],
+  "result": [
+    {
+      "name": "head20-haesol-direct",
+      "fps": 60,
+      "quality": 2,
+      "paused": true,
+      "draws": 33,
+      "triangles": 294682,
+      "x": 82.67195104991688,
+      "z": 2477,
+      "a": 0.031002531190756508,
+      "v": 0,
+      "stage": 0,
+      "walk": false
+    },
+    {
+      "name": "head20-haesol-run",
+      "fps": 60.00393468424159,
+      "quality": 2,
+      "paused": false,
+      "draws": 304,
+      "triangles": 1019323,
+      "x": 81.69987907379026,
+      "z": 2449.952870908906,
+      "a": 0.031002531190756508,
+      "v": 22.86,
+      "stage": 0,
+      "walk": true
+    },
+    {
+      "name": "head20-eyes-direct",
+      "fps": 60,
+      "quality": 1,
+      "paused": true,
+      "draws": 28,
+      "triangles": 272726,
+      "x": 82.67195104991688,
+      "z": 2477,
+      "a": 0.031002531190756508,
+      "v": 0,
+      "stage": 0,
+      "walk": false
+    },
+    {
+      "name": "head20-compact",
+      "fps": 60,
+      "quality": 1,
+      "paused": true,
+      "draws": 33,
+      "triangles": 294682,
+      "x": 82.67195104991688,
+      "z": 2477,
+      "a": 0.031002531190756508,
+      "v": 0,
+      "stage": 0,
+      "walk": false
+    },
+    {
+      "name": "head20-rotated",
+      "fps": 60,
+      "quality": 1,
+      "paused": true,
+      "draws": 33,
+      "triangles": 294682,
+      "x": 82.67195104991688,
+      "z": 2477,
+      "a": 0.031002531190756508,
+      "v": 0,
+      "stage": 0,
+      "walk": false
+    },
+    {
+      "name": "head20-ascent-direct",
+      "fps": 60,
+      "quality": 1,
+      "paused": true,
+      "draws": 78,
+      "triangles": 450468,
+      "x": 82.67195104991688,
+      "z": 2477,
+      "a": 0.031002531190756508,
+      "v": 0,
+      "stage": 0,
+      "walk": false
+    },
+    {
+      "name": "head20-ascent-run",
+      "fps": 59.999999999999986,
+      "quality": 1,
+      "paused": false,
+      "draws": 345,
+      "triangles": 1078069,
+      "x": 81.69659849815618,
+      "z": 2450.0586533850915,
+      "a": 0.031002531190756508,
+      "v": 22.86,
+      "stage": 0,
+      "walk": true
+    }
+  ],
+  "errors": []
+}

@@ -2,11 +2,14 @@
 // and cornea each consult the same margins to avoid gaps during a blink.
 const clamp = (x) => Math.min(1, Math.max(0, x))
 const ease = (x) => x * x * (3 - 2 * x)
-export function aperture(emotion, blink) {
+export function aperture(emotion, blink, elevation = 1.78) {
   const focus = Math.max(0, -emotion),
     smile = Math.max(0, emotion)
-  const high = 0.126 + 0.058 * focus + 0.036 * smile
-  const low = 0.058 + 0.044 * focus + 0.135 * smile
+  // As the eyes turn down, the upper margin follows part of their travel.
+  // Keep a little less movement below. Both still meet in a full blink.
+  const follow = Math.max(-0.028, Math.min(0.058, (elevation - 1.78) * 0.0106))
+  const high = 0.178 + 0.056 * focus + 0.026 * smile + follow
+  const low = 0.065 + 0.033 * focus + 0.084 * smile - 0.49 * follow
   const close = clamp(blink)
   return [high + (0.782 - high) * close, low + (0.247 - low) * close]
 }
@@ -50,9 +53,9 @@ export function fixation(t, look, expression) {
 export function orbital(side, t) {
   const x = (side > 0 ? 89 + 164 * t : 98 + 159 * t) * side
   const edge = Math.pow(Math.max(0, Math.sin(t * Math.PI)), 0.723)
-  const middle = (side > 0 ? 593 : 592) - 26.3 * t
-  const top = middle - (46.13 - 2.79 * t) * edge
-  const bottom = middle + (16.11 + 2.19 * t) * edge
+  const middle = (side > 0 ? 589.75 : 590.2) - 20.34 * t + 1.39 * Math.sin(2 * Math.PI * t)
+  const top = middle - (45.27 - 2.63 * t) * edge
+  const bottom = middle + (16.81 + 1.88 * t) * edge
   return { x, top, bottom, edge }
 }
 export const centre = (side) => (side > 0 ? 169.65 : -175.05)

@@ -4,6 +4,7 @@ import * as T from 'three'
 import { GLTFExporter } from 'three/examples/jsm/exporters/GLTFExporter.js'
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
 import { gait } from '../src/stride.js'
+import { aperture } from '../src/eye-motion.js'
 
 const renderer = new T.WebGLRenderer({ alpha: true, antialias: true, preserveDrawingBuffer: true })
 const clamp = (v) => Math.min(1, Math.max(0, v))
@@ -18,7 +19,7 @@ function bakeFace(geo, source, eye) {
     for (let i = 0; i < target.count; i++) target.setX(i, (Math.floor(i / count) + a.uv.getX(i)) * 0.5)
     const uniforms = T.UniformsUtils.clone(source.uniforms)
     uniforms.gaze.value.set(0, 0)
-    uniforms.irisMotion.value.set(0.126, 0.058, 0.046)
+    uniforms.irisMotion.value.set(...aperture(0,0), 0.024)
     uniforms.evening.value = 0
     material = new T.ShaderMaterial({
       ...opt,
@@ -328,7 +329,7 @@ window.packageMesh = async (vehicle) => {
   if (!vehicle) {
     for (let i = 0; i < 90; i++) unit.update(1 / 60, 0, 0, false)
     const eye = unit.root.getObjectByName('Haesol • corneas')
-    for (let i = 0; i < 40 && eye.material.uniforms.irisMotion.value.x > 0.127; i++)
+    for (let i = 0; i < 40 && (!eye.visible || eye.material.uniforms.irisMotion.value.x > aperture(0,0)[0]+.014); i++)
       unit.update(1 / 60, 0, 0, false)
   }
   const { root, nodes } = capture(unit)

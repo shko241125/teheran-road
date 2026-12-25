@@ -1,5 +1,36 @@
 const builds = [
   {
+    id: '20',
+    label: '해솔의 표정',
+    title: '무전 너머의 해솔',
+    description:
+      '선릉역에서 동생의 목소리를 들은 해솔이 짧게 대답합니다. 사진 위의 경계선을 움직여 눈꺼풀과 입술, 뒤로 묶은 머리가 어떻게 바뀌었는지 살펴보세요.',
+    notes: [
+      '무전 이어셋을 고르고 표정에서 무전을 눌러 보세요. 가만히 듣다가 짧게 대답하는 동안 시선과 입 모양이 바뀝니다.',
+      '얼굴 윤곽은 한국 성인 여성의 공개 계측값을 참고했습니다. 턱과 입술이 움직일 때 윗니 여섯 개는 제자리에 있습니다.',
+      '묶은 머리에 넣은 관절 여섯 개가 고개를 돌리거나 달릴 때 끝까지 순서대로 움직입니다.',
+    ],
+    verified: '12가지 구도와 표정으로 전후 비교\n입술과 치아의 교차 검사 54건 통과',
+    shots: [
+      ['head20-day', '윤해솔 · 통신 복구반 현장 기사'],
+      ['head20-front', '윤해솔 · 정면과 두 눈 사이 거리', 'head19-front'],
+      ['head20-three', '광대와 턱선 · 옆머리의 흐름', 'head19-three'],
+      ['head20-profile', '옆얼굴 · 콧등부터 턱까지', 'head19-profile'],
+      ['head20-eyes', '옆으로 돌린 시선과 속눈썹', 'head19-eyes'],
+      ['head20-down', '기울인 시선과 눈꺼풀', 'head19-down'],
+      ['head20-closed', '눈을 감는 순간', 'head19-closed'],
+      ['head20-listen', '집중 · 수신 중', 'head19-listen'],
+      ['head20-answer', '안도 · 짧은 응답', 'head19-answer'],
+      ['head20-mouth', '무전 중 입술과 윗니', 'head19-mouth'],
+      ['head20-crown', '귀 위로 넘긴 머리카락의 결', 'head19-crown'],
+      ['head20-ties', '여섯 관절로 움직이는 머리카락', 'head19-ties'],
+      ['head20-asset-face', '3D 전시용 모델 · 등강복'],
+      ['head20-asset-hair', '등강복 · 머리끈과 배낭'],
+      ['head20-rotated', '모바일 가로 화면 · 표정 선택'],
+      ['head20-haesol-run', '삼성역 앞에서 달리기'],
+    ],
+  },
+  {
     id: '19',
     label: '해태 GT',
     title: '유선형 해태 GT',
