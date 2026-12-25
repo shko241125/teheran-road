@@ -715,6 +715,9 @@ dialog p,
     height: 65px;
   }
   #touch #hand {
+    white-space: nowrap;
+    padding: 0;
+    font-size: 12px;
     width: 45px;
   }
   #touch > div {

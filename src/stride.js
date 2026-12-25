@@ -54,8 +54,26 @@ export function footPose(g, cycle, side, motion, hip, yaw = 0, crouch = 0, shift
     grounded = target.contact
     pitch = pitch * (1 - target.settle) + toe
   }
+  const d = shift?.dodge
+  let lateral = 0
+  if (d) {
+    const ahead = side === d.side
+    const u = clamp(d.load + d.reach + d.trail + d.plant, 0, 1)
+    lateral =
+      side *
+      (ahead
+        ? 0.031 * d.load + 0.295 * d.reach + 0.16 * d.plant
+        : 0.127 * d.load + 0.213 * d.reach + 0.11 * d.trail)
+    z = z * (1 - 0.88 * u) + (ahead ? -0.106 : 0.151) * u
+    plantar = plantar * (1 - u) + (ahead ? 0.142 * d.reach : 0.179 * d.trail)
+    pitch = pitch * (1 - u) - (ahead ? 0.062 * d.reach : 0.351 * d.trail)
+    grounded = plantar < 0.007
+    turning = d.side * (ahead ? 0.226 : 0.487) * u
+  }
   const reach = Math.sqrt(Math.max(0.001, (upper + lower - 0.002) ** 2 - z * z))
-  const y = Math.min(reach, hip - 0.031 - 0.099 - plantar)
+  const drop = hip - 0.031 - 0.099 - plantar
+  const y = Math.min(reach, lateral ? Math.hypot(drop, lateral) : drop)
+  const spread = lateral ? Math.atan2(lateral, drop) : 0
   const bend = Math.acos(
     clamp((y * y + z * z - upper * upper - lower * lower) / (2 * upper * lower), -1, 1)
   )
@@ -64,6 +82,8 @@ export function footPose(g, cycle, side, motion, hip, yaw = 0, crouch = 0, shift
     phase,
     support: phase < contact && grounded,
     turning,
+    spread,
+    lateral,
     plantar,
     z,
     y,

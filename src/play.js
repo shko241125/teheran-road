@@ -311,6 +311,8 @@ export class Game {
     this.remember()
   }
   action() {
+    if (this.walk && this.dodge?.tick < 26) return
+    this.dodge = null
     if (this.walk && this.jump && (this.jump.air || this.jump.launch > 0)) return
     if (this.walk) this.jump = null
     if (this.stage === 7) return echoAction(this)

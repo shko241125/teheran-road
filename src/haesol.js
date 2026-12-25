@@ -53,6 +53,7 @@ export function runner() {
         motion,
         air: !!shifting?.jump.air,
         bank: shifting?.bank,
+        dodge: shifting?.dodge,
         pivot: shifting?.pivot,
         land: shifting?.jump.land,
       }
@@ -87,7 +88,7 @@ export function runner() {
       const active = motion * (1 - crouch) * (1 - 0.5 * j.tuck)
       const height = hipHeight(cycle, pace, active) - 0.346 * crouch - weight.sink
       hips.position.set(
-        0.016 * step + 0.024 * weight.bank,
+        0.016 * step + 0.024 * weight.bank + weight.shift,
         height + j.height,
         0.076 * crouch + 0.048 * j.land + 0.034 * j.launch
       )
@@ -131,7 +132,8 @@ export function runner() {
         const { s, thigh, shin, foot, shoulder, elbow, hand, contact } = limb
         const pose = footPose(walk, cycle, s, active, height, hips.rotation.y, crouch, weight)
         limb.pose = pose
-        thigh.rotation.set(pose.thigh, 0, s * (0.094 * active * pose.lift + 0.161 * crouch))
+        if (weight.dodge) thigh.rotation.set(pose.thigh, 0, pose.spread, 'ZXY')
+        else thigh.rotation.set(pose.thigh, 0, s * (0.094 * active * pose.lift + 0.161 * crouch), 'XYZ')
         shin.rotation.x = pose.knee
         setFoot.set(pose.pitch, 0.053 * s + pose.turning, -0.038 * s * crouch, 'YXZ')
         footOrient.setFromEuler(setFoot)
@@ -142,6 +144,10 @@ export function runner() {
           .invert()
           .multiply(footOrient)
         const pet = s === -1 ? crouch : 0
+        const dodge = weight.dodge
+        const counter = dodge
+          ? s * dodge.side * (0.431 * dodge.load - 0.839 * dodge.reach + 0.61 * dodge.plant)
+          : 0
         const reverse = Math.cos(pose.phase * 2 * Math.PI - Math.PI * walk.contact + 0.531) * active
         const swing = Math.sin(pose.phase * 2 * Math.PI - Math.PI * walk.contact) * active
         shoulder.rotation.set(
@@ -153,7 +159,8 @@ export function runner() {
             pet * 0.67 -
             s * j.lead * j.tuck * 0.673 -
             0.481 * j.launch +
-            0.119 * j.land,
+            0.119 * j.land +
+            counter,
           -0.076 * s * active,
           s *
             (0.137 +
@@ -167,14 +174,15 @@ export function runner() {
           0.198 +
             active * (0.356 + 0.799 * pace + 0.107 * reverse) +
             pet * 0.653 +
-            0.295 * j.launch -
+            0.295 * j.launch +
+            (dodge?.reach || 0) * 0.739 -
             0.22 * j.tuck * active,
           s * 0.122 * active,
           0
         )
         hand.rotation.set(-0.071 + 0.182 * pet, -s * (0.044 + 0.787 * pet), 0.027 * s)
         contact.visible = !j.air && pose.plantar < 0.18
-        contact.position.set(s * 0.091 + hips.position.x, 0.032, pose.z - 0.052)
+        contact.position.set(s * 0.091 + hips.position.x + pose.lateral, 0.032, pose.z - 0.052)
         contact.scale.setScalar(1 - 0.61 * pose.plantar)
       }
     },

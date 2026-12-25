@@ -15,6 +15,12 @@ export function weightShift() {
     catchStep = 0
   return (dt, v, state, restraint = 0) => {
     const jump = state?.jump || settle
+    const dodge = state?.dodge
+    const lead = dodge?.side || 0,
+      load = dodge?.load || 0,
+      reach = dodge?.reach || 0,
+      plant = dodge?.plant || 0,
+      trail = dodge?.trail || 0
     const heading = state?.heading
     const a = heading ?? 0
     const delta = previous === undefined ? 0 : angleDelta(previous, a)
@@ -43,20 +49,37 @@ export function weightShift() {
     const sink =
       (0.038 * catchStep + 0.025 * Math.abs(lean) + 0.019 * Math.abs(bank) * dash + 0.034 * pivot) * free
     return {
-      sink: sink + 0.124 * jump.launch + 0.194 * jump.land,
+      dodge,
+      shift: lead * (0.052 * reach - 0.058 * load + 0.026 * trail),
+      sink:
+        sink +
+        0.141 * load +
+        0.147 * reach +
+        0.166 * plant +
+        0.061 * trail +
+        0.124 * jump.launch +
+        0.194 * jump.land,
       pitch:
         (-0.169 * lean + 0.024 * catchStep) * free -
         0.183 * jump.launch -
         0.254 * jump.land -
-        0.18 * jump.tuck,
-      headTurn: -0.276 * focus * free,
-      twist: -0.163 * bank * free + 0.241 * jump.tuck * jump.lead,
-      roll: -bank * (0.058 + 0.064 * moving + 0.182 * dash) * free,
-      look: focus * free,
+        0.18 * jump.tuck -
+        0.193 * load -
+        0.249 * reach -
+        0.189 * plant,
+      headTurn: -0.276 * focus * free - lead * (0.371 * load + 0.243 * reach - 0.099 * plant),
+      twist:
+        -0.163 * bank * free +
+        0.241 * jump.tuck * jump.lead +
+        lead * (0.283 * load - 0.412 * reach + 0.213 * plant),
+      roll:
+        -bank * (0.058 + 0.064 * moving + 0.182 * dash) * free +
+        lead * (0.092 * load - 0.367 * reach + 0.174 * plant),
+      look: focus * free + lead * (load + 0.46 * reach - 0.17 * plant),
       pivot,
       transfer,
       bank: bank * free,
-      spring: 0.197 * jump.launch + 0.71 * jump.tuck + 0.292 * jump.land,
+      spring: 0.197 * jump.launch + 0.71 * jump.tuck + 0.292 * jump.land + 0.67 * reach + 0.42 * plant,
       jump,
     }
   }

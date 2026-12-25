@@ -54,3 +54,13 @@
 차고에서 ‘무전 이어셋’을 고르고 ‘눈빛’을 선택하면 [각막과 눈꺼풀](screens/portrait-gaze.jpg)을 가까이 볼 수 있다. [Epic의 눈 재질 설명](https://dev.epicgames.com/documentation/metahuman/eye-material-tools?lang=en-US)에서 홍채와 동공, 눈물막을 구분하는 원리를 참고했다. [각막 셰이더](../src/cornea.js)는 직접 작성했다. 눈꺼풀이 덮는 만큼 각막에 그림자가 생기고, 시선과 반사점은 각각 다른 거리만큼 이동한다. 동공은 헬멧, 야간 상태와 미세 운동에 반응한다. [눈꺼풀과 시선 계산](../src/eye-motion.js)은 24~120Hz의 모의 프레임에서 검사했다.
 
 [무전](screens/portrait-radio.jpg)은 듣는 틈을 둔 무음 표정 미리보기다. 손으로 정한 일곱 구간에 맞춰 턱과 입술이 움직인다. [안도](screens/portrait-reply.jpg)에서는 입꼬리를 양쪽에서 조금 다르게 당기고 광대와 코 옆의 접힘을 표현한다. [옆얼굴](screens/portrait-ear.jpg)은 귀 안쪽의 굴곡과 관자놀이 잔머리, 턱과 목 사이 그늘을 보강했다. [브라우저 검사 결과](portrait-qa.json)
+
+## 빌드 04에서 달라진 보행
+
+[회피 시작](screens/dodge-preview.jpg) · [체중을 받는 발](screens/dodge-plant.jpg) · [실제 거리](screens/dodge-street.jpg) · [터치](screens/dodge-touch.jpg)
+
+앞서 검토한 [포즈 조정](https://dev.epicgames.com/documentation/en-us/unreal-engine/pose-warping-in-unreal-engine) 원리를 응용했다. 한 걸음을 35틱으로 나눴다. 어깨를 낮추고 앞발을 벌린 뒤 뒷발을 당겨 중심을 잡는다. 양팔은 골반과 반대 방향으로 회전한다. [이동 거리](../src/sidestep.js)는 물리 시계에서 계산하고 관절은 [각 발의 목표 위치](../src/stride.js)에 맞춰 매 프레임 다시 푼다.
+
+빈 공간에서 한 번에 1.78m를 이동한다. 초기에 차 옆에서 몸이 계속 기울어지던 문제를 줄이기 위해 진행 방향의 28곳을 미리 검사해 보폭과 자세를 줄였다. 출발 지점에서 해태 GT 쪽으로 회피한 경우 실제 중심 이동 거리는 0.44m에서 0.25m로 줄었다. 대각선 이동의 충돌 검사는 매 틱 계속한다. 몸통 충돌과 발 높이는 따로 검사하며 손끝까지 모든 물체와 개별 충돌시키지는 않는다.
+
+[실행 기록](simulation/dodge.json)에는 키보드, 터치 두 번, 정지·걷기·달리기·뒷걸음의 40틱별 신발 밑면 높이가 들어 있다. 지면 높이가 고정된 차고에서 수행한 검사다. [단위 검사](../tests/sidestep.test.mjs)는 차 옆에서의 제동, 점프와 중복 입력, 두 시뮬레이션의 궤적 일치를 검사한다.

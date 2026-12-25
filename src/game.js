@@ -1,3 +1,4 @@
+import { doubleTurn } from './sidestep.js'
 import { updateEnvironment, timeNames, rainNames } from './weather.js'
 import { callHUD, callCamera, poseLastCall } from './last-call.js'
 import { readEcho, endingShot } from './echo.js'
@@ -286,7 +287,11 @@ $('fullscreen').onclick = async () => {
     toast('이 브라우저에서는 전체 화면을 지원하지 않습니다')
   }
 }
+const tapTurn = doubleTurn()
+let evade = 0
 function clearInput() {
+  tapTurn(0, 0)
+  evade = 0
   keys.clear()
   pressed.clear()
   pointers.clear()
@@ -352,7 +357,7 @@ function panel(mode = 'pause') {
   if (touch)
     text(
       'guide',
-      '주행 중 왼쪽 화살표를 톡 누르면 한 차로 이동합니다. 길게 누르면 직접 회전합니다. 번개 버튼은 부스트입니다.'
+      '주행 중 왼쪽 화살표를 톡 누르면 한 차로 이동합니다. 길게 누르면 직접 회전합니다. 도보 중 ← 또는 →를 연달아 두 번 누르면 피합니다.'
     )
   text('lighting', '시간대 · ' + timeNames[game.lighting])
   text('precip', '비 · ' + rainNames[game.precip])
@@ -493,6 +498,8 @@ $('lowmotion').onclick = () => {
 }
 function operate() {
   const before = game.interaction
+  tapTurn(0, 0)
+  evade = 0
   game.action()
   if (before !== game.interaction) clearInput()
 }
@@ -518,7 +525,7 @@ function replay(opposite) {
 }
 $('other').onclick = () => replay(true)
 $('replay').onclick = () => replay(false)
-function command(k) {
+function command(k, when = performance.now()) {
   if (!activeFrame) return
   if (garage.open) {
     garage.command(k)
@@ -545,6 +552,18 @@ function command(k) {
   }
   if (paused) return
   if (k === 'KeyE') operate()
+  if (game.walk) {
+    const direction = k === 'KeyD' || k === 'ArrowRight' ? 1 : k === 'KeyA' || k === 'ArrowLeft' ? -1 : 0
+    if (direction) evade = tapTurn(direction, when) || evade
+    if (k === 'KeyQ') {
+      const parked = game.car
+      const away =
+        parked && distance(game, parked) < 3.5
+          ? Math.sign((game.x - parked.x) * Math.cos(game.a) + (game.z - parked.z) * Math.sin(game.a))
+          : 0
+      evade = input().turn || away || 1
+    }
+  }
   if (
     [
       'KeyA',
@@ -577,7 +596,7 @@ addEventListener('keydown', (e) => {
     (!paused && ['Space', 'ArrowUp', 'ArrowDown', 'ArrowRight', 'ArrowLeft'].includes(e.code))
   )
     e.preventDefault()
-  if (!e.repeat) command(e.code)
+  if (!e.repeat) command(e.code, e.timeStamp)
   if (activeFrame && !paused && !game.interaction) keys.add(e.code)
 })
 addEventListener('keyup', (e) => keys.delete(e.code))
@@ -591,7 +610,7 @@ document.querySelectorAll('[data-key]').forEach((b) => {
     b.setPointerCapture(e.pointerId)
     b.classList.add('held')
     pointers.set(e.pointerId, b.dataset.key)
-    command(b.dataset.key)
+    command(b.dataset.key, e.timeStamp)
   }
   b.onlostpointercapture =
     b.onpointercancel =
@@ -620,6 +639,7 @@ function input() {
     turn: held('KeyD', 'ArrowRight') - held('KeyA', 'ArrowLeft'),
     gas: held('KeyW', 'ArrowUp') - held('KeyS', 'ArrowDown'),
     brake: current.has('Space'),
+    dodge: evade,
     boost: current.has('ShiftLeft') || current.has('ShiftRight'),
   }
 }
@@ -637,17 +657,19 @@ function hud(dt) {
   document.body.classList.toggle('onFoot', walk)
   text(
     'pace',
-    game.jump?.air
-      ? '도약'
-      : game.jump?.land
-        ? '착지'
-        : game.rescue?.phase === 'comfort'
-          ? '인사 중'
-          : v > 17
-            ? '달리기'
-            : v > 0
-              ? '걷기'
-              : '멈춤'
+    game.dodge
+      ? '회피'
+      : game.jump?.air
+        ? '도약'
+        : game.jump?.land
+          ? '착지'
+          : game.rescue?.phase === 'comfort'
+            ? '인사 중'
+            : v > 17
+              ? '달리기'
+              : v > 0
+                ? '걷기'
+                : '멈춤'
   )
   text('place', area(game.z))
   const r = game.stage === 6 ? game.rescue : null
@@ -717,6 +739,7 @@ function frame(now) {
   acc += dt
   while (acc >= stepTime) {
     game.update(controls)
+    controls.dodge = evade = 0
     pressed.clear()
     acc -= stepTime
   }
@@ -781,7 +804,7 @@ function frame(now) {
       game.interaction?.kind === 'choice' ? 0.68 : game.interaction?.kind === 'tuning' ? -0.22 : 0,
       0,
       0,
-      { heading: a, jump: game.jump, reset: reframe }
+      { heading: a, jump: game.jump, dodge: game.dodge, reset: reframe }
     )
   }
   if (game.echo?.phase === 'call') poseLastCall(walker, game, dt)

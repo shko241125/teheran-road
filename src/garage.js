@@ -1,3 +1,4 @@
+import { dodgeFrame, evadeTicks } from './sidestep.js'
 import { radioCue } from './eye-motion.js'
 import * as T from 'three'
 import { flightFrame, totalJump } from './leap.js'
@@ -392,7 +393,7 @@ export function createGarage(renderer, game, getVehicle, onFinish) {
       const d = [3.67, 1.589, 0.884, 1.143, 1.204][frameIndex],
         up = [pace === 3 ? 1.052 : 0.877, 1.322, 1.566, 1.566, 1.573][frameIndex]
       const span = [pace === 3 ? 1.35 : 1.19, 0.48, 0.208, 0.147, 0.061][frameIndex],
-        width = [0.5, 0.405, 0.184, 0.152, 0.074][frameIndex]
+        width = [pace === 4 ? 0.975 : 0.5, 0.405, 0.184, 0.152, 0.074][frameIndex]
       camera.fov = (2 * Math.atan(Math.max(span, width / aspect) / d) * 180) / Math.PI
       camera.position.set(0, up + Math.sin(height) * d, Math.cos(height) * d)
       camera.lookAt(0, up, 0)
@@ -404,10 +405,21 @@ export function createGarage(renderer, game, getVehicle, onFinish) {
         const lead = Math.floor(time / 2.12) % 2 ? 1 : -1
         travel = { jump: tick < 0 || tick > totalJump ? null : { ...flightFrame(tick), lead } }
       }
+      if (crew) inspect.root.position.x = 0
+      if (pace === 4) {
+        const time = previewT * 0.557
+        const tick = ((time % 1.337) - 0.318) * 60
+        const side = Math.floor(time / 1.337) % 2 ? 1 : -1
+        const dodge = tick > 0 && tick < evadeTicks ? dodgeFrame(tick, side) : null
+        travel = { dodge }
+        // Keep space for a leading arm on portrait displays.
+        const u = clamp((tick - 4) / 22, 0, 1)
+        inspect.root.position.x = (u * u * (3 - 2 * u) - 0.5) * 0.56 * side
+      }
       const cue = expression === 3 ? radioCue(previewT) : null
       inspect.update(
         dt * (pace === 3 ? 0.67 : 1),
-        [0, 2.35, 6.35, 5.33][pace],
+        [0, 2.35, 6.35, 5.33, 0][pace],
         0,
         helmet,
         cue?.expression ?? [0, -1, 1][expression],

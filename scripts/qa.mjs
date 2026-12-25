@@ -1,3 +1,4 @@
+import { dodgeQA } from './dodge-qa.mjs'
 import { echoQA } from './echo-qa.mjs'
 import { skyQA } from './sky-qa.mjs'
 import { atlasQA } from './atlas-qa.mjs'
@@ -10,6 +11,7 @@ import { stillQA } from './stills.mjs'
 import { showcaseQA, onlineQA } from './showcase-qa.mjs'
 import { startQA } from './start-qa.mjs'
 const suites = {
+  dodge: dodgeQA,
   start: startQA,
   showcase: showcaseQA,
   online: onlineQA,
@@ -214,6 +216,7 @@ try {
     await operatorQA(suite)
     await portraitQA(suite)
     await strideQA(suite)
+    await dodgeQA(suite)
     await chassisQA(suite)
     {
       const p = await open(1440, 900)

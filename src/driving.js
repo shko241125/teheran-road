@@ -1,3 +1,4 @@
+import { sidestep } from './sidestep.js'
 import { stepLeap } from './leap.js'
 import { crossContact } from './junctions.js'
 import { N, clamp, stepTime as dt } from './sim.js'
@@ -9,6 +10,8 @@ export const laneAt = (x) => clamp(Math.round((x - 1.92) / 3.84) * 3.84 + 1.92, 
 export function resetDrive(g) {
   g.jump = null
   g.footLead = 1
+  g.nextDodge = 0
+  g.dodge = null
   g.turnTime = 0
   g.lastTurn = 0
   g.lastShift = 0
@@ -115,7 +118,9 @@ export function drive(g, controls) {
     turn = 0
     brake = true
   }
-  stepLeap(g, boost && !g.boostHeld)
+  sidestep(g, controls.dodge)
+  if (g.dodge && g.dodge.tick < 27) turn = 0
+  stepLeap(g, boost && !g.boostHeld && !g.dodge)
   if (boost && !g.boostHeld && !g.walk) activateBoost(g)
   g.boostHeld = boost
   if (brake || g.walk || gas < 0) g.boostTime = 0
@@ -128,6 +133,11 @@ export function drive(g, controls) {
   const west = Math.cos(g.a) >= 0 ? 1 : -1
   const oldSpeed = s[3]
   g.sim.run(gas, actualTurn, brake, g.walk, lateral, g.jump?.air)
+  if (g.dodge) {
+    s[0] += Math.cos(g.a) * g.dodge.delta
+    s[1] += Math.sin(g.a) * g.dodge.delta
+    if (g.dodge.tick === 24) g.effect('land')
+  }
   if (g.boostTime > 0)
     s[3] = Math.min(g.vehicle.boost, Math.max(s[3], oldSpeed) + (g.vehicleId ? 20 : 18.5) * dt)
   else if (oldSpeed > g.vehicle.top && !g.walk)

@@ -9,8 +9,8 @@
     <meta name="theme-color" content="#10131e" />
     <link rel="icon" href="data:," />
     <title>테헤란로 심야선</title>
-    <link rel="preload" href="game.js?v=9773cfa3906f" as="script" fetchpriority="high" />
-    <link rel="stylesheet" href="style.css?v=4a911c7d3e60" />
+    <link rel="preload" href="game.js?v=d26f9234b5df" as="script" fetchpriority="high" />
+    <link rel="stylesheet" href="style.css?v=eab2c4ec4bd0" />
   </head>
   <body>
     <canvas id="game" aria-label="테헤란로 심야선 3D 게임"></canvas>
@@ -145,7 +145,8 @@
         <span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> <b id="move">운전</b></span
         ><span><kbd>Space</kbd> <b id="brake">브레이크</b></span
         ><span><kbd>E</kbd> <b id="action">하차</b></span
-        ><span id="leapHelp" hidden><kbd>Shift</kbd> 도약</span><span><kbd>R</kbd> 복귀</span>
+        ><span id="leapHelp" hidden><kbd>Shift</kbd> 도약　<kbd>Q</kbd> 회피</span
+        ><span><kbd>R</kbd> 복귀</span>
       </div>
       <div id="touch">
         <div class="left">
@@ -242,7 +243,8 @@
           </div>
           <div class="fitLabel">동작 미리보기</div>
           <div class="rack" id="paceRack">
-            <button>대기</button><button>걷기</button><button>달리기</button><button>도약</button>
+            <button>대기</button><button>걷기</button><button>달리기</button><button>도약</button
+            ><button>회피</button>
           </div>
           <div class="fitLabel">표정 미리보기</div>
           <div class="rack" id="moodRack">
@@ -306,7 +308,7 @@
         <div id="guide">
           W / S 가속·후진　 A / D 조향　 Space 제동·달리기<br />E 승하차·복구　 Shift 부스트·도약　 R 도로
           복귀　 G 차고　 C 시점　 V 운전석　 M 소리　 Tab 지도<br />주행 중 A 또는 D를 짧게 누르면 한 차로
-          이동합니다.
+          이동합니다. 도보에서 좌우 버튼을 두 번 누르면 그쪽으로 피합니다.
         </div>
         <div class="options">
           <button id="restart">01 셔틀 찾기</button><button id="free">자유 주행</button
@@ -426,6 +428,6 @@
         )
       })()
     </script>
-    <script id="runtime" src="game.js?v=9773cfa3906f"></script>
+    <script id="runtime" src="game.js?v=d26f9234b5df"></script>
   </body>
 </html>
