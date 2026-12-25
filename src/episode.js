@@ -1,4 +1,5 @@
 // Authored positions are metres along the projected Teheran corridor.
+import { atSteel, inAtrium, hallSpace } from './steel-plan.js'
 import { inCourt } from './glass-plan.js'
 import { center, bearing } from './world.js'
 
@@ -196,6 +197,24 @@ export function narrative(g) {
   if (g.guide) return ['B1   ·   삼성역', '지상 광장으로', '전진을 누르세요  ·  방향 전환 시 해제']
   if (g.walk && g.prompt === '계단 안내')
     return ['B1   ·   삼성역', '밀레니엄광장', '계단 안내를 누르면 출구를 찾습니다']
+  if (g.stage === 4 && g.walk && !g.pin && inAtrium(g.x, g.z, 0)) {
+    const d = hallSpace(g.x, g.z)[1]
+    return [
+      '포스코센터   ·   1층',
+      '유리홀',
+      d < 10
+        ? '푸른 수조에 가까이 가 보세요'
+        : d < 20
+          ? '화면을 위로 끌어 유리 천장을 보세요'
+          : '차량 안내를 누르면 출구를 찾습니다',
+    ]
+  }
+  if (g.stage === 4 && g.walk && !g.pin && atSteel(g.x, g.z))
+    return [
+      '테헤란로   ·   440',
+      '포스코센터',
+      g.prompt === '탑승' ? '탑승을 눌러 주행을 시작하세요' : '유리홀 정면으로 걸어가 보세요',
+    ]
   if (g.stage === 4 && g.walk && !g.pin && inCourt(g.x, g.z)) {
     return [
       '삼성역   ·   3번 출구',

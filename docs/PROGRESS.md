@@ -289,3 +289,21 @@
 - [1 Mbps와 CPU 4배 감속의 출발](simulation/first-heldslow28.json)은 300프레임 중 30 ms 초과 5회, 최대 37.3 ms, 95백분위 20.2 ms였다. 지도와 글꼴이 뒤늦게 도착할 때 생기는 긴 프레임은 추가 개선 대상이다.
 
 - [직전 판과 현재 판의 탭](simulation/transition-local28.json), [미디어 경로](simulation/mounted-media28.json), [공유 메뉴](simulation/share-local28.json)와 전시실의 화면 비교를 확인했다.
+
+### 28판 공개 서버 확인
+
+- [bbb00b1](https://github.com/shko241125/teheran-road/commit/bbb00b1)의 Pages 배포와 게임·전시실 응답을 확인했다. 공개 [도약 화면](https://shko241125.github.io/teheran-road/play/?studio=motion)에서 1,461 × 1,454, [해태 GT](https://shko241125.github.io/teheran-road/play/?studio=haetae)에서 1,808 × 1,659 JPEG를 기기로 [저장하고 주행으로 돌아갔다](simulation/photo28-public.json). 둘 다 정지 위치 오차와 WebGL 오류가 없었다.
+- [QR 초대장](simulation/invite-public28.json)과 [공유 메뉴](simulation/share-public28.json)의 주소가 같았다. [실제 이미지](simulation/pages-media28.json), [27판과 28판의 하차](simulation/transition-public28.json), [단일 파일의 오프라인 실행과 빗길, 종이비행기 수집](simulation/online28.json)을 확인했다.
+- 세 번씩 측정한 [8 Mbps](simulation/start-posted28.json)의 첫 조작 중앙값은 1.081초, 재방문 0.521초였다. [1 Mbps, 지연 150 ms와 CPU 4배 감속](simulation/start-postedslow28.json)에서 5.271초와 1.359초, 같은 조건의 저사양 모드에서 5.165초와 1.245초였다. 첫 전송 435 KiB. 휴대폰은 Chrome 터치 에뮬레이션이다.
+
+## 2026-12-25 18시 42분 KST · 29판 두 빌딩 사이의 작은 바다
+
+- [테헤란로 440번지 유리홀](STEEL.md)을 만들었다. 공공 건축 기록과 사진, OSM의 두 동과 보행로를 대조했다. 준공 당시 동관 30층과 서관 20층을 창 배열에 적용하고, 지도에 있는 층수와 추정 높이, 건축면적의 차이를 별도 표기했다. 내부 공간은 게임을 위해 설계했다. [같은 시점 31곳](simulation/views29.json)에서 두 버전을 찍고 [외관과 광장 사진 비교](https://shko241125.github.io/teheran-road/#build-29)를 추가했다.
+- [직접 산책](https://shko241125.github.io/teheran-road/play/?visit=steel)하면 유리문, 중층 통로, 안내판과 원통형 수조를 볼 수 있다. [수영 궤적](simulation/shoal29.json)을 수정해 56마리의 몸통 중심선 간격 경고가 1,165 → 184 → 0회가 됐다. 120초 동안 21,369,600개 정점을 검사했다. [키보드, 터치 두 방향과 단일 파일](simulation/hall-walk29.json)로 수조까지 걸었다가 안내를 따라 차에 탔다. 실내 1,661프레임에서 카메라가 수조를 뚫는 현상은 없었다.
+- [해솔과 장비](simulation/stitch29.json)의 멀리 있는 메시를 가볍게 바꿨다. 30쌍의 근접 촬영에서 RGB 변화가 없었고 나머지 45쌍은 인물의 윤곽 차이가 최대 0.787%였다. 입구가 시야에서 완전히 가려질 때 실외 도시를 제외해 [수조 정면](simulation/hall29.json)에서 데스크톱 그리기 호출이 285회에서 74회로 줄었다.
+- 첫 신호에서 빛 조각용 셰이더가 추가되는 현상을 없앴다. [재질 교체 전후](simulation/sparks29.json) 72쌍에서 RGB가 동일했다. 글자와 안내판의 그래픽 메모리 전송도 분리했다. 가속을 누른 채 서쪽으로 702m 이동한 [일반·저사양](simulation/approach-final29.json)과 [기본 모바일](simulation/approach-touch29.json)까지 최종 세 번의 주행에서 7,490프레임 중 뒤로 밀린 프레임과 50ms 초과는 각각 0회였다. 저사양과 기본 모바일은 모두 CPU를 4배 감속한 Chrome 터치 모의 환경이다.
+- 28판과 번갈아 새로 열어 각각 세 번 측정했다. [8 Mbps, 지연 60ms](simulation/start-normal29.json)에서 첫 조작 중앙값은 1.047 → 1.078초, [1 Mbps, 지연 150ms와 CPU 4배 감속](simulation/start-slow29.json)에서 5.287 → 5.309초였다. 초기 전송은 437 → 439 KiB가 됐다. 다음 임무의 촬영 UI 스타일은 처음부터 받지 않고 도보 모듈에 넣기로 했다. [출발 직후 가속](simulation/first-held29.json) 약 5.2초 동안 현재 빌드 314프레임의 간격은 95백분위 18.4ms, 최대 27.9ms였다.
+- [1 Mbps, CPU 4배 감속으로 출발](simulation/first-heldslow29.json)한 299프레임의 간격은 95백분위 19.7ms, 최대 41.7ms, 30ms 초과 8회였다. 초기 페이지 이후 지리 데이터와 인물 장비를 동시에 풀 때의 긴 프레임은 더 줄일 여지가 있다.
+- [전환 중 하차](simulation/transition-local29.json)와 [장비 모듈 재시도](simulation/arrival29.json), [경로별 이미지](simulation/mounted-media29.json), [공유](simulation/share-local29.json), [바퀴 조향과 추적](simulation/turns29.json), [스틱과 기능키](simulation/stick29.json), [도로](simulation/street29.json)를 재검사했다. [지도 구역 로딩](simulation/heldmap29.json)은 끊김과 손상 뒤 재시도를 거쳐 장애물 88,836곳을 오프라인과 비교했고 불일치는 없었다.
+- 단위 시험 178개 통과. [Chrome 전체 검사](simulation/qa29.json) 19항목 151장면에서 페이지 및 콘솔 오류가 없었다. 키보드 가속, 후방 카메라가 켜진 추격, 모바일 크기 단일 파일에서 각 150프레임 평균은 60fps, 화면 간격 95백분위는 각각 16.7ms, 16.7ms, 16.8ms였다. 실기기에서의 수치는 미검증이다.
+- 다음은 두 자매가 유리홀에서 추억을 찾는 사진 임무다. 수조 속 두 그림이 시점에 따라 겹치게 배치하고, 키보드와 터치로 찍은 사진 세 장을 기기에 엽서로 저장할 수 있게 한다.

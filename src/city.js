@@ -1,3 +1,4 @@
+import { hallPoint, atriumYaw, planters } from './steel-plan.js'
 import { furnishCourt } from './glass-court.js'
 import { furnishSquare } from './square.js'
 import { avenueTrees } from './canopy.js'
@@ -342,7 +343,10 @@ export function buildCity(scene, seam = null) {
     if (d > 0.01)
       item((a[0] + b[0]) / 2, y, (a[1] + b[1]) / 2, w, h, d + 0.026, col, Math.atan2(dx, dz), cube, mat)
   }
-  districts(buildings, chunk, facade.uniforms.restored, { item, bright, glow })
+  const steel = new T.Group()
+  steel.name = 'Teheran • steel towers'
+  scene.add(steel)
+  districts(buildings, chunk, facade.uniforms.restored, { item, bright, glow, steel })
   function exteriors(low, high) {
     for (const { x, z, w, d, h, p, id, top, bottom, left, right, levels, use, year } of buildings) {
       // The south-facing sign extends 32 cm beyond a plot. Include
@@ -513,6 +517,33 @@ export function buildCity(scene, seam = null) {
   }
   furnishSquare({ item, bright, glow, tree, chunk, canvasTexture })
   furnishCourt({ item, bright, glow, tree })
+  // Keep every planter and the base of its tree in the same place even
+  // with the detailed hall module still in flight.
+  for (const [u, d, w, l] of planters) {
+    const [x, z] = hallPoint(u, d)
+    tree(x, z, 0.69 + 0.22 * hash(z), false)
+    item(x, 0.263, z, w - 0.18, 0.526, l - 0.16, 0x57535a, atriumYaw)
+    item(x, 0.561, z, w, 0.126, l, 0x928e8a, atriumYaw)
+    item(x, 0.622, z, w - 0.19, 0.069, l - 0.19, 0x26362b, atriumYaw)
+    for (const side of [-1, 1]) {
+      const [a, b] = hallPoint(u, d + side * l * 0.479)
+      bright(a, 0.467, b, w - 0.35, 0.044, 0.035, 0xffd388, atriumYaw)
+      const n = Math.ceil(w / 0.46)
+      for (let j = 0; j < n; j++) {
+        const [px, pz] = hallPoint(u + ((j - (n - 1) * 0.5) * (w - 0.4)) / n, d + (l * 0.5 - 0.57) * side)
+        tree.shrub(
+          px,
+          0.628,
+          pz,
+          0.78,
+          0.43 + 0.42 * hash(j + u * 24),
+          0.968,
+          hash(j + z) > 0.5 ? 0x75a353 : 0x587742,
+          atriumYaw
+        )
+      }
+    }
+  }
   furnishTransit({ item, bright, glow, chunk, chunks, canvasTexture })
   // Original street furniture and shop blades along the two main sidewalks.
   const blades = ['약국', '사진', '라멘', '카페', '의원', '서점'].map((word, i) =>
@@ -618,6 +649,7 @@ export function buildCity(scene, seam = null) {
   }
   for (const c of chunks.values()) if (c.z >= boundary) commit(c)
   const draw = (x, z, quality, stage, dt) => {
+    steel.visible = Math.abs(z - 1834) < (quality ? 764 : 510)
     let power = facade.uniforms.restored
     if (stage < 2) power.value = -34
     else if (stage >= 4) power.value = 2100
@@ -633,6 +665,7 @@ export function buildCity(scene, seam = null) {
       c.large.visible = d < (quality ? 680 : 400)
     }
   }
+  draw.steel = steel
   draw.extend = function* () {
     if (seam == null) return
     // Start nearest the camera and stop only between complete storefront

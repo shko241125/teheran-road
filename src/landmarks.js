@@ -92,10 +92,10 @@ function towerMaterial(restored, buildings) {
      float level=P.y;
      bool granite=kind==4.||kind==10.;
      bool champagne=kind==5.;
-     bool crown=kind==6.;
-     bool lobby=kind==7.;
+     bool crown=kind==6.||kind==22.;
+     bool lobby=kind==7.||kind==21.||kind==24.;
      bool trade=kind==0.;
-     bool steel=kind==2.;
+     bool steel=kind==2.||kind>=20.;
      bool deep=kind==8.;
      float pitch=granite?2.45:(trade?1.25:(lobby?2.31:(champagne?1.94:1.618)));
      float bays=max(1.,floor(B.x/pitch+.5));
@@ -184,7 +184,8 @@ export function districts(buildings, chunk, restored, tools) {
   const { item, bright, glow } = tools
   for (const b of buildings) {
     if (!names.has(b.id)) continue
-    const parent = chunk(b.x, b.z).large
+    const parent =
+      tools.steel && (b.id === 466291216 || b.id === 840263996) ? tools.steel : chunk(b.x, b.z).large
     if (!groups.has(parent)) groups.set(parent, [])
     const data = groups.get(parent)
     const seed = hash(b.id)
@@ -229,7 +230,7 @@ export function districts(buildings, chunk, restored, tools) {
           continue
         }
         const material = layer.runs && kind === 11 ? (len > 10 ? 8 : 14) : kind
-        quad(a, c, roof[i - 1], roof[i], low, high, material, floor)
+        quad(a, c, roof[i - 1], roof[i], low, high, kind === 21 && i === 4 ? 23 : material, floor)
         if (len < 6) continue
         const angle = Math.atan2(-dz, dx)
         const point = (t) => [a[0] + dx * t, a[1] + dz * t]
@@ -354,17 +355,6 @@ export function districts(buildings, chunk, restored, tools) {
         item(x, 7.016, z, 5.84, 0.26, 6.5, 0x4b556b, 0.081)
         bright(x, 6.844, z + 2.82, 5.57, 0.044, 0.12, 0xf3dfba, 0.081)
       }
-    }
-    if (b.id === 466291216) {
-      // Steel trusses supporting the glazed central hall.
-      for (const x of [-62.96, 2.91])
-        for (let j = 0; j < 4; j++) {
-          const z = 1817 + 8.14 * j
-          item(x, 25, z, 0.38, 39.2, 0.313, 0xabc7c1)
-          for (const a of [-1, 1])
-            item(x, 27, z + 4, 0.269, 31.13, 0.33, 0x588482, 0, undefined, undefined, a * 0.266)
-        }
-      for (let i = 0; i < 8; i++) item(-30, 44, 1815 + i * 4.3, 67, 0.32, 0.26, 0xb4cdc1)
     }
     if (b.h > 141) {
       const x = b.id === 74056379 ? 307 : b.id === 562011101 ? 130 : b.x,

@@ -44,6 +44,7 @@ import { readCheckpoint, restore, whereSaved } from './progress.js'
 import { episodeHUD, updatePanel, showPortraits } from './comms.js'
 import { stationBay, trace, lamps, screens } from './episode.js'
 import { drawMap, installAtlas, refreshMap } from './map.js'
+import { inAtrium } from './steel-plan.js'
 import { currentStreet } from './road-index.js'
 import { updateTrip } from './trip.js'
 import driveGrid from '../data/drive-grid.json' with { type: 'json' }
@@ -103,6 +104,8 @@ let keys = new Set(),
   pointers = new Map(),
   orbit = 0,
   drag = null,
+  dragX = 0,
+  dragY = 0,
   tilt = 0,
   mapTimer = 0
 const toast = (msg) => {
@@ -290,7 +293,7 @@ function getVehicle(id, build = true) {
 let player = getVehicle(game.vehicleId)
 performance.mark('vehicle')
 prime(renderer, scene, camera, quality, player.root)
-let drawCourtyard, drawEcho, drawPaper
+let drawCourtyard, drawEcho, drawPaper, drawSteel
 let garage
 function getGarage() {
   if (!kit.current) return null
@@ -617,9 +620,15 @@ $('restart').onclick = () => {
   game.newRun()
   resume()
 }
-$('squareVisit').onclick = () => {
-  game.visitPlaza()
-  resume()
+for (const [id, visit] of [
+  ['squareVisit', 'visitPlaza'],
+  ['steelVisit', 'visitSteel'],
+  ['glassVisit', 'visitGlass'],
+]) {
+  $(id).onclick = () => {
+    game[visit]()
+    resume()
+  }
 }
 $('free').onclick = () => {
   game.newRun(true)
@@ -629,6 +638,8 @@ $('free').onclick = () => {
 // Keep the current route intact until a playable character is available.
 for (const id of [
   'squareVisit',
+  'steelVisit',
+  'glassVisit',
   'paperMission',
   'echoMission',
   'continueEcho',
@@ -835,16 +846,30 @@ document.querySelectorAll('[data-key]').forEach((b) => {
       }
 })
 canvas.onpointerdown = (e) => {
+  if (drag !== null) return
   drag = e.pointerId
+  dragX = e.clientX
+  dragY = e.clientY
   canvas.setPointerCapture(drag)
 }
 canvas.onpointermove = (e) => {
   if (drag === e.pointerId) {
-    orbit -= e.movementX * 0.006
-    tilt = clamp(tilt + e.movementY * 0.005, -0.24, 0.5)
+    // Touch browsers need not supply movementX/Y. Use captured CSS
+    // coordinates so a drag can continue across the translucent HUD.
+    const look = game.walk && game.stage !== 8
+    orbit -= (e.clientX - dragX) * 0.006
+    const pitchSpeed = look ? clamp(4.42 / innerHeight, 0.0041, 0.012) : 0.005
+    tilt = clamp(tilt + (e.clientY - dragY) * pitchSpeed, look ? -2.27 : -0.24, look ? 0.92 : 0.5)
+    dragX = e.clientX
+    dragY = e.clientY
   }
 }
-canvas.onlostpointercapture = () => (drag = null)
+canvas.onlostpointercapture =
+  canvas.onpointercancel =
+  canvas.onpointerup =
+    (e) => {
+      if (drag === e.pointerId) drag = null
+    }
 document.oncontextmenu = (e) => e.preventDefault()
 function input() {
   const pad = stick.read()
@@ -899,7 +924,9 @@ function hud(dt) {
       ? '밀레니엄광장 B1'
       : game.stage === 8
         ? '삼성역 광장'
-        : r?.next?.from || currentStreet(game.x, game.z)
+        : walk && inAtrium(game.x, game.z, 0)
+          ? '유리홀 1층'
+          : r?.next?.from || currentStreet(game.x, game.z)
   )
   text('count', badges.filter((_, i) => game.earned & (1 << i)).length + ' / ' + badges.length)
   text('action', game.prompt)
@@ -941,7 +968,7 @@ function hud(dt) {
     $('target').querySelector('svg').style.transform = 'rotate(' + (a - Math.PI / 4) + 'rad)'
   }
   if ((mapTimer -= dt) <= 0) {
-    drawMap($('mini'), game)
+    drawMap($('mini'), game, false, walk && game.stage === 4 ? kit.current?.hallMap(game.x, game.z) : null)
     mapTimer = 0.066
     const n = -game.a + Math.PI / 2 - 0.334
     const el = $('north')
@@ -1111,6 +1138,9 @@ function frame(now) {
   updateBeacons(game, t)
   updatePeds(game, t, quality)
   updateCity(x, z, quality, game.stage, dt)
+  if (!drawSteel && kit.current && Math.abs(z - 1834) < 505)
+    drawSteel = kit.current.steelScene(updateCity.steel, buildings, renderer, scene, camera)
+  if (drawSteel) drawSteel(x, z, quality, t, motion)
   drawSkyline(x, z, quality)
   const o = game.objective
   arch.visible = game.stage === 5
@@ -1146,9 +1176,11 @@ function frame(now) {
   const sx = Math.sin(az),
     cz = Math.cos(az)
   const limit = range
+  // Pan beyond the eye line without lifting the camera into a low beam.
+  const lift = clamp(tilt, -0.24, 0.5)
   let eyeView = false
   if (walk) {
-    const sweep = followWalker(x, z, sx, cz, range, Math.max(1.09, height + tilt * range), dt, reframe)
+    const sweep = followWalker(x, z, sx, cz, range, Math.max(1.09, height + lift * range), dt, reframe)
     range = sweep.range
     eyeView = sweep.near && !game.interaction && rescue?.phase !== 'comfort' && game.stage !== 8
     if (eyeView) {
@@ -1183,7 +1215,7 @@ function frame(now) {
     x - sx * range,
     ground +
       range * slope +
-      Math.max(1.09, height + tilt * range) +
+      Math.max(1.09, height + lift * range) +
       (motion ? game.hit * 0.14 * Math.sin(t * 58) : 0),
     z + cz * range
   )
@@ -1191,13 +1223,13 @@ function frame(now) {
     const side = portrait ? 0.28 : 0.47
     const ax = camera.position.x + cz * side,
       az1 = camera.position.z + sx * side
-    if (!blocked(ax, az1, 0.24, height)) {
+    if (!blocked(ax, az1, 0.24, camera.position.y - ground)) {
       camera.position.x = ax
       camera.position.z = az1
     }
   }
   camera.rotation.order = 'YXZ'
-  camera.rotation.set(-pitch, -az, 0, 'YXZ')
+  camera.rotation.set(clamp(-pitch, -1.26, 1.26), -az, 0, 'YXZ')
   if (rescue?.phase === 'trail' && walk && distance(game, rescue.dog) < 13 && drag === null) {
     const side = clamp((13 - distance(game, rescue.dog)) / 6, 0, 1)
     const dx = 1.16 * side
@@ -1249,6 +1281,7 @@ function frame(now) {
   }
   camera.updateProjectionMatrix()
   camera.updateMatrixWorld()
+  if (walk) walker.street(camera, renderer.domElement.height)
   mix.update(game, dt, walk ? walker.stride : null, controls)
   updateEnvironment(game, t, dt, motion)
   renderer.info.reset()
@@ -1266,7 +1299,8 @@ function frame(now) {
     inside,
     t,
     game,
-    controls.brake
+    controls.brake,
+    walk && drawSteel ? drawSteel.view(camera, walker.root) : null
   )
   hud(dt)
   if (!activeFrame) {
@@ -1345,6 +1379,7 @@ if (location.search.includes('qa'))
 if (new URLSearchParams(location.search).get('mission') === 'paper') game.startPaper()
 else if (new URLSearchParams(location.search).get('visit') === 'plaza') game.visitPlaza()
 else if (new URLSearchParams(location.search).get('visit') === 'glass') game.visitGlass()
+else if (new URLSearchParams(location.search).get('visit') === 'steel') game.visitSteel()
 if (game.walk || new URLSearchParams(location.search).has('studio')) {
   boot(4, '해솔과 현장 장비를 준비하는 중')
   kit.request().then(

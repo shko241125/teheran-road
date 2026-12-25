@@ -1,3 +1,4 @@
+import { steelStack } from './steel-plan.js'
 import { glassStack } from './glass-plan.js'
 import details from '../data/details.json' with { type: 'json' }
 // All locations below are metres in the same projected axes as the road.
@@ -88,17 +89,8 @@ export function stacks(b) {
     case 85032873:
       return glassStack(b)
     case 840263996:
-      base(11)
-      add(p, 11, h - 3, 2, 4.2)
-      add(p, h - 3, h, 6)
-      add(block(-37, 1847, 71, 3), 10, h + 6, 8, 4.2)
-      break
     case 466291216:
-      base(12)
-      add(block(-29, 1795, 89, 41, -0.027), 12, h - 3, 2, 4.12)
-      add(block(-29, 1795, 89, 41, -0.027), h - 3, h, 6)
-      add(block(-30, 1830, 65, 33, -0.021), 12, 44, 7, 5.33)
-      break
+      return steelStack(b)
     case 1078788202:
       base(9)
       add(p, 9, h - 17, 3, 4)

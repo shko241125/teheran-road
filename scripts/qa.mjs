@@ -53,6 +53,12 @@ import { shareQA } from './share-qa.mjs'
 import { textureQA } from './texture-qa.mjs'
 import { hostedQA } from './hosted-qa.mjs'
 const suites = {
+  sparks: async (s) => (await import('./sparks-qa.mjs')).sparksQA(s),
+  frontage: async (s) => (await import('./frontage-qa.mjs')).frontageQA(s),
+  hallWalk: async (s) => (await import('./hall-walk.mjs')).hallWalk(s),
+  stitch: async (s) => (await import('./stitch-qa.mjs')).stitchQA(s),
+  hallProfile: async (suite) => (await import('./hall-profile.mjs')).hallProfile(suite),
+  steel: async (suite) => (await import('./steel-qa.mjs')).steelQA(suite),
   warm: async (suite) => (await import('./warm-qa.mjs')).warmQA(suite),
   photo: async (suite) => (await import('./photo-qa.mjs')).photoQA(suite),
   track: async (suite) => (await import('./tracking-qa.mjs')).trackingQA(suite),

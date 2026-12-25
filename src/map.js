@@ -242,10 +242,10 @@ function mapLabels(c, w, h, x, z, k, g) {
   c.fillText(scale + ' m', 33, h - 50)
   c.restore()
 }
-export function drawMap(canvas, game, full = false) {
+export function drawMap(canvas, game, full = false, detail = null) {
   const c = canvas.getContext('2d'),
     { width: w, height: h } = canvas
-  const k = full ? Math.min(w / 3328, h / 900) * view.zoom : 1.45,
+  const k = full ? Math.min(w / 3328, h / 900) * view.zoom : (detail?.zoom ?? 1.45),
     a = full ? Math.PI / 2 : game.a
   let x = game.x,
     z = game.z
@@ -266,6 +266,7 @@ export function drawMap(canvas, game, full = false) {
   c.transform(0, 1, -1, 0, 520, -360)
   c.drawImage(buffer, 0, 0, 3450, 1050)
   c.restore()
+  detail?.draw(c)
   if (full && view.roofs) drawRoofs(c, buildings, x, z, k, view.selected)
   const o = full && view.roofs ? null : game.objective
   if (o) {

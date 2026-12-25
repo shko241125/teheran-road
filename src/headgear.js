@@ -38,12 +38,14 @@ function strands(moving = false) {
     norm = [],
     tint = [],
     index = []
+  const sheets = []
   let id = 0
   function line(points, base, root = 0.92, tip = 0.015, color = null, w = 1.17, res = 12, rad = 6) {
     const path = curve(points),
       fs = path.computeFrenetFrames(res, false)
     const distance = path.getLength()
-    let origin = p.length / 3
+    const origin = p.length / 3
+    sheets.push({ vertex: origin, offset: index.length, n: rad, m: res, wrap: true, radius: base })
     id++
     const col = new T.Color(color || colors[Math.floor(hash(id * 18) * colors.length)])
     const hue = hash(id * 74.31)
@@ -93,6 +95,7 @@ function strands(moving = false) {
       ['color', tint],
     ])
       g.setAttribute(k, new T.Float32BufferAttribute(v, 3))
+    g.sheets = sheets
     g.setIndex(index)
     g.setAttribute('fibre', new T.Float32BufferAttribute(fibre, 4))
     g.setAttribute('wisp', new T.Float32BufferAttribute(wisp, 3))

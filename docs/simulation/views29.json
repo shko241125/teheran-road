@@ -1,0 +1,1430 @@
+[
+  {
+    "file": "steel28-reef",
+    "z": 1831,
+    "eye": [
+      5.400013440572149,
+      1.68,
+      1828.1968475550752
+    ],
+    "aim": [
+      2.625991522265185,
+      1.49,
+      1827.3765412727926
+    ],
+    "fov": 62,
+    "light": 2,
+    "fps": 60,
+    "quality": 2,
+    "paused": false,
+    "draws": 161,
+    "triangles": 655883,
+    "error": 0,
+    "lost": false
+  },
+  {
+    "file": "steel28-board",
+    "z": 1831,
+    "eye": [
+      0.7075668206710475,
+      1.648,
+      1822.8606087373894
+    ],
+    "aim": [
+      -6.716065414971226,
+      1.93,
+      1826.0215238627814
+    ],
+    "fov": 63,
+    "light": 3,
+    "fps": 52.736318407960184,
+    "quality": 2,
+    "paused": false,
+    "draws": 156,
+    "triangles": 654047,
+    "error": 0,
+    "lost": false
+  },
+  {
+    "file": "steel28-rafters",
+    "z": 1831,
+    "eye": [
+      1.0119362770435103,
+      1.62,
+      1833.6166795457295
+    ],
+    "aim": [
+      12.016647759777346,
+      17.7,
+      1827.3547369412508
+    ],
+    "fov": 78,
+    "light": 1,
+    "fps": 52.736318407960184,
+    "quality": 2,
+    "paused": false,
+    "draws": 177,
+    "triangles": 702447,
+    "error": 0,
+    "lost": false
+  },
+  {
+    "file": "steel28-return",
+    "z": 1831,
+    "eye": [
+      4.546376831327658,
+      1.62,
+      1832.8698663373357
+    ],
+    "aim": [
+      26.26004513081405,
+      1.51,
+      1829.6959399078355
+    ],
+    "fov": 48,
+    "light": 2,
+    "fps": 52.736318407960184,
+    "quality": 2,
+    "paused": false,
+    "draws": 308,
+    "triangles": 1222961,
+    "error": 0,
+    "lost": false
+  },
+  {
+    "file": "steel28-portico",
+    "z": 1831,
+    "eye": [
+      31.150216043279574,
+      1.58,
+      1825.6239958454894
+    ],
+    "aim": [
+      11.836925408513107,
+      3.6,
+      1827.5285180577625
+    ],
+    "fov": 57,
+    "light": 2,
+    "fps": 59.999999999999986,
+    "quality": 2,
+    "paused": false,
+    "draws": 176,
+    "triangles": 658635,
+    "error": 0,
+    "lost": false
+  },
+  {
+    "file": "steel28-welcome",
+    "z": 1831,
+    "eye": [
+      20.7409945197925,
+      1.56,
+      1827.0034911426808
+    ],
+    "aim": [
+      3.798375375983275,
+      3.64,
+      1827.722974671213
+    ],
+    "fov": 63,
+    "light": 2,
+    "fps": 59.999999999999986,
+    "quality": 2,
+    "paused": false,
+    "draws": 177,
+    "triangles": 673619,
+    "error": 0,
+    "lost": false
+  },
+  {
+    "file": "steel28-tank",
+    "z": 1831,
+    "eye": [
+      9.571770246760924,
+      1.76,
+      1827.1481602089052
+    ],
+    "aim": [
+      2.7556886769130635,
+      2.81,
+      1826.6446405636277
+    ],
+    "fov": 56,
+    "light": 3,
+    "fps": 59.999999999999986,
+    "quality": 2,
+    "paused": false,
+    "draws": 157,
+    "triangles": 650993,
+    "error": 0,
+    "lost": false
+  },
+  {
+    "file": "steel28-balcony",
+    "z": 1831,
+    "eye": [
+      13.64121899051101,
+      1.61,
+      1820.2364247595415
+    ],
+    "aim": [
+      1.9202916583588632,
+      8.1,
+      1827.455203220916
+    ],
+    "fov": 72,
+    "light": 1,
+    "fps": 60.003934684241564,
+    "quality": 2,
+    "paused": false,
+    "draws": 180,
+    "triangles": 677393,
+    "error": 0,
+    "lost": false
+  },
+  {
+    "file": "steel28-out",
+    "z": 1831,
+    "eye": [
+      9.067656478008171,
+      1.64,
+      1824.7422571958652
+    ],
+    "aim": [
+      26.931642307240807,
+      3.16,
+      1825.4187261847892
+    ],
+    "fov": 57,
+    "light": 1,
+    "fps": 60.003934684241564,
+    "quality": 2,
+    "paused": false,
+    "draws": 314,
+    "triangles": 1236253,
+    "error": 0,
+    "lost": false
+  },
+  {
+    "file": "steel28-light",
+    "z": 1831,
+    "eye": [
+      -3.092268690008922,
+      1.64,
+      1835.4430151086594
+    ],
+    "aim": [
+      8.092640442769357,
+      4.4,
+      1824.6028164162233
+    ],
+    "fov": 61,
+    "light": 3,
+    "fps": 60.003934684241564,
+    "quality": 2,
+    "paused": false,
+    "draws": 283,
+    "triangles": 1224006,
+    "error": 0,
+    "lost": false
+  },
+  {
+    "file": "steel28-arcade",
+    "z": 1831,
+    "eye": [
+      34.11055508342609,
+      1.63,
+      1825.120713849602
+    ],
+    "aim": [
+      19.971604619338983,
+      7.41,
+      1826.495515571339
+    ],
+    "fov": 76,
+    "light": 1,
+    "fps": 60.003934684241564,
+    "quality": 2,
+    "paused": false,
+    "draws": 188,
+    "triangles": 700780,
+    "error": 0,
+    "lost": false
+  },
+  {
+    "file": "steel28-east",
+    "z": 1872,
+    "eye": [
+      73,
+      17,
+      1910
+    ],
+    "aim": [
+      -27,
+      57,
+      1846
+    ],
+    "fov": 74,
+    "light": 1,
+    "fps": 60.003934684241564,
+    "quality": 2,
+    "paused": false,
+    "draws": 217,
+    "triangles": 729058,
+    "error": 0,
+    "lost": false
+  },
+  {
+    "file": "steel28-blue",
+    "z": 1821,
+    "eye": [
+      88,
+      26,
+      1847
+    ],
+    "aim": [
+      -25,
+      55,
+      1834
+    ],
+    "fov": 71,
+    "light": 1,
+    "fps": 58.99999999999997,
+    "quality": 2,
+    "paused": false,
+    "draws": 228,
+    "triangles": 746237,
+    "error": 0,
+    "lost": false
+  },
+  {
+    "file": "steel28-late",
+    "z": 1854,
+    "eye": [
+      91,
+      35,
+      1931
+    ],
+    "aim": [
+      -18,
+      45,
+      1838
+    ],
+    "fov": 64,
+    "light": 3,
+    "fps": 58.99999999999997,
+    "quality": 2,
+    "paused": false,
+    "draws": 288,
+    "triangles": 1077075,
+    "error": 0,
+    "lost": false
+  },
+  {
+    "file": "steel28-twin",
+    "z": 1845,
+    "eye": [
+      88,
+      3.35,
+      1841
+    ],
+    "aim": [
+      -16,
+      43,
+      1830
+    ],
+    "fov": 73,
+    "light": 2,
+    "fps": 58.99999999999997,
+    "quality": 2,
+    "paused": false,
+    "draws": 332,
+    "triangles": 1232814,
+    "error": 0,
+    "lost": false
+  },
+  {
+    "file": "steel28-above",
+    "z": 1831,
+    "eye": [
+      101,
+      123,
+      1944
+    ],
+    "aim": [
+      -12,
+      48,
+      1845
+    ],
+    "fov": 66,
+    "light": 2,
+    "fps": 59.02026362384414,
+    "quality": 2,
+    "paused": false,
+    "draws": 359,
+    "triangles": 1251147,
+    "error": 0,
+    "lost": false
+  },
+  {
+    "file": "steel28-hall",
+    "z": 1831,
+    "eye": [
+      54,
+      4.9,
+      1825
+    ],
+    "aim": [
+      14,
+      10,
+      1828
+    ],
+    "fov": 52,
+    "light": 3,
+    "fps": 59.02026362384414,
+    "quality": 2,
+    "paused": false,
+    "draws": 183,
+    "triangles": 705546,
+    "error": 0,
+    "lost": false
+  },
+  {
+    "file": "steel28-court",
+    "z": 1831,
+    "eye": [
+      37,
+      1.61,
+      1854
+    ],
+    "aim": [
+      16,
+      6.45,
+      1828
+    ],
+    "fov": 64,
+    "light": 1,
+    "fps": 59.99999999999997,
+    "quality": 2,
+    "paused": false,
+    "draws": 195,
+    "triangles": 682447,
+    "error": 0,
+    "lost": false
+  },
+  {
+    "file": "steel28-side",
+    "z": 1849,
+    "eye": [
+      31,
+      1.61,
+      1810
+    ],
+    "aim": [
+      12,
+      5.12,
+      1848
+    ],
+    "fov": 56,
+    "light": 2,
+    "fps": 59.99999999999997,
+    "quality": 2,
+    "paused": false,
+    "draws": 195,
+    "triangles": 709343,
+    "error": 0,
+    "lost": false
+  },
+  {
+    "file": "steel28-walk",
+    "z": 1866,
+    "eye": [
+      37.1,
+      1.57,
+      1886
+    ],
+    "aim": [
+      23,
+      5.87,
+      1827
+    ],
+    "fov": 58,
+    "light": 3,
+    "fps": 59.99999999999997,
+    "quality": 2,
+    "paused": false,
+    "draws": 209,
+    "triangles": 704651,
+    "error": 0,
+    "lost": false
+  },
+  {
+    "file": "steel28-door",
+    "z": 1831,
+    "eye": [
+      28,
+      1.62,
+      1831
+    ],
+    "aim": [
+      10,
+      4.71,
+      1830
+    ],
+    "fov": 52,
+    "light": 2,
+    "fps": 60.00393468424159,
+    "quality": 2,
+    "paused": false,
+    "draws": 159,
+    "triangles": 691929,
+    "error": 0,
+    "lost": false
+  },
+  {
+    "file": "steel28-roof",
+    "z": 1850,
+    "eye": [
+      37,
+      137,
+      1872
+    ],
+    "aim": [
+      -29,
+      105,
+      1843
+    ],
+    "fov": 65,
+    "light": 1,
+    "fps": 60.00393468424159,
+    "quality": 2,
+    "paused": false,
+    "draws": 194,
+    "triangles": 728644,
+    "error": 0,
+    "lost": false
+  },
+  {
+    "file": "steel28-base",
+    "z": 1831,
+    "eye": [
+      24.6,
+      1.64,
+      1837
+    ],
+    "aim": [
+      14,
+      2.82,
+      1827
+    ],
+    "fov": 64,
+    "light": 3,
+    "fps": 60.00393468424159,
+    "quality": 2,
+    "paused": false,
+    "draws": 186,
+    "triangles": 709225,
+    "error": 0,
+    "lost": false
+  },
+  {
+    "file": "steel28-through",
+    "z": 1899,
+    "eye": [
+      46,
+      1.65,
+      1899
+    ],
+    "aim": [
+      4,
+      1.98,
+      1845
+    ],
+    "fov": 58,
+    "light": 2,
+    "rain": 2,
+    "fps": 60.00393468424156,
+    "quality": 2,
+    "paused": false,
+    "draws": 210,
+    "triangles": 727617,
+    "error": 0,
+    "lost": false
+  },
+  {
+    "file": "steel28-far",
+    "z": 1843,
+    "eye": [
+      88,
+      96,
+      1739
+    ],
+    "aim": [
+      -18,
+      65,
+      1844
+    ],
+    "fov": 57,
+    "light": 3,
+    "fps": 60.00393468424156,
+    "quality": 2,
+    "paused": false,
+    "draws": 227,
+    "triangles": 743896,
+    "error": 0,
+    "lost": false
+  },
+  {
+    "file": "steel28-flag",
+    "z": 1866,
+    "eye": [
+      20,
+      120,
+      1802
+    ],
+    "aim": [
+      -48,
+      126,
+      1851
+    ],
+    "fov": 65,
+    "light": 1,
+    "fps": 60.00393468424156,
+    "quality": 2,
+    "paused": false,
+    "draws": 158,
+    "triangles": 681619,
+    "error": 0,
+    "lost": false
+  },
+  {
+    "file": "steel28-west",
+    "z": 1790,
+    "eye": [
+      80,
+      50,
+      1740
+    ],
+    "aim": [
+      -32,
+      49,
+      1800
+    ],
+    "fov": 65,
+    "light": 1,
+    "fps": 59.998032851381886,
+    "quality": 2,
+    "paused": false,
+    "draws": 223,
+    "triangles": 693133,
+    "error": 0,
+    "lost": false
+  },
+  {
+    "file": "steel28-down",
+    "z": 1831,
+    "eye": [
+      36,
+      174,
+      1841
+    ],
+    "aim": [
+      -30,
+      14,
+      1833
+    ],
+    "fov": 51,
+    "light": 1,
+    "fps": 59.998032851381886,
+    "quality": 2,
+    "paused": false,
+    "draws": 180,
+    "triangles": 705843,
+    "error": 0,
+    "lost": false
+  },
+  {
+    "file": "steel28-overhang",
+    "z": 1830,
+    "eye": [
+      31,
+      1.69,
+      1830
+    ],
+    "aim": [
+      5,
+      26,
+      1833
+    ],
+    "fov": 74,
+    "light": 2,
+    "fps": 59.998032851381886,
+    "quality": 2,
+    "paused": false,
+    "draws": 176,
+    "triangles": 687787,
+    "error": 0,
+    "lost": false
+  },
+  {
+    "file": "steel28-podium",
+    "z": 1855,
+    "eye": [
+      47,
+      9.65,
+      1869
+    ],
+    "aim": [
+      10,
+      6.28,
+      1861
+    ],
+    "fov": 58,
+    "light": 1,
+    "fps": 59.999999999999986,
+    "quality": 2,
+    "paused": false,
+    "draws": 185,
+    "triangles": 735916,
+    "error": 0,
+    "lost": false
+  },
+  {
+    "file": "steel28-columns",
+    "z": 1848,
+    "eye": [
+      30,
+      1.6,
+      1849
+    ],
+    "aim": [
+      15,
+      7.4,
+      1834
+    ],
+    "fov": 65,
+    "light": 3,
+    "fps": 59.999999999999986,
+    "quality": 2,
+    "paused": false,
+    "draws": 190,
+    "triangles": 716256,
+    "error": 0,
+    "lost": false
+  },
+  {
+    "file": "steel29-reef",
+    "z": 1831,
+    "eye": [
+      5.400013440572149,
+      1.68,
+      1828.1968475550752
+    ],
+    "aim": [
+      2.625991522265185,
+      1.49,
+      1827.3765412727926
+    ],
+    "fov": 62,
+    "light": 2,
+    "fps": 60,
+    "quality": 2,
+    "paused": false,
+    "draws": 192,
+    "triangles": 775667,
+    "error": 0,
+    "lost": false
+  },
+  {
+    "file": "steel29-board",
+    "z": 1831,
+    "eye": [
+      0.7075668206710475,
+      1.648,
+      1822.8606087373894
+    ],
+    "aim": [
+      -6.716065414971226,
+      1.93,
+      1826.0215238627814
+    ],
+    "fov": 63,
+    "light": 3,
+    "fps": 50.25620811982656,
+    "quality": 2,
+    "paused": false,
+    "draws": 175,
+    "triangles": 732663,
+    "error": 0,
+    "lost": false
+  },
+  {
+    "file": "steel29-rafters",
+    "z": 1831,
+    "eye": [
+      1.0119362770435103,
+      1.62,
+      1833.6166795457295
+    ],
+    "aim": [
+      12.016647759777346,
+      17.7,
+      1827.3547369412508
+    ],
+    "fov": 78,
+    "light": 1,
+    "fps": 50.25620811982656,
+    "quality": 2,
+    "paused": false,
+    "draws": 202,
+    "triangles": 810017,
+    "error": 0,
+    "lost": false
+  },
+  {
+    "file": "steel29-return",
+    "z": 1831,
+    "eye": [
+      4.546376831327658,
+      1.62,
+      1832.8698663373357
+    ],
+    "aim": [
+      26.26004513081405,
+      1.51,
+      1829.6959399078355
+    ],
+    "fov": 48,
+    "light": 2,
+    "fps": 50.25620811982656,
+    "quality": 2,
+    "paused": false,
+    "draws": 331,
+    "triangles": 1300131,
+    "error": 0,
+    "lost": false
+  },
+  {
+    "file": "steel29-portico",
+    "z": 1831,
+    "eye": [
+      31.150216043279574,
+      1.58,
+      1825.6239958454894
+    ],
+    "aim": [
+      11.836925408513107,
+      3.6,
+      1827.5285180577625
+    ],
+    "fov": 57,
+    "light": 2,
+    "fps": 60.003934684241564,
+    "quality": 2,
+    "paused": false,
+    "draws": 220,
+    "triangles": 779207,
+    "error": 0,
+    "lost": false
+  },
+  {
+    "file": "steel29-welcome",
+    "z": 1831,
+    "eye": [
+      20.7409945197925,
+      1.56,
+      1827.0034911426808
+    ],
+    "aim": [
+      3.798375375983275,
+      3.64,
+      1827.722974671213
+    ],
+    "fov": 63,
+    "light": 2,
+    "fps": 60.003934684241564,
+    "quality": 2,
+    "paused": false,
+    "draws": 219,
+    "triangles": 794139,
+    "error": 0,
+    "lost": false
+  },
+  {
+    "file": "steel29-tank",
+    "z": 1831,
+    "eye": [
+      9.571770246760924,
+      1.76,
+      1827.1481602089052
+    ],
+    "aim": [
+      2.7556886769130635,
+      2.81,
+      1826.6446405636277
+    ],
+    "fov": 56,
+    "light": 3,
+    "fps": 60.003934684241564,
+    "quality": 2,
+    "paused": false,
+    "draws": 189,
+    "triangles": 767295,
+    "error": 0,
+    "lost": false
+  },
+  {
+    "file": "steel29-balcony",
+    "z": 1831,
+    "eye": [
+      13.64121899051101,
+      1.61,
+      1820.2364247595415
+    ],
+    "aim": [
+      1.9202916583588632,
+      8.1,
+      1827.455203220916
+    ],
+    "fov": 72,
+    "light": 1,
+    "fps": 59.99999999999997,
+    "quality": 2,
+    "paused": false,
+    "draws": 218,
+    "triangles": 809059,
+    "error": 0,
+    "lost": false
+  },
+  {
+    "file": "steel29-out",
+    "z": 1831,
+    "eye": [
+      9.067656478008171,
+      1.64,
+      1824.7422571958652
+    ],
+    "aim": [
+      26.931642307240807,
+      3.16,
+      1825.4187261847892
+    ],
+    "fov": 57,
+    "light": 1,
+    "fps": 59.99999999999997,
+    "quality": 2,
+    "paused": false,
+    "draws": 339,
+    "triangles": 1303415,
+    "error": 0,
+    "lost": false
+  },
+  {
+    "file": "steel29-light",
+    "z": 1831,
+    "eye": [
+      -3.092268690008922,
+      1.64,
+      1835.4430151086594
+    ],
+    "aim": [
+      8.092640442769357,
+      4.4,
+      1824.6028164162233
+    ],
+    "fov": 61,
+    "light": 3,
+    "fps": 59.99999999999997,
+    "quality": 2,
+    "paused": false,
+    "draws": 325,
+    "triangles": 1336174,
+    "error": 0,
+    "lost": false
+  },
+  {
+    "file": "steel29-arcade",
+    "z": 1831,
+    "eye": [
+      34.11055508342609,
+      1.63,
+      1825.120713849602
+    ],
+    "aim": [
+      19.971604619338983,
+      7.41,
+      1826.495515571339
+    ],
+    "fov": 76,
+    "light": 1,
+    "fps": 58,
+    "quality": 2,
+    "paused": false,
+    "draws": 236,
+    "triangles": 836140,
+    "error": 0,
+    "lost": false
+  },
+  {
+    "file": "steel29-east",
+    "z": 1872,
+    "eye": [
+      73,
+      17,
+      1910
+    ],
+    "aim": [
+      -27,
+      57,
+      1846
+    ],
+    "fov": 74,
+    "light": 1,
+    "fps": 58,
+    "quality": 2,
+    "paused": false,
+    "draws": 264,
+    "triangles": 849574,
+    "error": 0,
+    "lost": false
+  },
+  {
+    "file": "steel29-blue",
+    "z": 1821,
+    "eye": [
+      88,
+      26,
+      1847
+    ],
+    "aim": [
+      -25,
+      55,
+      1834
+    ],
+    "fov": 71,
+    "light": 1,
+    "fps": 58,
+    "quality": 2,
+    "paused": false,
+    "draws": 275,
+    "triangles": 863333,
+    "error": 0,
+    "lost": false
+  },
+  {
+    "file": "steel29-late",
+    "z": 1854,
+    "eye": [
+      91,
+      35,
+      1931
+    ],
+    "aim": [
+      -18,
+      45,
+      1838
+    ],
+    "fov": 64,
+    "light": 3,
+    "fps": 59.02606984751595,
+    "quality": 2,
+    "paused": false,
+    "draws": 334,
+    "triangles": 1203099,
+    "error": 0,
+    "lost": false
+  },
+  {
+    "file": "steel29-twin",
+    "z": 1845,
+    "eye": [
+      88,
+      3.35,
+      1841
+    ],
+    "aim": [
+      -16,
+      43,
+      1830
+    ],
+    "fov": 73,
+    "light": 2,
+    "fps": 59.02606984751595,
+    "quality": 2,
+    "paused": false,
+    "draws": 379,
+    "triangles": 1338518,
+    "error": 0,
+    "lost": false
+  },
+  {
+    "file": "steel29-above",
+    "z": 1831,
+    "eye": [
+      101,
+      123,
+      1944
+    ],
+    "aim": [
+      -12,
+      48,
+      1845
+    ],
+    "fov": 66,
+    "light": 2,
+    "fps": 58.99999999999996,
+    "quality": 2,
+    "paused": false,
+    "draws": 405,
+    "triangles": 1371187,
+    "error": 0,
+    "lost": false
+  },
+  {
+    "file": "steel29-hall",
+    "z": 1831,
+    "eye": [
+      54,
+      4.9,
+      1825
+    ],
+    "aim": [
+      14,
+      10,
+      1828
+    ],
+    "fov": 52,
+    "light": 3,
+    "fps": 58.99999999999996,
+    "quality": 2,
+    "paused": false,
+    "draws": 228,
+    "triangles": 803530,
+    "error": 0,
+    "lost": false
+  },
+  {
+    "file": "steel29-court",
+    "z": 1831,
+    "eye": [
+      37,
+      1.61,
+      1854
+    ],
+    "aim": [
+      16,
+      6.45,
+      1828
+    ],
+    "fov": 64,
+    "light": 1,
+    "fps": 58.99999999999996,
+    "quality": 2,
+    "paused": false,
+    "draws": 240,
+    "triangles": 837859,
+    "error": 0,
+    "lost": false
+  },
+  {
+    "file": "steel29-side",
+    "z": 1849,
+    "eye": [
+      31,
+      1.61,
+      1810
+    ],
+    "aim": [
+      12,
+      5.12,
+      1848
+    ],
+    "fov": 56,
+    "light": 2,
+    "fps": 58.999999999999986,
+    "quality": 2,
+    "paused": false,
+    "draws": 243,
+    "triangles": 829795,
+    "error": 0,
+    "lost": false
+  },
+  {
+    "file": "steel29-walk",
+    "z": 1866,
+    "eye": [
+      37.1,
+      1.57,
+      1886
+    ],
+    "aim": [
+      23,
+      5.87,
+      1827
+    ],
+    "fov": 58,
+    "light": 3,
+    "fps": 58.999999999999986,
+    "quality": 2,
+    "paused": false,
+    "draws": 251,
+    "triangles": 824971,
+    "error": 0,
+    "lost": false
+  },
+  {
+    "file": "steel29-door",
+    "z": 1831,
+    "eye": [
+      28,
+      1.62,
+      1831
+    ],
+    "aim": [
+      10,
+      4.71,
+      1830
+    ],
+    "fov": 52,
+    "light": 2,
+    "fps": 58.999999999999986,
+    "quality": 2,
+    "paused": false,
+    "draws": 205,
+    "triangles": 797745,
+    "error": 0,
+    "lost": false
+  },
+  {
+    "file": "steel29-roof",
+    "z": 1850,
+    "eye": [
+      37,
+      137,
+      1872
+    ],
+    "aim": [
+      -29,
+      105,
+      1843
+    ],
+    "fov": 65,
+    "light": 1,
+    "fps": 60.00393468424154,
+    "quality": 2,
+    "paused": false,
+    "draws": 195,
+    "triangles": 766052,
+    "error": 0,
+    "lost": false
+  },
+  {
+    "file": "steel29-base",
+    "z": 1831,
+    "eye": [
+      24.6,
+      1.64,
+      1837
+    ],
+    "aim": [
+      14,
+      2.82,
+      1827
+    ],
+    "fov": 64,
+    "light": 3,
+    "fps": 60.00393468424154,
+    "quality": 2,
+    "paused": false,
+    "draws": 228,
+    "triangles": 821881,
+    "error": 0,
+    "lost": false
+  },
+  {
+    "file": "steel29-through",
+    "z": 1899,
+    "eye": [
+      46,
+      1.65,
+      1899
+    ],
+    "aim": [
+      4,
+      1.98,
+      1845
+    ],
+    "fov": 58,
+    "light": 2,
+    "rain": 2,
+    "fps": 60.00393468424154,
+    "quality": 2,
+    "paused": false,
+    "draws": 256,
+    "triangles": 851601,
+    "error": 0,
+    "lost": false
+  },
+  {
+    "file": "steel29-far",
+    "z": 1843,
+    "eye": [
+      88,
+      96,
+      1739
+    ],
+    "aim": [
+      -18,
+      65,
+      1844
+    ],
+    "fov": 57,
+    "light": 3,
+    "fps": 59.99999999999997,
+    "quality": 2,
+    "paused": false,
+    "draws": 270,
+    "triangles": 866178,
+    "error": 0,
+    "lost": false
+  },
+  {
+    "file": "steel29-flag",
+    "z": 1866,
+    "eye": [
+      20,
+      120,
+      1802
+    ],
+    "aim": [
+      -48,
+      126,
+      1851
+    ],
+    "fov": 65,
+    "light": 1,
+    "fps": 59.99999999999997,
+    "quality": 2,
+    "paused": false,
+    "draws": 158,
+    "triangles": 684329,
+    "error": 0,
+    "lost": false
+  },
+  {
+    "file": "steel29-west",
+    "z": 1790,
+    "eye": [
+      80,
+      50,
+      1740
+    ],
+    "aim": [
+      -32,
+      49,
+      1800
+    ],
+    "fov": 65,
+    "light": 1,
+    "fps": 59.99999999999997,
+    "quality": 2,
+    "paused": false,
+    "draws": 267,
+    "triangles": 813653,
+    "error": 0,
+    "lost": false
+  },
+  {
+    "file": "steel29-down",
+    "z": 1831,
+    "eye": [
+      36,
+      174,
+      1841
+    ],
+    "aim": [
+      -30,
+      14,
+      1833
+    ],
+    "fov": 51,
+    "light": 1,
+    "fps": 60.00393468424153,
+    "quality": 2,
+    "paused": false,
+    "draws": 226,
+    "triangles": 826419,
+    "error": 0,
+    "lost": false
+  },
+  {
+    "file": "steel29-overhang",
+    "z": 1830,
+    "eye": [
+      31,
+      1.69,
+      1830
+    ],
+    "aim": [
+      5,
+      26,
+      1833
+    ],
+    "fov": 74,
+    "light": 2,
+    "fps": 60.00393468424153,
+    "quality": 2,
+    "paused": false,
+    "draws": 212,
+    "triangles": 799601,
+    "error": 0,
+    "lost": false
+  },
+  {
+    "file": "steel29-podium",
+    "z": 1855,
+    "eye": [
+      47,
+      9.65,
+      1869
+    ],
+    "aim": [
+      10,
+      6.28,
+      1861
+    ],
+    "fov": 58,
+    "light": 1,
+    "fps": 60.00393468424153,
+    "quality": 2,
+    "paused": false,
+    "draws": 228,
+    "triangles": 841640,
+    "error": 0,
+    "lost": false
+  },
+  {
+    "file": "steel29-columns",
+    "z": 1848,
+    "eye": [
+      30,
+      1.6,
+      1849
+    ],
+    "aim": [
+      15,
+      7.4,
+      1834
+    ],
+    "fov": 65,
+    "light": 3,
+    "fps": 60.00393468424153,
+    "quality": 2,
+    "paused": false,
+    "draws": 235,
+    "triangles": 828748,
+    "error": 0,
+    "lost": false
+  }
+]

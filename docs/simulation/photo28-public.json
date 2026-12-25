@@ -1,0 +1,184 @@
+[
+  {
+    "width": 390,
+    "height": 844,
+    "studio": "motion",
+    "touch": true,
+    "offline": false,
+    "deviceScaleFactor": 3,
+    "geometry": [
+      [
+        "#poseHold",
+        11,
+        55,
+        44,
+        true
+      ],
+      [
+        "#poseRate",
+        55,
+        99,
+        44,
+        true
+      ],
+      [
+        "#poseStep",
+        99,
+        143,
+        44,
+        true
+      ],
+      [
+        "#photoTake",
+        143,
+        187,
+        44,
+        true
+      ],
+      [
+        "#inspectMode",
+        284,
+        377,
+        36,
+        true
+      ]
+    ],
+    "drift": 0,
+    "restore": 0,
+    "reference": {
+      "w": 487,
+      "h": 1055,
+      "t": 30,
+      "g": 150
+    },
+    "comparison": {
+      "mean": 2.6111421477343266,
+      "light": 70.87969170287606,
+      "width": 1461,
+      "height": 1454
+    },
+    "state": {
+      "w": 487,
+      "h": 1055,
+      "t": 30,
+      "g": 150,
+      "error": 0,
+      "revoked": true
+    },
+    "bytes": 487124,
+    "repeated": [
+      [
+        30,
+        150,
+        0
+      ],
+      [
+        30,
+        150,
+        0
+      ],
+      [
+        30,
+        150,
+        0
+      ],
+      [
+        30,
+        150,
+        0
+      ]
+    ],
+    "errors": []
+  },
+  {
+    "width": 1370,
+    "height": 880,
+    "studio": "haetae",
+    "touch": false,
+    "offline": false,
+    "deviceScaleFactor": 1,
+    "geometry": [
+      [
+        "#poseHold",
+        29,
+        75,
+        44,
+        true
+      ],
+      [
+        "#poseRate",
+        75,
+        121,
+        44,
+        true
+      ],
+      [
+        "#poseStep",
+        121,
+        167,
+        44,
+        true
+      ],
+      [
+        "#photoTake",
+        167,
+        213,
+        44,
+        true
+      ],
+      [
+        "#inspectMode",
+        811,
+        933,
+        42,
+        true
+      ]
+    ],
+    "drift": 0,
+    "restore": 0,
+    "reference": {
+      "w": 1370,
+      "h": 880,
+      "t": 21,
+      "g": 145
+    },
+    "comparison": {
+      "mean": 5.860460157126824,
+      "light": 78.01481481481481,
+      "width": 1808,
+      "height": 1659
+    },
+    "state": {
+      "w": 1370,
+      "h": 880,
+      "t": 21,
+      "g": 145,
+      "error": 0,
+      "revoked": true
+    },
+    "bytes": 496569,
+    "repeated": [
+      [
+        21,
+        145,
+        0
+      ],
+      [
+        21,
+        145,
+        0
+      ],
+      [
+        21,
+        145,
+        0
+      ],
+      [
+        21,
+        145,
+        0
+      ]
+    ],
+    "errors": []
+  }
+]

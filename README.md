@@ -10,6 +10,14 @@
 
 ## 새로 추가한 장면
 
+**[테헤란로 440 유리홀 산책](https://shko241125.github.io/teheran-road/play/?visit=steel)** · [이전 외관과 비교](https://shko241125.github.io/teheran-road/#build-29) · [지도 출처와 실내 제작 과정](docs/STEEL.md)
+
+일시정지에서 **440 유리홀**을 선택하세요. 두 줄의 불빛을 따라 들어가면 56마리의 물고기가 도는 수조가 보입니다. 화면을 위로 끌면 유리 천장을 볼 수 있습니다. 돌아갈 때는 E나 **차량 안내**를 누르고 전진하세요. 주차한 차 옆에서 한 번 더 누르면 탑승합니다.
+
+![두 빌딩 사이의 유리홀](docs/screens/steel29-welcome.jpg)
+
+### 차고 촬영
+
 **[해솔의 도약 장면 촬영](https://shko241125.github.io/teheran-road/play/?studio=motion)** · [구도 비교](https://shko241125.github.io/teheran-road/#build-28) · [카메라와 표정 검사](docs/CAMERA.md)
 
 차고에서 P로 멈추고 마침표 키로 1/30초씩 넘깁니다. L로 재생 속도를 바꾸고 F로 촬영합니다. 터치 화면에서는 왼쪽 아래 버튼을 쓰세요. 인물의 동작을 고른 뒤 **확대**나 **눈빛**을 누르면 움직이는 얼굴을 가까이에서 볼 수 있습니다. 사진은 미리보기에서 **사진 저장**을 눌러 JPEG로 받습니다.

@@ -425,15 +425,19 @@
         <div id="guide">
           W / S 가속·후진　 A / D 조향　 Space 제동·달리기<br />E 승하차·복구　 Shift 부스트·도약　 R 도로
           복귀　 G 차고　 C 시점　 V 운전석　 M 소리　 Tab 지도<br />주행 중 A 또는 D를 짧게 누르면 한 차로
-          이동합니다. 도보에서 좌우 버튼을 두 번 누르면 그쪽으로 피합니다.
+          이동합니다. 도보에서 좌우 버튼을 두 번 누르면 그쪽으로 피합니다. 화면을 위로 끌면 건물 위쪽을 볼
+          수 있습니다.
         </div>
         <div class="options">
           <button id="restart">01 셔틀 찾기</button><button id="free">자유 주행</button
           ><button id="trial">기록 도전</button>
         </div>
-        <div class="options tuningSettings walkOptions">
-          <button id="assist"></button><button id="squareVisit">광장 산책</button
-          ><button id="lowmotion"></button>
+        <div class="options tuningSettings walkOptions" role="group" aria-label="도보 산책">
+          <button id="squareVisit">삼성역 광장</button><button id="steelVisit">440 유리홀</button
+          ><button id="glassVisit">글라스타워</button>
+        </div>
+        <div class="options tuningSettings">
+          <button id="assist"></button><button id="lowmotion"></button>
         </div>
         <div class="options tuningSettings">
           <button id="lighting" aria-label="하늘 시간대"></button

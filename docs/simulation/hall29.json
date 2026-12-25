@@ -1,0 +1,5065 @@
+[
+  {
+    "file": "profile-before-1350-in",
+    "width": 1350,
+    "height": 829,
+    "name": "in",
+    "variant": "before",
+    "rig": [
+      [
+        "head",
+        "Haesol • face",
+        73232,
+        "position uv land normal",
+        1,
+        37000
+      ],
+      [
+        "head",
+        "",
+        62736,
+        "position normal color fibre wisp",
+        1,
+        34028
+      ],
+      [
+        "head",
+        "Haesol • bound hair",
+        41216,
+        "position normal color fibre wisp skinIndex skinWeight",
+        1,
+        21392
+      ],
+      [
+        "body",
+        "",
+        32320,
+        "position uv panel normal",
+        1,
+        17199
+      ],
+      [
+        "body",
+        "219 • field receiver",
+        28304,
+        "position color normal",
+        1,
+        16144
+      ],
+      [
+        "body",
+        "field boot",
+        27190,
+        "position color normal",
+        1,
+        16020
+      ],
+      [
+        "body",
+        "field boot",
+        27190,
+        "position color normal",
+        1,
+        16020
+      ],
+      [
+        "head",
+        "",
+        25256,
+        "position uv normal tangent",
+        1,
+        12960
+      ],
+      [
+        "head",
+        "",
+        14448,
+        "position color normal",
+        1,
+        7480
+      ],
+      [
+        "body",
+        "Patrol • articulated trousers",
+        13560,
+        "position uv panel normal skinIndex skinWeight",
+        1,
+        7128
+      ],
+      [
+        "body",
+        "Patrol • articulated trousers",
+        13560,
+        "position uv panel normal skinIndex skinWeight",
+        1,
+        7128
+      ],
+      [
+        "head",
+        "",
+        12780,
+        "position normal uv color",
+        1,
+        8666
+      ],
+      [
+        "body",
+        "Left glove",
+        9592,
+        "position color normal skinIndex skinWeight",
+        1,
+        5508
+      ],
+      [
+        "body",
+        "Right glove",
+        9592,
+        "position color normal skinIndex skinWeight",
+        1,
+        5508
+      ],
+      [
+        "body",
+        "Right sleeve",
+        7968,
+        "position uv panel normal skinIndex skinWeight",
+        1,
+        4248
+      ],
+      [
+        "body",
+        "Left sleeve",
+        7968,
+        "position uv panel normal skinIndex skinWeight",
+        1,
+        4248
+      ],
+      [
+        "body",
+        "219 • padded straps",
+        7340,
+        "position color normal",
+        1,
+        4498
+      ],
+      [
+        "body",
+        "",
+        6964,
+        "position normal uv color",
+        1,
+        4560
+      ],
+      [
+        "body",
+        "",
+        6688,
+        "position color normal",
+        1,
+        3420
+      ],
+      [
+        "head",
+        "",
+        5936,
+        "position normal uv color",
+        1,
+        3716
+      ],
+      [
+        "body",
+        "",
+        5556,
+        "position normal uv color",
+        1,
+        3795
+      ],
+      [
+        "head",
+        "",
+        5320,
+        "position normal uv color",
+        1,
+        3041
+      ],
+      [
+        "body",
+        "Canvas pouch",
+        4900,
+        "position color normal",
+        1,
+        2866
+      ],
+      [
+        "body",
+        "Canvas pouch",
+        4900,
+        "position color normal",
+        1,
+        2866
+      ],
+      [
+        "body",
+        "",
+        4752,
+        "position uv panel normal",
+        1,
+        2734
+      ],
+      [
+        "head",
+        "Haesol • corneas",
+        4480,
+        "position uv region",
+        1,
+        2394
+      ],
+      [
+        "head",
+        "Haesol • upper arch",
+        3456,
+        "position color normal",
+        1,
+        1950
+      ],
+      [
+        "body",
+        "",
+        3300,
+        "position normal uv color",
+        1,
+        2376
+      ],
+      [
+        "head",
+        "",
+        3024,
+        "position normal uv",
+        1,
+        1606
+      ],
+      [
+        "head",
+        "",
+        1728,
+        "position uv lidFold normal",
+        1,
+        1022
+      ],
+      [
+        "head",
+        "",
+        1728,
+        "position uv lidFold normal",
+        1,
+        1022
+      ],
+      [
+        "head",
+        "",
+        1464,
+        "position land normal",
+        1,
+        1952
+      ],
+      [
+        "head",
+        "",
+        1408,
+        "position normal uv color",
+        1,
+        884
+      ],
+      [
+        "body",
+        "",
+        1300,
+        "position uv panel normal",
+        1,
+        778
+      ],
+      [
+        "body",
+        "",
+        1300,
+        "position uv panel normal",
+        1,
+        778
+      ],
+      [
+        "head",
+        "",
+        924,
+        "position normal",
+        1,
+        516
+      ],
+      [
+        "head",
+        "",
+        924,
+        "position normal",
+        1,
+        516
+      ],
+      [
+        "head",
+        "",
+        900,
+        "position normal uv color",
+        1,
+        648
+      ],
+      [
+        "body",
+        "",
+        880,
+        "position uv panel normal",
+        1,
+        640
+      ],
+      [
+        "body",
+        "",
+        880,
+        "position uv panel normal",
+        1,
+        640
+      ],
+      [
+        "head",
+        "",
+        704,
+        "position normal uv color",
+        1,
+        442
+      ],
+      [
+        "body",
+        "",
+        692,
+        "position normal uv color",
+        1,
+        604
+      ],
+      [
+        "body",
+        "",
+        624,
+        "position normal uv color",
+        1,
+        480
+      ],
+      [
+        "body",
+        "",
+        624,
+        "position normal uv color",
+        1,
+        480
+      ],
+      [
+        "head",
+        "",
+        393,
+        "position color",
+        1,
+        561
+      ],
+      [
+        "head",
+        "",
+        393,
+        "position color",
+        1,
+        561
+      ],
+      [
+        "body",
+        "",
+        336,
+        "position normal uv color",
+        1,
+        288
+      ],
+      [
+        "body",
+        "",
+        180,
+        "position normal uv color",
+        1,
+        114
+      ],
+      [
+        "body",
+        "",
+        180,
+        "position normal uv color",
+        1,
+        114
+      ],
+      [
+        "body",
+        "",
+        12,
+        "position normal uv color",
+        1,
+        24
+      ],
+      [
+        "body",
+        "",
+        2,
+        "position normal uv panel",
+        1,
+        4
+      ],
+      [
+        "body",
+        "",
+        2,
+        "position normal uv",
+        1,
+        4
+      ],
+      [
+        "body",
+        "",
+        2,
+        "position normal uv",
+        1,
+        4
+      ],
+      [
+        "body",
+        "",
+        2,
+        "position normal uv",
+        1,
+        4
+      ]
+    ],
+    "pos": [
+      10.570788870399987,
+      1827.8792291452048
+    ],
+    "camera": [
+      14.003753135110808,
+      1.88,
+      1827.4475390280854
+    ],
+    "info": {
+      "fps": 43.40534675055228,
+      "quality": 2,
+      "paused": false,
+      "draws": 285,
+      "triangles": 1390365
+    },
+    "passes": [
+      [
+        "reflect",
+        129,
+        564440
+      ],
+      [
+        "main",
+        156,
+        825925
+      ]
+    ],
+    "top": [
+      [
+        "main hero",
+        491110
+      ],
+      [
+        "reflect hero",
+        229520
+      ],
+      [
+        "reflect street 1000",
+        40818
+      ],
+      [
+        "main street 1000",
+        40818
+      ],
+      [
+        "reflect estate close",
+        36448
+      ],
+      [
+        "main estate close",
+        36448
+      ],
+      [
+        "reflect Teheran • steel towers",
+        20146
+      ],
+      [
+        "main Teheran • steel towers",
+        20062
+      ],
+      [
+        "reflect estate distant",
+        18788
+      ],
+      [
+        "main estate distant",
+        18788
+      ],
+      [
+        "reflect saloon close",
+        18176
+      ]
+    ],
+    "submission": 3.2,
+    "p95": 16.7
+  },
+  {
+    "file": "profile-before-1350-out",
+    "width": 1350,
+    "height": 829,
+    "name": "out",
+    "variant": "before",
+    "pos": [
+      5.459544612792566,
+      1826.5062097938935
+    ],
+    "camera": [
+      5.377193157887653,
+      1.5919999999999999,
+      1826.5165653660672
+    ],
+    "info": {
+      "fps": 43.40534675055228,
+      "quality": 2,
+      "paused": false,
+      "draws": 322,
+      "triangles": 1150049
+    },
+    "passes": [
+      [
+        "reflect",
+        160,
+        575015
+      ],
+      [
+        "main",
+        162,
+        575034
+      ]
+    ],
+    "top": [
+      [
+        "reflect parked",
+        234387
+      ],
+      [
+        "main parked",
+        234387
+      ],
+      [
+        "reflect street 1000",
+        40952
+      ],
+      [
+        "main street 1000",
+        40952
+      ],
+      [
+        "reflect street 901",
+        27768
+      ],
+      [
+        "main street 901",
+        27768
+      ],
+      [
+        "reflect estate close",
+        27336
+      ],
+      [
+        "main estate close",
+        27336
+      ],
+      [
+        "reflect street 1100",
+        23894
+      ],
+      [
+        "main street 1100",
+        23894
+      ],
+      [
+        "reflect estate distant",
+        20496
+      ]
+    ],
+    "submission": 3.8,
+    "p95": 16.7
+  },
+  {
+    "file": "profile-before-1350-through",
+    "width": 1350,
+    "height": 829,
+    "name": "through",
+    "variant": "before",
+    "pos": [
+      -4.252948311264515,
+      1832.4645553025177
+    ],
+    "camera": [
+      -7.472388186485208,
+      1.88,
+      1833.7321541703932
+    ],
+    "info": {
+      "fps": 59.99999999999995,
+      "quality": 2,
+      "paused": false,
+      "draws": 417,
+      "triangles": 1888300
+    },
+    "passes": [
+      [
+        "reflect",
+        197,
+        814992
+      ],
+      [
+        "main",
+        220,
+        1073308
+      ]
+    ],
+    "top": [
+      [
+        "main hero",
+        491110
+      ],
+      [
+        "reflect parked",
+        234387
+      ],
+      [
+        "main parked",
+        234387
+      ],
+      [
+        "reflect hero",
+        229520
+      ],
+      [
+        "reflect street 1000",
+        40952
+      ],
+      [
+        "main street 1000",
+        40952
+      ],
+      [
+        "reflect street 901",
+        27768
+      ],
+      [
+        "main street 901",
+        27768
+      ],
+      [
+        "reflect estate close",
+        27336
+      ],
+      [
+        "main estate close",
+        27336
+      ],
+      [
+        "reflect street 1100",
+        23878
+      ]
+    ],
+    "submission": 3.2,
+    "p95": 16.8
+  },
+  {
+    "file": "profile-before-1350-side",
+    "width": 1350,
+    "height": 829,
+    "name": "side",
+    "variant": "before",
+    "pos": [
+      6.760080900122876,
+      1824.0245560377589
+    ],
+    "camera": [
+      6.3283907830035515,
+      1.88,
+      1820.591591773048
+    ],
+    "info": {
+      "fps": 60.003934684241564,
+      "quality": 2,
+      "paused": false,
+      "draws": 327,
+      "triangles": 1388469
+    },
+    "passes": [
+      [
+        "reflect",
+        149,
+        563430
+      ],
+      [
+        "main",
+        178,
+        825039
+      ]
+    ],
+    "top": [
+      [
+        "main hero",
+        491110
+      ],
+      [
+        "reflect hero",
+        229520
+      ],
+      [
+        "reflect street 1000",
+        40870
+      ],
+      [
+        "main street 1000",
+        40870
+      ],
+      [
+        "reflect estate close",
+        27336
+      ],
+      [
+        "main estate close",
+        27336
+      ],
+      [
+        "reflect street 1100",
+        26038
+      ],
+      [
+        "main street 1100",
+        26038
+      ],
+      [
+        "reflect estate distant",
+        20496
+      ],
+      [
+        "main estate distant",
+        20496
+      ],
+      [
+        "reflect Teheran • steel towers",
+        20064
+      ]
+    ],
+    "submission": 3.2,
+    "p95": 16.8
+  },
+  {
+    "file": "profile-before-1350-corner",
+    "width": 1350,
+    "height": 829,
+    "name": "corner",
+    "variant": "before",
+    "pos": [
+      1.9188657620182532,
+      1835.6191727190721
+    ],
+    "camera": [
+      -0.2881452656826977,
+      1.88,
+      1838.2838870233843
+    ],
+    "info": {
+      "fps": 59,
+      "quality": 2,
+      "paused": false,
+      "draws": 399,
+      "triangles": 1888099
+    },
+    "passes": [
+      [
+        "reflect",
+        185,
+        813245
+      ],
+      [
+        "main",
+        214,
+        1074854
+      ]
+    ],
+    "top": [
+      [
+        "main hero",
+        491110
+      ],
+      [
+        "reflect parked",
+        234387
+      ],
+      [
+        "main parked",
+        234387
+      ],
+      [
+        "reflect hero",
+        229520
+      ],
+      [
+        "reflect street 1000",
+        40952
+      ],
+      [
+        "main street 1000",
+        40952
+      ],
+      [
+        "reflect estate close",
+        36448
+      ],
+      [
+        "main estate close",
+        36448
+      ],
+      [
+        "reflect street 901",
+        27768
+      ],
+      [
+        "main street 901",
+        27768
+      ],
+      [
+        "reflect Teheran • steel towers",
+        20066
+      ]
+    ],
+    "submission": 3,
+    "p95": 16.8
+  },
+  {
+    "file": "profile-before-1350-door",
+    "width": 1350,
+    "height": 829,
+    "name": "door",
+    "variant": "before",
+    "pos": [
+      19.131098138897602,
+      1827.1051456692967
+    ],
+    "camera": [
+      22.564062403608425,
+      1.88,
+      1826.6734555521773
+    ],
+    "info": {
+      "fps": 59,
+      "quality": 2,
+      "paused": false,
+      "draws": 293,
+      "triangles": 1408881
+    },
+    "passes": [
+      [
+        "reflect",
+        132,
+        573672
+      ],
+      [
+        "main",
+        161,
+        835209
+      ]
+    ],
+    "top": [
+      [
+        "main hero",
+        491110
+      ],
+      [
+        "reflect hero",
+        229520
+      ],
+      [
+        "reflect estate close",
+        45560
+      ],
+      [
+        "main estate close",
+        45560
+      ],
+      [
+        "main street 1000",
+        40870
+      ],
+      [
+        "reflect street 1000",
+        40818
+      ],
+      [
+        "reflect Teheran • steel towers",
+        20150
+      ],
+      [
+        "main Teheran • steel towers",
+        20066
+      ],
+      [
+        "reflect estate distant",
+        18788
+      ],
+      [
+        "main estate distant",
+        18788
+      ],
+      [
+        "reflect saloon close",
+        18176
+      ]
+    ],
+    "submission": 2.8,
+    "p95": 16.7
+  },
+  {
+    "file": "profile-before-1350-pavement",
+    "width": 1350,
+    "height": 829,
+    "name": "pavement",
+    "variant": "before",
+    "pos": [
+      30.079427303829863,
+      1825.1236844669781
+    ],
+    "camera": [
+      33.512391568540686,
+      1.88,
+      1824.6919943498588
+    ],
+    "info": {
+      "fps": 59.99999999999997,
+      "quality": 2,
+      "paused": false,
+      "draws": 303,
+      "triangles": 1421029
+    },
+    "passes": [
+      [
+        "reflect",
+        141,
+        582358
+      ],
+      [
+        "main",
+        162,
+        838671
+      ]
+    ],
+    "top": [
+      [
+        "main hero",
+        486630
+      ],
+      [
+        "reflect hero",
+        229520
+      ],
+      [
+        "reflect estate close",
+        45560
+      ],
+      [
+        "main estate close",
+        45560
+      ],
+      [
+        "reflect street 1000",
+        40870
+      ],
+      [
+        "main street 1000",
+        40870
+      ],
+      [
+        "reflect estate distant",
+        20496
+      ],
+      [
+        "main estate distant",
+        20496
+      ],
+      [
+        "reflect Teheran • steel towers",
+        20150
+      ],
+      [
+        "main Teheran • steel towers",
+        20066
+      ],
+      [
+        "reflect saloon close",
+        18176
+      ]
+    ],
+    "submission": 2.4,
+    "p95": 16.7
+  },
+  {
+    "file": "profile-before-1350-across",
+    "width": 1350,
+    "height": 829,
+    "name": "across",
+    "variant": "before",
+    "pos": [
+      44.756059513021555,
+      1829.6277345328765
+    ],
+    "camera": [
+      47.582279113295634,
+      1.88,
+      1831.6237512590155
+    ],
+    "info": {
+      "fps": 60.00393468424153,
+      "quality": 2,
+      "paused": false,
+      "draws": 406,
+      "triangles": 1902425
+    },
+    "passes": [
+      [
+        "reflect",
+        189,
+        820450
+      ],
+      [
+        "main",
+        217,
+        1081975
+      ]
+    ],
+    "top": [
+      [
+        "main hero",
+        491110
+      ],
+      [
+        "reflect parked",
+        234387
+      ],
+      [
+        "main parked",
+        234387
+      ],
+      [
+        "reflect hero",
+        229520
+      ],
+      [
+        "reflect street 1000",
+        40918
+      ],
+      [
+        "main street 1000",
+        40918
+      ],
+      [
+        "reflect estate close",
+        36448
+      ],
+      [
+        "main estate close",
+        36448
+      ],
+      [
+        "reflect van close",
+        26688
+      ],
+      [
+        "main van close",
+        26688
+      ],
+      [
+        "reflect estate distant",
+        22204
+      ]
+    ],
+    "submission": 3,
+    "p95": 16.7
+  },
+  {
+    "file": "profile-before-1350-up",
+    "width": 1350,
+    "height": 829,
+    "name": "up",
+    "variant": "before",
+    "pos": [
+      0.5948615974154237,
+      1823.0864350703334
+    ],
+    "camera": [
+      3.915380316049464,
+      1.88,
+      1824.05893465347
+    ],
+    "info": {
+      "fps": 60.00393468424153,
+      "quality": 2,
+      "paused": false,
+      "draws": 270,
+      "triangles": 1327821
+    },
+    "passes": [
+      [
+        "reflect",
+        119,
+        535154
+      ],
+      [
+        "main",
+        151,
+        792667
+      ]
+    ],
+    "top": [
+      [
+        "main hero",
+        491110
+      ],
+      [
+        "reflect hero",
+        229520
+      ],
+      [
+        "main street 1000",
+        40870
+      ],
+      [
+        "reflect street 1000",
+        40818
+      ],
+      [
+        "reflect estate close",
+        27336
+      ],
+      [
+        "main estate close",
+        27336
+      ],
+      [
+        "reflect estate distant",
+        23912
+      ],
+      [
+        "main estate distant",
+        23912
+      ],
+      [
+        "main Teheran • steel towers",
+        19484
+      ],
+      [
+        "reflect Teheran • steel towers",
+        19180
+      ],
+      [
+        "reflect Mesh#820",
+        18096
+      ]
+    ],
+    "submission": 2.8,
+    "p95": 16.8
+  },
+  {
+    "file": "profile-before-390-in",
+    "width": 390,
+    "height": 844,
+    "name": "in",
+    "variant": "before",
+    "pos": [
+      10.570788870399987,
+      1827.8792291452048
+    ],
+    "camera": [
+      14.759005273347189,
+      1.88,
+      1827.3525672023193
+    ],
+    "info": {
+      "fps": 28.610891870223874,
+      "quality": 1,
+      "paused": false,
+      "draws": 252,
+      "triangles": 1424143
+    },
+    "passes": [
+      [
+        "reflect",
+        126,
+        714096
+      ],
+      [
+        "main",
+        126,
+        710047
+      ]
+    ],
+    "top": [
+      [
+        "reflect hero",
+        491110
+      ],
+      [
+        "main hero",
+        491110
+      ],
+      [
+        "reflect street 1000",
+        40818
+      ],
+      [
+        "main street 1000",
+        40818
+      ],
+      [
+        "reflect estate distant",
+        23912
+      ],
+      [
+        "main estate distant",
+        23912
+      ],
+      [
+        "reflect Teheran • steel towers",
+        20146
+      ],
+      [
+        "main Teheran • steel towers",
+        20062
+      ],
+      [
+        "reflect saloon distant",
+        13664
+      ],
+      [
+        "main saloon distant",
+        13664
+      ],
+      [
+        "reflect street 1100",
+        11628
+      ]
+    ],
+    "submission": 3,
+    "p95": 16.7
+  },
+  {
+    "file": "profile-before-390-out",
+    "width": 390,
+    "height": 844,
+    "name": "out",
+    "variant": "before",
+    "pos": [
+      5.459544612792566,
+      1826.5062097938935
+    ],
+    "camera": [
+      5.377193157887653,
+      1.5919999999999999,
+      1826.5165653660672
+    ],
+    "info": {
+      "fps": 59.998032851381886,
+      "quality": 1,
+      "paused": false,
+      "draws": 260,
+      "triangles": 926413
+    },
+    "passes": [
+      [
+        "reflect",
+        129,
+        463197
+      ],
+      [
+        "main",
+        131,
+        463216
+      ]
+    ],
+    "top": [
+      [
+        "reflect parked",
+        222923
+      ],
+      [
+        "main parked",
+        222923
+      ],
+      [
+        "reflect street 1000",
+        40952
+      ],
+      [
+        "main street 1000",
+        40952
+      ],
+      [
+        "reflect street 901",
+        27768
+      ],
+      [
+        "main street 901",
+        27768
+      ],
+      [
+        "reflect estate distant",
+        25620
+      ],
+      [
+        "main estate distant",
+        25620
+      ],
+      [
+        "reflect Teheran • steel towers",
+        18610
+      ],
+      [
+        "main Teheran • steel towers",
+        18610
+      ],
+      [
+        "reflect saloon distant",
+        13664
+      ]
+    ],
+    "submission": 3.2,
+    "p95": 16.7
+  },
+  {
+    "file": "profile-before-390-through",
+    "width": 390,
+    "height": 844,
+    "name": "through",
+    "variant": "before",
+    "pos": [
+      -4.252948311264515,
+      1832.4645553025177
+    ],
+    "camera": [
+      -7.501184693750613,
+      1.88,
+      1833.7434922979628
+    ],
+    "info": {
+      "fps": 59.998032851381886,
+      "quality": 1,
+      "paused": false,
+      "draws": 362,
+      "triangles": 1916011
+    },
+    "passes": [
+      [
+        "reflect",
+        181,
+        958034
+      ],
+      [
+        "main",
+        181,
+        957977
+      ]
+    ],
+    "top": [
+      [
+        "reflect hero",
+        491110
+      ],
+      [
+        "main hero",
+        491110
+      ],
+      [
+        "reflect parked",
+        234387
+      ],
+      [
+        "main parked",
+        234387
+      ],
+      [
+        "reflect street 1000",
+        40952
+      ],
+      [
+        "main street 1000",
+        40952
+      ],
+      [
+        "reflect street 901",
+        27768
+      ],
+      [
+        "main street 901",
+        27768
+      ],
+      [
+        "reflect estate distant",
+        25620
+      ],
+      [
+        "main estate distant",
+        25620
+      ],
+      [
+        "reflect Teheran • steel towers",
+        20066
+      ]
+    ],
+    "submission": 3.1,
+    "p95": 16.8
+  },
+  {
+    "file": "profile-before-390-side",
+    "width": 390,
+    "height": 844,
+    "name": "side",
+    "variant": "before",
+    "pos": [
+      6.760080900122876,
+      1824.0245560377589
+    ],
+    "camera": [
+      6.2334189572373,
+      1.88,
+      1819.8363396348118
+    ],
+    "info": {
+      "fps": 60.00393468424158,
+      "quality": 1,
+      "paused": false,
+      "draws": 285,
+      "triangles": 1434622
+    },
+    "passes": [
+      [
+        "reflect",
+        143,
+        717828
+      ],
+      [
+        "main",
+        142,
+        716794
+      ]
+    ],
+    "top": [
+      [
+        "reflect hero",
+        491110
+      ],
+      [
+        "main hero",
+        491110
+      ],
+      [
+        "reflect street 1000",
+        40870
+      ],
+      [
+        "main street 1000",
+        40870
+      ],
+      [
+        "reflect estate distant",
+        25620
+      ],
+      [
+        "main estate distant",
+        25620
+      ],
+      [
+        "reflect street 1100",
+        24758
+      ],
+      [
+        "main street 1100",
+        24758
+      ],
+      [
+        "reflect Teheran • steel towers",
+        19774
+      ],
+      [
+        "main Teheran • steel towers",
+        19198
+      ],
+      [
+        "reflect street 1200",
+        15886
+      ]
+    ],
+    "submission": 2.6,
+    "p95": 16.7
+  },
+  {
+    "file": "profile-before-390-corner",
+    "width": 390,
+    "height": 844,
+    "name": "corner",
+    "variant": "before",
+    "pos": [
+      1.9188657620182532,
+      1835.6191727190721
+    ],
+    "camera": [
+      -0.4761706225033411,
+      1.88,
+      1838.5109062143194
+    ],
+    "info": {
+      "fps": 60.00393468424158,
+      "quality": 1,
+      "paused": false,
+      "draws": 368,
+      "triangles": 1907703
+    },
+    "passes": [
+      [
+        "reflect",
+        184,
+        955485
+      ],
+      [
+        "main",
+        184,
+        952218
+      ]
+    ],
+    "top": [
+      [
+        "reflect hero",
+        491110
+      ],
+      [
+        "main hero",
+        491110
+      ],
+      [
+        "reflect parked",
+        234387
+      ],
+      [
+        "main parked",
+        234387
+      ],
+      [
+        "reflect street 1000",
+        40952
+      ],
+      [
+        "main street 1000",
+        40952
+      ],
+      [
+        "reflect street 901",
+        27768
+      ],
+      [
+        "main street 901",
+        27768
+      ],
+      [
+        "reflect estate distant",
+        25620
+      ],
+      [
+        "main estate distant",
+        25620
+      ],
+      [
+        "reflect Teheran • steel towers",
+        20064
+      ]
+    ],
+    "submission": 3.1,
+    "p95": 16.7
+  },
+  {
+    "file": "profile-before-390-door",
+    "width": 390,
+    "height": 844,
+    "name": "door",
+    "variant": "before",
+    "pos": [
+      19.131098138897602,
+      1827.1051456692967
+    ],
+    "camera": [
+      23.319314541844804,
+      1.88,
+      1826.5784837264112
+    ],
+    "info": {
+      "fps": 60.00393468424153,
+      "quality": 1,
+      "paused": false,
+      "draws": 257,
+      "triangles": 1432355
+    },
+    "passes": [
+      [
+        "reflect",
+        129,
+        716236
+      ],
+      [
+        "main",
+        128,
+        716119
+      ]
+    ],
+    "top": [
+      [
+        "reflect hero",
+        491110
+      ],
+      [
+        "main hero",
+        491110
+      ],
+      [
+        "reflect street 1000",
+        40870
+      ],
+      [
+        "main street 1000",
+        40818
+      ],
+      [
+        "reflect estate distant",
+        22204
+      ],
+      [
+        "main estate distant",
+        22204
+      ],
+      [
+        "reflect Teheran • steel towers",
+        20148
+      ],
+      [
+        "main Teheran • steel towers",
+        20064
+      ],
+      [
+        "reflect saloon distant",
+        11956
+      ],
+      [
+        "main saloon distant",
+        11956
+      ],
+      [
+        "reflect street 1100",
+        11628
+      ]
+    ],
+    "submission": 2.5,
+    "p95": 16.7
+  },
+  {
+    "file": "profile-before-390-pavement",
+    "width": 390,
+    "height": 844,
+    "name": "pavement",
+    "variant": "before",
+    "pos": [
+      30.079427303829863,
+      1825.1236844669781
+    ],
+    "camera": [
+      34.267643706777065,
+      1.88,
+      1824.5970225240926
+    ],
+    "info": {
+      "fps": 60.00393468424153,
+      "quality": 1,
+      "paused": false,
+      "draws": 267,
+      "triangles": 1445189
+    },
+    "passes": [
+      [
+        "reflect",
+        134,
+        722986
+      ],
+      [
+        "main",
+        133,
+        722203
+      ]
+    ],
+    "top": [
+      [
+        "reflect hero",
+        486630
+      ],
+      [
+        "main hero",
+        486630
+      ],
+      [
+        "reflect street 1000",
+        40870
+      ],
+      [
+        "main street 1000",
+        40870
+      ],
+      [
+        "reflect estate distant",
+        22204
+      ],
+      [
+        "main estate distant",
+        22204
+      ],
+      [
+        "reflect Teheran • steel towers",
+        20150
+      ],
+      [
+        "main Teheran • steel towers",
+        20066
+      ],
+      [
+        "reflect taxi distant",
+        12208
+      ],
+      [
+        "main taxi distant",
+        12208
+      ],
+      [
+        "reflect street 1100",
+        11628
+      ]
+    ],
+    "submission": 2.3,
+    "p95": 16.7
+  },
+  {
+    "file": "profile-before-390-across",
+    "width": 390,
+    "height": 844,
+    "name": "across",
+    "variant": "before",
+    "pos": [
+      44.756059513021555,
+      1829.6277345328765
+    ],
+    "camera": [
+      48.20404742535593,
+      1.88,
+      1832.062874938766
+    ],
+    "info": {
+      "fps": 59.99999999999997,
+      "quality": 1,
+      "paused": false,
+      "draws": 320,
+      "triangles": 1818085
+    },
+    "passes": [
+      [
+        "reflect",
+        160,
+        923365
+      ],
+      [
+        "main",
+        160,
+        894720
+      ]
+    ],
+    "top": [
+      [
+        "reflect hero",
+        491110
+      ],
+      [
+        "main hero",
+        491110
+      ],
+      [
+        "reflect parked",
+        187869
+      ],
+      [
+        "main parked",
+        159285
+      ],
+      [
+        "reflect street 1000",
+        40870
+      ],
+      [
+        "main street 1000",
+        40870
+      ],
+      [
+        "reflect estate distant",
+        22204
+      ],
+      [
+        "main estate distant",
+        22204
+      ],
+      [
+        "reflect Teheran • steel towers",
+        18692
+      ],
+      [
+        "main Teheran • steel towers",
+        18608
+      ],
+      [
+        "reflect taxi distant",
+        12208
+      ]
+    ],
+    "submission": 2.9,
+    "p95": 16.7
+  },
+  {
+    "file": "profile-before-390-up",
+    "width": 390,
+    "height": 844,
+    "name": "up",
+    "variant": "before",
+    "pos": [
+      0.5948615974154237,
+      1823.0864350703334
+    ],
+    "camera": [
+      4.6458944341489525,
+      1.88,
+      1824.27288456176
+    ],
+    "info": {
+      "fps": 58.99999999999997,
+      "quality": 1,
+      "paused": false,
+      "draws": 245,
+      "triangles": 1424592
+    },
+    "passes": [
+      [
+        "reflect",
+        124,
+        713524
+      ],
+      [
+        "main",
+        121,
+        711068
+      ]
+    ],
+    "top": [
+      [
+        "reflect hero",
+        491110
+      ],
+      [
+        "main hero",
+        491110
+      ],
+      [
+        "reflect street 1000",
+        40870
+      ],
+      [
+        "main street 1000",
+        40818
+      ],
+      [
+        "reflect estate distant",
+        22204
+      ],
+      [
+        "main estate distant",
+        22204
+      ],
+      [
+        "reflect Teheran • steel towers",
+        18992
+      ],
+      [
+        "main Teheran • steel towers",
+        18908
+      ],
+      [
+        "reflect taxi distant",
+        12208
+      ],
+      [
+        "main taxi distant",
+        12208
+      ],
+      [
+        "reflect saloon distant",
+        11956
+      ]
+    ],
+    "submission": 2.5,
+    "p95": 16.7
+  },
+  {
+    "file": "profile-before-844-in",
+    "width": 844,
+    "height": 390,
+    "name": "in",
+    "variant": "before",
+    "pos": [
+      10.570788870399987,
+      1827.8792291452048
+    ],
+    "camera": [
+      14.003753135110808,
+      1.88,
+      1827.4475390280854
+    ],
+    "info": {
+      "fps": 39.482775640056595,
+      "quality": 1,
+      "paused": false,
+      "draws": 277,
+      "triangles": 1224899
+    },
+    "passes": [
+      [
+        "reflect",
+        126,
+        481747
+      ],
+      [
+        "main",
+        151,
+        743152
+      ]
+    ],
+    "top": [
+      [
+        "main hero",
+        491110
+      ],
+      [
+        "reflect hero",
+        229520
+      ],
+      [
+        "reflect street 1000",
+        40818
+      ],
+      [
+        "main street 1000",
+        40818
+      ],
+      [
+        "reflect estate distant",
+        23912
+      ],
+      [
+        "main estate distant",
+        23912
+      ],
+      [
+        "reflect Teheran • steel towers",
+        20146
+      ],
+      [
+        "main Teheran • steel towers",
+        20062
+      ],
+      [
+        "reflect saloon distant",
+        13664
+      ],
+      [
+        "main saloon distant",
+        13664
+      ],
+      [
+        "reflect street 1100",
+        11708
+      ]
+    ],
+    "submission": 2.8,
+    "p95": 16.7
+  },
+  {
+    "file": "profile-before-844-out",
+    "width": 844,
+    "height": 390,
+    "name": "out",
+    "variant": "before",
+    "pos": [
+      5.459544612792566,
+      1826.5062097938935
+    ],
+    "camera": [
+      5.377193157887653,
+      1.5919999999999999,
+      1826.5165653660672
+    ],
+    "info": {
+      "fps": 58.999999999999986,
+      "quality": 1,
+      "paused": false,
+      "draws": 326,
+      "triangles": 1009391
+    },
+    "passes": [
+      [
+        "reflect",
+        163,
+        508484
+      ],
+      [
+        "main",
+        163,
+        500907
+      ]
+    ],
+    "top": [
+      [
+        "reflect parked",
+        234387
+      ],
+      [
+        "main parked",
+        234387
+      ],
+      [
+        "reflect street 1000",
+        40952
+      ],
+      [
+        "main street 1000",
+        40952
+      ],
+      [
+        "reflect street 901",
+        27768
+      ],
+      [
+        "main street 901",
+        27768
+      ],
+      [
+        "reflect estate distant",
+        25620
+      ],
+      [
+        "main estate distant",
+        25620
+      ],
+      [
+        "reflect street 1100",
+        23894
+      ],
+      [
+        "main street 1100",
+        23894
+      ],
+      [
+        "reflect Teheran • steel towers",
+        18610
+      ]
+    ],
+    "submission": 3.1,
+    "p95": 16.7
+  },
+  {
+    "file": "profile-before-844-through",
+    "width": 844,
+    "height": 390,
+    "name": "through",
+    "variant": "before",
+    "pos": [
+      -4.252948311264515,
+      1832.4645553025177
+    ],
+    "camera": [
+      -7.472388186485208,
+      1.88,
+      1833.7321541703932
+    ],
+    "info": {
+      "fps": 58.999999999999986,
+      "quality": 1,
+      "paused": false,
+      "draws": 415,
+      "triangles": 1711015
+    },
+    "passes": [
+      [
+        "reflect",
+        194,
+        724705
+      ],
+      [
+        "main",
+        221,
+        986310
+      ]
+    ],
+    "top": [
+      [
+        "main hero",
+        491110
+      ],
+      [
+        "reflect parked",
+        234387
+      ],
+      [
+        "main parked",
+        234387
+      ],
+      [
+        "reflect hero",
+        229520
+      ],
+      [
+        "reflect street 1000",
+        40952
+      ],
+      [
+        "main street 1000",
+        40952
+      ],
+      [
+        "reflect street 901",
+        27768
+      ],
+      [
+        "main street 901",
+        27768
+      ],
+      [
+        "reflect estate distant",
+        25620
+      ],
+      [
+        "main estate distant",
+        25620
+      ],
+      [
+        "reflect street 1100",
+        23894
+      ]
+    ],
+    "submission": 3.1,
+    "p95": 16.7
+  },
+  {
+    "file": "profile-before-844-side",
+    "width": 844,
+    "height": 390,
+    "name": "side",
+    "variant": "before",
+    "pos": [
+      6.760080900122876,
+      1824.0245560377589
+    ],
+    "camera": [
+      6.3283907830035515,
+      1.88,
+      1820.591591773048
+    ],
+    "info": {
+      "fps": 59.99999999999997,
+      "quality": 1,
+      "paused": false,
+      "draws": 326,
+      "triangles": 1237801
+    },
+    "passes": [
+      [
+        "reflect",
+        149,
+        488102
+      ],
+      [
+        "main",
+        177,
+        749699
+      ]
+    ],
+    "top": [
+      [
+        "main hero",
+        491110
+      ],
+      [
+        "reflect hero",
+        229520
+      ],
+      [
+        "reflect street 1000",
+        40870
+      ],
+      [
+        "main street 1000",
+        40870
+      ],
+      [
+        "reflect street 1100",
+        26038
+      ],
+      [
+        "main street 1100",
+        26038
+      ],
+      [
+        "reflect estate distant",
+        25620
+      ],
+      [
+        "main estate distant",
+        25620
+      ],
+      [
+        "reflect Teheran • steel towers",
+        20064
+      ],
+      [
+        "main Teheran • steel towers",
+        20064
+      ],
+      [
+        "reflect street 1200",
+        15886
+      ]
+    ],
+    "submission": 3.1,
+    "p95": 16.7
+  },
+  {
+    "file": "profile-before-844-corner",
+    "width": 844,
+    "height": 390,
+    "name": "corner",
+    "variant": "before",
+    "pos": [
+      1.9188657620182532,
+      1835.6191727190721
+    ],
+    "camera": [
+      -0.2881452656826977,
+      1.88,
+      1838.2838870233843
+    ],
+    "info": {
+      "fps": 59.99999999999996,
+      "quality": 1,
+      "paused": false,
+      "draws": 391,
+      "triangles": 1698537
+    },
+    "passes": [
+      [
+        "reflect",
+        183,
+        718829
+      ],
+      [
+        "main",
+        208,
+        979708
+      ]
+    ],
+    "top": [
+      [
+        "main hero",
+        491110
+      ],
+      [
+        "reflect parked",
+        234387
+      ],
+      [
+        "main parked",
+        234387
+      ],
+      [
+        "reflect hero",
+        229520
+      ],
+      [
+        "reflect street 1000",
+        40952
+      ],
+      [
+        "main street 1000",
+        40952
+      ],
+      [
+        "reflect street 901",
+        27768
+      ],
+      [
+        "main street 901",
+        27768
+      ],
+      [
+        "reflect estate distant",
+        25620
+      ],
+      [
+        "main estate distant",
+        25620
+      ],
+      [
+        "reflect Teheran • steel towers",
+        20066
+      ]
+    ],
+    "submission": 3,
+    "p95": 16.7
+  },
+  {
+    "file": "profile-before-844-door",
+    "width": 844,
+    "height": 390,
+    "name": "door",
+    "variant": "before",
+    "pos": [
+      19.131098138897602,
+      1827.1051456692967
+    ],
+    "camera": [
+      22.564062403608425,
+      1.88,
+      1826.6734555521773
+    ],
+    "info": {
+      "fps": 59.99999999999996,
+      "quality": 1,
+      "paused": false,
+      "draws": 285,
+      "triangles": 1216099
+    },
+    "passes": [
+      [
+        "reflect",
+        130,
+        477607
+      ],
+      [
+        "main",
+        155,
+        738492
+      ]
+    ],
+    "top": [
+      [
+        "main hero",
+        491110
+      ],
+      [
+        "reflect hero",
+        229520
+      ],
+      [
+        "main street 1000",
+        40870
+      ],
+      [
+        "reflect street 1000",
+        40818
+      ],
+      [
+        "reflect estate distant",
+        22204
+      ],
+      [
+        "main estate distant",
+        22204
+      ],
+      [
+        "reflect Teheran • steel towers",
+        20150
+      ],
+      [
+        "main Teheran • steel towers",
+        20066
+      ],
+      [
+        "reflect street 1100",
+        12092
+      ],
+      [
+        "main street 1100",
+        12012
+      ],
+      [
+        "reflect saloon distant",
+        11956
+      ]
+    ],
+    "submission": 2.6,
+    "p95": 16.8
+  },
+  {
+    "file": "profile-before-844-pavement",
+    "width": 844,
+    "height": 390,
+    "name": "pavement",
+    "variant": "before",
+    "pos": [
+      30.079427303829863,
+      1825.1236844669781
+    ],
+    "camera": [
+      33.512391568540686,
+      1.88,
+      1824.6919943498588
+    ],
+    "info": {
+      "fps": 60.00393468424156,
+      "quality": 1,
+      "paused": false,
+      "draws": 301,
+      "triangles": 1272468
+    },
+    "passes": [
+      [
+        "reflect",
+        139,
+        506139
+      ],
+      [
+        "main",
+        162,
+        766329
+      ]
+    ],
+    "top": [
+      [
+        "main hero",
+        491110
+      ],
+      [
+        "reflect hero",
+        229520
+      ],
+      [
+        "reflect street 1000",
+        40870
+      ],
+      [
+        "main street 1000",
+        40870
+      ],
+      [
+        "reflect street 1100",
+        23684
+      ],
+      [
+        "main street 1100",
+        23604
+      ],
+      [
+        "reflect estate distant",
+        22204
+      ],
+      [
+        "main estate distant",
+        22204
+      ],
+      [
+        "reflect Teheran • steel towers",
+        20150
+      ],
+      [
+        "main Teheran • steel towers",
+        20066
+      ],
+      [
+        "reflect taxi distant",
+        12208
+      ]
+    ],
+    "submission": 2.6,
+    "p95": 16.7
+  },
+  {
+    "file": "profile-before-844-across",
+    "width": 844,
+    "height": 390,
+    "name": "across",
+    "variant": "before",
+    "pos": [
+      44.756059513021555,
+      1829.6277345328765
+    ],
+    "camera": [
+      47.582279113295634,
+      1.88,
+      1831.6237512590155
+    ],
+    "info": {
+      "fps": 60.00393468424159,
+      "quality": 1,
+      "paused": false,
+      "draws": 409,
+      "triangles": 1728500
+    },
+    "passes": [
+      [
+        "reflect",
+        191,
+        733589
+      ],
+      [
+        "main",
+        218,
+        994911
+      ]
+    ],
+    "top": [
+      [
+        "main hero",
+        491110
+      ],
+      [
+        "reflect parked",
+        234387
+      ],
+      [
+        "main parked",
+        234387
+      ],
+      [
+        "reflect hero",
+        229520
+      ],
+      [
+        "reflect street 1000",
+        40918
+      ],
+      [
+        "main street 1000",
+        40918
+      ],
+      [
+        "reflect estate distant",
+        22204
+      ],
+      [
+        "main estate distant",
+        22204
+      ],
+      [
+        "reflect Teheran • steel towers",
+        20150
+      ],
+      [
+        "main Teheran • steel towers",
+        20066
+      ],
+      [
+        "reflect street 900",
+        17470
+      ]
+    ],
+    "submission": 3.2,
+    "p95": 16.7
+  },
+  {
+    "file": "profile-before-844-up",
+    "width": 844,
+    "height": 390,
+    "name": "up",
+    "variant": "before",
+    "pos": [
+      0.5948615974154237,
+      1823.0864350703334
+    ],
+    "camera": [
+      3.915380316049464,
+      1.88,
+      1824.05893465347
+    ],
+    "info": {
+      "fps": 60.00393468424154,
+      "quality": 1,
+      "paused": false,
+      "draws": 266,
+      "triangles": 1209599
+    },
+    "passes": [
+      [
+        "reflect",
+        118,
+        476081
+      ],
+      [
+        "main",
+        148,
+        733518
+      ]
+    ],
+    "top": [
+      [
+        "main hero",
+        491110
+      ],
+      [
+        "reflect hero",
+        229520
+      ],
+      [
+        "main street 1000",
+        40870
+      ],
+      [
+        "reflect street 1000",
+        40818
+      ],
+      [
+        "reflect estate distant",
+        22204
+      ],
+      [
+        "main estate distant",
+        22204
+      ],
+      [
+        "main Teheran • steel towers",
+        19484
+      ],
+      [
+        "reflect Teheran • steel towers",
+        19180
+      ],
+      [
+        "reflect taxi distant",
+        12208
+      ],
+      [
+        "main taxi distant",
+        12208
+      ],
+      [
+        "reflect saloon distant",
+        11956
+      ]
+    ],
+    "submission": 2.6,
+    "p95": 16.8
+  },
+  {
+    "file": "profile-now-1350-in",
+    "width": 1350,
+    "height": 829,
+    "name": "in",
+    "variant": "now",
+    "rig": [
+      [
+        "head",
+        "",
+        14448,
+        "position color normal",
+        1,
+        7480
+      ],
+      [
+        "head",
+        "",
+        12780,
+        "position normal uv color",
+        1,
+        8666
+      ],
+      [
+        "head",
+        "Haesol • bound hair",
+        11200,
+        "position normal color fibre wisp skinIndex skinWeight",
+        1,
+        21392
+      ],
+      [
+        "head",
+        "Haesol • face",
+        9176,
+        "position uv land normal",
+        1,
+        4725
+      ],
+      [
+        "head",
+        "",
+        9072,
+        "position normal color fibre wisp",
+        1,
+        34028
+      ],
+      [
+        "body",
+        "field boot",
+        8538,
+        "position color normal",
+        1,
+        16020
+      ],
+      [
+        "body",
+        "field boot",
+        8538,
+        "position color normal",
+        1,
+        16020
+      ],
+      [
+        "body",
+        "",
+        6964,
+        "position normal uv color",
+        1,
+        4560
+      ],
+      [
+        "body",
+        "",
+        6688,
+        "position color normal",
+        1,
+        3420
+      ],
+      [
+        "body",
+        "219 • field receiver",
+        6620,
+        "position color normal",
+        1,
+        16144
+      ],
+      [
+        "head",
+        "",
+        5936,
+        "position normal uv color",
+        1,
+        3716
+      ],
+      [
+        "body",
+        "",
+        5776,
+        "position uv panel normal",
+        1,
+        17199
+      ],
+      [
+        "body",
+        "",
+        5556,
+        "position normal uv color",
+        1,
+        3795
+      ],
+      [
+        "head",
+        "",
+        5320,
+        "position normal uv color",
+        1,
+        3041
+      ],
+      [
+        "head",
+        "Haesol • corneas",
+        4480,
+        "position uv region",
+        1,
+        2394
+      ],
+      [
+        "head",
+        "Haesol • upper arch",
+        3456,
+        "position color normal",
+        1,
+        1950
+      ],
+      [
+        "body",
+        "",
+        3300,
+        "position normal uv color",
+        1,
+        2376
+      ],
+      [
+        "head",
+        "",
+        3024,
+        "position normal uv",
+        1,
+        1606
+      ],
+      [
+        "head",
+        "",
+        2880,
+        "position uv normal tangent",
+        1,
+        12960
+      ],
+      [
+        "body",
+        "Left glove",
+        2860,
+        "position color normal skinIndex skinWeight",
+        1,
+        5508
+      ],
+      [
+        "body",
+        "Right glove",
+        2860,
+        "position color normal skinIndex skinWeight",
+        1,
+        5508
+      ],
+      [
+        "body",
+        "Patrol • articulated trousers",
+        2400,
+        "position uv panel normal skinIndex skinWeight",
+        1,
+        7128
+      ],
+      [
+        "body",
+        "Patrol • articulated trousers",
+        2400,
+        "position uv panel normal skinIndex skinWeight",
+        1,
+        7128
+      ],
+      [
+        "body",
+        "219 • padded straps",
+        2128,
+        "position color normal",
+        1,
+        4498
+      ],
+      [
+        "head",
+        "",
+        1728,
+        "position uv lidFold normal",
+        1,
+        1022
+      ],
+      [
+        "head",
+        "",
+        1728,
+        "position uv lidFold normal",
+        1,
+        1022
+      ],
+      [
+        "body",
+        "Canvas pouch",
+        1524,
+        "position color normal",
+        1,
+        2866
+      ],
+      [
+        "body",
+        "Canvas pouch",
+        1524,
+        "position color normal",
+        1,
+        2866
+      ],
+      [
+        "head",
+        "",
+        1464,
+        "position land normal",
+        1,
+        1952
+      ],
+      [
+        "body",
+        "Right sleeve",
+        1440,
+        "position uv panel normal skinIndex skinWeight",
+        1,
+        4248
+      ],
+      [
+        "body",
+        "Left sleeve",
+        1440,
+        "position uv panel normal skinIndex skinWeight",
+        1,
+        4248
+      ],
+      [
+        "body",
+        "",
+        1440,
+        "position uv panel normal",
+        1,
+        2734
+      ],
+      [
+        "head",
+        "",
+        1408,
+        "position normal uv color",
+        1,
+        884
+      ],
+      [
+        "head",
+        "",
+        924,
+        "position normal",
+        1,
+        516
+      ],
+      [
+        "head",
+        "",
+        924,
+        "position normal",
+        1,
+        516
+      ],
+      [
+        "head",
+        "",
+        900,
+        "position normal uv color",
+        1,
+        648
+      ],
+      [
+        "head",
+        "",
+        704,
+        "position normal uv color",
+        1,
+        442
+      ],
+      [
+        "body",
+        "",
+        692,
+        "position normal uv color",
+        1,
+        604
+      ],
+      [
+        "body",
+        "",
+        624,
+        "position normal uv color",
+        1,
+        480
+      ],
+      [
+        "body",
+        "",
+        624,
+        "position normal uv color",
+        1,
+        480
+      ],
+      [
+        "body",
+        "",
+        528,
+        "position uv panel normal",
+        1,
+        640
+      ],
+      [
+        "body",
+        "",
+        528,
+        "position uv panel normal",
+        1,
+        640
+      ],
+      [
+        "body",
+        "",
+        412,
+        "position uv panel normal",
+        1,
+        778
+      ],
+      [
+        "body",
+        "",
+        412,
+        "position uv panel normal",
+        1,
+        778
+      ],
+      [
+        "head",
+        "",
+        393,
+        "position color",
+        1,
+        561
+      ],
+      [
+        "head",
+        "",
+        393,
+        "position color",
+        1,
+        561
+      ],
+      [
+        "body",
+        "",
+        336,
+        "position normal uv color",
+        1,
+        288
+      ],
+      [
+        "body",
+        "",
+        180,
+        "position normal uv color",
+        1,
+        114
+      ],
+      [
+        "body",
+        "",
+        180,
+        "position normal uv color",
+        1,
+        114
+      ],
+      [
+        "body",
+        "",
+        12,
+        "position normal uv color",
+        1,
+        24
+      ],
+      [
+        "body",
+        "",
+        2,
+        "position normal uv panel",
+        1,
+        4
+      ],
+      [
+        "body",
+        "",
+        2,
+        "position normal uv",
+        1,
+        4
+      ],
+      [
+        "body",
+        "",
+        2,
+        "position normal uv",
+        1,
+        4
+      ],
+      [
+        "body",
+        "",
+        2,
+        "position normal uv",
+        1,
+        4
+      ]
+    ],
+    "pos": [
+      10.570788870399987,
+      1827.8792291452048
+    ],
+    "camera": [
+      14.003753135110808,
+      1.88,
+      1827.4475390280854
+    ],
+    "info": {
+      "fps": 40.465850771266446,
+      "quality": 2,
+      "paused": false,
+      "draws": 74,
+      "triangles": 211178
+    },
+    "passes": [
+      [
+        "main",
+        74,
+        211178
+      ]
+    ],
+    "top": [
+      [
+        "main hero",
+        168870
+      ],
+      [
+        "main Teheran • steel towers",
+        42308
+      ]
+    ],
+    "submission": 0.7,
+    "p95": 16.8
+  },
+  {
+    "file": "profile-now-1350-out",
+    "width": 1350,
+    "height": 829,
+    "name": "out",
+    "variant": "now",
+    "pos": [
+      5.459544612792566,
+      1826.5062097938935
+    ],
+    "camera": [
+      5.377193157887653,
+      1.5919999999999999,
+      1826.5165653660672
+    ],
+    "info": {
+      "fps": 40.465850771266446,
+      "quality": 2,
+      "paused": false,
+      "draws": 322,
+      "triangles": 1159393
+    },
+    "passes": [
+      [
+        "reflect",
+        160,
+        579687
+      ],
+      [
+        "main",
+        162,
+        579706
+      ]
+    ],
+    "top": [
+      [
+        "reflect parked",
+        234387
+      ],
+      [
+        "main parked",
+        234387
+      ],
+      [
+        "reflect street 1000",
+        40952
+      ],
+      [
+        "main street 1000",
+        40952
+      ],
+      [
+        "reflect street 901",
+        27768
+      ],
+      [
+        "main street 901",
+        27768
+      ],
+      [
+        "reflect estate close",
+        27336
+      ],
+      [
+        "main estate close",
+        27336
+      ],
+      [
+        "reflect street 1100",
+        23894
+      ],
+      [
+        "main street 1100",
+        23894
+      ],
+      [
+        "reflect Teheran • steel towers",
+        23538
+      ]
+    ],
+    "submission": 3.4,
+    "p95": 16.7
+  },
+  {
+    "file": "profile-now-1350-through",
+    "width": 1350,
+    "height": 829,
+    "name": "through",
+    "variant": "now",
+    "pos": [
+      -4.252948311264515,
+      1832.4645553025177
+    ],
+    "camera": [
+      -7.068843001683819,
+      1.88,
+      1833.5732652210054
+    ],
+    "info": {
+      "fps": 59.01445854234284,
+      "quality": 2,
+      "paused": false,
+      "draws": 398,
+      "triangles": 1384480
+    },
+    "passes": [
+      [
+        "reflect",
+        174,
+        609442
+      ],
+      [
+        "main",
+        224,
+        775038
+      ]
+    ],
+    "top": [
+      [
+        "reflect parked",
+        234387
+      ],
+      [
+        "main parked",
+        234387
+      ],
+      [
+        "main hero",
+        168870
+      ],
+      [
+        "reflect Teheran • steel towers",
+        44292
+      ],
+      [
+        "main Teheran • steel towers",
+        44292
+      ],
+      [
+        "reflect street 1000",
+        40952
+      ],
+      [
+        "main street 1000",
+        40952
+      ],
+      [
+        "reflect street 901",
+        27768
+      ],
+      [
+        "main street 901",
+        27768
+      ],
+      [
+        "reflect estate close",
+        27336
+      ],
+      [
+        "main estate close",
+        27336
+      ]
+    ],
+    "submission": 3,
+    "p95": 16.7
+  },
+  {
+    "file": "profile-now-1350-side",
+    "width": 1350,
+    "height": 829,
+    "name": "side",
+    "variant": "now",
+    "pos": [
+      6.760080900122876,
+      1824.0245560377589
+    ],
+    "camera": [
+      6.3283907830035515,
+      1.88,
+      1820.591591773048
+    ],
+    "info": {
+      "fps": 60.009837678307896,
+      "quality": 2,
+      "paused": false,
+      "draws": 312,
+      "triangles": 885161
+    },
+    "passes": [
+      [
+        "reflect",
+        128,
+        358136
+      ],
+      [
+        "main",
+        184,
+        527025
+      ]
+    ],
+    "top": [
+      [
+        "main hero",
+        168870
+      ],
+      [
+        "reflect Teheran • steel towers",
+        44290
+      ],
+      [
+        "main Teheran • steel towers",
+        44290
+      ],
+      [
+        "reflect street 1000",
+        40870
+      ],
+      [
+        "main street 1000",
+        40870
+      ],
+      [
+        "reflect estate close",
+        27336
+      ],
+      [
+        "main estate close",
+        27336
+      ],
+      [
+        "reflect street 1100",
+        26038
+      ],
+      [
+        "main street 1100",
+        26038
+      ],
+      [
+        "reflect estate distant",
+        20496
+      ],
+      [
+        "main estate distant",
+        20496
+      ]
+    ],
+    "submission": 2.3,
+    "p95": 16.7
+  },
+  {
+    "file": "profile-now-1350-corner",
+    "width": 1350,
+    "height": 829,
+    "name": "corner",
+    "variant": "now",
+    "pos": [
+      1.9188657620182532,
+      1835.6191727190721
+    ],
+    "camera": [
+      -0.2881452656826977,
+      1.88,
+      1838.2838870233843
+    ],
+    "info": {
+      "fps": 59.99999999999996,
+      "quality": 2,
+      "paused": false,
+      "draws": 380,
+      "triangles": 1384279
+    },
+    "passes": [
+      [
+        "reflect",
+        162,
+        607695
+      ],
+      [
+        "main",
+        218,
+        776584
+      ]
+    ],
+    "top": [
+      [
+        "reflect parked",
+        234387
+      ],
+      [
+        "main parked",
+        234387
+      ],
+      [
+        "main hero",
+        168870
+      ],
+      [
+        "reflect Teheran • steel towers",
+        44292
+      ],
+      [
+        "main Teheran • steel towers",
+        44292
+      ],
+      [
+        "reflect street 1000",
+        40952
+      ],
+      [
+        "main street 1000",
+        40952
+      ],
+      [
+        "reflect estate close",
+        36448
+      ],
+      [
+        "main estate close",
+        36448
+      ],
+      [
+        "reflect street 901",
+        27768
+      ],
+      [
+        "main street 901",
+        27768
+      ]
+    ],
+    "submission": 2.8,
+    "p95": 16.7
+  },
+  {
+    "file": "profile-now-1350-door",
+    "width": 1350,
+    "height": 829,
+    "name": "door",
+    "variant": "now",
+    "pos": [
+      19.131098138897602,
+      1827.1051456692967
+    ],
+    "camera": [
+      22.564062403608425,
+      1.88,
+      1826.6734555521773
+    ],
+    "info": {
+      "fps": 59.99999999999996,
+      "quality": 2,
+      "paused": false,
+      "draws": 305,
+      "triangles": 975337
+    },
+    "passes": [
+      [
+        "reflect",
+        138,
+        438142
+      ],
+      [
+        "main",
+        167,
+        537195
+      ]
+    ],
+    "top": [
+      [
+        "main hero",
+        168870
+      ],
+      [
+        "reflect hero",
+        69764
+      ],
+      [
+        "reflect estate close",
+        45560
+      ],
+      [
+        "main estate close",
+        45560
+      ],
+      [
+        "reflect Teheran • steel towers",
+        44376
+      ],
+      [
+        "main Teheran • steel towers",
+        44292
+      ],
+      [
+        "main street 1000",
+        40870
+      ],
+      [
+        "reflect street 1000",
+        40818
+      ],
+      [
+        "reflect estate distant",
+        18788
+      ],
+      [
+        "main estate distant",
+        18788
+      ],
+      [
+        "reflect saloon close",
+        18176
+      ]
+    ],
+    "submission": 2.4,
+    "p95": 16.7
+  },
+  {
+    "file": "profile-now-1350-pavement",
+    "width": 1350,
+    "height": 829,
+    "name": "pavement",
+    "variant": "now",
+    "pos": [
+      30.079427303829863,
+      1825.1236844669781
+    ],
+    "camera": [
+      33.512391568540686,
+      1.88,
+      1824.6919943498588
+    ],
+    "info": {
+      "fps": 59.99999999999996,
+      "quality": 2,
+      "paused": false,
+      "draws": 315,
+      "triangles": 987485
+    },
+    "passes": [
+      [
+        "reflect",
+        147,
+        446828
+      ],
+      [
+        "main",
+        168,
+        540657
+      ]
+    ],
+    "top": [
+      [
+        "main hero",
+        164390
+      ],
+      [
+        "reflect hero",
+        69764
+      ],
+      [
+        "reflect estate close",
+        45560
+      ],
+      [
+        "main estate close",
+        45560
+      ],
+      [
+        "reflect Teheran • steel towers",
+        44376
+      ],
+      [
+        "main Teheran • steel towers",
+        44292
+      ],
+      [
+        "reflect street 1000",
+        40870
+      ],
+      [
+        "main street 1000",
+        40870
+      ],
+      [
+        "reflect estate distant",
+        20496
+      ],
+      [
+        "main estate distant",
+        20496
+      ],
+      [
+        "reflect saloon close",
+        18176
+      ]
+    ],
+    "submission": 2.5,
+    "p95": 16.7
+  },
+  {
+    "file": "profile-now-1350-across",
+    "width": 1350,
+    "height": 829,
+    "name": "across",
+    "variant": "now",
+    "pos": [
+      44.756059513021555,
+      1829.6277345328765
+    ],
+    "camera": [
+      47.582279113295634,
+      1.88,
+      1831.6237512590155
+    ],
+    "info": {
+      "fps": 60.00393468424159,
+      "quality": 2,
+      "paused": false,
+      "draws": 418,
+      "triangles": 1472297
+    },
+    "passes": [
+      [
+        "reflect",
+        195,
+        686628
+      ],
+      [
+        "main",
+        223,
+        785669
+      ]
+    ],
+    "top": [
+      [
+        "reflect parked",
+        234387
+      ],
+      [
+        "main parked",
+        234387
+      ],
+      [
+        "main hero",
+        168870
+      ],
+      [
+        "reflect hero",
+        69764
+      ],
+      [
+        "reflect Teheran • steel towers",
+        44376
+      ],
+      [
+        "main Teheran • steel towers",
+        44292
+      ],
+      [
+        "reflect street 1000",
+        40918
+      ],
+      [
+        "main street 1000",
+        40918
+      ],
+      [
+        "reflect estate close",
+        36448
+      ],
+      [
+        "main estate close",
+        36448
+      ],
+      [
+        "reflect van close",
+        26688
+      ]
+    ],
+    "submission": 3.4,
+    "p95": 16.7
+  },
+  {
+    "file": "profile-now-1350-up",
+    "width": 1350,
+    "height": 829,
+    "name": "up",
+    "variant": "now",
+    "pos": [
+      0.5948615974154237,
+      1823.0864350703334
+    ],
+    "camera": [
+      3.915380316049464,
+      1.88,
+      1824.05893465347
+    ],
+    "info": {
+      "fps": 58.99999999999997,
+      "quality": 2,
+      "paused": false,
+      "draws": 71,
+      "triangles": 210600
+    },
+    "passes": [
+      [
+        "main",
+        71,
+        210600
+      ]
+    ],
+    "top": [
+      [
+        "main hero",
+        168870
+      ],
+      [
+        "main Teheran • steel towers",
+        41730
+      ]
+    ],
+    "submission": 1,
+    "p95": 16.8
+  },
+  {
+    "file": "profile-now-390-in",
+    "width": 390,
+    "height": 844,
+    "name": "in",
+    "variant": "now",
+    "pos": [
+      10.570788870399987,
+      1827.8792291452048
+    ],
+    "camera": [
+      14.759005273347189,
+      1.88,
+      1827.3525672023193
+    ],
+    "info": {
+      "fps": 41.444641799881566,
+      "quality": 1,
+      "paused": false,
+      "draws": 75,
+      "triangles": 211190
+    },
+    "passes": [
+      [
+        "main",
+        75,
+        211190
+      ]
+    ],
+    "top": [
+      [
+        "main hero",
+        168870
+      ],
+      [
+        "main Teheran • steel towers",
+        42320
+      ]
+    ],
+    "submission": 1.1,
+    "p95": 16.7
+  },
+  {
+    "file": "profile-now-390-out",
+    "width": 390,
+    "height": 844,
+    "name": "out",
+    "variant": "now",
+    "pos": [
+      5.459544612792566,
+      1826.5062097938935
+    ],
+    "camera": [
+      5.377193157887653,
+      1.5919999999999999,
+      1826.5165653660672
+    ],
+    "info": {
+      "fps": 41.444641799881566,
+      "quality": 1,
+      "paused": false,
+      "draws": 260,
+      "triangles": 935757
+    },
+    "passes": [
+      [
+        "reflect",
+        129,
+        467869
+      ],
+      [
+        "main",
+        131,
+        467888
+      ]
+    ],
+    "top": [
+      [
+        "reflect parked",
+        222923
+      ],
+      [
+        "main parked",
+        222923
+      ],
+      [
+        "reflect street 1000",
+        40952
+      ],
+      [
+        "main street 1000",
+        40952
+      ],
+      [
+        "reflect street 901",
+        27768
+      ],
+      [
+        "main street 901",
+        27768
+      ],
+      [
+        "reflect estate distant",
+        25620
+      ],
+      [
+        "main estate distant",
+        25620
+      ],
+      [
+        "reflect Teheran • steel towers",
+        23538
+      ],
+      [
+        "main Teheran • steel towers",
+        23538
+      ],
+      [
+        "reflect saloon distant",
+        13664
+      ]
+    ],
+    "submission": 3.2,
+    "p95": 16.7
+  },
+  {
+    "file": "profile-now-390-through",
+    "width": 390,
+    "height": 844,
+    "name": "through",
+    "variant": "now",
+    "pos": [
+      -4.252948311264515,
+      1832.4645553025177
+    ],
+    "camera": [
+      -7.068668277180787,
+      1.88,
+      1833.5731964262488
+    ],
+    "info": {
+      "fps": 58.99999999999997,
+      "quality": 1,
+      "paused": false,
+      "draws": 316,
+      "triangles": 1150601
+    },
+    "passes": [
+      [
+        "reflect",
+        131,
+        490894
+      ],
+      [
+        "main",
+        185,
+        659707
+      ]
+    ],
+    "top": [
+      [
+        "reflect parked",
+        234387
+      ],
+      [
+        "main parked",
+        234387
+      ],
+      [
+        "main hero",
+        168870
+      ],
+      [
+        "reflect Teheran • steel towers",
+        44292
+      ],
+      [
+        "main Teheran • steel towers",
+        44292
+      ],
+      [
+        "reflect street 1000",
+        40952
+      ],
+      [
+        "main street 1000",
+        40952
+      ],
+      [
+        "reflect street 901",
+        27768
+      ],
+      [
+        "main street 901",
+        27768
+      ],
+      [
+        "reflect estate distant",
+        25620
+      ],
+      [
+        "main estate distant",
+        25620
+      ]
+    ],
+    "submission": 2.6,
+    "p95": 16.8
+  },
+  {
+    "file": "profile-now-390-side",
+    "width": 390,
+    "height": 844,
+    "name": "side",
+    "variant": "now",
+    "pos": [
+      6.760080900122876,
+      1824.0245560377589
+    ],
+    "camera": [
+      6.2334189572373,
+      1.88,
+      1819.8363396348118
+    ],
+    "info": {
+      "fps": 59.999999999999986,
+      "quality": 1,
+      "paused": false,
+      "draws": 68,
+      "triangles": 199640
+    },
+    "passes": [
+      [
+        "main",
+        68,
+        199640
+      ]
+    ],
+    "top": [
+      [
+        "main hero",
+        168870
+      ],
+      [
+        "main Teheran • steel towers",
+        30770
+      ]
+    ],
+    "submission": 0.6,
+    "p95": 16.7
+  },
+  {
+    "file": "profile-now-390-corner",
+    "width": 390,
+    "height": 844,
+    "name": "corner",
+    "variant": "now",
+    "pos": [
+      1.9188657620182532,
+      1835.6191727190721
+    ],
+    "camera": [
+      -0.4761706225033411,
+      1.88,
+      1838.5109062143194
+    ],
+    "info": {
+      "fps": 59.999999999999986,
+      "quality": 1,
+      "paused": false,
+      "draws": 320,
+      "triangles": 1142281
+    },
+    "passes": [
+      [
+        "reflect",
+        133,
+        488339
+      ],
+      [
+        "main",
+        187,
+        653942
+      ]
+    ],
+    "top": [
+      [
+        "reflect parked",
+        234387
+      ],
+      [
+        "main parked",
+        234387
+      ],
+      [
+        "main hero",
+        168870
+      ],
+      [
+        "reflect Teheran • steel towers",
+        44284
+      ],
+      [
+        "main Teheran • steel towers",
+        44284
+      ],
+      [
+        "reflect street 1000",
+        40952
+      ],
+      [
+        "main street 1000",
+        40952
+      ],
+      [
+        "reflect street 901",
+        27768
+      ],
+      [
+        "main street 901",
+        27768
+      ],
+      [
+        "reflect estate distant",
+        25620
+      ],
+      [
+        "main estate distant",
+        25620
+      ]
+    ],
+    "submission": 3.1,
+    "p95": 16.8
+  },
+  {
+    "file": "profile-now-390-door",
+    "width": 390,
+    "height": 844,
+    "name": "door",
+    "variant": "now",
+    "pos": [
+      19.131098138897602,
+      1827.1051456692967
+    ],
+    "camera": [
+      23.319314541844804,
+      1.88,
+      1826.5784837264112
+    ],
+    "info": {
+      "fps": 59.999999999999986,
+      "quality": 1,
+      "paused": false,
+      "draws": 269,
+      "triangles": 836327
+    },
+    "passes": [
+      [
+        "reflect",
+        135,
+        418222
+      ],
+      [
+        "main",
+        134,
+        418105
+      ]
+    ],
+    "top": [
+      [
+        "reflect hero",
+        168870
+      ],
+      [
+        "main hero",
+        168870
+      ],
+      [
+        "reflect Teheran • steel towers",
+        44374
+      ],
+      [
+        "main Teheran • steel towers",
+        44290
+      ],
+      [
+        "reflect street 1000",
+        40870
+      ],
+      [
+        "main street 1000",
+        40818
+      ],
+      [
+        "reflect estate distant",
+        22204
+      ],
+      [
+        "main estate distant",
+        22204
+      ],
+      [
+        "reflect saloon distant",
+        11956
+      ],
+      [
+        "main saloon distant",
+        11956
+      ],
+      [
+        "reflect street 1100",
+        11628
+      ]
+    ],
+    "submission": 3,
+    "p95": 16.7
+  },
+  {
+    "file": "profile-now-390-pavement",
+    "width": 390,
+    "height": 844,
+    "name": "pavement",
+    "variant": "now",
+    "pos": [
+      30.079427303829863,
+      1825.1236844669781
+    ],
+    "camera": [
+      34.267643706777065,
+      1.88,
+      1824.5970225240926
+    ],
+    "info": {
+      "fps": 60.00393468424153,
+      "quality": 1,
+      "paused": false,
+      "draws": 279,
+      "triangles": 849161
+    },
+    "passes": [
+      [
+        "reflect",
+        140,
+        424972
+      ],
+      [
+        "main",
+        139,
+        424189
+      ]
+    ],
+    "top": [
+      [
+        "reflect hero",
+        164390
+      ],
+      [
+        "main hero",
+        164390
+      ],
+      [
+        "reflect Teheran • steel towers",
+        44376
+      ],
+      [
+        "main Teheran • steel towers",
+        44292
+      ],
+      [
+        "reflect street 1000",
+        40870
+      ],
+      [
+        "main street 1000",
+        40870
+      ],
+      [
+        "reflect estate distant",
+        22204
+      ],
+      [
+        "main estate distant",
+        22204
+      ],
+      [
+        "reflect taxi distant",
+        12208
+      ],
+      [
+        "main taxi distant",
+        12208
+      ],
+      [
+        "reflect street 1100",
+        11628
+      ]
+    ],
+    "submission": 2.6,
+    "p95": 16.7
+  },
+  {
+    "file": "profile-now-390-across",
+    "width": 390,
+    "height": 844,
+    "name": "across",
+    "variant": "now",
+    "pos": [
+      44.756059513021555,
+      1829.6277345328765
+    ],
+    "camera": [
+      48.20404742535593,
+      1.88,
+      1832.062874938766
+    ],
+    "info": {
+      "fps": 59.99999999999997,
+      "quality": 1,
+      "paused": false,
+      "draws": 324,
+      "triangles": 1183461
+    },
+    "passes": [
+      [
+        "reflect",
+        162,
+        606053
+      ],
+      [
+        "main",
+        162,
+        577408
+      ]
+    ],
+    "top": [
+      [
+        "reflect parked",
+        187869
+      ],
+      [
+        "reflect hero",
+        168870
+      ],
+      [
+        "main hero",
+        168870
+      ],
+      [
+        "main parked",
+        159285
+      ],
+      [
+        "reflect street 1000",
+        40870
+      ],
+      [
+        "main street 1000",
+        40870
+      ],
+      [
+        "reflect Teheran • steel towers",
+        23620
+      ],
+      [
+        "main Teheran • steel towers",
+        23536
+      ],
+      [
+        "reflect estate distant",
+        22204
+      ],
+      [
+        "main estate distant",
+        22204
+      ],
+      [
+        "reflect taxi distant",
+        12208
+      ]
+    ],
+    "submission": 3,
+    "p95": 16.7
+  },
+  {
+    "file": "profile-now-390-up",
+    "width": 390,
+    "height": 844,
+    "name": "up",
+    "variant": "now",
+    "pos": [
+      0.5948615974154237,
+      1823.0864350703334
+    ],
+    "camera": [
+      4.6458944341489525,
+      1.88,
+      1824.27288456176
+    ],
+    "info": {
+      "fps": 59.02606984751596,
+      "quality": 1,
+      "paused": false,
+      "draws": 67,
+      "triangles": 199356
+    },
+    "passes": [
+      [
+        "main",
+        67,
+        199356
+      ]
+    ],
+    "top": [
+      [
+        "main hero",
+        168870
+      ],
+      [
+        "main Teheran • steel towers",
+        30486
+      ]
+    ],
+    "submission": 0.8,
+    "p95": 16.7
+  },
+  {
+    "file": "profile-now-844-in",
+    "width": 844,
+    "height": 390,
+    "name": "in",
+    "variant": "now",
+    "pos": [
+      10.570788870399987,
+      1827.8792291452048
+    ],
+    "camera": [
+      14.003753135110808,
+      1.88,
+      1827.4475390280854
+    ],
+    "info": {
+      "fps": 43.435340571534454,
+      "quality": 1,
+      "paused": false,
+      "draws": 74,
+      "triangles": 211178
+    },
+    "passes": [
+      [
+        "main",
+        74,
+        211178
+      ]
+    ],
+    "top": [
+      [
+        "main hero",
+        168870
+      ],
+      [
+        "main Teheran • steel towers",
+        42308
+      ]
+    ],
+    "submission": 1,
+    "p95": 16.7
+  },
+  {
+    "file": "profile-now-844-out",
+    "width": 844,
+    "height": 390,
+    "name": "out",
+    "variant": "now",
+    "pos": [
+      5.459544612792566,
+      1826.5062097938935
+    ],
+    "camera": [
+      5.377193157887653,
+      1.5919999999999999,
+      1826.5165653660672
+    ],
+    "info": {
+      "fps": 43.435340571534454,
+      "quality": 1,
+      "paused": false,
+      "draws": 326,
+      "triangles": 1018735
+    },
+    "passes": [
+      [
+        "reflect",
+        163,
+        513156
+      ],
+      [
+        "main",
+        163,
+        505579
+      ]
+    ],
+    "top": [
+      [
+        "reflect parked",
+        234387
+      ],
+      [
+        "main parked",
+        234387
+      ],
+      [
+        "reflect street 1000",
+        40952
+      ],
+      [
+        "main street 1000",
+        40952
+      ],
+      [
+        "reflect street 901",
+        27768
+      ],
+      [
+        "main street 901",
+        27768
+      ],
+      [
+        "reflect estate distant",
+        25620
+      ],
+      [
+        "main estate distant",
+        25620
+      ],
+      [
+        "reflect street 1100",
+        23894
+      ],
+      [
+        "main street 1100",
+        23894
+      ],
+      [
+        "reflect Teheran • steel towers",
+        23538
+      ]
+    ],
+    "submission": 3.7,
+    "p95": 16.7
+  },
+  {
+    "file": "profile-now-844-through",
+    "width": 844,
+    "height": 390,
+    "name": "through",
+    "variant": "now",
+    "pos": [
+      -4.252948311264515,
+      1832.4645553025177
+    ],
+    "camera": [
+      -7.068843001683819,
+      1.88,
+      1833.5732652210054
+    ],
+    "info": {
+      "fps": 58.99410058994099,
+      "quality": 1,
+      "paused": false,
+      "draws": 396,
+      "triangles": 1207199
+    },
+    "passes": [
+      [
+        "reflect",
+        171,
+        519157
+      ],
+      [
+        "main",
+        225,
+        688042
+      ]
+    ],
+    "top": [
+      [
+        "reflect parked",
+        234387
+      ],
+      [
+        "main parked",
+        234387
+      ],
+      [
+        "main hero",
+        168870
+      ],
+      [
+        "reflect Teheran • steel towers",
+        44292
+      ],
+      [
+        "main Teheran • steel towers",
+        44292
+      ],
+      [
+        "reflect street 1000",
+        40952
+      ],
+      [
+        "main street 1000",
+        40952
+      ],
+      [
+        "reflect street 901",
+        27768
+      ],
+      [
+        "main street 901",
+        27768
+      ],
+      [
+        "reflect estate distant",
+        25620
+      ],
+      [
+        "main estate distant",
+        25620
+      ]
+    ],
+    "submission": 3,
+    "p95": 16.7
+  },
+  {
+    "file": "profile-now-844-side",
+    "width": 844,
+    "height": 390,
+    "name": "side",
+    "variant": "now",
+    "pos": [
+      6.760080900122876,
+      1824.0245560377589
+    ],
+    "camera": [
+      6.3283907830035515,
+      1.88,
+      1820.591591773048
+    ],
+    "info": {
+      "fps": 60.003934684241564,
+      "quality": 1,
+      "paused": false,
+      "draws": 311,
+      "triangles": 734489
+    },
+    "passes": [
+      [
+        "reflect",
+        128,
+        282806
+      ],
+      [
+        "main",
+        183,
+        451683
+      ]
+    ],
+    "top": [
+      [
+        "main hero",
+        168870
+      ],
+      [
+        "reflect Teheran • steel towers",
+        44290
+      ],
+      [
+        "main Teheran • steel towers",
+        44290
+      ],
+      [
+        "reflect street 1000",
+        40870
+      ],
+      [
+        "main street 1000",
+        40870
+      ],
+      [
+        "reflect street 1100",
+        26038
+      ],
+      [
+        "main street 1100",
+        26038
+      ],
+      [
+        "reflect estate distant",
+        25620
+      ],
+      [
+        "main estate distant",
+        25620
+      ],
+      [
+        "reflect street 1200",
+        15886
+      ],
+      [
+        "main street 1200",
+        15886
+      ]
+    ],
+    "submission": 2.8,
+    "p95": 16.7
+  },
+  {
+    "file": "profile-now-844-corner",
+    "width": 844,
+    "height": 390,
+    "name": "corner",
+    "variant": "now",
+    "pos": [
+      1.9188657620182532,
+      1835.6191727190721
+    ],
+    "camera": [
+      -0.2881452656826977,
+      1.88,
+      1838.2838870233843
+    ],
+    "info": {
+      "fps": 60.003934684241564,
+      "quality": 1,
+      "paused": false,
+      "draws": 372,
+      "triangles": 1194717
+    },
+    "passes": [
+      [
+        "reflect",
+        160,
+        513279
+      ],
+      [
+        "main",
+        212,
+        681438
+      ]
+    ],
+    "top": [
+      [
+        "reflect parked",
+        234387
+      ],
+      [
+        "main parked",
+        234387
+      ],
+      [
+        "main hero",
+        168870
+      ],
+      [
+        "reflect Teheran • steel towers",
+        44292
+      ],
+      [
+        "main Teheran • steel towers",
+        44292
+      ],
+      [
+        "reflect street 1000",
+        40952
+      ],
+      [
+        "main street 1000",
+        40952
+      ],
+      [
+        "reflect street 901",
+        27768
+      ],
+      [
+        "main street 901",
+        27768
+      ],
+      [
+        "reflect estate distant",
+        25620
+      ],
+      [
+        "main estate distant",
+        25620
+      ]
+    ],
+    "submission": 2.9,
+    "p95": 16.7
+  },
+  {
+    "file": "profile-now-844-door",
+    "width": 844,
+    "height": 390,
+    "name": "door",
+    "variant": "now",
+    "pos": [
+      19.131098138897602,
+      1827.1051456692967
+    ],
+    "camera": [
+      22.564062403608425,
+      1.88,
+      1826.6734555521773
+    ],
+    "info": {
+      "fps": 60.003934684241564,
+      "quality": 1,
+      "paused": false,
+      "draws": 299,
+      "triangles": 796927
+    },
+    "passes": [
+      [
+        "reflect",
+        137,
+        349263
+      ],
+      [
+        "main",
+        162,
+        447664
+      ]
+    ],
+    "top": [
+      [
+        "main hero",
+        168870
+      ],
+      [
+        "reflect hero",
+        69764
+      ],
+      [
+        "reflect Teheran • steel towers",
+        44376
+      ],
+      [
+        "main Teheran • steel towers",
+        44292
+      ],
+      [
+        "main street 1000",
+        40870
+      ],
+      [
+        "reflect street 1000",
+        40818
+      ],
+      [
+        "reflect estate distant",
+        22204
+      ],
+      [
+        "main estate distant",
+        22204
+      ],
+      [
+        "reflect street 1100",
+        12092
+      ],
+      [
+        "main street 1100",
+        12012
+      ],
+      [
+        "reflect saloon distant",
+        11956
+      ]
+    ],
+    "submission": 2.8,
+    "p95": 16.7
+  },
+  {
+    "file": "profile-now-844-pavement",
+    "width": 844,
+    "height": 390,
+    "name": "pavement",
+    "variant": "now",
+    "pos": [
+      30.079427303829863,
+      1825.1236844669781
+    ],
+    "camera": [
+      33.512391568540686,
+      1.88,
+      1824.6919943498588
+    ],
+    "info": {
+      "fps": 60.00393468424153,
+      "quality": 1,
+      "paused": false,
+      "draws": 312,
+      "triangles": 834444
+    },
+    "passes": [
+      [
+        "reflect",
+        145,
+        370609
+      ],
+      [
+        "main",
+        167,
+        463835
+      ]
+    ],
+    "top": [
+      [
+        "main hero",
+        164390
+      ],
+      [
+        "reflect hero",
+        69764
+      ],
+      [
+        "reflect Teheran • steel towers",
+        44376
+      ],
+      [
+        "main Teheran • steel towers",
+        44292
+      ],
+      [
+        "reflect street 1000",
+        40870
+      ],
+      [
+        "main street 1000",
+        40870
+      ],
+      [
+        "reflect street 1100",
+        23684
+      ],
+      [
+        "main street 1100",
+        23604
+      ],
+      [
+        "reflect estate distant",
+        22204
+      ],
+      [
+        "main estate distant",
+        22204
+      ],
+      [
+        "reflect taxi distant",
+        12208
+      ]
+    ],
+    "submission": 2.5,
+    "p95": 16.8
+  },
+  {
+    "file": "profile-now-844-across",
+    "width": 844,
+    "height": 390,
+    "name": "across",
+    "variant": "now",
+    "pos": [
+      44.756059513021555,
+      1829.6277345328765
+    ],
+    "camera": [
+      47.582279113295634,
+      1.88,
+      1831.6237512590155
+    ],
+    "info": {
+      "fps": 59.99999999999996,
+      "quality": 1,
+      "paused": false,
+      "draws": 421,
+      "triangles": 1294960
+    },
+    "passes": [
+      [
+        "reflect",
+        197,
+        598061
+      ],
+      [
+        "main",
+        224,
+        696899
+      ]
+    ],
+    "top": [
+      [
+        "reflect parked",
+        234387
+      ],
+      [
+        "main parked",
+        234387
+      ],
+      [
+        "main hero",
+        168870
+      ],
+      [
+        "reflect hero",
+        69764
+      ],
+      [
+        "reflect Teheran • steel towers",
+        44376
+      ],
+      [
+        "main Teheran • steel towers",
+        44292
+      ],
+      [
+        "reflect street 1000",
+        40918
+      ],
+      [
+        "main street 1000",
+        40918
+      ],
+      [
+        "reflect estate distant",
+        22204
+      ],
+      [
+        "main estate distant",
+        22204
+      ],
+      [
+        "reflect street 900",
+        17470
+      ]
+    ],
+    "submission": 3.2,
+    "p95": 16.7
+  },
+  {
+    "file": "profile-now-844-up",
+    "width": 844,
+    "height": 390,
+    "name": "up",
+    "variant": "now",
+    "pos": [
+      0.5948615974154237,
+      1823.0864350703334
+    ],
+    "camera": [
+      3.915380316049464,
+      1.88,
+      1824.05893465347
+    ],
+    "info": {
+      "fps": 59.99999999999997,
+      "quality": 1,
+      "paused": false,
+      "draws": 71,
+      "triangles": 210600
+    },
+    "passes": [
+      [
+        "main",
+        71,
+        210600
+      ]
+    ],
+    "top": [
+      [
+        "main hero",
+        168870
+      ],
+      [
+        "main Teheran • steel towers",
+        41730
+      ]
+    ],
+    "submission": 0.9,
+    "p95": 16.7
+  }
+]

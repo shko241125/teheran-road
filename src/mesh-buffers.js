@@ -105,6 +105,10 @@ export function packRigid(items) {
     head = 0
   for (const { geometry: a, matrix, tint } of items) {
     const count = a.attributes.position.count
+    if (a.sheets) {
+      g.sheets ??= []
+      for (const s of a.sheets) g.sheets.push({ ...s, vertex: s.vertex + base, offset: s.offset + head })
+    }
     const move = !matrix.equals(identity)
     if (move) normalMatrix.getNormalMatrix(matrix)
     for (const key of keys) {

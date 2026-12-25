@@ -74,7 +74,8 @@ export function parts(sign = 1) {
   const pos = [],
     tint = [],
     ids = [],
-    pairs = []
+    pairs = [],
+    sheets = []
   function point(v, col) {
     const [x, y, z, light = 1] = v
     pos.push(x * sign * 0.001, y * 0.001, z * 0.001)
@@ -83,6 +84,7 @@ export function parts(sign = 1) {
   }
   function grid(n, m, fn, color, { flip = false, loop = false } = {}) {
     const reverse = flip !== sign < 0
+    sheets.push({ vertex: pos.length / 3, offset: ids.length, n, m, reverse })
     for (let j = 0; j <= m; j++) {
       const v = j / m
       const start = pos.length / 3
@@ -131,6 +133,7 @@ export function parts(sign = 1) {
     const geometry = new T.BufferGeometry()
     geometry.setAttribute('position', new T.Float32BufferAttribute(pos, 3))
     geometry.setAttribute('color', new T.Float32BufferAttribute(tint, 3))
+    geometry.sheets = sheets
     geometry.setIndex(ids)
     geometry.computeVertexNormals()
     const normal = geometry.attributes.normal,

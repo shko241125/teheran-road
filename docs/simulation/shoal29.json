@@ -1,0 +1,20 @@
+{
+  "steps": 3600,
+  "hz": 30,
+  "schools": 7,
+  "swimmers": 56,
+  "points": 21369600,
+  "innerRadius": 0.5514449937497319,
+  "outerRadius": 1.8009977115478761,
+  "wallClearance": 0.17700228845212385,
+  "floorClearance": 0.10813636418044675,
+  "capClearance": 0.10703165015849514,
+  "sphereClearance": 0.4637596385162537,
+  "spineMargin": 0.011867285448666734,
+  "closest": [
+    42,
+    43,
+    74.8
+  ],
+  "contacts": 0
+}

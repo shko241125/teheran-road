@@ -1,0 +1,9 @@
+{
+  "version": "159.0.8154.113",
+  "timing": [],
+  "checks": [
+    "Compare 72 frozen pickup effects against both original passes in RGB and draw calls"
+  ],
+  "result": [],
+  "errors": []
+}

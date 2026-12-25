@@ -1,6 +1,7 @@
 // A single environment state drives fog, reflected sky, buildings and traffic.
 import * as T from 'three'
 import { clamp } from './sim.js'
+import { hallPoint, steelAngle, shear } from './steel-plan.js'
 export const night = { value: 0 }
 export const weather = { value: new T.Vector4(0, 0, 0, 0) }
 export const letterLights = { value: new T.Vector3() }
@@ -66,12 +67,16 @@ export function drizzle(scene) {
   const geo = new T.BufferGeometry()
   geo.setAttribute('position', new T.BufferAttribute(positions, 3))
   const material = new T.ShaderMaterial({
-    uniforms: { weather, night },
+    uniforms: {
+      weather,
+      night,
+      entrance: { value: new T.Vector4(...hallPoint(0, 0), Math.sin(steelAngle), Math.cos(steelAngle)) },
+    },
     transparent: true,
     depthWrite: false,
     blending: T.AdditiveBlending,
     vertexShader: `
-     uniform vec4 weather;
+     uniform vec4 weather,entrance;
      varying float strength;
      void main(){
        float top=step(1.,position.z);
@@ -87,6 +92,11 @@ export function drizzle(scene) {
        float r=length(delta);
        float fade=smoothstep(.25,2.9,r)*(1.-smoothstep(8.,24.,r));
        strength=fade*smoothstep(.07,.3,w.y)*(.18+seed.y*.14)*(1.-top*.84);
+       vec2 q=w.xz-entrance.xy;
+       float z=dot(q,vec2(-entrance.w,entrance.z));
+       float x=dot(q,entrance.zw);
+       if((z>=0.&&z<28.&&abs(x+z*${shear.toFixed(7)})<12.&&w.y<22.8)
+          || (z<0.&&z>-4.22&&abs(x)<12.1&&w.y<4.72))strength=0.;
        gl_Position=projectionMatrix*viewMatrix*vec4(pos,1.);
      }`,
     fragmentShader: `

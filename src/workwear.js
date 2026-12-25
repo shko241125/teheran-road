@@ -237,6 +237,13 @@ function pattern(
     }
     geo.setAttribute('color', new T.BufferAttribute(rgb, 3))
   } else geo.setAttribute('panel', new T.Float32BufferAttribute(tags, 4))
+  geo.sheets = [0, 1].map((i) => ({
+    vertex: i * (nu + 1) * (nv + 1),
+    offset: i * 6 * nu * nv,
+    n: nu,
+    m: nv,
+    reverse: side < 0,
+  }))
   geo.setIndex(index)
   geo.computeVertexNormals()
   // The two UV islands share the same physical seam. Average their

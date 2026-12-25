@@ -215,48 +215,63 @@ function roadGuide(scene) {
     tmp = new T.Object3D()
   guide.frustumCulled = false
   scene.add(guide)
-  return (g, t) => {
-    let p = g.objective
-    guide.visible =
-      !!p &&
-      g.stage !== 6 &&
-      g.stage !== 4 &&
-      !g.walk &&
-      !g.interaction &&
-      g.stage !== 1 &&
-      Math.abs(g.x - center(g.z)) < 20
-    if (!guide.visible) return
-    let dir = Math.sign(g.z - p.z)
-    const lane = p.x - center(p.z),
-      color = g.stage === 0 && trace.includes(p) ? cyan : lime
-    mat.color.set(color)
-    let count = 0
-    const length = Math.min(75, Math.abs(g.z - p.z) - 1)
-    const dist0 = 5 + ((t * 8) % 6)
-    for (let i = 0; i < 10; i++) {
-      const dz = dist0 + i * 6.4
-      if (dz > length) break
-      const z = g.z - dir * dz
-      tmp.position.set(center(z) + lane, 0.094, z)
-      tmp.rotation.set(-Math.PI / 2, -bearing(z) + (dir < 0 ? Math.PI : 0), 0, 'YXZ')
-      const scale = 0.62 + 0.44 * Math.min(1, i / 3)
-      tmp.scale.set(1.25 * scale, 2.12 * scale, 1)
-      tmp.updateMatrix()
-      guide.setMatrixAt(count++, tmp.matrix)
-    }
-    guide.count = count
-    guide.instanceMatrix.needsUpdate = true
+  return {
+    arrows,
+    step: (g, t) => {
+      let p = g.objective
+      guide.visible =
+        !!p &&
+        g.stage !== 6 &&
+        g.stage !== 4 &&
+        !g.walk &&
+        !g.interaction &&
+        g.stage !== 1 &&
+        Math.abs(g.x - center(g.z)) < 20
+      if (!guide.visible) return
+      let dir = Math.sign(g.z - p.z)
+      const lane = p.x - center(p.z),
+        color = g.stage === 0 && trace.includes(p) ? cyan : lime
+      mat.color.set(color)
+      let count = 0
+      const length = Math.min(75, Math.abs(g.z - p.z) - 1)
+      const dist0 = 5 + ((t * 8) % 6)
+      for (let i = 0; i < 10; i++) {
+        const dz = dist0 + i * 6.4
+        if (dz > length) break
+        const z = g.z - dir * dz
+        tmp.position.set(center(z) + lane, 0.094, z)
+        tmp.rotation.set(-Math.PI / 2, -bearing(z) + (dir < 0 ? Math.PI : 0), 0, 'YXZ')
+        const scale = 0.62 + 0.44 * Math.min(1, i / 3)
+        tmp.scale.set(1.25 * scale, 2.12 * scale, 1)
+        tmp.updateMatrix()
+        guide.setMatrixAt(count++, tmp.matrix)
+      }
+      guide.count = count
+      guide.instanceMatrix.needsUpdate = true
+    },
   }
 }
-function burst(scene) {
+function burst(scene, arrows) {
   const dots = 64
   const mat = painted(cyan, {
     transparent: true,
     depthWrite: false,
-    side: T.DoubleSide,
+    map: arrows,
     blending: T.AdditiveBlending,
   })
-  const mesh = new T.InstancedMesh(new T.OctahedronGeometry(0.083), mat, dots)
+  // Match the guide's existing instanced texture program. Sample one
+  // opaque white texel inside the chevron. The particles add light and
+  // never write depth, so front/back ordering is immaterial. Winding each
+  // face both ways also retains the rear light when partly occluded.
+  const shape = new T.OctahedronGeometry(0.083)
+  const index = []
+  for (let i = 0; i < shape.attributes.uv.count; i += 3) {
+    for (let j = i; j < i + 3; j++) shape.attributes.uv.setXY(j, 0.5, 1 - 38 / 128)
+    index.push(i, i + 1, i + 2, i + 2, i + 1, i)
+  }
+  shape.setIndex(index)
+  const mesh = new T.InstancedMesh(shape, mat, dots)
+  mesh.name = 'Signal • sparks'
   mesh.frustumCulled = false
   scene.add(mesh)
   const tmp = new T.Object3D()
@@ -285,7 +300,8 @@ function burst(scene) {
   }
 }
 export function missionScenery(scene) {
-  const parts = [antenna(scene), arches(scene), barriers(scene), roadGuide(scene), burst(scene)]
+  const guide = roadGuide(scene)
+  const parts = [antenna(scene), arches(scene), barriers(scene), guide.step, burst(scene, guide.arrows)]
   return (g, t) => {
     for (const part of parts) part(g, t)
   }

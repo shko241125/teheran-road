@@ -5,6 +5,7 @@ import { mesh } from './models.js'
 import { canvasTexture } from './city.js'
 import { pivot, suit } from './workwear.js'
 import { fitTreads, matchStairs, stairPosture } from './stair-pose.js'
+import { streetFit } from './street-stitch.js'
 import { gait, hipHeight, footPose } from './stride.js'
 import { perform } from './effort.js'
 import { weightShift } from './balance.js'
@@ -45,6 +46,7 @@ export function runner(climb = false) {
     look = 0
   return {
     root,
+    street: streetFit(root),
     climb,
     head,
     body,

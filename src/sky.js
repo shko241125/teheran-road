@@ -236,8 +236,24 @@ export function atmosphere(scene) {
   const side = new T.PerspectiveCamera(35, 3.84, 0.25, 382)
   let lastSide = -1e9,
     priorCar = null
+  const hallScene = new T.Scene()
+  hallScene.fog = scene.fog
   return render
-  function render(renderer, camera, x, z, a, level, inset, player, inside = false, time = 0, game, brake) {
+  function render(
+    renderer,
+    camera,
+    x,
+    z,
+    a,
+    level,
+    inset,
+    player,
+    inside = false,
+    time = 0,
+    game,
+    brake,
+    room
+  ) {
     hemi.intensity = 1.68 - night.value * 0.67
     sun.intensity = 2.3 - night.value * 1.04
     sun.color.copy(warm).lerp(cold, night.value)
@@ -249,6 +265,18 @@ export function atmosphere(scene) {
     sky.position.copy(camera.position)
     uniforms.car.value.set(x, z, a)
     renderer.getDrawingBufferSize(uniforms.resolution.value)
+    if (room?.sealed) {
+      // Render a view list. Objects keep their original parents, transforms
+      // and visibility for the very next frame, even if the door reappears.
+      const list = hallScene.children
+      list[0] = hemi
+      list[1] = sun
+      list[2] = room.group
+      list[3] = room.actor
+      uniforms.reflections.value = 0
+      renderer.render(hallScene, camera)
+      return
+    }
     uniforms.reflections.value = level ? 1 : 0
     if (level) {
       const w = Math.max(1, Math.round(uniforms.resolution.value.x * (level === 2 ? 0.5 : 0.3)))
@@ -261,7 +289,15 @@ export function atmosphere(scene) {
       reflected.lookAt(dir.add(reflected.position))
       road.visible = false
       renderer.setRenderTarget(target)
-      renderer.render(scene, reflected)
+      // The line from the mirrored camera to the actor only intersects
+      // dry stone if both are in the hall. Stone uses its own reflection.
+      const show = room?.actor.visible
+      if (show) room.actor.visible = false
+      try {
+        renderer.render(scene, reflected)
+      } finally {
+        if (show) room.actor.visible = true
+      }
       renderer.setRenderTarget(null)
       road.visible = true
     }

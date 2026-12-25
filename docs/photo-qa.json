@@ -1,0 +1,9 @@
+{
+  "version": "159.0.8154.113",
+  "timing": [],
+  "checks": [
+    "Garage photo, 1/30 s single-step, clean JPEG, exact pose preservation and return to driving"
+  ],
+  "result": [],
+  "errors": []
+}

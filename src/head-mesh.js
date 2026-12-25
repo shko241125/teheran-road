@@ -69,6 +69,7 @@ export function construct() {
   g.setAttribute('position', new T.Float32BufferAttribute(pos, 3))
   g.setAttribute('uv', new T.Float32BufferAttribute(uv, 2))
   g.setAttribute('land', new T.Float32BufferAttribute(info, 4))
+  g.sheets = [{ vertex: 0, offset: 0, n: nx, m: rings.length - 1, reverse: true, chin: rings }]
   g.setIndex(ind)
   g.computeVertexNormals()
   sculpt(g)

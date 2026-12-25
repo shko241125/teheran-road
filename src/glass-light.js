@@ -4,18 +4,18 @@
 export const reflectors = [
   837196098, 74056379, 74056390, 85032870, 800177552, 471384881, 705120357, 475633208,
 ]
-export function glassViews(buildings) {
-  const walls = new Float32Array(4 * reflectors.length),
-    heights = new Float32Array(reflectors.length)
+export function glassViews(buildings, ids = reflectors) {
+  const walls = new Float32Array(4 * ids.length),
+    heights = new Float32Array(ids.length)
   for (const b of buildings) {
-    const i = reflectors.indexOf(b.id)
+    const i = ids.indexOf(b.id)
     if (i < 0) continue
     walls.set([b.left, b.top, b.right, b.bottom], 4 * i)
     heights[i] = b.h
   }
   return { walls: { value: walls }, heights: { value: heights } }
 }
-export const glassLight = `
+export const reflection = `
  uniform vec4 walls[8];
  uniform float heights[8];
  vec3 reflectedStreet(vec3 d,vec3 p){
@@ -62,6 +62,10 @@ export const glassLight = `
     float city=1.-smoothstep(horizon-.008,horizon+.007,d.y+p.y*.0025);
     return mix(sky,mix(vec3(.35,.281,.426),vec3(.093,.125,.216),night),city*.82);
  }
+`
+export const glassLight =
+  reflection +
+  `
  // Project the exterior ray through the door into a shallow lobby.
  // Use a common room for all eleven leaves so the view survives seams.
  vec3 entrance(vec3 eye,vec2 n,vec2 t){

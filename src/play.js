@@ -1,5 +1,6 @@
 import { walkBack, faceCar, byCar } from './walk-back.js'
 import { courtYaw } from './glass-layout.js'
+import { steelPoint, steelAngle, inAtrium } from './steel-plan.js'
 import { glassPoint } from './glass-plan.js'
 import { approach, atBay, halt } from './station-stop.js'
 import { openPaper, paperAction, paperText, paperPrompt, paperControls, updatePaper } from './paper.js'
@@ -103,6 +104,7 @@ export class Game {
     if (this.stage === 6) return rescueTarget(this)
     if (this.guide) return { x: this.guide.p[0], z: this.guide.p[1], stairs: !this.guide.car, foot: true }
     if (this.stage === 4 && this.pin) return this.pin
+    if (this.stage === 4 && this.walk && inAtrium(this.x, this.z, 0)) return null
     if (this.walk && this.stage !== 1) return this.car
     if (this.stage === 0) return trace[m.next] || stationBay
     if (this.stage === 1) return relay
@@ -137,6 +139,14 @@ export class Game {
   signal(type, point) {
     this.flash = { point, type, left: 0.68 }
     this.effect(type)
+  }
+  visitSteel() {
+    this.newRun(true)
+    this.s.set([...steelPoint(-12, 16.6), -Math.PI / 2 - steelAngle, 0, 0])
+    const [x, z] = steelPoint(-24.4, 18.6)
+    this.car = { x, z, a: steelAngle }
+    this.walk = true
+    this.resetCamera = true
   }
   visitGlass() {
     this.newRun(true)

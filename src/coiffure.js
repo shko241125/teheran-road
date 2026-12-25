@@ -78,6 +78,7 @@ function crown() {
     }
   }
   const g = new T.BufferGeometry()
+  g.sheets = [{ vertex: 0, offset: 0, n: steps, m: rings, reverse: true }]
   g.setIndex(indices)
   g.setAttribute('position', new T.Float32BufferAttribute(pos, 3))
   g.setAttribute('uv', new T.Float32BufferAttribute(uv, 2))
