@@ -182,7 +182,7 @@ export function carrier(parent) {
       wrapper.rotation.y = sign === 1 ? 0 : Math.PI
       wrapper.position.set(sign * 0.942, 0.434, z)
       wrapper.add(w)
-      wheels.push({ w, sign })
+      wheels.push({ w, sign, wrapper, front: z < 0 })
       root.add(wrapper)
     }
   const glow = new T.SpriteMaterial({
@@ -218,7 +218,10 @@ export function carrier(parent) {
     update(t, elapsed, phase, motion) {
       root.position.set(t.x, 0, t.z)
       root.rotation.y = -t.a
-      for (const { w, sign } of wheels) w.rotation.x = (-sign * t.z) / 0.425
+      for (const { w, sign, wrapper, front } of wheels) {
+        w.rotation.x = (-sign * (t.travel ?? t.z)) / 0.425
+        if (front) wrapper.rotation.y = (sign === 1 ? 0 : Math.PI) - (t.steer || 0)
+      }
       lamp.color.set(phase === 'ready' ? 0xdaff56 : phase === 'pass' ? 0xffce5c : 0x68f5ff)
       glow.color.copy(lamp.color)
       glow.opacity = motion ? 0.58 + Math.sin(elapsed * 8) * 0.27 : 0.62

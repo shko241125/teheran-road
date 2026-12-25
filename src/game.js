@@ -1,3 +1,4 @@
+import { roadView } from './road-view.js'
 import { doubleTurn } from './sidestep.js'
 import { paperScene, paperCamera } from './paper-scene.js'
 import { updateEnvironment, timeNames, rainNames } from './weather.js'
@@ -836,6 +837,7 @@ function hud(dt) {
     el.style.left = 50 + 40 * Math.sin(n) + '%'
   }
 }
+const road = roadView(game)
 let last = performance.now(),
   acc = 0,
   t = 0
@@ -854,6 +856,7 @@ function frame(now) {
   t += dt
   acc += dt
   while (acc >= stepTime) {
+    if (acc < stepTime * 2) road.capture()
     game.update(controls)
     controls.dodge = evade = 0
     pressed.clear()
@@ -865,8 +868,9 @@ function frame(now) {
     panel('end')
     return
   }
-  const { x, z, a } = game,
-    car = game.activeCar,
+  const framePose = road.sample(acc)
+  const { x, z, a } = framePose,
+    car = game.walk ? game.activeCar : framePose,
     walk = game.walk
   const reframe = game.resetCamera
   if (game.resetCamera) {
@@ -889,9 +893,9 @@ function frame(now) {
   document.body.classList.toggle('inCabin', inside)
   const viewIndex = cameraMode === 3 ? 0 : cameraMode
   player.update(
-    walk ? 0 : game.s[3],
-    rescue && !rescue.manual ? rescue.visualTurn : game.s[4],
-    (controls.brake && !walk) || game.echo?.phase === 'parking',
+    walk ? 0 : framePose.speed,
+    rescue && !rescue.manual ? rescue.visualTurn : framePose.turn,
+    ((controls.brake || game.followBrake) && !walk) || game.echo?.phase === 'parking',
     dt,
     game.boostTime,
     t,
@@ -928,19 +932,19 @@ function frame(now) {
   }
   if (game.echo?.phase === 'call') poseLastCall(walker, game, dt)
   if (game.interaction && walk) operateRadio(walker, game, t)
-  const bus = game.bus || (rescue && Math.hypot(x - shelter.x, z - shelter.z) < 220 ? shelter : null)
+  const bus = framePose.bus || (rescue && Math.hypot(x - shelter.x, z - shelter.z) < 220 ? shelter : null)
   updateTraffic(
-    game.s,
-    game.chaser,
+    framePose.s,
+    framePose.chaser,
     t,
     rescue || game.bus,
     quality,
     motion,
-    game.traffic.cars,
+    framePose.cross,
     game.stage === 7
   )
   if (game.stage === 7 && !drawEcho) drawEcho = echoScene(scene)
-  if (drawEcho) drawEcho(game, t, motion)
+  if (drawEcho) drawEcho(game, t, motion, framePose.truck)
   if (game.stage === 8 && !drawPaper) drawPaper = paperScene(scene)
   if (drawPaper) drawPaper(game, t, motion)
   updateLights(x, z, game.traffic, quality)
@@ -1058,7 +1062,8 @@ function frame(now) {
     camera.lookAt(d.x, 0.624 + u * 0.28, d.z - 0.12)
   }
   camera.fov =
-    (portrait ? 76 : 59) + (motion ? Math.min(8, game.speed * 0.046) + Math.min(5, game.boostTime * 8) : 0)
+    (portrait ? 76 : 59) +
+    (motion ? Math.min(8, Math.abs(framePose.speed) * 3.6 * 0.046) + Math.min(5, game.boostTime * 8) : 0)
   if (game.interaction && walk) terminalShot(camera, game, t, motion)
   else if (camera.view?.enabled) camera.clearViewOffset()
   if (game.stage === 8 && drag === null && Math.abs(orbit) < 0.06)

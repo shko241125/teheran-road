@@ -206,20 +206,36 @@ function decoy(g) {
   else p.signal = 0
   const desired = Math.atan2(tx - p.x, p.z - tz)
   const yaw = angleDelta(p.a, desired)
-  const maxTurn = bothOnRoad ? Math.min(1.96, 0.51 + 0.158 * p.v) : 2.65
-  p.a += clamp(yaw, -maxTurn * dt, maxTurn * dt)
+  // A turn is an arc, never a pure sideways translation. Bound the rack
+  // angle at low speed and the lateral acceleration at motorway speed.
+  const wheelbase = 2.712
+  const capAngle = Math.min(
+    0.53,
+    Math.atan(((bothOnRoad ? 16.8 : 12.7) * wheelbase) / Math.max(1, p.v * p.v))
+  )
+  const desiredAngle = clamp(Math.atan((6.1 * yaw * wheelbase) / Math.max(p.v, 3)), -capAngle, capAngle)
+  const previous = p.steer || 0
+  p.steer = clamp(previous + clamp(desiredAngle - previous, -2.35 * dt, 2.35 * dt), -capAngle, capAngle)
   const grace = Math.min(m.restarts, 3) * 1.75
   const max = bothOnRoad ? 49 - grace : 14
   const pace = clamp(Math.abs(g.s[3]) * 0.67 + 9 + (d - 9) * 0.77 - grace, 3, max)
-  const aim = clamp(pace * (1 - 0.8 * clamp(Math.abs(yaw), 0, 1)), 0, Math.max(0, (d - 4.6) * 5.4))
+  const aim = clamp(pace * (1 - 0.8 * clamp(Math.abs(yaw), 0, 1)), 0, Math.max(0, (d - 5.38) * 4.9))
   const speed = Math.min(aim, cap)
   p.braking = speed < p.v - 1.42
   p.v += clamp(speed - p.v, -32 * dt, 11.5 * dt)
-  let delta = Math.max(0, Math.min(p.v * dt, d - 4.65))
-  let x = p.x + Math.sin(p.a) * delta,
-    z = p.z - Math.cos(p.a) * delta
+  // Keep a diagonal approach outside the joint footprint of both cars.
+  // Limiting arc length first avoids snapping the pursuer sideways.
+  const delta = Math.max(0, Math.min(p.v * dt, d - 5.29))
+  p.v = delta / dt
+  const bend = (delta * Math.tan(p.steer)) / wheelbase
+  const mid = p.a + bend * 0.5
+  let x = p.x + Math.sin(mid) * delta,
+    z = p.z - Math.cos(mid) * delta
   if (bothOnRoad) [x, z] = protectTraffic(g, p, x, z)
   if (!blocked(x, z, 1.13)) {
+    const distance = Math.hypot(x - p.x, z - p.z)
+    p.a += (distance * Math.tan(p.steer)) / wheelbase
+    p.travel = (p.travel || 0) + distance
     p.x = x
     p.z = z
   } else {

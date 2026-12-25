@@ -35,10 +35,43 @@ function lanePath(k, i, d) {
     if (target === undefined) throw Error('Incomplete cross-street data for ' + names[i] + ' at ' + x)
     z0[u + extent] = target
   }
-  function at(u) {
-    const v = clamp(u + extent, 0, z0.length - 1.000001),
-      a = Math.floor(v)
-    return z0[a] + (v - a) * (z0[a + 1] - z0[a])
+  // Smooth survey joins along the street with an even kernel. Extrapolate
+  // the ends instead of bending the tangent toward the edge of the tile.
+  const line = (s, i) =>
+    i < 0
+      ? s[0] + i * (s[1] - s[0])
+      : i > s.length - 1
+        ? s.at(-1) + (i - s.length + 1) * (s.at(-1) - s.at(-2))
+        : s[i]
+  const curve = z0.map((_, i) => {
+    let sum = 0,
+      n = 0
+    for (let k = -10; k <= 10; k++) {
+      const w = 1 + Math.cos((k * Math.PI) / 11)
+      sum += w * line(z0, i + k)
+      n += w
+    }
+    return sum / n
+  })
+  // Evaluate the cubic B-spline and its analytic derivatives together.
+  // All control indices are integers, including at the wrap boundary.
+  function at(u, actor = null) {
+    const v = clamp(u + extent, 0, curve.length - 1),
+      j = Math.floor(v),
+      t = v - j
+    const a = line(curve, j - 1),
+      b = curve[j],
+      c = line(curve, j + 1),
+      e = line(curve, j + 2)
+    const p = (c - a) * 0.5,
+      q = a - 2 * b + c,
+      r = e - a + 3 * (b - c)
+    if (actor) {
+      const slope = p + t * (q + 0.5 * t * r)
+      actor.a = Math.atan2(d, -slope)
+      actor.curvature = (d * (q + t * r)) / (1 + slope * slope) ** 1.5
+    }
+    return (a + 4 * b + c) / 6 + t * (p + t * (0.5 * q + (t * r) / 6))
   }
   return {
     k,
@@ -49,8 +82,7 @@ function lanePath(k, i, d) {
     locate(actor) {
       const u = actor.u
       actor.x = x0 + u * d
-      actor.z = at(u)
-      actor.a = Math.atan2(6 * d, at(u - 3) - at(u + 3))
+      actor.z = at(u, actor)
     },
   }
 }
@@ -128,7 +160,10 @@ function sideFlow(g, j, movement) {
     a.v += clamp(target - a.v, -11 * dt, 4.28 * dt)
     a.u += a.v * dt
     if (a.u > extent) a.u -= extent * 2
+    const x = a.x,
+      z = a.z
     route.locate(a)
+    a.travel = (a.travel || 0) + (a.u >= a.prev ? Math.hypot(a.x - x, a.z - z) : a.v * dt)
   }
 }
 export function controlJunctions(g) {
@@ -205,13 +240,16 @@ export function crossContact(g, oldX, oldZ) {
         )
           continue
         const severity = Math.hypot(g.s[3] - a.v * Math.cos(a.a - g.a), a.v * sl)
+        a.travel -= a.v * dt
         a.u = a.prev ?? a.u
         a.v = 0
         a.stop = true
         movement.route.locate(a)
         g.s[0] = oldX
         g.s[1] = oldZ
-        g.s[3] *= walk ? 0 : -0.224
+        // A broadside contact absorbs longitudinal motion. An automatic
+        // reverse impulse traps both vehicles in a repeating crash.
+        g.s[3] = 0
         if (!walk) g.lane = null
         return walk ? 0 : severity
       }

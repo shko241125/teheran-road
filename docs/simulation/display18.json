@@ -1,0 +1,92 @@
+[
+  {
+    "hz": 30,
+    "frames": 292,
+    "rawDuplicates": 0,
+    "duplicates": 0,
+    "rawPeak": 5.4569682106375694e-12,
+    "filteredPeak": 5.4569682106375694e-12,
+    "maxDiff": 0.40000000000009095
+  },
+  {
+    "hz": 59.94,
+    "frames": 585,
+    "rawDuplicates": 0,
+    "duplicates": 0,
+    "rawPeak": 0.023999999994551047,
+    "filteredPeak": 3.235811618651496e-11,
+    "maxDiff": 0.39359359359377777
+  },
+  {
+    "hz": 60,
+    "frames": 584,
+    "rawDuplicates": 0,
+    "duplicates": 0,
+    "rawPeak": 5.4569682106375694e-12,
+    "filteredPeak": 5.4569682106375694e-12,
+    "maxDiff": 0.40000000000009095
+  },
+  {
+    "hz": 72,
+    "frames": 701,
+    "rawDuplicates": 116,
+    "duplicates": 0,
+    "rawPeak": 24,
+    "filteredPeak": 2.1827872842550278e-11,
+    "maxDiff": 0.40000000000009095
+  },
+  {
+    "hz": 75,
+    "frames": 731,
+    "rawDuplicates": 146,
+    "duplicates": 0,
+    "rawPeak": 24,
+    "filteredPeak": 2.1827872842550278e-11,
+    "maxDiff": 0.40000000000009095
+  },
+  {
+    "hz": 90,
+    "frames": 877,
+    "rawDuplicates": 292,
+    "duplicates": 0,
+    "rawPeak": 24,
+    "filteredPeak": 2.1827872842550278e-11,
+    "maxDiff": 0.40000000000009095
+  },
+  {
+    "hz": 120,
+    "frames": 1169,
+    "rawDuplicates": 584,
+    "duplicates": 0,
+    "rawPeak": 24.000000000010914,
+    "filteredPeak": 3.2741809263825417e-11,
+    "maxDiff": 0.40000000000009095
+  },
+  {
+    "hz": 144,
+    "frames": 1403,
+    "rawDuplicates": 818,
+    "duplicates": 0,
+    "rawPeak": 33.6000000000131,
+    "filteredPeak": 4.3655745685100555e-11,
+    "maxDiff": 0.40000000000009095
+  },
+  {
+    "hz": 165,
+    "frames": 1608,
+    "rawDuplicates": 1023,
+    "duplicates": 0,
+    "rawPeak": 42.00000000001501,
+    "filteredPeak": 5.32054400537163e-11,
+    "maxDiff": 0.40000000000009095
+  },
+  {
+    "hz": 240,
+    "frames": 2339,
+    "rawDuplicates": 1754,
+    "duplicates": 0,
+    "rawPeak": 72.00000000002183,
+    "filteredPeak": 8.731149137020111e-11,
+    "maxDiff": 0.40000000000009095
+  }
+]

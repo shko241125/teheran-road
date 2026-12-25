@@ -1,7 +1,7 @@
 import * as T from 'three'
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js'
 import { loft } from './models.js'
-import { center, bearing, hash } from './world.js'
+import { center, bearing, roadSteering, hash } from './world.js'
 import { night, airShader } from './weather.js'
 import { finish } from './sky.js'
 import { N } from './sim.js'
@@ -22,6 +22,7 @@ const styles = ['saloon', 'taxi', 'estate', 'van', 'retriever']
 // Model along -Z in metres. Horizontal lofts, glasshouse and surface codes
 // are authored locally. A whole style, including windows and lamps, draws once.
 function buildBody(model, detail) {
+  let wheelZ = 0
   const list = [],
     tool = new T.Object3D()
   function part(shape, color, code = 0, x = 0, y = 0, z = 0, w = 1, h = 1, d = 1, rx = 0, ry = 0, rz = 0) {
@@ -36,6 +37,7 @@ function buildBody(model, detail) {
       data[4 * i + 3] = code
     }
     geom.setAttribute('surface', new T.BufferAttribute(data, 4))
+    geom.setAttribute('wheelZ', new T.BufferAttribute(new Float32Array(attr.count).fill(wheelZ), 1))
     tool.position.set(x, y, z)
     tool.rotation.set(rx, ry, rz, 'YXZ')
     tool.scale.set(w, h, d)
@@ -204,7 +206,10 @@ function buildBody(model, detail) {
   }
   for (const end of [-1, 1]) {
     const z = end * wheelbase
-    part(wheel, rubber, 0, 0, 0.352, z, 1.994, 0.351, 0.351)
+    wheelZ = z
+    // Wheels have independent kingpins. A single full-width cylinder
+    // would swing the whole front axle like a door.
+    for (const side of [-1, 1]) part(wheel, rubber, 0, side * 0.879, 0.352, z, 0.236, 0.351, 0.351)
     if (detail)
       for (const side of [-1, 1]) {
         part(wheel, 0xa6a7ac, alloy, side * 1.005, 0.352, z, 0.031, 0.226, 0.226)
@@ -221,6 +226,8 @@ function buildBody(model, detail) {
 const carVertex = `
  uniform vec2 focus;
  uniform float sweepPosition;
+ uniform float blinkPhase;
+ attribute float wheelZ;
  attribute vec4 surface;
  attribute vec4 report;
  varying vec3 P;
@@ -242,24 +249,35 @@ const carVertex = `
    opacity=1.;
    if(arm>3.12&&depth>2.4)opacity=max(smoothstep(1.52,2.68,offset),smoothstep(arm+.51,arm+2.57,depth));
    vec3 local=position;
-   if(surface.a>=9.){
-      float side=surface.a==10.?1.39:1.356;
+   vec3 n=normal;
+   if(abs(wheelZ)>.01){
+      vec3 pivot=vec3(sign(position.x)*.879,.352,wheelZ);
+      local-=pivot;
       float a=-report.w;
-      vec2 pivot=vec2(.352,sign(local.z)*side);
-      local.yz=pivot+mat2(cos(a),sin(a),-sin(a),cos(a))*(local.yz-pivot);
+      mat2 rolling=mat2(cos(a),sin(a),-sin(a),cos(a));
+      local.yz=rolling*local.yz;
+      n.yz=rolling*n.yz;
+      if(wheelZ<0.){
+         float angle=report.z;
+         angle=atan(tan(angle)/(1.-sign(position.x)*.879*tan(angle)/(-2.*wheelZ)));
+         mat2 yaw=mat2(cos(angle),sin(angle),-sin(angle),cos(angle));
+         local.xz=yaw*local.xz;
+         n.xz=yaw*n.xz;
+      }
+      local+=pivot;
    }
    vec4 world=instanceMatrix*vec4(local,1.);
    localPosition=local;
    incoming=(world.xyz-cameraPosition)*mat3(instanceMatrix);
    P=world.xyz;
-   norm=normalize(mat3(instanceMatrix)*normal);
+   norm=normalize(mat3(instanceMatrix)*n);
    skin=surface;
    float code=floor(skin.a+.5);
    if(code>=9.)skin.a=3.;
    flash=0.;
    if(code==1.)skin.rgb*=instanceColor;
    if(code==5.)flash=report.x;
-   if(code==6.&&report.y<-.5||code==7.&&report.y>.5)flash=report.z;
+   if(code==6.&&report.y<-.5||code==7.&&report.y>.5)flash=blinkPhase;
    if(code==8.)flash=sweepPosition< -1.? .75 : (1.-smoothstep(.04,.563,abs(position.x-sweepPosition)));
    gl_Position=projectionMatrix*viewMatrix*world;
  }`
@@ -370,7 +388,12 @@ function identity(i) {
 }
 export function traffic(scene) {
   const paintwork = new T.ShaderMaterial({
-    uniforms: { night, sweepPosition: { value: 0 }, focus: { value: new T.Vector2() } },
+    uniforms: {
+      night,
+      blinkPhase: { value: 0 },
+      sweepPosition: { value: 0 },
+      focus: { value: new T.Vector2() },
+    },
     vertexShader: carVertex,
     fragmentShader: carFragment,
   })
@@ -409,6 +432,7 @@ export function traffic(scene) {
     paintwork.uniforms.focus.value.set(s[0], s[1])
     paintwork.uniforms.sweepPosition.value = motion ? Math.sin(time * 5.75) * 0.582 : -2
     const blink = motion ? (Math.sin(time * 7.62) > 0 ? 1 : 0) : 1
+    paintwork.uniforms.blinkPhase.value = blink
     const range = quality === 2 ? 341 : quality === 1 ? 307 : 219
     const high = quality === 2 ? 96 : quality === 1 ? 58 : 38
     for (let i = 0; i <= N + cross.length; i++) {
@@ -438,6 +462,12 @@ export function traffic(scene) {
       }
       const car = movers[side ? i - 1 : i]
       const who = alert ? 4 : car.style
+      const wb = who === 3 ? 2.78 : 2.712
+      const steering = alert
+        ? pursuer.steer || 0
+        : side
+          ? Math.atan(wb * side.curvature)
+          : roadSteering(z, Math.sign(s[j + 1]), wb)
       const batch = pool[who * 2 + (alert || d < high * high ? 0 : 1)]
       const mesh = batch.mesh,
         k = mesh.count++
@@ -450,8 +480,8 @@ export function traffic(scene) {
         k,
         stop,
         indicator,
-        blink,
-        (alert ? -z : side ? side.u : z * Math.sign(s[j + 1])) / 0.351
+        steering,
+        (alert ? (pursuer.travel ?? -z) : side ? (side.travel ?? side.u) : z * Math.sign(s[j + 1])) / 0.351
       )
       if (d < (quality ? 170 : 90) ** 2) {
         const ix = shadow.count++

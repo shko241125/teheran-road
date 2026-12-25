@@ -1,0 +1,66 @@
+@font-face{font-family:night;src:url(../../public/fonts/lean.woff2);font-display:swap}
+@font-face{font-family:meter;src:url(../../public/fonts/speed.woff2);font-weight:700;font-style:italic;font-display:swap}
+*{box-sizing:border-box}
+:root{color-scheme:dark;--new:#ceff50;--old:#ff9274;--line:#2c3547;--muted:#aab9d0}
+body{margin:0;background:#090f19;color:#f6f8fc;font:16px/1.5 night,system-ui,sans-serif;word-break:keep-all}
+main{max-width:1130px;margin:auto;padding:0 clamp(15px,4vw,52px) 24px}
+header,.intro,nav,.scrub,.meta,.plotHead{display:flex;align-items:center;justify-content:space-between;gap:14px}
+header{border-bottom:1px solid var(--line);height:68px}
+header svg{width:24px;margin-right:8px;fill:var(--new);transform:skew(-8deg)}
+a{color:inherit;display:inline-flex;align-items:center;text-decoration:none;font-weight:900;letter-spacing:-.045em}
+a b{color:var(--new);margin-left:4px}
+.launch{letter-spacing:normal;font-size:14px;color:#c7d5e8}
+.intro{padding:25px 0 18px}
+.intro p{margin:0;color:var(--muted);max-width:455px;font-size:15px;line-height:1.65}
+small{font-size:12px;color:var(--muted)}
+.intro small{color:var(--new);font-weight:800;letter-spacing:.15em}
+h1{font-size:clamp(26px,4vw,44px);line-height:1.2;letter-spacing:-.055em;margin:.15em 0 0}
+nav{gap:6px;justify-content:start}
+button,select{font:inherit;font-weight:750;background:#172132;border:1px solid var(--line);border-radius:9px;color:#c0cee1;cursor:pointer;padding:7px 16px;min-height:42px;touch-action:manipulation}
+button:hover,select:hover{color:white;background:#233149}
+button[aria-pressed=true],#play{border-color:transparent;background:var(--new);color:#121b21}
+:focus-visible{outline:2px solid #9ce6ef;outline-offset:3px}
+.compare{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:13px;margin:16px 0}
+.lane{position:relative;background:#111a26;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+.old{--tone:var(--old)}
+.fresh{--tone:var(--new)}
+.meta,.caption{display:flex;align-items:center;padding:9px 17px;gap:6px}
+.meta span,output{color:var(--tone);font-weight:850;font-variant-numeric:tabular-nums}
+.meta span:before{content:'';display:inline-block;background:currentColor;width:8px;height:8px;border-radius:50%;margin-right:9px;vertical-align:2px}
+.meta output{font-size:18px;font-family:ui-monospace,monospace;letter-spacing:-.05em}
+.caption{font-size:14px;color:#c6d3e4;justify-content:center}
+.caption b{color:var(--tone);font-weight:800}
+canvas{display:block;width:100%}
+.lane canvas{height:clamp(192px,29vh,325px);background:#0d1724}
+.plotHead{margin-top:16px}
+.plotHead b{font-size:15px}
+#chart{height:108px;cursor:crosshair;touch-action:pan-y;margin-top:4px}
+.scrub{margin:7px 0 12px;gap:9px}
+#slider{margin:0;min-width:0;flex:1;cursor:pointer;height:40px;accent-color:var(--new)}
+#play{min-width:84px}
+#back,#forward{width:43px;padding:0;font:24px/1 sans-serif}
+#time{font-size:14px;color:#cfe1eb;min-width:54px;text-align:center}
+select{padding:7px 9px}
+#why{margin:0;padding:11px 0;font-size:16px;color:#e4edf8}
+footer{color:var(--muted);font-size:13px;margin-top:4px}
+@media(max-width:750px){.intro{display:block;padding:14px 0}.intro p{font-size:13px;margin-top:9px}.intro small{font-size:10px}header{height:52px;font-size:14px}.launch{font-size:12px}
+nav{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+button,select{font-size:13px;padding:4px 5px}
+nav button{font-size:clamp(11px,3.2vw,14px);letter-spacing:-.04em}
+.compare{gap:7px;margin:10px 0}
+.lane{border-radius:12px}
+.meta{font-size:13px;padding:7px 9px}
+.meta span:before{width:6px;height:6px;margin-right:4px}
+.meta output{font-size:14px}
+.caption{font-size:12px;gap:4px;padding:7px 3px}
+.lane canvas{height:clamp(145px,25vh,265px)}
+.scrub{gap:5px}
+#play{min-width:57px}
+#back,#forward{width:32px}
+#chart{height:91px}
+#time{font-size:12px;min-width:40px}
+#why{font-size:14px;padding:6px 0}
+.plotHead small,footer{font-size:11px}
+.plotHead b{font-size:13px}
+}
+@media(max-width:358px){.caption{font-size:11px}.meta{padding:7px}.meta output{font-size:12px}main{padding:0 10px 18px}.scrub{gap:4px}#back,#forward{width:27px}select{font-size:11px;padding:3px}}

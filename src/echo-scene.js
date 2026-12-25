@@ -165,7 +165,7 @@ export function echoScene(scene) {
   for (const key of Object.keys(destination))
     gates[key] = [gate(root, forkZ, key, shape), gate(root, bonusZ, key, shape)]
   let lastChoice
-  return (g, time, motion) => {
+  return (g, time, motion, visualTruck) => {
     const e = g.echo
     root.visible = g.stage === 7
     if (!root.visible) return
@@ -176,7 +176,7 @@ export function echoScene(scene) {
     ribbon.visible = active && !returning
     pulse.visible = active
     if (active) {
-      tender.update(t, time, e.phase, motion)
+      tender.update(visualTruck || t, time, e.phase, motion)
       const passing = e.phase === 'pass',
         dir = links[e.index].side
       const hue = passing ? lime : e.phase === 'ready' ? 0xf2ff72 : e.cached ? purple : cyan

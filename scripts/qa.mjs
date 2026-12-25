@@ -1,3 +1,6 @@
+import { turnsQA } from './turns-qa.mjs'
+import { replayQA } from './replay-qa.mjs'
+import { rideQA } from './ride-qa.mjs'
 import { stickQA } from './stick-qa.mjs'
 import { keyPoint, padPoint } from './touch-points.mjs'
 import { squareShots } from './square-shots.mjs'
@@ -30,6 +33,9 @@ import { stillQA } from './stills.mjs'
 import { showcaseQA, onlineQA } from './showcase-qa.mjs'
 import { startQA } from './start-qa.mjs'
 const suites = {
+  turns: turnsQA,
+  replay: replayQA,
+  ride: rideQA,
   stick: stickQA,
   plazaShots: squareShots,
   tread: treadQA,

@@ -348,10 +348,17 @@ function moveCarrier(g, e, leg, dt) {
   if (closing && dist < 0 && Math.abs(left) < 2.36)
     target = Math.min(target, Math.max(0, g.s[3] - (dist + 10) * 1.6))
   t.v += clamp(target - t.v, -17 * dt, (closing ? 13 : 6) * dt)
+  const oldX = t.x,
+    oldZ = t.z,
+    oldA = t.a
   t.z += t.v * dt
   t.lane = -track(e)
   t.x = center(t.z) + t.lane
-  t.a = Math.PI + bearing(t.z) + Math.atan((track(e, t.z + 1) - track(e, t.z - 1)) * 0.5)
+  const tangent = (center(t.z + 0.2) - track(e, t.z + 0.2) - center(t.z - 0.2) + track(e, t.z - 0.2)) / 0.4
+  t.a = Math.PI - Math.atan(tangent)
+  const travel = Math.hypot(t.z - oldZ, t.x - oldX)
+  t.travel = (t.travel || 0) + travel
+  t.steer = travel > 0.012 ? clamp(Math.atan((3.469 * angleDelta(oldA, t.a)) / travel), -0.48, 0.48) : 0
   left = center(g.z) - g.x + t.lane
   const delta = t.z - g.z
   const abs = Math.abs(left)

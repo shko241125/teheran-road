@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>주행 기록 비교 · 테헤란로 심야선</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="replay.css">
+</head>
+<body>
+<main>
+<header>
+  <a href="../../index.html#build-18" id="return"><svg viewBox="0 0 24 24"><path d="M3 3h19l-7 7h5L6 23l4-10H5l4-6H1z"/></svg>테헤란로 <b>심야선</b></a>
+  <a class="launch" id="launch" href="../../Nightline.html">직접 운전하기 ↗</a>
+</header>
+<section class="intro">
+ <div><small>HAETAE GT &nbsp; / &nbsp; 60 HZ</small><h1>가속을 계속 누르면</h1></div>
+ <p>같은 차와 같은 출발 조건에서 가속을 유지했습니다. 실제 게임에서 기록한 위치를 위에서 내려다본 모습으로 재생합니다.</p>
+</section>
+<nav aria-label="주행 상황">
+ <button>정체 구간</button><button>앞차 감속</button><button>선릉역 정차</button><button>삼성로 신호</button>
+</nav>
+<div class="compare">
+ <section class="lane old"><div class="meta"><span>17판</span><output></output></div><canvas aria-label="17판 차량 경로"></canvas><div class="caption"></div></section>
+ <section class="lane fresh"><div class="meta"><span>18판</span><output></output></div><canvas aria-label="18판 차량 경로"></canvas><div class="caption"></div></section>
+</div>
+<div class="plotHead"><b id="unit"></b><small>물리 계산 한 번에 1/60초</small></div>
+<canvas id="chart" aria-label="주행 비교 그래프"></canvas>
+<section class="scrub">
+ <button id="play">재생</button>
+ <button id="back" aria-label="한 단계 뒤로">‹</button>
+ <input type="range" id="slider" min="0" max="239" step="1" aria-label="주행 시간">
+ <button id="forward" aria-label="한 단계 앞으로">›</button>
+ <output id="time"></output>
+ <select id="rate" aria-label="재생 속도"><option value=".25">¼배속</option><option value=".5">½배속</option><option value="1">1배속</option></select>
+</section>
+<p id="why"></p>
+<footer>키보드로 시간을 옮기려면 슬라이더를 누르고 ← → 키를 사용하세요. 그래프를 눌러도 해당 위치로 이동합니다.</footer>
+</main>
+<script src="drives.js"></script>
+<script src="replay.js"></script>
+</body>
+</html>

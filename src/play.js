@@ -1,3 +1,4 @@
+import { approach, atBay, halt } from './station-stop.js'
 import { openPaper, paperAction, paperText, paperPrompt, paperControls, updatePaper } from './paper.js'
 import {
   startEcho,
@@ -446,6 +447,8 @@ export class Game {
       controls.brake
     )
       m.braking = true
+    this.arrivalLimit = null
+    if (this.stage === 0 && !this.walk) controls = approach(this, controls)
     if (this.stage === 1 && !this.walk) controls = { brake: true }
     if (this.stage === 1 && this.walk && controls.gas > 0 && distance(this, relay) < 1.55)
       controls = { ...controls, gas: 0 }
@@ -491,20 +494,11 @@ export class Game {
       this.say(...signalLines[m.next])
       if (m.next === trace.length && m.scans === trace.length) this.reward(5)
     }
-    const toStop = this.z - stationBay.z
-    if (toStop < 64 && toStop > 0 && Math.abs(this.x - center(this.z)) < 17) {
-      if (!m.coast) {
-        m.coast = true
-        this.notify('선릉역 도착  ·  오른쪽에서 제동하면 추가 충전')
-      }
-      this.s[3] = Math.min(this.s[3], Math.sqrt(28 * toStop) + 1.3)
-    }
-    if (Math.abs(toStop) < 4 && Math.abs(this.x - center(this.z)) < 20) {
+    if (atBay(this)) {
       m.parkBonus = m.braking && this.x - center(this.z) > 9
       if (m.parkBonus) addCharge(this, 30)
       this.stage = 1
-      this.place(stationBay.z, 13.52)
-      this.stun = 0.65
+      halt(this)
       m.required = m.scans >= 4 ? 2 : m.scans >= 2 ? 3 : 4
       this.remember()
       this.reward(0)

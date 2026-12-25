@@ -28,15 +28,33 @@ const guide = [
   [2750, 95.5],
   [3070, 109],
 ]
-export function center(z) {
+// Integrate a smooth change in grade at every survey point. The position,
+// tangent and curvature agree on both sides of each 32 m transition.
+const grade = guide.map(([z, x], i) => (i ? (x - guide[i - 1][1]) / (z - guide[i - 1][0]) : 0))
+const join = 16
+function roadCurve(z, order) {
   let i = 1
   while (i < guide.length - 1 && z > guide[i][0]) i++
-  let [a, x] = guide[i - 1],
-    [b, y] = guide[i]
-  return x + ((y - x) * (z - a)) / (b - a)
+  const slope = grade[i],
+    x = guide[i - 1][1] + slope * (z - guide[i - 1][0])
+  const early = z < guide[i - 1][0] + join
+  const k = early ? i - 1 : i
+  const distance = Math.abs(z - guide[k][0])
+  if (k === 0 || k === guide.length - 1 || distance >= join)
+    return order === 0 ? x : order === 1 ? slope : 0
+  const u = (join - distance) / (2 * join),
+    delta = grade[k + 1] - grade[k]
+  if (order === 0) return x + 2 * join * delta * u * u * u * (1 - 0.5 * u)
+  if (order === 1) return slope + (early ? -1 : 1) * delta * u * u * (3 - 2 * u)
+  return (delta * 6 * u * (1 - u)) / (2 * join)
 }
-export function bearing(z) {
-  return -Math.atan((center(z + 13) - center(z - 13)) / 26)
+export const center = (z) => roadCurve(z, 0)
+export const bearing = (z) => -Math.atan(roadCurve(z, 1))
+export function roadSteering(z, d, wheelbase) {
+  const curvature = roadCurve(z, 2)
+  if (!curvature) return 0
+  const slope = roadCurve(z, 1)
+  return -Math.atan((d * wheelbase * curvature) / (1 + slope * slope) ** 1.5)
 }
 export const area = (z) => (z > 1580 ? '삼성역' : z > 640 ? '선릉역' : '역삼역')
 const bins = new Map(),

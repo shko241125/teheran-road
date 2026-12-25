@@ -1,0 +1,9 @@
+{
+  "version": "159.0.8154.113",
+  "timing": [],
+  "checks": [
+    "Uninterrupted real-time acceleration from a keyboard on the web and from a captured thumb on the offline build. Inspect tick and camera traces."
+  ],
+  "result": [],
+  "errors": []
+}

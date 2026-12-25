@@ -1,3 +1,4 @@
+import { headway } from './headway.js'
 import { throttle } from './thumb.js'
 import { stairFrame } from './square-plan.js'
 import { sidestep } from './sidestep.js'
@@ -10,6 +11,13 @@ export { angleDelta }
 export const distance = (a, b) => Math.hypot(a.x - b.x, a.z - b.z)
 export const laneAt = (x) => clamp(Math.round((x - 1.92) / 3.84) * 3.84 + 1.92, -13.44, 13.44)
 export function resetDrive(g) {
+  g.signalHold = null
+  g.assistRate = 0
+  g.wheelTurn = 0
+  g.followBrake = false
+  g.docking = null
+  g.arrivalLimit = null
+  g.parkingTurn = 0
   g.jump = null
   g.footLead = 1
   g.nextDodge = 0
@@ -109,7 +117,11 @@ function steer(g, gas, turn, brake, lateral, analog) {
   }
   if (g.lane === null) g.lane = laneAt(lateral)
   const aim = clamp(((g.lane - lateral) * 1.93) / Math.max(s[3], 10), -0.278, 0.278) * direction
-  s[2] += (delta + aim) * dt * 8.1
+  const maxRate = Math.min(0.89, 14.5 / s[3])
+  const desired = clamp((delta + aim) * 7.15, -maxRate, maxRate)
+  g.assistRate += clamp(desired - g.assistRate, -dt * 6.8, dt * 6.8)
+  s[2] += g.assistRate * dt
+  g.autoSteer = true
   s[4] *= 0.6
   return 0
 }
@@ -143,6 +155,8 @@ export function drive(g, controls) {
     gas *= clamp(Math.cos(delta) * 1.16, 0, 1)
     turn = 0
   }
+  const previousHeading = g.a
+  g.autoSteer = false
   const actualTurn = controls.guided
     ? 0
     : g.walk
@@ -155,6 +169,10 @@ export function drive(g, controls) {
   }
   const west = Math.cos(g.a) >= 0 ? 1 : -1
   const oldSpeed = s[3]
+  g.signalHold = null
+  g.followBrake = false
+  if (!g.walk && (!controls.guided || g.docking) && !brake && g.boostTime <= 0)
+    gas = headway(g, west, lateral, gas)
   if (g.walk && gas && x > 141 && x < 167 && z > 2409 && z < 2429) {
     const f = stairFrame(x, z, g.a)
     if (f) {
@@ -177,6 +195,25 @@ export function drive(g, controls) {
     const offRoad = Math.abs(lateral) < 22
     s[3] *= offRoad ? 0.975 : 0.991
   }
+  if (!g.autoSteer) g.assistRate = 0
+  if (!g.walk) {
+    if (g.arrivalLimit != null && s[3] > g.arrivalLimit) {
+      s[3] = g.arrivalLimit
+      if (s[3] < oldSpeed - 0.033) g.followBrake = true
+    }
+    const yaw = angleDelta(previousHeading, g.a)
+    const mid = previousHeading + yaw * 0.5
+    // Advance by the actual distance after a boost, braking or coasting.
+    // The front hubs follow the curvature even during an assisted lane change.
+    s[0] = x + Math.sin(mid) * s[3] * dt
+    s[1] = z - Math.cos(mid) * s[3] * dt
+    const ratio = g.docking
+      ? g.parkingTurn
+      : g.autoSteer
+        ? clamp(Math.atan((2.68 * yaw) / (Math.max(1, s[3]) * dt)) / 0.38, -1, 1)
+        : s[4]
+    g.wheelTurn += clamp(ratio - g.wheelTurn, -dt * 8, dt * 8)
+  } else g.wheelTurn = 0
   const [middle, offset, corner, sideWidth, bumper] = g.vehicle.envelope
   const r = g.walk ? 0.36 : middle
   let wall = blocked(g.x, g.z, r, g.jump?.height ?? 0)
@@ -200,7 +237,7 @@ export function drive(g, controls) {
           g.notify('끼었다면 도로 복귀를 누르세요')
           g.cooldown = 3
         }
-        s[3] *= -0.29
+        s[3] = Math.abs(s[3]) > 4 ? s[3] * -0.18 : 0
       }
     }
   }
@@ -277,7 +314,8 @@ export function drive(g, controls) {
           impact(g, close, i)
           s[3] = Math.sign(s[3]) * Math.max(2, s[j + 3] - 0.1 * close)
         } else if (close > 0) s[3] = Math.sign(s[3]) * s[j + 3]
-        s[1] = s[j] + toward * (bumper + 0.01)
+        const contactZ = s[j] + toward * (bumper + 0.002)
+        s[1] = toward > 0 ? Math.min(z, contactZ) : Math.max(z, contactZ)
       } else {
         s[j] = s[1] + toward * (bumper + 0.02)
         s[j + 3] = Math.min(s[j + 3], Math.abs(s[3]))

@@ -66,6 +66,7 @@ function select(i) {
   const launch = by('sceneLink')
   const studio = chapter.id === '14' && document.documentElement.dataset.studio
   const extra = {
+    18: ['주행 기록 비교', ''],
     17: ['스틱으로 운전하기', '?controls=stick'],
     16: ['광장 산책하기', '?visit=plaza'],
     15: ['가볍게 출발하기', '?lite=1'],
@@ -80,10 +81,12 @@ function select(i) {
   if (extra) {
     launch.firstChild.textContent = extra[0] + ' '
     launch.href =
-      studio ||
-      (location.protocol === 'file:'
-        ? 'Nightline.html'
-        : document.querySelector('.play').getAttribute('href')) + extra[1]
+      chapter.id === '18'
+        ? 'gallery/v18/replay.html'
+        : studio ||
+          (location.protocol === 'file:'
+            ? 'Nightline.html'
+            : document.querySelector('.play').getAttribute('href')) + extra[1]
   }
   by('items').replaceChildren(
     ...chapter.notes.map((note) => {

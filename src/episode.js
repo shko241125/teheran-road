@@ -149,7 +149,11 @@ export function narrative(g) {
   if (g.stage === 0) {
     if (m.next < trace.length)
       return ['01 / 03   ·   삼성역', '219번 신호 추적', '파란 고리 통과  ·  ' + m.scans + ' / 5']
-    return ['01 / 03   ·   선릉역', '9번 출구에 정차', '오른쪽 차로로 이동 후 제동']
+    return [
+      '01 / 03   ·   선릉역',
+      '9번 출구에 정차',
+      g.docking ? '자동 진입 중  ·  제동으로 추가 충전' : '오른쪽 차로로 이동 후 제동',
+    ]
   }
   if (g.stage === 1) {
     if (!g.walk) return ['02 / 03   ·   선릉역', '차에서 내리기', '보도에 있는 중계기로 이동']
@@ -192,7 +196,11 @@ export function narrative(g) {
     return ['B1   ·   삼성역', '밀레니엄광장', '계단 안내를 누르면 출구를 찾습니다']
   return [
     'FREE DRIVE',
-    g.pin ? g.directions?.tip || '경로 계산 중' : '자유 주행',
+    g.signalHold && !g.walk
+      ? g.signalHold + ' · 신호 대기'
+      : g.pin
+        ? g.directions?.tip || '경로 계산 중'
+        : '자유 주행',
     g.pin ? (g.pin.label || '목적지') + ' 방향' : '지도에서 목적지 설정',
   ]
 }
