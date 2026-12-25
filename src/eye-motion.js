@@ -8,8 +8,8 @@ export function aperture(emotion, blink, elevation = 1.78) {
   // As the eyes turn down, the upper margin follows part of their travel.
   // Keep a little less movement below. Both still meet in a full blink.
   const follow = Math.max(-0.028, Math.min(0.058, (elevation - 1.78) * 0.0106))
-  const high = 0.178 + 0.056 * focus + 0.026 * smile + follow
-  const low = 0.065 + 0.033 * focus + 0.084 * smile - 0.49 * follow
+  const high = 0.199 + 0.035 * focus + 0.005 * smile + follow
+  const low = 0.072 + 0.026 * focus + 0.077 * smile - 0.49 * follow
   const close = clamp(blink)
   return [high + (0.782 - high) * close, low + (0.247 - low) * close]
 }
@@ -37,8 +37,12 @@ export function blinkAt(t, held = 0, attention = 0) {
 export function fixation(t, look, expression, effort) {
   const a = ((t % 11.18) + 11.18) % 11.18
   const step = (begin, end) => ease(clamp((a - begin) / 0.064)) - ease(clamp((a - end) / 0.09))
-  const outward = step(1.317, 2.224) - 0.73 * step(5.39, 6.43) + 0.66 * step(8.55, 9.98)
-  const down = step(3.8, 4.27) + 0.68 * step(8.65, 9.07)
+  // A selected point takes priority over idle glances. Retain fine motion
+  // and normal blinks even while the player keeps a fixed target for a photo.
+  const outward = effort?.beacon
+    ? 0
+    : step(1.317, 2.224) - 0.73 * step(5.39, 6.43) + 0.66 * step(8.55, 9.98)
+  const down = effort?.beacon ? 0 : step(3.8, 4.27) + 0.68 * step(8.65, 9.07)
   const amplitude = (1 - 0.38 * Math.abs(expression)) * (1 - 0.94 * (effort?.attention || 0))
   return [
     Math.max(

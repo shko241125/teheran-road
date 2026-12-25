@@ -1,0 +1,56 @@
+[
+  {
+    "w": 1380,
+    "h": 920,
+    "file": false,
+    "packed": false,
+    "errors": [],
+    "requests": [
+      "ready.html",
+      "ready.css",
+      "measure.js",
+      "ready.js",
+      "speed.woff2"
+    ],
+    "top": 309.640625,
+    "pairs": 24,
+    "speed": 21,
+    "go": "start"
+  },
+  {
+    "w": 390,
+    "h": 844,
+    "file": false,
+    "packed": false,
+    "errors": [],
+    "requests": [
+      "ready.html",
+      "ready.css",
+      "measure.js",
+      "ready.js",
+      "speed.woff2"
+    ],
+    "top": 209.4375,
+    "pairs": 24,
+    "speed": 21,
+    "go": "start"
+  },
+  {
+    "w": 568,
+    "h": 320,
+    "file": false,
+    "packed": false,
+    "errors": [],
+    "requests": [
+      "ready.html",
+      "ready.css",
+      "measure.js",
+      "ready.js",
+      "speed.woff2"
+    ],
+    "top": 175.875,
+    "pairs": 24,
+    "speed": 22,
+    "go": "?lite=1"
+  }
+]

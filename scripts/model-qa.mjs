@@ -55,7 +55,8 @@ export async function modelQA({ open, checks }) {
     const last = data.channels.at(-1)
     assert.ok(last.touchMM < 0.15, 'GLB index to radio gap ' + last.touchMM + ' mm')
     assert.ok(last.peaks[2] > 0.5 && last.peaks[3] > 0.53 && last.peaks[4] > 0.45)
-    assert.equal(data.original.morphs, 10)
+    assert.equal(data.original.morphs, 14)
+    assert.ok(data.channels.every((c) => Math.max(...c.throat) > 0.01))
     assert.equal(data.original.skins, 7)
     assert.ok(data.channels.every((c) => c.moving > 16 && c.tracks > 15))
   }
@@ -96,9 +97,18 @@ export async function modelQA({ open, checks }) {
       // The tie itself follows the head, with five secondary hinges.
       assert.equal(rig.joints.filter((j) => animated.has(j)).length, 5)
       for (const hand of hands) assert.equal(hand.joints.filter((j) => animated.has(j)).length, 15)
-      if (clip.name === 'Radio') {
-        assert.equal(clip.channels.filter((c) => c.target.path === 'weights').length, 2)
-      } else for (const knee of knees) assert.ok(knee.joints.every((j) => animated.has(j)))
+      const weights = clip.channels.filter((c) => c.target.path === 'weights')
+      assert.equal(weights.length, clip.name === 'Radio' ? 3 : 1)
+      const throat = weights.find((c) => json.nodes[c.target.node].name.includes('throat'))
+      assert.ok(throat)
+      assert.deepEqual(json.meshes[json.nodes[throat.target.node].mesh].extras.targetNames, [
+        'TurnLeft',
+        'TurnRight',
+        'LookUp',
+        'LookDown',
+      ])
+      if (clip.name !== 'Radio')
+        for (const knee of knees) assert.ok(knee.joints.every((j) => animated.has(j)))
     }
   }
   assert.ok((json.images || []).every((image) => !image.uri && image.bufferView != null))

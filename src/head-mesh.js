@@ -57,7 +57,8 @@ export function construct() {
       pos.push(physicalX(x, py) * 0.001, y * 0.001, z * 0.001)
       // Roll the source photo into the jaw before its painted cast
       // shadow. The actual underside receives scene lighting.
-      const albedoH = py - 54 * smooth(clamp((py - 1070) / 132, 0, 1))
+      const roll = smooth(clamp((py - 1005) / 151, 0, 1)) * smooth(clamp((Math.abs(x) - 15) / 21, 0, 1))
+      const albedoH = py - 54 * smooth(clamp((py - 1070) / 132, 0, 1)) - 26 * roll
       uv.push(u / 1254, 1 - clamp(albedoH / 1254, 0.002, 0.998))
       info.push(ca, py, inner, hairline)
       if (j && i) {

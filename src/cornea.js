@@ -20,7 +20,7 @@ const fragmentShader = `
  varying vec2 locationPx,edges,viewFacing;
  uniform vec2 gaze;
  uniform float shield,evening;
- uniform vec3 irisMotion;
+ uniform vec3 irisMotion,beacon;
  float square(float a){return a*a;}
  float random2(vec2 p) {
    vec3 q=fract(p.xyx*vec3(.1073,.1031,.0973));
@@ -54,12 +54,12 @@ const fragmentShader = `
    float spokes=fibre(angle,17.,pixel)+.72*fibre(angle-r*.11,31.,pixel)+.28*fibre(angle+r*.101,49.,pixel);
    float collarette=exp(-square((r-.56-.043*cos(11.*b)-.017*sin(19.*b))*17.));
    float sun=.34+.187*disk.y+.385*spokes+.16*collarette+.083*cos(19.*r+2.77*sin(9.*b));
-   vec3 brown=mix(vec3(.098,.059,.053),vec3(.413,.26,.169),clamp(sun,0.,1.));
+   vec3 brown=mix(vec3(.098,.059,.053),vec3(.466,.29,.178),clamp(sun,0.,1.));
    brown*=.59+.44*burn;
    brown=mix(brown,vec3(.072,.046,.042),smoothstep(.754,.969,r));
-   float pupil=.441+irisMotion.z;
+   float pupil=.415+irisMotion.z;
    vec3 iris=mix(vec3(.018,.016,.022),brown,smoothstep(pupil-aa,pupil+.044+aa,r));
-   vec3 white=mix(vec3(.55,.338,.312),vec3(.727,.699,.677),smoothstep(.01,.302,u));
+   vec3 white=mix(vec3(.55,.338,.312),vec3(.702,.665,.64),smoothstep(.01,.302,u));
    white=mix(white,vec3(.521,.399,.377),smoothstep(.583,1.,u));
    float tearDuct=exp(-square((u-.076)/.081)-square((v-.53)/.34));
    white=mix(white,vec3(.63,.283,.21),tearDuct*.83);
@@ -72,14 +72,14 @@ const fragmentShader = `
    white*=1.-vec3(.03,.177,.205)*veins*(1.-smoothstep(.11,.33,min(u,1.-u)));
    white*=1.-.085*(1.-smoothstep(.944,1.171,r));
    vec3 c=mix(white,iris,limbus);
-   float occlusion=1.-.462*exp(-5.41*aperture)-.127*exp(-12.*(1.-aperture));
+   float occlusion=1.-.48*exp(-4.72*aperture)-.148*exp(-9.35*(1.-aperture));
    float warm = 1.-.156*pow(abs(2.*u-1.),1.52);
    c*=occlusion*(.957-.11*evening)*warm;
    c*=1.-.216*shield;
    // Horizon strip and two distinct reflected sources at eye height.
    vec2 cornea=locationPx-gaze*.45-view*14.25;
    float broadBand=exp(-square((cornea.y+9.6+.004*cornea.x*cornea.x)*.113))*(1.-smoothstep(12.,43.,abs(cornea.x)));
-   c+=vec3(.077,.106,.138)*broadBand;
+   c+=vec3(.066,.086,.105)*broadBand*(1.-.3*evening);
    vec2 lamp=cornea+vec2(-8.11,9.56);
    lamp.x-=lamp.y*.31;
    vec2 reach=abs(lamp);
@@ -90,8 +90,18 @@ const fragmentShader = `
    catchlight+=.1*exp(-square((cornea.y-12.+.022*cornea.x*cornea.x)*.524))*limbus;
    catchlight+=.125*exp(-dot(lamp,lamp)*.021);
    vec2 second=cornea+vec2(11.46,5.2);
-   catchlight+=.41*exp(-dot(second,second)*.219);
+   catchlight+=.25*exp(-dot(second,second)*.219);
+   catchlight*=1.-.26*evening-.11*shield;
    c+=vec3(.96,.994,1.)*catchlight*smoothstep(.017,.148,aperture);
+   // A warm local reflection remains on the convex film as the
+   // pupil follows the screen target. Clip it to both moving margins.
+   if(beacon.z>.0){
+     vec2 lightDelta=cornea-beacon.xy;
+     float halo=exp(-dot(lightDelta,lightDelta)*.054);
+     float pin=exp(-dot(lightDelta,lightDelta)/(1.54+aa*11.));
+     c+=vec3(.91,.741,.39)*(.22*halo+.74*pin)*beacon.z*
+       smoothstep(.03,.19,aperture)*(1.-smoothstep(.81,.98,aperture));
+   }
    float water=exp(-square((aperture-.952)*24.))*(.65+.19*sin(23.*u)+.14*cos(72.*u));
    c+=vec3(.13,.142,.158)*water*smoothstep(.032,.19,u)*(1.-smoothstep(.68,.95,u));
    c+=vec3(.134,.128,.154)*tearDuct*exp(-square((v-.46)*9.));
@@ -142,10 +152,11 @@ export function eyes(parent, eyeline, scale) {
   g.setIndex(ids)
   const gaze = { value: new T.Vector2() },
     shield = { value: 0 },
+    beacon = { value: new T.Vector3() },
     irisMotion = { value: new T.Vector3() }
   const evening = { value: 0 }
   const material = new T.ShaderMaterial({
-    uniforms: { gaze, shield, irisMotion, evening },
+    uniforms: { gaze, shield, irisMotion, evening, beacon },
     side: T.DoubleSide,
     transparent: true,
     depthWrite: false,
@@ -164,7 +175,16 @@ export function eyes(parent, eyeline, scale) {
     const dt = Math.min(0.12, Math.max(0, time - lastTime))
     lastTime = time
     gaze.value.set(...fixation(time, look, feeling, effort))
-    const light = (cover ? 0.046 : 0) + evening.value * 0.076 + 0.018 * Math.sin(0.914 * time)
+    const b = effort?.beacon
+    if (b)
+      beacon.value.set(
+        b.look * 23,
+        b.down * 3.71 - 4.6,
+        Math.min(1, Math.abs(b.look) * 2.6 + Math.abs(b.down) * 0.44)
+      )
+    else beacon.value.set(0, 0, 0)
+    const light =
+      -0.044 * beacon.value.z + (cover ? 0.046 : 0) + evening.value * 0.076 + 0.018 * Math.sin(0.914 * time)
     pupil += (light - pupil) * (1 - Math.exp(-dt * 4.67))
     const margin = aperture(feeling, shut, gaze.value.y)
     irisMotion.value.set(...margin, pupil)

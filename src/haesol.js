@@ -78,7 +78,11 @@ export function runner(climb = false) {
       travel = null
     ) {
       emotion += (clamp(expression, -1, 1) - emotion) * (1 - Math.exp(-dt * 7.84))
-      look += (clamp(gaze, -1, 1) - look) * (1 - Math.exp(-dt * 14))
+      // Target tracking already integrates eye & neck lag in world time.
+      // A second filter here would let the head catch up to the eyes.
+      const watch = travel?.fixation
+      if (watch) look = watch.look
+      else look += (clamp(gaze, -1, 1) - look) * (1 - Math.exp(-dt * 14))
       t += dt
       const target = clamp(Math.abs(v) / 1.52, 0, 1)
       motion += (target - motion) * (1 - Math.exp(-dt * 19))
@@ -141,7 +145,21 @@ export function runner(climb = false) {
         head.rotation.y += voice.turn || 0
         head.rotation.z += voice.lean || 0
       }
+      if (watch) {
+        head.rotation.x += watch.pitch
+        head.rotation.y += watch.yaw - 0.047 * Math.sin(t * 1.334)
+        head.rotation.z += watch.roll
+      }
+      sides.throat(head)
       const effort = expressionRig(dt, v, j, weight.dodge)
+      const detail = watch
+        ? {
+            ...effort,
+            beacon: watch,
+            vertical: effort.vertical + watch.down,
+            attention: Math.max(effort.attention, watch.interest),
+          }
+        : effort
       const breath = (0.11 + 0.38 * effort.heat) * Math.max(0, 0.34 + 0.66 * Math.sin(2.96 * t + 0.16))
       // A deliberate smile or a radio line still takes precedence over a
       // passing effort. A neutral face is free to react to the whole move.
@@ -168,7 +186,7 @@ export function runner(climb = false) {
               round: voice.round,
               spread: voice.spread,
             }
-          : effort
+          : detail
       )
       for (const limb of sides) {
         const { s, thigh, shin, foot, shoulder, elbow, hand, contact } = limb

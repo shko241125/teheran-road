@@ -277,6 +277,11 @@
           </div>
           <small>YEOKSAM　/　B2</small>
         </div>
+        <span id="sightCue" hidden>불빛 옮기기　·　터치 또는 방향키</span>
+        <span id="starCue" hidden aria-hidden="true"
+          ><svg viewBox="0 0 32 32">
+            <path fill="currentColor" d="M16 0Q17 15 32 16Q17 17 16 32Q15 17 0 16Q15 15 16 0Z" /></svg
+        ></span>
         <div id="motionRack" role="group" aria-label="차고 동작과 촬영">
           <button
             type="button"
@@ -353,7 +358,14 @@
           </div>
           <div class="fitLabel">표정 미리보기</div>
           <div class="rack" id="moodRack">
-            <button>평상시</button><button>집중</button><button>안도</button><button>무전</button>
+            <button>평상시</button><button>집중</button><button>안도</button><button>무전</button
+            ><button
+              id="aimEyes"
+              aria-keyshortcuts="ArrowUp ArrowDown ArrowLeft ArrowRight"
+              title="화면에서 바라볼 곳 선택 · 스페이스로 정면"
+            >
+              시선
+            </button>
           </div>
           <div class="fitLabel">착용 장비</div>
           <div class="rack" id="gearRack">

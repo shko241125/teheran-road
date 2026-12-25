@@ -1,0 +1,9 @@
+{
+  "version": "159.0.8154.113",
+  "timing": [],
+  "checks": [
+    "Both start links and all measured times match, on touch and desktop"
+  ],
+  "result": [],
+  "errors": []
+}

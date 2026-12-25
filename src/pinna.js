@@ -1,5 +1,6 @@
 import * as T from 'three'
 import { clamp } from './sim.js'
+import { skinGrain } from './skin-grain.js'
 // Helix and antihelix are volumes in an asymmetric polar patch. Share one
 // indexed draw across both ears. Local coordinates are in millimetres.
 let shape
@@ -25,30 +26,51 @@ function build() {
         const u = radius * sin(a),
           h = radius * cos(a)
         // The helix tilts toward the occiput. The thin lobe hangs forward.
-        const y = -18.25 + h * (30.81 + 0.63 * h + u * 1.21) + 1.4 * turn * turn
-        const z = 1.71 + u * (18.26 + 4.3 * h) - 0.92 * h * h + h * 5.6 - 1.63 * turn
-        const rim = bell((r - 0.786) / 0.103) * (1 - clamp(-1.55 * h, 0, 0.87))
+        const y =
+          -18.25 +
+          h * (31.78 + 1.17 * h + u * 1.76) +
+          1.21 * turn * turn -
+          5.4 * h * turn * turn -
+          1.16 * bell((u + 0.19) / 0.38, (h + 0.66) / 0.31)
+        const z =
+          1.71 +
+          u * (18.26 + 4.3 * h) -
+          0.92 * h * h +
+          h * 5.6 -
+          1.63 * turn +
+          0.68 * bell((u + 0.79) / 0.2, h / 0.35) -
+          1.31 * bell((u - 0.63) / 0.28, (h + 0.3) / 0.24)
+        const rim =
+          bell((r - 0.778 - 0.037 * u - 0.021 * sin(3 * a)) / 0.089) * (1 - clamp(-1.37 * h, 0, 0.87))
         const bowl = bell((u + 0.1) / 0.41, (h + 0.021) / 0.37)
         const tragus = bell((u + 0.554) / 0.139, (h + 0.093) / 0.17)
         const lobe = bell((u + 0.127) / 0.389, (h + 0.742) / 0.25)
         const crus = bell((u - 0.16 + 0.48 * h) / 0.172, (h - 0.296) / 0.173)
-        const ridge = bell((u - 0.38 + 0.6 * (h - 0.09) ** 2) / 0.119, (h - 0.06) / 0.504)
+        const ridge = bell((u - 0.396 + 0.69 * (h - 0.09) ** 2) / 0.103, (h - 0.06) / 0.484)
+        const shelf = bell((h - 0.136 - 0.21 * u - 0.17 * u * u) / 0.081, (u + 0.254) / 0.351)
+        const notch = bell((u + 0.387) / 0.09, (h + 0.24) / 0.133)
         const anti = bell((u + 0.059) / 0.21, (h + 0.373) / 0.16)
         const fossa = bell((u + 0.116 + 0.62 * h) / 0.184, (h - 0.463) / 0.144)
         const canal = bell((u + 0.21 - 0.15 * h) / 0.196, (h + 0.027) / 0.221)
         const branch = bell((u - 0.316 + 0.36 * h) / 0.1, (h - 0.432) / 0.24)
         const fold =
-          2.91 * branch -
+          2.79 * shelf -
+          1.51 * notch +
+          3.13 * branch -
           1.47 * fossa +
           rim * 3.87 +
-          ridge * 3.02 +
+          ridge * 3.43 +
           tragus * 4.29 +
           lobe * 2.31 +
           anti * 1.74 +
           1.93 * crus
         const shell = 4.93 + 4.35 * u + 2.62 * h + fold - 2.19 * bowl - 2.21 * canal
         const f = turn
-        const x = 72.44 + shell - (14.3 + Math.max(0, -h) * 1.6) * f * f
+        // Roll the upper arc toward the skull and round out the bottom of
+        // the lobe beneath the earring, including its hidden rear surface.
+        const crown = 4.19 * bell((h - 0.867) / 0.158)
+        const hem = 3.09 * bell((h + 0.878) / 0.134)
+        const x = 72.44 + shell - crown - hem - (14.3 + Math.max(0, -h) * 1.6) * f * f
         const n = p.length / 3
         p.push(x * side * 0.001, y * 0.001, z * 0.001)
         const cavity = clamp(
@@ -56,7 +78,8 @@ function build() {
             0.62 * bowl +
             0.52 * canal +
             0.47 * fossa +
-            0.39 * bell((r - 0.614) / 0.091) +
+            0.44 * bell((r - 0.612 - 0.025 * u) / 0.08) +
+            0.27 * notch +
             0.43 * f -
             0.24 * rim -
             0.03 * fold,
@@ -91,16 +114,35 @@ function build() {
       for (let k = 0; k <= columns; k += end) normalAt.setXYZ(start + k, mean.x, mean.y, mean.z)
     }
   }
-  return {
-    g,
-    m: new T.MeshPhongMaterial({
-      vertexColors: true,
-      side: T.DoubleSide,
-      specular: 0x31211c,
-      emissive: 0x381916,
-      shininess: 17,
-    }),
+  const m = new T.MeshPhongMaterial({
+    vertexColors: true,
+    side: T.DoubleSide,
+    specular: 0x31211c,
+    emissive: 0x321412,
+    shininess: 23,
+  })
+  m.onBeforeCompile = (s) => {
+    s.vertexShader =
+      'varying vec3 auricle;\n' +
+      s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nauricle=position*1000.;')
+    s.fragmentShader =
+      skinGrain +
+      'varying vec3 auricle;\n' +
+      s.fragmentShader.replace(
+        '#include <color_fragment>',
+        `
+     #include <color_fragment>
+     vec2 uvSkin=auricle.zy+auricle.xx*vec2(.243,.116);
+     float fine=1.-smoothstep(.28,1.16,max(length(dFdx(uvSkin)),length(dFdy(uvSkin))));
+     float grain=pore(uvSkin*2.89)-.5;
+     float pink=pore(uvSkin*.371)-.5;
+     diffuseColor.rgb*=1.+fine*(.082*grain+vec3(.015,-.074,-.081)*pink);
+     float rim=smoothstep(79.,85.,abs(auricle.x));
+     diffuseColor.rgb+=rim*vec3(.039,.005,.003);
+    `
+      )
   }
+  return { g, m }
 }
 export function pinnae(parent) {
   const { g, m } = (shape ??= build())

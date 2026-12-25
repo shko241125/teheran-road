@@ -22,6 +22,7 @@ function bakeFace(geo, source, eye) {
     for (let i = 0; i < target.count; i++) target.setX(i, (Math.floor(i / count) + a.uv.getX(i)) * 0.5)
     const uniforms = T.UniformsUtils.clone(source.uniforms)
     uniforms.gaze.value.set(0, 0)
+    uniforms.beacon.value.set(0, 0, 0)
     uniforms.irisMotion.value.set(...aperture(0, 0), 0.024)
     uniforms.evening.value = 0
     material = new T.ShaderMaterial({
@@ -183,6 +184,10 @@ function capture(unit) {
       }
       if (!m.map) g.deleteAttribute('uv')
       item = src.isSkinnedMesh ? new T.SkinnedMesh(g, m) : new T.Mesh(g, m)
+      if (src.name === 'Haesol • throat') {
+        item.morphTargetDictionary = { ...src.morphTargetDictionary }
+        item.morphTargetInfluences.fill(0)
+      }
       if (g.morphAttributes.position?.length === 5) {
         item.morphTargetDictionary = { Focus: 0, Relief: 1, Breath: 2, Round: 3, Spread: 4 }
         item.morphTargetInfluences.fill(0)
@@ -228,7 +233,7 @@ function cycleClip(nodes, time, name, step, samples = 48, dialogue = false) {
   for (const [src, node] of nodes) {
     if (!node.parent) continue
     for (const k of ['position', 'quaternion', 'scale']) take.push({ src, node, k, data: [] })
-    if (dialogue && node.morphTargetInfluences?.length === 5)
+    if (src.name === 'Haesol • throat' || (dialogue && node.morphTargetInfluences?.length === 5))
       take.push({ src, node, k: 'morphTargetInfluences', data: [] })
   }
   for (let i = 0; i < samples; i++) {
@@ -243,7 +248,7 @@ function cycleClip(nodes, time, name, step, samples = 48, dialogue = false) {
   for (const { data, k, node } of take) {
     const q = k === 'quaternion',
       weights = k === 'morphTargetInfluences',
-      n = q ? 4 : weights ? 5 : 3
+      n = q ? 4 : weights ? node.morphTargetInfluences.length : 3
     if (!data.some((x, i) => Math.abs(x - data[i % n]) > 1e-6)) continue
     // Ease the last quiet beat into the loop before closing the final frame.
     if (dialogue) {
@@ -399,7 +404,8 @@ window.packageMesh = async (vehicle) => {
     mixer.clipAction(clip).play()
     const initial = new Map()
     let moving = 0
-    const peaks = [0, 0, 0, 0, 0]
+    const peaks = [0, 0, 0, 0, 0],
+      throat = [0, 0, 0, 0]
     let touchMM = 0
     for (let i = 0; i < 48; i++) {
       mixer.setTime((i / 48) * clip.duration)
@@ -418,8 +424,10 @@ window.packageMesh = async (vehicle) => {
         touchMM = Math.max(touchMM, 1000 * closest)
       }
       group.traverse((o) => {
-        if (o.morphTargetInfluences)
-          o.morphTargetInfluences.forEach((value, k) => (peaks[k] = Math.max(peaks[k], value)))
+        if (o.morphTargetInfluences) {
+          const out = o.morphTargetInfluences.length === 4 ? throat : peaks
+          o.morphTargetInfluences.forEach((value, k) => (out[k] = Math.max(out[k], value)))
+        }
         const e = o.matrixWorld.elements
         if (!e.every(Number.isFinite)) throw Error('Nonfinite transform ' + o.name)
         if (!i) initial.set(o, e.slice())
@@ -432,6 +440,7 @@ window.packageMesh = async (vehicle) => {
       duration: clip.duration,
       tracks: clip.tracks.length,
       moving,
+      ...(vehicle ? null : { throat }),
       ...(clip.name === 'Radio' ? { peaks, touchMM } : null),
     }
   })

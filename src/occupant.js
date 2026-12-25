@@ -173,6 +173,7 @@ export function seatedDriver(cabin, seat, detail = null, climb = false) {
         yaw + 0.024 * Math.sin(t * 1.14),
         -0.074 * steer
       )
+      arms?.throat(head)
       head.position.y = 0.0028 * Math.sin(3.15 * t)
       rig.update(t, dt, 0, 0, head.rotation.y, 0, helmet, -0.34, steer * 0.72)
     },

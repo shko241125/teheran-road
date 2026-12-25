@@ -800,7 +800,7 @@ function legs(hips, s) {
 }
 export function ascentSuit(body, hips) {
   torso(body, false)
-  neck(body)
+  const throat = neck(body)
   harness(hips)
   const sides = [-1, 1].map((s) => {
     const nodes = { ...legs(hips, s), ...arm(body, s, false) }
@@ -808,6 +808,7 @@ export function ascentSuit(body, hips) {
     return { s, ...nodes }
   })
   sides.tick = utilityBelt(hips, sides)
+  sides.throat = throat
   bake(body)
   bake(hips)
   return sides
@@ -815,7 +816,7 @@ export function ascentSuit(body, hips) {
 export function seatedAscent(parent) {
   const body = pivot(parent, 0, -0.644, 0)
   torso(body, true)
-  neck(body)
+  const throat = neck(body)
   const arms = [-1, 1].map((side) => {
     const { shoulder, elbow, hand } = arm(body, side, true)
     hand.removeFromParent()
@@ -824,6 +825,7 @@ export function seatedAscent(parent) {
     bake(elbow)
     return { side, shoulder, elbow }
   })
+  arms.throat = throat
   bake(body)
   return arms
 }

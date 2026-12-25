@@ -1,0 +1,32 @@
+[
+  {
+    "w": 390,
+    "h": 844,
+    "qr": [
+      119,
+      119
+    ],
+    "pass": [
+      354,
+      444
+    ],
+    "errors": [],
+    "link": "https://shko241125.github.io/teheran-road/play/",
+    "touch": true
+  },
+  {
+    "w": 1280,
+    "h": 820,
+    "qr": [
+      165,
+      166
+    ],
+    "pass": [
+      495,
+      618
+    ],
+    "errors": [],
+    "link": "https://shko241125.github.io/teheran-road/play/",
+    "touch": false
+  }
+]

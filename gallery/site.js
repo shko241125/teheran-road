@@ -66,6 +66,7 @@ function select(i) {
   const launch = by('sceneLink')
   const studio = chapter.id === '14' && document.documentElement.dataset.studio
   const extra = {
+    38: ['해솔의 시선 움직이기', '?studio=gaze'],
     37: ['출발 시각 비교', ''],
     36: ['별과 기록 대결', '?mission=pace&ride=gt&paint=0&weather=sunset'],
     35: ['차 골라 초대하기', ''],

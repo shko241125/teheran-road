@@ -713,13 +713,14 @@ export function suit(body, hips) {
   chest(body)
   radioPack(body)
   belt(hips)
-  neck(body)
+  const throat = neck(body)
   const sides = []
   for (const s of [-1, 1]) {
     const limbs = { ...trousers(hips, s), ...sleeve(body, s) }
     for (const o of Object.values(limbs)) bake(o)
     sides.push({ s, ...limbs })
   }
+  sides.throat = throat
   bake(body)
   bake(hips)
   return sides
@@ -730,7 +731,7 @@ export function suit(body, hips) {
 export function drivingSuit(parent) {
   const body = pivot(parent, 0, -0.644, 0)
   chest(body)
-  neck(body)
+  const throat = neck(body)
   const arms = [-1, 1].map((side) => {
     const { shoulder, elbow, hand } = sleeve(body, side, true)
     hand.removeFromParent()
@@ -740,6 +741,7 @@ export function drivingSuit(parent) {
     bake(elbow)
     return { side, shoulder, elbow }
   })
+  arms.throat = throat
   bake(body)
   return arms
 }

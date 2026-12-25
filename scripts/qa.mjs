@@ -75,6 +75,9 @@ async function sequence(names, suite) {
   }
 }
 const suites = {
+  figureCheck: (s) => sequence(['asset', 'mesh', 'headStudy'], s),
+  actingCheck: (s) => sequence(['radio', 'voices', 'helm'], s),
+  gaze: async (s) => (await import('./gaze-qa.mjs')).gazeQA(s),
   routeCheck: (s) => sequence(['turns', 'stick', 'arrival', 'street', 'zone', 'narrow'], s),
   siteCheck: (s) =>
     sequence(

@@ -1,3 +1,4 @@
+import { skinGrain } from './skin-grain.js'
 import { portraitMap } from './texture-levels.js'
 import preview from './face-mip.webp'
 import * as T from 'three'
@@ -12,18 +13,7 @@ const signature = `
  uniform vec3 expression;
  varying vec4 outline;
  varying vec3 mm;
- float cellhash(vec2 p) {
-   vec3 q=fract(p.xyx*vec3(.1073,.1031,.0973));
-   q+=dot(q,q.yzx+37.49);
-   return fract((q.x+q.y)*q.z);
- }
- float pore(vec2 uv){
-   vec2 p=floor(uv);
-   vec2 f=fract(uv);
-   f=f*f*(3.-2.*f);
-   return mix(mix(cellhash(p),cellhash(p+vec2(1.,0.)),f.x),
-     mix(cellhash(p+vec2(0.,1.)),cellhash(p+vec2(1.)),f.x),f.y);
- }
+ ${skinGrain}
  float patchAt(vec2 v){
     return exp(-dot(v,v));
  }
@@ -33,7 +23,8 @@ const tint = `
  float h=outline.y;
  float ax=abs(mm.x);
  float cheek=smoothstep(786.,1040.,h);
- float side=1.-smoothstep(.21+.075*cheek,.51+.27*cheek,outline.x);
+ float jawEdge=smoothstep(975.,1109.,h);
+ float side=1.-smoothstep(.21+.075*cheek+.093*jawEdge,.51+.27*cheek+.044*jawEdge,outline.x);
  float temple=smoothstep(.03,.31,outline.x)*(1.-smoothstep(.32,.71,outline.x));
  float trace=mm.y-.084*mm.z+.0015*mm.z*mm.z;
  float flock=pore(vec2(trace*2.63,mm.z*.17))-.5;
@@ -44,7 +35,7 @@ const tint = `
  float edge=smoothstep(-.05,.25,outline.x);
  vec3 sideSkin=mix(vec3(.337,.138,.089),vec3(.503,.246,.161),edge);
  float warmth=patchAt(vec2((ax-45.)/27.,(h-727.)/143.));
- sideSkin*=1.-.28*smoothstep(888.,1151.,h);
+ sideSkin*=1.-.22*smoothstep(888.,1151.,h);
  float earpad=patchAt(vec2((mm.y+19.)/27.,(mm.z-3.)/16.8));
  sideSkin*=1.-.48*earpad;
  vec3 mid=mix(sideSkin,vec3(.015,.009,.012)*(.91+flock*.91),hair);
@@ -101,8 +92,10 @@ const tint = `
  float detailFold=(.12+.88*smile)*fold+.67*focus*worry+.47*(.23+smile)*eyeCrease+.32*orbit;
  diffuseColor.rgb*=1.-socket*(detailFold*.14+(.029+.065*smile)*foldShadow);
  height-=socket*.25*detailFold;
- float jaw= smoothstep(952.,1153.,h)*(1.-smoothstep(-.62,-.33,outline.x)*.48);
- diffuseColor.rgb*=1.-.26*jaw;
+ float jaw=smoothstep(940.,1146.,h)*(1.-smoothstep(-.52,-.23,outline.x)*.48);
+ float chinShade = smoothstep(1001.,1174.,h)*(1.-smoothstep(-.33,.54,outline.x));
+ float chinDrop=smoothstep(1110.,1185.,h);
+ diffuseColor.rgb*=1.-.23*jaw-vec3(.086,.137,.147)*chinShade-vec3(.082,.135,.159)*chinDrop;
  float gap=smoothstep(.12,.74,inner);
  vec3 oral=mix(vec3(.059,.011,.014),vec3(.018,.003,.006),smoothstep(.16,.87,inner));
  float tongue=patchAt(vec2((h-941.18)*2.06,ax/9.96))*smoothstep(.33,.94,expression.y);
@@ -150,7 +143,7 @@ const scatter = `
  outgoingLight+=al*vec3(.205,.205,.192)
       +skinOnly*(1.-gap)*(
       warm*al*vec3(.047,.019,.011)*(.77+.35*nose)
-      +vec3(.139,.073,.046)*rim
+      +vec3(.139,.073,.046)*rim*(1.-.81*chinDrop-.12*chinShade)
       +spark*vec3(.033,.032,.032)*(.28+.72*oil+.6*lower)*(1.+cells*1.03*fine));
  #include <opaque_fragment>
 `

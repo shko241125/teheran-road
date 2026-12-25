@@ -1,0 +1,653 @@
+[
+  {
+    "width": 1450,
+    "height": 919,
+    "live": false,
+    "file": false,
+    "captures": [
+      {
+        "key": "hold",
+        "speedHUD": true,
+        "speed": 0,
+        "name": "Haetae",
+        "angle": -0.4557683941987681,
+        "hands": true,
+        "old": false,
+        "count": 43988,
+        "knobs": [
+          4798,
+          4798
+        ],
+        "draws": 49,
+        "triangles": 260207,
+        "geometries": 151,
+        "clipped": false,
+        "selected": 6,
+        "size": [
+          1015,
+          919
+        ],
+        "gl": 0
+      },
+      {
+        "key": "step",
+        "speedHUD": true,
+        "speed": 0,
+        "name": "Haetae",
+        "angle": -0.5028869878508007,
+        "hands": true,
+        "old": false,
+        "count": 43988,
+        "knobs": [
+          4798,
+          4798
+        ],
+        "draws": 49,
+        "triangles": 260207,
+        "geometries": 151,
+        "clipped": false,
+        "selected": 6,
+        "size": [
+          1015,
+          919
+        ],
+        "gl": 0
+      },
+      {
+        "key": "left",
+        "speedHUD": true,
+        "speed": 0,
+        "name": "Haetae",
+        "angle": 1.204,
+        "hands": true,
+        "old": false,
+        "count": 43988,
+        "knobs": [
+          4798,
+          4798
+        ],
+        "draws": 50,
+        "triangles": 260335,
+        "geometries": 152,
+        "clipped": false,
+        "selected": 6,
+        "size": [
+          1015,
+          919
+        ],
+        "gl": 0
+      },
+      {
+        "key": "right",
+        "speedHUD": true,
+        "speed": 0,
+        "name": "Haetae",
+        "angle": -1.204,
+        "hands": true,
+        "old": false,
+        "count": 43988,
+        "knobs": [
+          4798,
+          4798
+        ],
+        "draws": 50,
+        "triangles": 260335,
+        "geometries": 152,
+        "clipped": false,
+        "selected": 6,
+        "size": [
+          1015,
+          919
+        ],
+        "gl": 0
+      },
+      {
+        "key": "straight",
+        "speedHUD": true,
+        "speed": 0,
+        "name": "Haetae",
+        "angle": 0,
+        "hands": true,
+        "old": false,
+        "count": 43988,
+        "knobs": [
+          4798,
+          4798
+        ],
+        "draws": 48,
+        "triangles": 260079,
+        "geometries": 152,
+        "clipped": false,
+        "selected": 6,
+        "size": [
+          1015,
+          919
+        ],
+        "gl": 0
+      },
+      {
+        "key": "key",
+        "speedHUD": true,
+        "speed": 0,
+        "name": "Haetae",
+        "angle": 0.21672,
+        "hands": true,
+        "old": false,
+        "count": 43988,
+        "knobs": [
+          4798,
+          4798
+        ],
+        "draws": 49,
+        "triangles": 260207,
+        "geometries": 152,
+        "clipped": false,
+        "selected": 6,
+        "size": [
+          1015,
+          919
+        ],
+        "gl": 0
+      },
+      {
+        "key": "reset",
+        "speedHUD": true,
+        "speed": 0,
+        "name": "Haetae",
+        "angle": 0,
+        "hands": true,
+        "old": false,
+        "count": 43988,
+        "knobs": [
+          4798,
+          4798
+        ],
+        "draws": 48,
+        "triangles": 260079,
+        "geometries": 152,
+        "clipped": false,
+        "selected": 6,
+        "size": [
+          1015,
+          919
+        ],
+        "gl": 0
+      },
+      {
+        "key": "print",
+        "speedHUD": true,
+        "speed": 0,
+        "name": "Haetae",
+        "angle": 0,
+        "hands": true,
+        "old": false,
+        "count": 43988,
+        "knobs": [
+          4798,
+          4798
+        ],
+        "draws": 48,
+        "triangles": 260079,
+        "geometries": 152,
+        "clipped": false,
+        "selected": 6,
+        "size": [
+          1015,
+          919
+        ],
+        "gl": 0
+      },
+      {
+        "key": "moa",
+        "speedHUD": true,
+        "speed": 0,
+        "name": "",
+        "angle": -0.47481463527393564,
+        "hands": true,
+        "old": false,
+        "count": 43988,
+        "knobs": [
+          4798,
+          4798
+        ],
+        "draws": 45,
+        "triangles": 233298,
+        "geometries": 180,
+        "clipped": false,
+        "selected": 6,
+        "size": [
+          1015,
+          919
+        ],
+        "gl": 0
+      },
+      {
+        "key": "seolho",
+        "speedHUD": true,
+        "speed": 0,
+        "name": "Seolho",
+        "angle": -0.9238321295329747,
+        "hands": true,
+        "old": false,
+        "count": 43988,
+        "knobs": [
+          4798,
+          4798
+        ],
+        "draws": 47,
+        "triangles": 242311,
+        "geometries": 211,
+        "clipped": false,
+        "selected": 6,
+        "size": [
+          1015,
+          919
+        ],
+        "gl": 0
+      },
+      {
+        "key": "gt",
+        "speedHUD": true,
+        "speed": 0,
+        "name": "Haetae",
+        "angle": -1.1290115861142842,
+        "hands": true,
+        "old": false,
+        "count": 43988,
+        "knobs": [
+          4798,
+          4798
+        ],
+        "draws": 50,
+        "triangles": 260335,
+        "geometries": 211,
+        "clipped": false,
+        "selected": 6,
+        "size": [
+          1015,
+          919
+        ],
+        "gl": 0
+      },
+      {
+        "key": "driver",
+        "speedHUD": true,
+        "speed": 0,
+        "name": "Haetae",
+        "angle": -0.012794269391637744,
+        "hands": true,
+        "old": false,
+        "count": 43988,
+        "knobs": [
+          4798,
+          4798
+        ],
+        "draws": 76,
+        "triangles": 562033,
+        "geometries": 247,
+        "clipped": false,
+        "selected": 5,
+        "size": [
+          1015,
+          919
+        ],
+        "gl": 0
+      },
+      {
+        "key": "cabin",
+        "speedHUD": true,
+        "speed": 0,
+        "name": "Haetae",
+        "angle": 0,
+        "hands": false,
+        "old": false,
+        "count": 43988,
+        "knobs": [
+          4798,
+          4798
+        ],
+        "draws": 48,
+        "triangles": 221553,
+        "geometries": 248,
+        "clipped": false,
+        "selected": 3,
+        "size": [
+          1015,
+          919
+        ],
+        "gl": 0
+      },
+      {
+        "key": "dash",
+        "speedHUD": true,
+        "speed": 0,
+        "name": "Haetae",
+        "angle": -0.27990267361806265,
+        "hands": true,
+        "old": false,
+        "count": 43988,
+        "knobs": [
+          4798,
+          4798
+        ],
+        "draws": 49,
+        "triangles": 260207,
+        "geometries": 248,
+        "clipped": false,
+        "selected": 6,
+        "size": [
+          1015,
+          919
+        ],
+        "gl": 0
+      },
+      {
+        "key": "drive",
+        "speedHUD": false,
+        "speed": 0,
+        "name": "Haetae",
+        "angle": 0,
+        "hands": true,
+        "old": false,
+        "count": 43988,
+        "knobs": [
+          4798,
+          4798
+        ],
+        "draws": 330,
+        "triangles": 1166104,
+        "geometries": 272,
+        "clipped": false,
+        "selected": 6,
+        "size": [
+          0,
+          0
+        ],
+        "gl": 0
+      },
+      {
+        "key": "roll",
+        "speedHUD": false,
+        "speed": 18.646474728293388,
+        "name": "Haetae",
+        "angle": -0.9713810589664361,
+        "hands": true,
+        "old": false,
+        "count": 43988,
+        "knobs": [
+          4798,
+          4798
+        ],
+        "draws": 328,
+        "triangles": 1168078,
+        "geometries": 276,
+        "clipped": false,
+        "selected": 6,
+        "size": [
+          0,
+          0
+        ],
+        "gl": 0
+      },
+      {
+        "key": "glance",
+        "speedHUD": true,
+        "speed": 19.598357883673383,
+        "name": "Haetae",
+        "angle": 0.9169927377880255,
+        "hands": true,
+        "old": false,
+        "count": 43988,
+        "knobs": [
+          4798,
+          4798
+        ],
+        "draws": 251,
+        "triangles": 1078393,
+        "geometries": 284,
+        "clipped": false,
+        "selected": 6,
+        "size": [
+          0,
+          0
+        ],
+        "gl": 0
+      },
+      {
+        "key": "street",
+        "speedHUD": true,
+        "speed": 18.768144556145142,
+        "name": "Haetae",
+        "angle": 0.27227278919931536,
+        "hands": false,
+        "old": true,
+        "count": 43988,
+        "knobs": [
+          4798,
+          4798
+        ],
+        "draws": 380,
+        "triangles": 1277596,
+        "geometries": 286,
+        "clipped": false,
+        "selected": 6,
+        "size": [
+          0,
+          0
+        ],
+        "gl": 0
+      }
+    ],
+    "errors": []
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "live": false,
+    "file": false,
+    "captures": [
+      {
+        "key": "hold",
+        "speedHUD": true,
+        "speed": 0,
+        "name": "Haetae",
+        "angle": -0.5028403123086218,
+        "hands": true,
+        "old": false,
+        "count": 43988,
+        "knobs": [
+          4798,
+          4798
+        ],
+        "draws": 49,
+        "triangles": 260207,
+        "geometries": 131,
+        "clipped": false,
+        "selected": 6,
+        "size": [
+          390,
+          388.234375
+        ],
+        "gl": 0
+      },
+      {
+        "key": "step",
+        "speedHUD": true,
+        "speed": 0,
+        "name": "Haetae",
+        "angle": -0.549044524646672,
+        "hands": true,
+        "old": false,
+        "count": 43988,
+        "knobs": [
+          4798,
+          4798
+        ],
+        "draws": 49,
+        "triangles": 260207,
+        "geometries": 131,
+        "clipped": false,
+        "selected": 6,
+        "size": [
+          390,
+          388.234375
+        ],
+        "gl": 0
+      },
+      {
+        "key": "left",
+        "speedHUD": true,
+        "speed": 0,
+        "name": "Haetae",
+        "angle": 1.204,
+        "hands": true,
+        "old": false,
+        "count": 43988,
+        "knobs": [
+          4798,
+          4798
+        ],
+        "draws": 50,
+        "triangles": 260335,
+        "geometries": 132,
+        "clipped": false,
+        "selected": 6,
+        "size": [
+          390,
+          388.234375
+        ],
+        "gl": 0
+      },
+      {
+        "key": "right",
+        "speedHUD": true,
+        "speed": 0,
+        "name": "Haetae",
+        "angle": -1.204,
+        "hands": true,
+        "old": false,
+        "count": 43988,
+        "knobs": [
+          4798,
+          4798
+        ],
+        "draws": 50,
+        "triangles": 260335,
+        "geometries": 132,
+        "clipped": false,
+        "selected": 6,
+        "size": [
+          390,
+          388.234375
+        ],
+        "gl": 0
+      }
+    ],
+    "errors": []
+  },
+  {
+    "width": 568,
+    "height": 320,
+    "live": false,
+    "file": false,
+    "captures": [
+      {
+        "key": "hold",
+        "speedHUD": true,
+        "speed": 0,
+        "name": "Haetae",
+        "angle": -0.5028403123086218,
+        "hands": true,
+        "old": false,
+        "count": 43988,
+        "knobs": [
+          4798,
+          4798
+        ],
+        "draws": 50,
+        "triangles": 260335,
+        "geometries": 153,
+        "clipped": false,
+        "selected": 6,
+        "size": [
+          357.84375,
+          320
+        ],
+        "gl": 0
+      },
+      {
+        "key": "step",
+        "speedHUD": true,
+        "speed": 0,
+        "name": "Haetae",
+        "angle": -0.549044524646672,
+        "hands": true,
+        "old": false,
+        "count": 43988,
+        "knobs": [
+          4798,
+          4798
+        ],
+        "draws": 50,
+        "triangles": 260335,
+        "geometries": 153,
+        "clipped": false,
+        "selected": 6,
+        "size": [
+          357.84375,
+          320
+        ],
+        "gl": 0
+      },
+      {
+        "key": "left",
+        "speedHUD": true,
+        "speed": 0,
+        "name": "Haetae",
+        "angle": 1.204,
+        "hands": true,
+        "old": false,
+        "count": 43988,
+        "knobs": [
+          4798,
+          4798
+        ],
+        "draws": 50,
+        "triangles": 260335,
+        "geometries": 153,
+        "clipped": false,
+        "selected": 6,
+        "size": [
+          357.84375,
+          320
+        ],
+        "gl": 0
+      },
+      {
+        "key": "right",
+        "speedHUD": true,
+        "speed": 0,
+        "name": "Haetae",
+        "angle": -1.204,
+        "hands": true,
+        "old": false,
+        "count": 43988,
+        "knobs": [
+          4798,
+          4798
+        ],
+        "draws": 50,
+        "triangles": 260335,
+        "geometries": 153,
+        "clipped": false,
+        "selected": 6,
+        "size": [
+          357.84375,
+          320
+        ],
+        "gl": 0
+      }
+    ],
+    "errors": []
+  }
+]

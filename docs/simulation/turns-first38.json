@@ -1,0 +1,9 @@
+{
+  "version": "159.0.8154.113",
+  "timing": [],
+  "checks": [],
+  "result": [],
+  "errors": [
+    "The expression evaluated to a falsy value:\n\n  assert.ok(Math.abs(chaseShot.agent) > 0.04)\n"
+  ]
+}

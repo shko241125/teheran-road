@@ -83,7 +83,10 @@ export async function headStudy({ open, checks }) {
             const org = table.rotation.y
             table.rotation.y = Math.PI + yaw
             const q = head.rotation.clone()
-            if (!clothes) head.rotation.set(0, 0, 0)
+            if (!clothes) {
+              head.rotation.set(0, 0, 0)
+              unit.sides.throat?.(head)
+            }
             unit.root.updateWorldMatrix(true, true)
             const target = cam.position.clone().set(0, rise, -(span < 0.09 ? 0.085 : 0.008))
             if (clothes) {
@@ -121,6 +124,7 @@ export async function headStudy({ open, checks }) {
               },
             }
             head.rotation.copy(q)
+            unit.sides.throat?.(head)
             table.rotation.y = org
           }
           try {

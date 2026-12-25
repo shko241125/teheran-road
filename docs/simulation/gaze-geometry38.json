@@ -1,0 +1,287 @@
+{
+  "sampling": "Model-space millimetres at the outer jaw. 25 rows on each side at twelve drawing-unit intervals from 817 through 1105. Step gain is the change of signed half-width difference between adjacent intervals.",
+  "baseline": {
+    "values": {
+      "facialHeight": 186.45,
+      "noseHeight": 54.3,
+      "lowerFace": 65.77,
+      "philtrum": 12.85,
+      "intercanthal": 36.01,
+      "pupils": 61.63,
+      "binocular": 91.16,
+      "aperture": 9.16,
+      "upperLip": 8.39,
+      "lowerLip": 9.04,
+      "bridgeAngle": 144.47,
+      "noseAngle": 107.66,
+      "chinAngle": 144.62
+    },
+    "samples": [
+      {
+        "side": -1,
+        "halfWidthMM": [
+          67.249,
+          66.9946,
+          66.6868,
+          66.2639,
+          65.802,
+          65.3436,
+          64.8645,
+          64.341,
+          63.7497,
+          63.0679,
+          62.2735,
+          61.3443,
+          60.1309,
+          58.6203,
+          56.9385,
+          55.2155,
+          53.5778,
+          52.0995,
+          50.6913,
+          49.2317,
+          47.5998,
+          45.6758,
+          43.4544,
+          40.993,
+          38.2068
+        ],
+        "maximumStepGainMM": 0.13976387250894362
+      },
+      {
+        "side": 1,
+        "halfWidthMM": [
+          67.249,
+          66.9946,
+          66.6868,
+          66.2639,
+          65.802,
+          65.3436,
+          64.8645,
+          64.341,
+          63.7497,
+          63.0679,
+          62.2735,
+          61.3443,
+          60.1309,
+          58.6203,
+          56.9385,
+          55.2155,
+          53.5778,
+          52.0995,
+          50.6913,
+          49.2317,
+          47.5998,
+          45.6758,
+          43.4544,
+          40.993,
+          38.2068
+        ],
+        "maximumStepGainMM": 0.13976387250894362
+      }
+    ]
+  },
+  "current": {
+    "values": {
+      "facialHeight": 186.45,
+      "noseHeight": 54.3,
+      "lowerFace": 65.77,
+      "philtrum": 12.85,
+      "intercanthal": 36.01,
+      "pupils": 61.63,
+      "binocular": 91.16,
+      "aperture": 8.82,
+      "upperLip": 8.39,
+      "lowerLip": 9.04,
+      "bridgeAngle": 144.47,
+      "noseAngle": 107.66,
+      "chinAngle": 144.62
+    },
+    "samples": [
+      {
+        "side": -1,
+        "halfWidthMM": [
+          67.7767,
+          67.3363,
+          66.8356,
+          66.2429,
+          65.6042,
+          64.9479,
+          64.2655,
+          63.5492,
+          62.7916,
+          61.986,
+          61.1262,
+          60.2066,
+          59.1848,
+          58.041,
+          56.7874,
+          55.4363,
+          54.0014,
+          52.5591,
+          51.0879,
+          49.5089,
+          47.7434,
+          45.7123,
+          43.4243,
+          40.9187,
+          38.1123
+        ],
+        "maximumStepGainMM": 0.0020594211136781837
+      },
+      {
+        "side": 1,
+        "halfWidthMM": [
+          67.7767,
+          67.3363,
+          66.8356,
+          66.2429,
+          65.6042,
+          64.9479,
+          64.2655,
+          63.5492,
+          62.7916,
+          61.986,
+          61.1262,
+          60.2066,
+          59.1848,
+          58.041,
+          56.7874,
+          55.4363,
+          54.0014,
+          52.5591,
+          51.0879,
+          49.5089,
+          47.7434,
+          45.7123,
+          43.4243,
+          40.9187,
+          38.1123
+        ],
+        "maximumStepGainMM": 0.0020594211136781837
+      }
+    ]
+  },
+  "target": "Controller output when aiming at (1, -1) from rest. The idle posture and natural blink are not included.",
+  "aim": [
+    {
+      "ms": 0,
+      "horizontal": 0,
+      "vertical": 0,
+      "yawDeg": 0,
+      "pitchDeg": 0
+    },
+    {
+      "ms": 8.33,
+      "horizontal": -0.213453,
+      "vertical": -0.766609,
+      "yawDeg": 0.12507,
+      "pitchDeg": 0.04657
+    },
+    {
+      "ms": 16.67,
+      "horizontal": -0.381498,
+      "vertical": -1.399583,
+      "yawDeg": 0.46021,
+      "pitchDeg": 0.17348
+    },
+    {
+      "ms": 25,
+      "horizontal": -0.512933,
+      "vertical": -1.920841,
+      "yawDeg": 0.95434,
+      "pitchDeg": 0.36395
+    },
+    {
+      "ms": 33.33,
+      "horizontal": -0.614894,
+      "vertical": -2.348761,
+      "yawDeg": 1.56654,
+      "pitchDeg": 0.60409
+    },
+    {
+      "ms": 50,
+      "horizontal": -0.752405,
+      "vertical": -2.983735,
+      "yawDeg": 3.02121,
+      "pitchDeg": 1.18937
+    },
+    {
+      "ms": 66.67,
+      "horizontal": -0.828286,
+      "vertical": -3.400212,
+      "yawDeg": 4.63539,
+      "pitchDeg": 1.85937
+    },
+    {
+      "ms": 83.33,
+      "horizontal": -0.864966,
+      "vertical": -3.665383,
+      "yawDeg": 6.2914,
+      "pitchDeg": 2.56692
+    },
+    {
+      "ms": 100,
+      "horizontal": -0.877093,
+      "vertical": -3.826367,
+      "yawDeg": 7.91776,
+      "pitchDeg": 3.28066
+    },
+    {
+      "ms": 125,
+      "horizontal": -0.869144,
+      "vertical": -3.941866,
+      "yawDeg": 10.2162,
+      "pitchDeg": 4.32052
+    },
+    {
+      "ms": 150,
+      "horizontal": -0.845827,
+      "vertical": -3.967423,
+      "yawDeg": 12.29196,
+      "pitchDeg": 5.2912
+    },
+    {
+      "ms": 200,
+      "horizontal": -0.787489,
+      "vertical": -3.899366,
+      "yawDeg": 15.73541,
+      "pitchDeg": 6.97092
+    },
+    {
+      "ms": 300,
+      "horizontal": -0.692329,
+      "vertical": -3.67779,
+      "yawDeg": 20.27171,
+      "pitchDeg": 9.3392
+    },
+    {
+      "ms": 400,
+      "horizontal": -0.636809,
+      "vertical": -3.516325,
+      "yawDeg": 22.7602,
+      "pitchDeg": 10.74598
+    },
+    {
+      "ms": 500,
+      "horizontal": -0.606329,
+      "vertical": -3.41827,
+      "yawDeg": 24.11427,
+      "pitchDeg": 11.56905
+    },
+    {
+      "ms": 750,
+      "horizontal": -0.577907,
+      "vertical": -3.315883,
+      "yawDeg": 25.37509,
+      "pitchDeg": 12.42135
+    },
+    {
+      "ms": 1000,
+      "horizontal": -0.571721,
+      "vertical": -3.289302,
+      "yawDeg": 25.64948,
+      "pitchDeg": 12.64233
+    }
+  ]
+}

@@ -852,7 +852,8 @@ addEventListener('keydown', (e) => {
   if ($('photoSheet').open) return
   if (
     garage?.open &&
-    (e.code === 'Tab' || (e.code === 'Enter' && e.target.closest?.('#motionRack button, #broadcast')))
+    (e.code === 'Tab' ||
+      (e.code === 'Enter' && e.target.closest?.('#motionRack button, #broadcast, #moodRack button')))
   )
     return
   if (kit.busy) {
@@ -863,7 +864,9 @@ addEventListener('keydown', (e) => {
     return
   }
   if (
-    (garage?.open && ['Enter', 'ArrowLeft', 'ArrowRight'].includes(e.code)) ||
+    (garage?.open &&
+      (['Enter', 'ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(e.code) ||
+        (!$('sightCue').hidden && (e.code === 'Space' || e.code === 'Home')))) ||
     e.code === 'Tab' ||
     e.code === 'Escape' ||
     (!paused && ['Space', 'ArrowUp', 'ArrowDown', 'ArrowRight', 'ArrowLeft'].includes(e.code))
@@ -1439,6 +1442,7 @@ function frame(now) {
       studio === 'ascent' ||
       studio === 'haesol' ||
       studio === 'eyes' ||
+      studio === 'gaze' ||
       studio === 'gear' ||
       studio === 'radio' ||
       studio === 'motion'

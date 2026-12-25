@@ -441,3 +441,24 @@
 - 단위 검사 218개 통과. 단일 HTML 8,620,100바이트. 속도 비교의 처음 표본에는 갤러리 문구를 추가하기 전의 오프라인 글꼴이 들어 있다. 웹판은 출발 후 글꼴을 받는다.
 - [출발 안내 여덟 화면](simulation/ready37.json)은 측정값 192쌍을 모두 대조하고 PC, 터치, 단일 HTML에서 실제 출발했다. 일반과 저사양 버튼, 재생과 좌우 시간 조정이 작동한다. [대기 중 다른 미션 선택과 재시도](simulation/queue37.json), [스틱](simulation/stick37.json), [조향](simulation/turns37.json), [하차](simulation/arrival37.json), [거리](simulation/street37.json), [서쪽 지도 오류 복구](simulation/heldmap37.json), [작은 화면 66개 상황](simulation/narrow37.json)을 확인했다.
 - [전체 진행](simulation/qa37.json) 19항목·151장면에서 오류 0건. PC 직진과 추격, 모바일 크기 오프라인에서 각 150프레임 평균 60fps, 95백분위 간격 16.7~16.8ms. [갤러리](showcase-qa.json), [주소 복사](simulation/share-local37.json), [36판 탭을 유지한 채 하차](simulation/transition-local37.json), [웹 미디어 경로](simulation/mounted-media37.json)도 통과했다. 다음에는 공개 서버의 실제 접속과 재방문 시간을 측정하고 해솔의 고개와 시선에 집중한다.
+
+### 37판 공개 서버 확인
+
+- [5935865 배포](https://github.com/shko241125/teheran-road/actions/runs/51796515868)가 끝난 뒤 [공개 게임](https://shko241125.github.io/teheran-road/play/), 저사양 링크, [갤러리](https://shko241125.github.io/teheran-road/), [출발 안내](https://shko241125.github.io/teheran-road/gallery/v37/ready.html)에서 HTTP 200과 원본 일치를 확인했다.
+- [첫 조작 시각 안내](simulation/ready-live37.json), [QR 초대장](simulation/invite-public37.json), [주소 복사](simulation/share-public37.json), [이전 판에서 하차](simulation/transition-public37.json), [공개 자료](simulation/pages-media37.json), [오프라인 복사본·빗길·종이비행기](simulation/online37.json)에 접속해 기능을 확인했다.
+- 공개 서버의 Chrome 390×844 터치 모사로 세 번씩 HTTP/2를 확인했다. 36판과 37판의 첫 조작 중앙값은 [8Mbps, 지연 60ms](simulation/start-posted37.json)에서 1.075→0.943초, [1Mbps, 지연 150ms, CPU 4배 감속](simulation/start-postedslow37.json)에서 5.016→4.515초, 저사양은 4.877→4.397초였다. 새로고침은 같은 순서로 0.473→0.510초, 1.380→1.467초, 1.251→1.362초가 걸렸다. 공개 서버는 시점이 달라 네트워크와 기기 상태에 따른 차이가 섞인다. 다시 열었을 때 별도 전송량이 0KiB인 실행에서 미리 만들기와 실제 주행 준비가 겹치는 시간대를 다음 최적화 대상으로 정했다.
+
+## 2026-12-25 23시 12분 KST · 사용자 요청으로 중단
+
+[중간 결과와 파일 목록](INTERIM.md)에 공개 37판과 로컬 38판, 별도 실험을 구분했다. 38판은 223개 단위 검사, [시선과 사진 8개 화면](simulation/gaze38.json), [무전·운전 자세](simulation/acting38.json), [GLB 재검사](simulation/ascent38-asset.json)와 [전시실](simulation/studio38.json)을 확인했다. 1Mbps 비교 도중 실행을 멈췄고 전체 회귀 검사와 배포는 진행하지 않았다. 로컬 시험 서버와 개발 검증을 종료하고 앱에서 해당 예약을 삭제했다. 마지막 공개 커밋은 5935865다.
+
+## 38판 · 불빛을 따라
+
+[시선 조작](https://shko241125.github.io/teheran-road/play/?studio=gaze) · [얼굴 전후 비교](https://shko241125.github.io/teheran-road/#build-38) · [제작과 검증 방법](GAZE.md) · [실행 안내](INTERIM.md)
+
+- 기존 38판의 빌드와 배포를 다시 확인했다. 웹 실행 파일 `9f4fa08eb4ae` 149,404바이트, 단일 HTML 8,628,923바이트, 웹 진입 문서의 SHA-256이 중단 직전 작업본과 각각 일치했다. Node 22.22.0 단위 검사 223개를 통과했다.
+- [정면과 옆모습 등 12개 각도와 표정](simulation/face38.json)을 [37판](simulation/before38.json)과 비교했다. [시선과 촬영](simulation/gaze38.json)은 8개 화면에서 다시 확인했다. 화면 위쪽과 아래쪽을 누른 뒤 양쪽 눈, 반사광, 고개와 목, 장비 교체, 무전과 사진 촬영, 운전 복귀까지 검사했다. [무전 세 경로](simulation/voices38.json)의 1,249개 표본에서 입 모양 시점 불일치 0건. [핸들 조작](simulation/helm38.json)과 [운전자·무전 검사](simulation/acting38.json)도 통과했다.
+- [등강복 GLB](simulation/ascent38-asset.json)의 삼각형 519,986개와 변형 14개를 내보내고 다시 불러왔다. [별도 전시실](simulation/studio38.json)에 복사한 해솔, 해태 GT, 설호 S 세 모델이 원본과 일치했고 glTF 검증 오류와 경고는 모두 0건이었다.
+- 390×844 터치 모사에서 37판과 38판을 교대로 로컬 HTTP/2로 세 번씩 측정했다. 첫 조작 시간 중앙값은 [8Mbps·60ms](simulation/start-h2fast38.json)에서 0.946→0.931초, [1Mbps·150ms·CPU 4배 감속](simulation/start-h2slow38.json)에서 일반 4.502→4.494초, 저사양 4.341→4.363초였다. 실제 휴대폰에서 재지 않았다.
+- [최초 도로 검사](simulation/turns-first38.json)에서 추격차의 절대 조향각이 0.04라디안보다 커야 한다는 조건이 한 번 실패했다. 화면에 표시된 바퀴와 시뮬레이션의 조향각 일치 검사는 통과한 뒤였다. [출발 지연 0~90틱 대조](simulation/phase38.json)에서 37판과 38판의 추격차 조향각과 주행 좌표가 91쌍 모두 일치했다. 두 판 모두 8가지 출발 조건에서 정해진 370틱 사이에 속도 8m/s와 조향각 0.058라디안을 동시에 넘지 못했고 마지막 표본도 기준을 밑돌았다. 최초 브라우저 실행의 정확한 출발 지연은 기록되지 않았다. 게임 코드와 시험 기준은 변경하지 않았다.
+- [38판 전체 플레이](simulation/qa38.json)에서 19항목·151장면을 통과했다. 저장 후 재개, 선릉역의 두 가지 경로와 결말, 기록 도전, 차량 교체, 모바일 가속·조향 동시 입력, 하차·재탑승, 보리 찾기와 지도 복구를 확인했다. 1440×900 직진과 후방 화면이 있는 추격, 390×844 오프라인 모바일 화면을 각각 150프레임 측정했다. 평균 60fps, 프레임 간격의 95백분위는 차례로 16.8ms, 16.7ms, 16.7ms였다.

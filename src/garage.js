@@ -1,4 +1,5 @@
 import { equipWheel, turnPreview } from './handwheel.js'
+import { targetUI } from './look-at.js'
 import { inspection } from './inspection.js'
 import { withDriver, seatCentre } from './cockpit.js'
 import { dodgeFrame, evadeTicks } from './sidestep.js'
@@ -216,6 +217,7 @@ export function createGarage(renderer, game, getVehicle, crewKit, onFinish) {
     start = 0
   const playback = inspection()
   const area = $('turntable')
+  const sight = targetUI(area)
   let driving,
     steering,
     handTime = 0
@@ -304,6 +306,7 @@ export function createGarage(renderer, game, getVehicle, crewKit, onFinish) {
   }
   const racks = ['frameRack', 'paceRack', 'gearRack', 'moodRack']
   function mark() {
+    sight.show(crew && expression === 4)
     log.hidden = !crew || expression !== 3
     $('dragText').hidden = !log.hidden
     area.classList.toggle('airing', !log.hidden)
@@ -339,12 +342,21 @@ export function createGarage(renderer, game, getVehicle, crewKit, onFinish) {
           frameIndex = Math.max(2, frameIndex)
           pace = 0
         }
+        if (expression === 4) {
+          if (i === 1 && j > 0) expression = 0
+          else {
+            spin = Math.PI
+            height = 0
+            if (i === 3 || i === 2) frameIndex = 3
+          }
+        }
         start = performance.now() + 3400
         mark()
       }
     }
   function inspectCrew(active) {
     crew = active
+    if (!crew) sight.show(false)
     log.hidden = !crew || expression !== 3
     $('dragText').hidden = !log.hidden
     area.classList.toggle('airing', !log.hidden)
@@ -356,8 +368,8 @@ export function createGarage(renderer, game, getVehicle, crewKit, onFinish) {
     start = performance.now()
     if (crew) {
       fit(climb)
-      spin = Math.PI + 0.281
-      height = 0.016
+      spin = Math.PI + (expression === 4 ? 0 : 0.281)
+      height = expression === 4 ? 0 : 0.016
       room.turntable.clear()
       room.turntable.add(inspect.root)
       room.setGround(null)
@@ -508,11 +520,14 @@ export function createGarage(renderer, game, getVehicle, crewKit, onFinish) {
   }
   area.onpointerdown = (e) => {
     if (e.target.closest('button')) return
+    if (drag || e.button !== 0) return
     area.setPointerCapture(e.pointerId)
+    if (sight.active) sight.aim(e)
     drag = { id: e.pointerId, x: e.clientX, y: e.clientY }
   }
   area.onpointermove = (e) => {
     if (!drag || e.pointerId !== drag.id) return
+    if (sight.active) return sight.aim(e)
     if (!crew && carView === 6) {
       if (e.clientX !== drag.x) turnBy(((e.clientX - drag.x) * 3.4) / area.clientWidth)
       height = clamp(height + (e.clientY - drag.y) * 0.002, -0.02, 0.38)
@@ -535,11 +550,12 @@ export function createGarage(renderer, game, getVehicle, crewKit, onFinish) {
   area.onlostpointercapture =
     area.onpointercancel =
     area.onpointerup =
-      () => {
-        drag = null
+      (e) => {
+        if (e.pointerId === drag?.id) drag = null
       }
   function command(k) {
     if (playback.control(k)) return
+    if (sight.active && sight.key(k)) return
     if (!crew && carView === 6 && ['KeyA', 'KeyD', 'KeyS'].includes(k))
       return turnBy(k === 'KeyS' ? 0 : k === 'KeyA' ? -0.18 : 0.18)
     if (k === 'ArrowLeft' || k === 'KeyA') step(-1)
@@ -596,6 +612,8 @@ export function createGarage(renderer, game, getVehicle, crewKit, onFinish) {
         inspect.root.position.x = (u * u * (3 - 2 * u) - 0.5) * 0.56 * side
       }
       const cue = expression === 3 ? radioCue(previewT) : null
+      const aim = sight.active ? sight.tick(dt) : null
+      if (aim) travel = { fixation: aim }
       if (cue) {
         updateCaption(cue)
         travel = { ...travel, voice: cue }
@@ -605,8 +623,8 @@ export function createGarage(renderer, game, getVehicle, crewKit, onFinish) {
         [0, 2.35, 6.35, 5.33, 0][pace],
         0,
         helmet,
-        cue?.expression ?? [0, -1, 1][expression],
-        cue?.gaze ?? [0, 0.45, -0.36][expression],
+        cue?.expression ?? (aim ? -aim.interest * 0.24 : [0, -1, 1][expression]),
+        cue?.gaze ?? aim?.look ?? [0, 0.45, -0.36][expression],
         cue?.jaw ?? 0,
         0,
         travel
@@ -735,11 +753,20 @@ export function createGarage(renderer, game, getVehicle, crewKit, onFinish) {
         playback.control('KeyL')
       }
       if (studio === 'radio') expression = 3
+      if (studio === 'gaze') expression = 4
       frameIndex =
-        studio === 'eyes' ? 4 : studio === 'haesol' || studio === 'motion' || studio === 'radio' ? 3 : 0
+        studio === 'eyes'
+          ? 4
+          : studio === 'gaze' || studio === 'haesol' || studio === 'motion' || studio === 'radio'
+            ? 3
+            : 0
       if (!climb) {
         spin = Math.PI + (studio === 'gear' ? 0.667 : 0.193)
         height = 0.013
+      }
+      if (expression === 4) {
+        spin = Math.PI
+        height = 0
       }
       mark()
     },
