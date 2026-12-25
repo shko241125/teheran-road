@@ -632,6 +632,17 @@
         const retry = document.getElementById('resumeLoad'),
           lite = document.getElementById('lite')
         const simple = new URL(location.href)
+        const eastbound =
+          simple.searchParams.get('mission') === 'pace' && !simple.searchParams.has('studio')
+        if (eastbound) {
+          const stops = loader.querySelectorAll('.launchRoute i')
+          stops[0].textContent = '역삼'
+          stops[2].textContent = '삼성'
+          const line = loader.querySelector('.launchTitle small')
+          line.style.letterSpacing = '.075em'
+          line.style.fontSize = '.425em'
+          line.textContent = '별보다 먼저　·　기록 도전'
+        }
         simple.searchParams.set('lite', '1')
         lite.href = simple.href
         retry.onclick = () => location.reload()
@@ -692,7 +703,12 @@
           }
           stopWatch()
           position(step)
-          label.textContent = labelText
+          label.textContent =
+            eastbound && step === 2
+              ? '역삼역과 도로를 준비하는 중'
+              : eastbound && step === 4
+                ? '기록차와 게이트를 준비하는 중'
+                : labelText
           performance.mark('nightline-' + step)
         }
         window.startupIssue = issue

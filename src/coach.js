@@ -44,12 +44,17 @@ export function guidance(g, touch) {
   if (o === stationBay && dist < 54 && v > 6) return slow('정차')
   if (g.bus && m.gap > 72 && g.z > 80 && v > 16) return slow('셔틀 대기')
   if (!g.steeringAssist || v < 4.1 || g.stun > 0) return null
-  const near = o !== finishLine && dist > 5 && dist < Math.min(215, Math.max(157, 4 * v))
-  const desired = sign * (o.x - center(o.z)),
+  const trial = g.stage === 5
+  const near = o !== finishLine && dist > 5 && dist < (trial ? 195 : Math.min(215, Math.max(157, 4 * v)))
+  // While steering into a bend the wheels follow the old tangent briefly.
+  // Project that tangent over 16 metres (0.4 s at 144 km/h), so the
+  // preferred lane is still inside the arch as the front axle crosses.
+  const drift = trial ? center(o.z) - center(o.z - 16) + Math.tan(bearing(o.z - 16)) * 16 : 0
+  const desired = sign * (o.x - center(o.z)) - drift,
     lane = sign * (g.lane ?? laneAt(g.x - center(g.z)))
   const tolerance = o.gate ? 2.4 : g.chaser ? 3.9 : o === stationBay ? 3.8 : g.stage === 5 ? 3.6 : 3
   const aim = near && Math.abs(desired - lane) > tolerance
-  const tip = laneAdvice(g, sign, lane, aim ? desired : null, dist)
+  const tip = laneAdvice(g, sign, lane, aim ? desired : null, dist, trial ? desired : null)
   const returning = Math.abs(lane - (g.x - center(g.z)) * sign) > 2.04
   const inverse = (d) => g.lastShift === -d && g.physicsTime - g.shiftAt < 0.89
   if (tip.avoid && (!returning || tip.ttc < 1.02) && (!inverse(tip.avoid) || tip.ttc < 0.981)) {
@@ -61,7 +66,10 @@ export function guidance(g, touch) {
         urgency: true,
       }
   }
-  if (tip.brake) return slow('앞차 감속')
+  // Braking releases lane assist. A fast brake hint midway through an
+  // accepted move would cancel the shift. Keep emergency stops available.
+  if (tip.brake && (!trial || (!returning && (!aim || tip.wait)) || tip.ttc < 0.68))
+    return slow('앞차 감속')
   if (g.chaser && m.gap < 19 && g.charge >= 40 && g.boostTime <= 0 && tip.boost) {
     return { code: 'ShiftLeft', msg: touch ? '번개로 부스트' : 'Shift 부스트', urgency: true }
   }

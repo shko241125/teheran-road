@@ -1,0 +1,168 @@
+[
+  {
+    "width": 1216,
+    "height": 728,
+    "touch": false,
+    "errors": [],
+    "turns": 21,
+    "brakes": 52,
+    "frames": 4388,
+    "shown": 144,
+    "reverse": 0,
+    "carBack": 0,
+    "cameraBack": 0,
+    "ghostBack": 0,
+    "ghostStart": 4.783333333333322,
+    "maxSpeed": 172.55689612238697,
+    "maxDraw": 535,
+    "gates": [
+      {
+        "index": 1,
+        "hits": 1,
+        "time": 6.799999999999981,
+        "delta": -34
+      },
+      {
+        "index": 2,
+        "hits": 2,
+        "time": 12.533333333333536,
+        "delta": -147
+      },
+      {
+        "index": 3,
+        "hits": 3,
+        "time": 18.600000000000225,
+        "delta": -257
+      },
+      {
+        "index": 4,
+        "hits": 4,
+        "time": 28.533333333332994,
+        "delta": -114
+      },
+      {
+        "index": 5,
+        "hits": 5,
+        "time": 37.59999999999915,
+        "delta": -268
+      },
+      {
+        "index": 6,
+        "hits": 6,
+        "time": 46.83333333333196,
+        "delta": -207
+      },
+      {
+        "index": 7,
+        "hits": 7,
+        "time": 51.56666666666502,
+        "delta": -308
+      },
+      {
+        "index": 8,
+        "hits": 8,
+        "time": 57.39999999999802,
+        "delta": -435
+      },
+      {
+        "index": 9,
+        "hits": 9,
+        "time": 62.39999999999774,
+        "delta": -519
+      }
+    ],
+    "lost": 0,
+    "hits": 10,
+    "time": 73.18333333333047,
+    "score": 73.18333333333047,
+    "penalty": 0,
+    "collisions": 0,
+    "median": 16.69999999999709,
+    "p95": 16.70000000001164,
+    "saved": true,
+    "trail": true
+  },
+  {
+    "width": 844,
+    "height": 390,
+    "touch": true,
+    "errors": [],
+    "turns": 21,
+    "brakes": 0,
+    "frames": 4372,
+    "shown": 129,
+    "reverse": 0,
+    "carBack": 0,
+    "cameraBack": 0,
+    "ghostBack": 0,
+    "ghostStart": 4.433333333333323,
+    "maxSpeed": 173.32370139691193,
+    "maxDraw": 527,
+    "gates": [
+      {
+        "index": 1,
+        "hits": 1,
+        "time": 6.566666666666649,
+        "delta": -40
+      },
+      {
+        "index": 2,
+        "hits": 2,
+        "time": 12.43333333333353,
+        "delta": -145
+      },
+      {
+        "index": 3,
+        "hits": 3,
+        "time": 18.683333333333554,
+        "delta": -246
+      },
+      {
+        "index": 4,
+        "hits": 4,
+        "time": 28.23333333333301,
+        "delta": -127
+      },
+      {
+        "index": 5,
+        "hits": 5,
+        "time": 37.266666666665834,
+        "delta": -284
+      },
+      {
+        "index": 6,
+        "hits": 6,
+        "time": 46.649999999998634,
+        "delta": -216
+      },
+      {
+        "index": 7,
+        "hits": 7,
+        "time": 51.433333333331696,
+        "delta": -314
+      },
+      {
+        "index": 8,
+        "hits": 8,
+        "time": 57.316666666664695,
+        "delta": -438
+      },
+      {
+        "index": 9,
+        "hits": 9,
+        "time": 62.39999999999774,
+        "delta": -511
+      }
+    ],
+    "lost": 0,
+    "hits": 10,
+    "time": 72.96666666666381,
+    "score": 72.96666666666381,
+    "penalty": 0,
+    "collisions": 0,
+    "median": 16.69999999999709,
+    "p95": 16.70000000001164,
+    "saved": true,
+    "trail": true
+  }
+]

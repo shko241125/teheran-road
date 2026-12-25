@@ -1,0 +1,471 @@
+#paceStrip {
+  display: flex;
+  gap: 3px;
+  margin-top: 9px;
+  width: 100%;
+  max-width: 212px;
+}
+#paceStrip i {
+  height: 4px;
+  background: #9ab6c951;
+  flex: 1;
+  border-radius: 2px;
+}
+#paceStrip i.pending {
+  background: white;
+}
+#paceStrip i.ok {
+  background: var(--accent);
+}
+#paceStrip i.miss {
+  background: #ff9b63;
+}
+.pacing #mission {
+  background: linear-gradient(90deg, #0c1228e8, #0b183acc 70%, #0b183a6e);
+  padding-right: 17px;
+}
+.pacing #goal,
+.pacing #sub {
+  font-variant-numeric: tabular-nums;
+}
+.pacing #sub {
+  color: #f4fbff;
+}
+#panel.paceEnd {
+  max-height: 94dvh;
+}
+#panel.paceEnd #story {
+  font-weight: 600;
+}
+#panel .paceCard {
+  background: linear-gradient(128deg, #203649 0%, #1d2a3c 57%, #172137 100%);
+  border: 1px solid #455063;
+  border-radius: 18px;
+  padding: 17px 15px 11px;
+  margin: 12px 0 10px;
+  font-variant-numeric: tabular-nums;
+}
+.raceHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 6px;
+}
+.raceHead div:last-child {
+  text-align: right;
+}
+.raceHead span {
+  font-size: 13px;
+  font-weight: 650;
+  color: #c8d9e7;
+}
+.raceHead b {
+  display: block;
+  letter-spacing: -0.04em;
+  font-weight: 820;
+  font-size: 32px;
+  margin-top: 3px;
+}
+.raceHead div:last-child b {
+  font-size: 23px;
+}
+.raceHead .ahead {
+  color: var(--accent);
+}
+.raceHead .behind {
+  color: #ffb582;
+}
+.paceGates {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: 5px;
+  margin: 16px 0 13px;
+}
+#panel .paceGates button {
+  border-radius: 8px;
+  padding: 0;
+  height: 43px;
+  width: 100%;
+  min-width: 0;
+  font-size: 15px;
+  color: #fff;
+  background: #354966;
+  border: 0;
+  border-bottom: 4px solid #b3c7e8;
+}
+#panel .paceGates .early {
+  background: #305255;
+  border-color: #b9fa78;
+}
+#panel .paceGates .failed {
+  background: #604342;
+  border-color: #ffb782;
+}
+#panel .paceGates button[aria-pressed='true'] {
+  outline: 2px solid white;
+  outline-offset: 2px;
+}
+.paceDetail {
+  font-weight: 760;
+  font-size: 15px;
+  color: #f4faff;
+  text-align: center;
+}
+#panel #outcome .paceTotal,
+#panel #outcome .paceNote {
+  word-break: keep-all;
+  font-size: 12px;
+  font-weight: 540;
+  color: #bbccdb;
+  line-height: 1.45;
+  margin: 6px 0 0;
+  text-align: center;
+}
+#panel #outcome .paceTip {
+  font-size: 14px;
+  margin: 8px 0 10px;
+  color: var(--ice);
+}
+.paceAgain {
+  display: flex;
+  gap: 8px;
+}
+#panel .paceAgain button,
+#panel #paceShare {
+  font-size: 15px;
+  min-height: 46px;
+  font-weight: 730;
+  padding: 9px 5px;
+}
+.paceAgain button {
+  flex: 1;
+}
+#panel #paceShare {
+  background: var(--accent);
+  color: #091526;
+  width: 100%;
+  margin-top: 8px;
+}
+#panel.paceEnd #outcome {
+  margin-bottom: 17px;
+}
+@media (max-width: 580px), (max-height: 520px) {
+  .pacing #mission {
+    min-width: 154px;
+    padding: 8px 11px;
+  }
+  .pacing #chapter {
+    letter-spacing: 0.6px;
+  }
+  .pacing #goal {
+    font-size: 16px;
+  }
+  .pacing #sub {
+    display: block;
+    font-size: 11px;
+    margin-top: 2px;
+  }
+  #paceStrip {
+    margin-top: 6px;
+    width: 128px;
+    gap: 2px;
+  }
+  #paceStrip i {
+    height: 3px;
+  }
+  #panel .paceCard {
+    padding: 12px 10px 9px;
+  }
+  .raceHead span {
+    font-size: 11px;
+  }
+  .raceHead b {
+    font-size: 23px;
+  }
+  .raceHead div:last-child b {
+    font-size: 17px;
+  }
+  .paceGates {
+    gap: 4px;
+    margin: 13px 0;
+  }
+  #panel .paceGates button {
+    height: 40px;
+    font-size: 13px;
+    border-radius: 6px;
+  }
+  .paceDetail {
+    font-size: 13px;
+  }
+  #panel #outcome .paceTotal {
+    font-size: 11px;
+  }
+  #panel .paceAgain button,
+  #panel #paceShare {
+    font-size: 14px;
+  }
+}
+@media (max-width: 380px) {
+  .pacing #goal {
+    font-size: 14px;
+  }
+  .pacing #mission {
+    min-width: 138px;
+    padding: 7px 9px;
+  }
+  #paceStrip {
+    width: 115px;
+  }
+  .raceHead span {
+    font-size: 10px;
+  }
+  .raceHead div:last-child b {
+    font-size: 16px;
+  }
+  .paceGates {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 7px;
+  }
+  .paceDetail {
+    font-size: 12px;
+  }
+}
+@media (max-height: 530px) and (min-width: 600px) {
+  .pacing #sub {
+    display: none;
+  }
+  #paceStrip {
+    width: 115px;
+    margin-top: 4px;
+  }
+  #panel.paceEnd #outcome {
+    grid-row: 2/11;
+  }
+  #panel.paceEnd .paceCard {
+    padding: 7px 10px;
+  }
+  #panel.paceEnd #outcome .paceNote {
+    font-size: 11px;
+  }
+  #panel.paceEnd .paceGates {
+    margin: 9px 0;
+  }
+  #panel .paceGates button {
+    height: 33px;
+  }
+  #panel .paceAgain button,
+  #panel #paceShare {
+    min-height: 36px;
+  }
+}
+
+#paceIntro {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  position: absolute;
+  top: calc(var(--edge) + 195px + env(safe-area-inset-top));
+  left: var(--edge);
+  background: #10192eed;
+  border: 1px solid #8cacdc52;
+  padding: 12px 16px;
+  border-radius: 16px;
+  max-width: min(322px, 90vw);
+  word-break: keep-all;
+}
+#paceIntro b {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--ice);
+}
+#paceIntro p {
+  margin: 4px 0 0;
+  font-weight: 650;
+  font-size: 15px;
+  line-height: 1.52;
+}
+#paceIntro .portrait {
+  height: 45px;
+  width: 45px;
+  flex: 0 0 45px;
+}
+@media (max-width: 720px) and (orientation: portrait) {
+  #paceIntro {
+    top: calc(var(--edge) + 148px + env(safe-area-inset-top));
+    font-size: 12px;
+    max-width: min(88vw, 340px);
+    padding: 8px 11px;
+    gap: 7px;
+    border-radius: 11px;
+  }
+  #paceIntro .portrait {
+    width: 35px;
+    height: 35px;
+    flex-basis: 35px;
+  }
+  #paceIntro p {
+    margin-top: 1px;
+    font-size: 13px;
+  }
+  #paceIntro b {
+    font-size: 11px;
+  }
+}
+@media (max-width: 520px) and (orientation: portrait) {
+  .paceGates {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 7px;
+  }
+}
+@media (max-height: 590px) and (orientation: landscape) {
+  #paceIntro {
+    top: auto;
+    bottom: calc(10px + env(safe-area-inset-bottom));
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 6px 11px;
+    border-radius: 10px;
+    max-width: 290px;
+  }
+  #paceIntro p {
+    font-size: 12px;
+    margin-top: 2px;
+  }
+  #paceIntro b {
+    font-size: 11px;
+  }
+  #paceIntro .portrait {
+    width: 32px;
+    height: 32px;
+    flex-basis: 32px;
+  }
+  #panel.ending.paceEnd {
+    padding: 9px 15px;
+    max-height: 96dvh;
+  }
+  #panel.ending.paceEnd #settings {
+    display: block;
+  }
+  #panel.ending.paceEnd #outcome {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    align-items: start;
+    gap: 4px 14px;
+    margin: 8px 0 12px;
+  }
+  #panel.ending.paceEnd #story {
+    margin: 0;
+    line-height: 1.4;
+    font-size: 13px;
+  }
+  #panel.ending.paceEnd .paceCard {
+    grid-column: 1;
+    grid-row: 1;
+    margin: 0;
+  }
+  #panel.ending.paceEnd .paceActions {
+    grid-column: 2;
+    grid-row: 1/4;
+    align-self: center;
+  }
+  #panel.ending.paceEnd .paceAgain {
+    display: grid;
+    gap: 5px;
+  }
+  #panel.ending.paceEnd .paceAgain button,
+  #panel.ending.paceEnd #paceShare {
+    min-height: 38px;
+    margin: 0;
+    font-size: 13px;
+  }
+  #panel.ending.paceEnd #paceShare {
+    margin-top: 6px;
+  }
+  #panel.ending.paceEnd #outcome .paceTip,
+  #panel.ending.paceEnd #outcome .reward {
+    grid-column: 1;
+    margin: 1px 0;
+    font-size: 12px;
+  }
+}
+@media (max-height: 410px) and (orientation: landscape) {
+  #paceIntro {
+    display: none;
+  }
+  #panel.ending.paceEnd .raceHead b {
+    font-size: 21px;
+  }
+  #panel.ending.paceEnd .raceHead div:last-child b {
+    font-size: 16px;
+  }
+  #panel.ending.paceEnd .raceHead span {
+    font-size: 10px;
+  }
+  #panel.ending.paceEnd .paceGates {
+    gap: 3px;
+  }
+  #panel.ending.paceEnd .paceGates button {
+    height: 35px;
+    font-size: 12px;
+  }
+  #panel.ending.paceEnd .paceGates button[aria-pressed='true'] {
+    outline-offset: 1px;
+  }
+  #panel.ending.paceEnd .paceDetail {
+    font-size: 12px;
+  }
+  #panel.ending.paceEnd #outcome .paceNote {
+    font-size: 11px;
+  }
+}
+
+@media (max-height: 410px) and (orientation: landscape) and (min-width: 700px) {
+  #paceIntro {
+    display: flex;
+    width: 230px;
+    max-width: calc(100vw - 470px);
+    gap: 6px;
+    padding: 5px 7px;
+  }
+  #paceIntro p {
+    font-size: 11px;
+    line-height: 1.3;
+  }
+  #paceIntro .portrait {
+    height: 28px;
+    width: 28px;
+    flex-basis: 28px;
+  }
+}
+
+.shareTrace {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  font-size: 14px;
+  min-height: 38px;
+  cursor: pointer;
+  user-select: none;
+  color: #f3f8ff;
+  line-height: 1.25;
+}
+.shareTrace input {
+  margin: 0;
+  width: 18px;
+  height: 18px;
+  accent-color: var(--accent);
+}
+#panel #outcome .shareTrace + .paceNote {
+  margin-top: -3px;
+}
+@media (max-height: 410px) and (orientation: landscape) {
+  .shareTrace {
+    font-size: 12px;
+    min-height: 32px;
+  }
+  .shareTrace input {
+    width: 16px;
+    height: 16px;
+  }
+}

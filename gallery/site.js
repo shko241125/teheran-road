@@ -66,6 +66,7 @@ function select(i) {
   const launch = by('sceneLink')
   const studio = chapter.id === '14' && document.documentElement.dataset.studio
   const extra = {
+    36: ['별과 기록 대결', '?mission=pace&ride=gt&paint=0&weather=sunset'],
     35: ['차 골라 초대하기', ''],
     34: ['물시계 정원 걷기', '?visit=grove'],
     33: ['핸들 직접 돌리기', '?studio=helm'],
@@ -94,6 +95,7 @@ function select(i) {
     '09': ['저사양 모드로 플레이', '?lite=1'],
     10: ['소나기 속 주행', '?weather=shower'],
   }[chapter.id]
+  by('paceGuide').hidden = chapter.id !== '36'
   by('gardenGuide').hidden = chapter.id !== '34'
   launch.hidden = !extra
   if (extra) {

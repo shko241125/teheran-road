@@ -50,8 +50,16 @@ export async function showcaseQA({ open, checks }) {
       return fail
     })
     assert.deepEqual(all, [])
+    await p.getByRole('button', { name: '기록차', exact: true }).click()
+    assert.match(
+      await p.locator('#sceneLink').getAttribute('href'),
+      /\?mission=pace&ride=gt&paint=0&weather=sunset$/
+    )
+    assert.ok(await p.locator('#paceGuide').isVisible())
+    assert.equal(await p.locator('#paceGuide').getAttribute('href'), 'gallery/v36/line.html')
     await p.getByRole('button', { name: '드라이브 초대장', exact: true }).click()
     assert.equal(await p.locator('#sceneLink').getAttribute('href'), 'gallery/v35/pass.html')
+    assert.ok(!(await p.locator('#paceGuide').isVisible()))
     assert.ok(!(await p.locator('#gardenGuide').isVisible()))
     await p.getByRole('button', { name: '물시계', exact: true }).click()
     assert.match(await p.locator('#sceneLink').getAttribute('href'), /\?visit=grove$/)

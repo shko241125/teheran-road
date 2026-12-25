@@ -203,7 +203,7 @@ const instantCSS = webCSS.replace(/@font-face\s*\{[^{}]*\}/g, (face) => {
 })
 if (faces.length !== 3 || instantCSS.includes('woff2')) throw Error('Unexpected web font layout')
 const preloadKit =
-  '<script>if(new URLSearchParams(location.search).has("studio")||/[?&](?:mission=(?:paper|summer)|visit=plaza|visit=glass|visit=steel|visit=grove)(?:&|$)/.test(location.search)){const link=document.createElement("link");link.rel="modulepreload";link.href="' +
+  '<script>if(new URLSearchParams(location.search).has("studio")||/[?&](?:mission=(?:paper|summer|pace)|visit=plaza|visit=glass|visit=steel|visit=grove)(?:&|$)/.test(location.search)){const link=document.createElement("link");link.rel="modulepreload";link.href="' +
   kitPath +
   '";document.head.append(link);if(new URLSearchParams(location.search).get("visit")==="grove"){const g=link.cloneNode(false);g.href="' +
   grovePath +
@@ -335,6 +335,10 @@ writeFileSync(
 writeFileSync(
   'dist/showcase/gallery/v35/pass.html',
   readFileSync('gallery/v35/pass.html', 'utf8').replaceAll('href="../../play/', 'href="../../../')
+)
+writeFileSync(
+  'dist/showcase/gallery/v36/line.html',
+  readFileSync('gallery/v36/line.html', 'utf8').replaceAll('href="../../play/', 'href="../../../')
 )
 mkdirSync('dist/showcase/public/fonts', { recursive: true })
 writeFileSync(

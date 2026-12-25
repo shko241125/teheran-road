@@ -58,7 +58,7 @@ export function recommendOpening(g) {
 
 // Time to the back bumper in each of four lanes, accounting for closing
 // speed and acceleration. Empty road behind the player is not a hazard.
-export function laneAdvice(g, sign, current, goal, toGoal) {
+export function laneAdvice(g, sign, current, goal, toGoal, gateLane) {
   const v = Math.max(0, g.s[3]),
     s = g.s
   const acc = g.boostTime > 0 ? 17 : clamp(g.vehicle.sprint - 0.8 - g.vehicle.resistance * v * v, 0.12, 10)
@@ -93,6 +93,12 @@ export function laneAdvice(g, sign, current, goal, toGoal) {
     for (const d of [-1, 1]) {
       const k = adjacent(d)
       if (!clear(k, Math.min(window, ttc[at] + 0.29))) continue
+      // Keep both legal lanes available. Inside the last approach a
+      // speculative pass outside the arch costs a second lane change.
+      if (gateLane != null && toGoal < 170) {
+        const next = Math.abs(gateLane - current - d * 3.84)
+        if (next > 3.6 && next > Math.abs(gateLane - current)) continue
+      }
       const score = Math.min(ttc[k], 4) * 0.584 + (d === intent ? 2.73 : 0) + Math.min(90, gap[k]) * 0.006
       if (score > high) {
         avoid = d
@@ -101,7 +107,7 @@ export function laneAdvice(g, sign, current, goal, toGoal) {
     }
   }
   const entering = adjacent(intent)
-  const wait = intent !== 0 && !clear(entering, toGoal < 36 ? 0.946 : 1.51)
+  const wait = intent !== 0 && !clear(entering, toGoal < 36 ? 0.946 : gateLane != null ? 1.12 : 1.51)
   const brake = hazard && !avoid && ttc[at] < 1.16 && v > 12
   const boost = !hazard && !wait && (!intent || toGoal > 214) && ttc[at] > 2.23 && gap[at] > 47
   return { avoid, wait, brake, boost, ttc: ttc[at], urgent: hazard }

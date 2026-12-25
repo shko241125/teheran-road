@@ -99,6 +99,8 @@ export class Session {
     return this.pin
   }
   get prompt() {
+    if (this.stage === 5 && this.pace)
+      return this.pace.rival.frames ? (this.pace.hide ? '기록차 켜기' : '기록차 끄기') : '목표 기록'
     if (this.stage === 9) return this.summer.prompt
     if (this.stage === 8) return this.stories.paperPrompt(this.paper)
     if (this.stage === 7) return this.stories.echoPrompt(this)
@@ -179,17 +181,18 @@ export class Session {
     this.charge = 70
     startBranch(this)
   }
-  startTrial() {
+  startTrial(announce = true) {
     this.newRun(true)
     this.stage = 5
     this.gate = 0
     this.penalties = 0
     this.hits = 0
     this.place(74, -5.75, Math.PI + bearing(74))
-    this.notify('게이트 통과  ·  놓칠 때마다 5초 추가')
+    if (announce) this.notify('게이트 통과  ·  놓칠 때마다 5초 추가')
   }
   newRun(free = false) {
     this.replayOnly = false
+    this.pace = null
     this.trialResult = false
     this.completed = false
     this.mission = newSession()
@@ -372,6 +375,7 @@ export class Session {
       return
     }
     if (this.stage === 5) {
+      if (this.pace) return this.pace.toggle(this)
       this.notify('기록 도전 중에는 운전만 가능합니다')
       return
     }
@@ -560,18 +564,21 @@ export class Session {
     }
   }
   trial() {
+    this.pace?.sample(this)
     const gate = gates[this.gate]
     if (this.z < gate.z) return
-    if (Math.abs(this.x - gate.x) <= 3.6) {
+    const pass = Math.abs(this.x - gate.x) <= 3.6
+    if (pass) {
       this.hits++
       addCharge(this, 18)
-      this.notify('통과  ·  ' + this.hits + '개 성공')
+      if (!this.pace) this.notify('통과  ·  ' + this.hits + '개 성공')
       this.signal('clear', gate)
     } else {
       this.penalties += 5
-      this.notify('게이트 누락  ·  +5초')
+      if (!this.pace) this.notify('게이트 누락  ·  +5초')
       this.signal('miss', gate)
     }
+    this.pace?.stamp(this, !pass)
     this.gate++
     if (this.gate === gates.length) {
       this.score = this.time + this.penalties
@@ -582,6 +589,7 @@ export class Session {
       this.s[3] = 0
       this.boostTime = 0
       if (this.hits === gates.length) this.reward(7, true)
+      this.pace?.finish(this)
       this.save(this)
       this.effect('finish')
     }

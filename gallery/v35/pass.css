@@ -828,3 +828,18 @@ dialog img {
     gap: 24px;
   }
 }
+
+footer {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+footer #duel {
+  color: var(--accent, #d3ff69);
+  font-weight: 740;
+}
+@media (max-width: 360px) {
+  footer {
+    font-size: 12px;
+    gap: 4px;
+  }
+}

@@ -161,6 +161,7 @@ export async function passQA({ browser, checks }) {
           ? pathToFileURL(resolve(root, 'Nightline.html')).href
           : base + (packed ? 'dist/' : 'play/')
         assert.equal(link, dest + new URL(pass.url).search)
+        assert.equal(await p.locator('#duel').evaluate((el) => el.href), link + '&mission=pace')
         record.url = pass.url
         record.after = await measure()
         assert.equal(await p.locator('#poster').getAttribute('src'), 'passes/' + pass.tag + '.jpg')

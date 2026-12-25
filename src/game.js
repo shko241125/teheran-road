@@ -287,7 +287,7 @@ let player = getVehicle(game.vehicleId)
 performance.mark('vehicle')
 if (painted !== player) prime(renderer, scene, camera, quality, player.root)
 const stepHeight = (x, z) => (z < 610 ? gardenY(x, z) : plazaY(x, z))
-let drawGarden, drawCourtyard, drawEcho, drawPaper, drawSteel, drawSummer
+let drawGarden, drawCourtyard, drawEcho, drawPaper, drawSteel, drawSummer, drawPace
 let garage
 function getGarage() {
   if (!kit.current) return null
@@ -299,6 +299,7 @@ function getGarage() {
     (commit, crew, gear) => {
       player.root.visible = false
       player = getVehicle(game.vehicleId)
+      if (game.stage === 5 && game.pace && game.pace.car !== game.vehicleId) kit.current.openPace(game)
       if (touch && quality > 0) resize()
       resume()
       if (commit && crew)
@@ -425,6 +426,8 @@ function resetShare() {
   $('copyManually').hidden = true
   shareLabel.textContent = '링크 복사'
   $('copyMission').textContent = '촬영 링크 복사'
+  if ($('paceShare'))
+    $('paceShare').textContent = $('shareTrace')?.checked === false ? '짧은 링크 복사' : '도전 링크 복사'
 }
 shareGame.onclick = () => copyAddress(address, shareLabel)
 $('copyMission').onclick = (e) => copyAddress(e.currentTarget.dataset.link, e.currentTarget)
@@ -550,6 +553,13 @@ function panel(mode = 'pause', heightMode = false) {
   updatePanel(game, mode)
   $('cam').hidden = game.stage === 9
   kit.current?.summerPanel(game, mode)
+  kit.current?.pacePanel(game, mode, {
+    begin: beginPace,
+    copy: copyAddress,
+    cancelCopy: resetShare,
+    address,
+    lite,
+  })
   if (map) {
     text(
       'maphint',
@@ -596,10 +606,15 @@ $('menu').onpointerdown = (e) => {
   }
 }
 $('medals').onclick = () => panel('badges')
-$('trial').onclick = () => {
-  game.startTrial()
+function beginPace(mode = 'line') {
+  if (!kit.current) return kit.run(() => beginPace(mode))
+  if (!west.current) return kit.run(() => beginPace(mode), undefined, true)
+  clearTimeout(notice)
+  $('toast').classList.remove('show')
+  kit.current.openPace(game, mode)
   resume()
 }
+$('trial').onclick = () => beginPace()
 for (const [i, button] of [...$('paperChoices').children].entries()) {
   button.onclick = () => {
     if (!paused && game.stage === 8 && game.paper.phase === 'choice') game.paper.choice = i ? 1 : -1
@@ -936,6 +951,7 @@ function hud(dt) {
   if (game.stage === 4 && game.pin && (mapTimer <= dt || game.directions?.pin !== game.pin))
     updateTrip(game)
   episodeHUD(game, motion, touch)
+  kit.current?.paceHud(game)
   if (game.stage === 9 || drawSummer) kit.current.summerHUD(game, touch, motion)
   document.body.classList.toggle('onFoot', walk)
   document.body.classList.toggle('atClock', walk && game.stage === 4 && atGrove(game.x, game.z))
@@ -998,6 +1014,12 @@ function hud(dt) {
     const point = trip?.arrow || goal
     const dist = trip?.total || distance(game, goal)
     text('meters', format(dist))
+    if (
+      game.stage === 5 &&
+      game.pace &&
+      (dist < 39 || (!game.moving && innerHeight < 700 && innerWidth < innerHeight))
+    )
+      $('target').hidden = true
     target.set(point.x, 1.44 + (point.stairs ? plazaY(point.x, point.z) : 0), point.z).project(camera)
     const a = angleDelta(heading + orbit, Math.atan2(point.x - game.x, game.z - point.z))
     const behind = Math.abs(a) > 1.45
@@ -1228,8 +1250,11 @@ function frame(now) {
   if (drawSteel) drawSteel(x, z, quality, t, motion)
   drawSkyline(x, z, quality)
   const o = game.objective
+  if (game.stage === 5 && game.pace && !drawPace) drawPace = kit.current.paceScene(scene, arch)
+  if (drawPace) drawPace(game, player, Math.max(0, (game.time + acc - stepTime) * 60), inside)
   arch.visible = game.stage === 5
   if (arch.visible) {
+    topBar.visible = !game.pace
     arch.position.set(o.x, 0, o.z)
     arch.rotation.y = 0
   }
@@ -1482,7 +1507,8 @@ if (location.search.includes('qa'))
   }
 const launchSummer = launchParams.get('mission') === 'summer'
 const launchPaper = launchParams.get('mission') === 'paper'
-const directEpisode = launchSummer || launchPaper
+const launchPace = launchParams.get('mission') === 'pace'
+const directEpisode = launchSummer || launchPaper || launchPace
 if (!directEpisode) {
   const visit = launchParams.get('visit')
   if (visit === 'plaza') game.visitPlaza()
@@ -1493,17 +1519,36 @@ if (!directEpisode) {
 if (directEpisode || game.walk || launchParams.has('studio')) {
   boot(4, '해솔과 현장 장비를 준비하는 중')
   const gardenVisit = launchParams.get('visit') === 'grove' && game.walk
-  const ready = gardenVisit ? kit.grove.request() : kit.request()
+  const ready = gardenVisit
+    ? kit.grove.request()
+    : launchPace
+      ? Promise.all([kit.request(), west.request()])
+      : kit.request()
   ready.then(
     () => {
       if (launchSummer) kit.current.openSummer(game)
       else if (launchPaper) game.startPaper()
+      else if (launchPace) {
+        kit.current.openPace(game, 'link', location.hash)
+        // Two invitations for the same car may differ only in their
+        // fragment. A browser won't reload the game in that case.
+        window.addEventListener('hashchange', () => {
+          const next = location.hash
+          if (next && !kit.current.readChallenge(next)) return
+          if (game.stage !== 5 || game.moving || paused || garage?.open || kit.busy) {
+            location.reload()
+            return
+          }
+          kit.current.openPace(game, 'link', next)
+          clearInput()
+        })
+      }
       last = performance.now()
       requestAnimationFrame(frame)
     },
     () =>
       window.startupIssue(
-        (gardenVisit ? '정원 지도 또는 ' : '') +
+        (gardenVisit ? '정원 지도 또는 ' : launchPace ? '역삼역 지도 또는 ' : '') +
           '장비 파일을 받지 못했습니다. 연결을 확인한 뒤 다시 열어 주세요.'
       )
   )

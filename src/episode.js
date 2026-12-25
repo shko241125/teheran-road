@@ -45,6 +45,7 @@ export const badges = [
   '필름 세 컷',
   '은빛 초점',
   '두 시 십구 분',
+  '빛보다 한 발',
 ]
 export const badgeDetails = [
   '선릉역 도착',
@@ -71,6 +72,7 @@ export const badgeDetails = [
   '촬영 세 번으로 엽서 완성',
   '세 장 모두 정밀 초점으로 촬영',
   '물시계 정원 발판 세 곳을 켜고 테라스에서 시계 맞추기',
+  '충돌과 도로 복귀 없이 게이트 10개를 모두 통과하고 별의 기록 앞서기',
 ]
 const beacon = (z, lane, r = 3.05) => ({ x: center(z) + lane, z, lane, r, a: bearing(z) })
 export const trace = [
@@ -196,6 +198,7 @@ export function narrative(g) {
       m.mark < screens.length ? '연두색 통로  ·  ' + m.cleared + ' / 3' : '포착 게이지가 차기 전에 도착',
     ]
   }
+  if (g.stage === 5 && g.pace) return g.pace.words(g)
   if (g.stage === 5)
     return [
       'TIME ATTACK',

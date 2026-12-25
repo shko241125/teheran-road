@@ -6,6 +6,10 @@
 
 게임에서 오른쪽 위 일시정지 또는 Esc → **링크 복사**를 누르면 공개 플레이 주소가 복사됩니다. 게임 진행 상황은 각자 쓰는 브라우저에 남습니다. 복사 권한이 없으면 나타나는 주소를 직접 선택할 수 있습니다.
 
+**[별보다 먼저 · 기록 도전](https://shko241125.github.io/teheran-road/play/?mission=pace&ride=gt&paint=0&weather=sunset)** · [빗속에서 설호 S로 도전](https://shko241125.github.io/teheran-road/play/?mission=pace&ride=seolho&paint=1&weather=shower) · [별의 주행 노트](https://shko241125.github.io/teheran-road/gallery/v36/line.html?ride=gt&gate=10) · [기록차와 도전 링크](docs/PACE.md) · [주행 화면](https://shko241125.github.io/teheran-road/#build-36)
+
+역삼역에서 삼성역까지 별의 파란 기록차와 달려 보세요. 완주하면 번호를 눌러 열 구간을 비교하고 **도전 링크 복사**로 친구에게 기록을 보낼 수 있습니다. **게임 속 주행 경로 포함**을 끄면 차와 구간 시간만 담은 짧은 링크를 만듭니다. 두 사람이 각자의 브라우저에서 따로 도전합니다.
+
 **[드라이브 초대장 만들기](https://shko241125.github.io/teheran-road/gallery/v35/pass.html)** · [단풍색 설호 S로 소나기 속 출발](https://shko241125.github.io/teheran-road/play/?ride=seolho&paint=1&weather=shower) · [사진 여섯 장](https://shko241125.github.io/teheran-road/#build-35) · [초대장과 시동 시간 검사](docs/DRIVE-PASS.md)
 
 차종, 색, 날씨와 저사양 모드를 고른 뒤 **링크 복사** 또는 **초대장 저장**을 누르세요. 친구가 사진 속 QR을 읽거나 링크를 열면 같은 차와 날씨로 각자 출발합니다. 진행 상황과 기록은 각 기기에 남습니다. 평소 차를 다시 타려면 기본 플레이 주소를 여세요.
@@ -157,7 +161,7 @@ npm run lan
 
 **시간대와 비**는 메뉴에서 바꿉니다. 이야기 설정에서는 첫 임무는 노을, 보리 찾기는 저녁 이슬비, 발신차 추적은 심야로 진행됩니다. 화면 효과를 줄이면 움직이는 빗줄기가 사라집니다.
 
-**기록 도전**은 역삼역에서 삼성역으로 가는 코스입니다. 연두색 게이트 10개를 통과합니다. 빠뜨린 게이트마다 5초를 더합니다.
+**기록 도전**은 역삼역에서 삼성역으로 가는 코스입니다. 연두색 게이트 10개를 통과합니다. 빠뜨린 게이트마다 5초를 더합니다. E 또는 **기록차 끄기**를 누르면 파란 차가 사라집니다. 내 기록은 차종별로 따로 저장됩니다. 열 개의 문을 모두 통과하고 충돌이나 도로 복귀 없이 별보다 먼저 들어오면 25번째 배지 **빛보다 한 발**이 열립니다.
 
 ### 모바일 조작
 

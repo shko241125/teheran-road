@@ -187,29 +187,33 @@ export function episodeHUD(g, motion, touch) {
   $('impactFX').style.opacity = Math.max(hit, g.heat > 0.65 ? g.heat * 0.44 : 0)
   const type = g.flash?.type
   const message =
-    g.stage === 7 && g.echo.flash > 0
-      ? g.echo.message
-      : type === 'perfect'
-        ? '정밀 회전  ' + g.rescue?.precise + ' / 7'
-        : type === 'corner'
-          ? '모퉁이 통과'
-          : type === 'buddy'
-            ? '보리 탑승'
-            : type === 'paw'
-              ? '발자국 발견'
-              : type === 'pickup'
-                ? '신호 수신  +22'
-                : type === 'clear'
-                  ? '통과  +20'
-                  : type === 'lost'
-                    ? '수신 실패  ·  다음 신호를 따라가세요'
-                    : type === 'break'
-                      ? '추격 거리 확보'
-                      : type === 'checkpoint'
-                        ? '언주로  ·  복귀 지점 저장'
-                        : g.comboTime > 0 && g.combo
-                          ? '근접 추월  ×' + g.combo
-                          : ''
+    g.stage === 5 && g.pace && type === 'miss'
+      ? '게이트 누락  +5초'
+      : g.stage === 7 && g.echo.flash > 0
+        ? g.echo.message
+        : type === 'perfect'
+          ? '정밀 회전  ' + g.rescue?.precise + ' / 7'
+          : type === 'corner'
+            ? '모퉁이 통과'
+            : type === 'buddy'
+              ? '보리 탑승'
+              : type === 'paw'
+                ? '발자국 발견'
+                : type === 'pickup'
+                  ? '신호 수신  +22'
+                  : type === 'clear'
+                    ? g.stage === 5
+                      ? '통과  +18'
+                      : '통과  +20'
+                    : type === 'lost'
+                      ? '수신 실패  ·  다음 신호를 따라가세요'
+                      : type === 'break'
+                        ? '추격 거리 확보'
+                        : type === 'checkpoint'
+                          ? '언주로  ·  복귀 지점 저장'
+                          : g.comboTime > 0 && g.combo
+                            ? '근접 추월  ×' + g.combo
+                            : ''
   $('streak').hidden = !message
   if (message) text('streak', message)
   $('danger').hidden = !g.chaser && !g.bus

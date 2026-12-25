@@ -81,6 +81,8 @@ async function draw() {
   const path = 'passes/' + tag + '.jpg'
   by('serial').textContent = String(number).padStart(2, '0') + ' / 60'
   play.href = base + params
+  const duel = by('duel')
+  if (duel) duel.href = base + params + '&mission=pace'
   manual.value = address = publicBase + params
   // The link is usable even while a new photo is on the way. Never
   // allow a previous QR to be saved under a newly selected combination.

@@ -19,3 +19,9 @@ export { summerPanel, summerHUD } from './summer-hud.js'
 export * as stories from './stories.js'
 export { lineMotion } from './diction.js'
 export { equipWheel } from './handwheel.js'
+
+export { openPace } from './pace-entry.js'
+export { paceScene } from './pace-scene.js'
+export { pacePanel, paceHud } from './pace-panel.js'
+
+export { guest as readChallenge } from './pace.js'

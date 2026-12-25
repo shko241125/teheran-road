@@ -1,0 +1,4058 @@
+[
+  {
+    "kind": "mobile",
+    "cached": false,
+    "rateMbps": 8,
+    "run": 0,
+    "reference35": true,
+    "active": 1061,
+    "painted": 1092,
+    "fcp": 208,
+    "net": {
+      "path": "",
+      "duration": 880,
+      "start": 0,
+      "finish": 92,
+      "transferred": 28979,
+      "encoded": 28679
+    },
+    "requests": [
+      {
+        "path": "engine-fdec28161d63.js",
+        "duration": 343,
+        "start": 68,
+        "finish": 410,
+        "transferred": 63995,
+        "encoded": 63695
+      },
+      {
+        "path": "chunk-F6H5VIEV.js",
+        "duration": 309,
+        "start": 83,
+        "finish": 392,
+        "transferred": 52896,
+        "encoded": 52596
+      },
+      {
+        "path": "chunk-RDQVKA6J.js",
+        "duration": 345,
+        "start": 83,
+        "finish": 428,
+        "transferred": 61621,
+        "encoded": 61321
+      },
+      {
+        "path": "chunk-KQMFXM7W.js",
+        "duration": 66,
+        "start": 94,
+        "finish": 160,
+        "transferred": 1215,
+        "encoded": 915
+      },
+      {
+        "path": "chunk-54Y3D2OD.js",
+        "duration": 67,
+        "start": 94,
+        "finish": 161,
+        "transferred": 509,
+        "encoded": 209
+      },
+      {
+        "path": "chunk-FQHHF6NC.js",
+        "duration": 151,
+        "start": 94,
+        "finish": 245,
+        "transferred": 3825,
+        "encoded": 3525
+      },
+      {
+        "path": "device-f21ce7f537d6.js",
+        "duration": 368,
+        "start": 94,
+        "finish": 462,
+        "transferred": 79032,
+        "encoded": 78732
+      },
+      {
+        "path": "chunk-ESC5ABED.js",
+        "duration": 154,
+        "start": 94,
+        "finish": 248,
+        "transferred": 3641,
+        "encoded": 3341
+      },
+      {
+        "path": "chunk-OBZIHOHS.js",
+        "duration": 307,
+        "start": 94,
+        "finish": 401,
+        "transferred": 16108,
+        "encoded": 15808
+      },
+      {
+        "path": "chunk-4X4M6NZJ.js",
+        "duration": 350,
+        "start": 94,
+        "finish": 445,
+        "transferred": 31506,
+        "encoded": 31206
+      },
+      {
+        "path": "chunk-23PWMNO2.js",
+        "duration": 367,
+        "start": 94,
+        "finish": 461,
+        "transferred": 3601,
+        "encoded": 3301
+      },
+      {
+        "path": "chunk-JQUBI7AQ.js",
+        "duration": 371,
+        "start": 94,
+        "finish": 465,
+        "transferred": 2366,
+        "encoded": 2066
+      },
+      {
+        "path": "chunk-YVPOBL6S.js",
+        "duration": 394,
+        "start": 94,
+        "finish": 488,
+        "transferred": 14354,
+        "encoded": 14054
+      },
+      {
+        "path": "chunk-5G7CFPQZ.js",
+        "duration": 424,
+        "start": 94,
+        "finish": 518,
+        "transferred": 23895,
+        "encoded": 23595
+      },
+      {
+        "path": "game.js",
+        "duration": 481,
+        "start": 94,
+        "finish": 575,
+        "transferred": 61853,
+        "encoded": 61553
+      },
+      {
+        "path": "crew-kit-MEH6WNWG.js",
+        "duration": 232,
+        "start": 1089,
+        "finish": 1321,
+        "transferred": 129282,
+        "encoded": 128982
+      },
+      {
+        "path": "west.json",
+        "duration": 135,
+        "start": 1091,
+        "finish": 1226,
+        "transferred": 35617,
+        "encoded": 35317
+      }
+    ],
+    "critical": 439,
+    "long": [
+      [
+        462,
+        150
+      ],
+      [
+        659,
+        134
+      ],
+      [
+        827,
+        52
+      ],
+      [
+        881,
+        188
+      ],
+      [
+        1332,
+        68
+      ]
+    ],
+    "marks": [
+      [
+        "survey-read",
+        442
+      ],
+      [
+        "body-start",
+        468
+      ],
+      [
+        "body-ready",
+        578
+      ],
+      [
+        "cast-start",
+        578
+      ],
+      [
+        "cast-cars",
+        599
+      ],
+      [
+        "cast-ready",
+        612
+      ],
+      [
+        "context",
+        638
+      ],
+      [
+        "paint-begin",
+        639
+      ],
+      [
+        "paint-sent",
+        659
+      ],
+      [
+        "town-start",
+        699
+      ],
+      [
+        "town-ready",
+        794
+      ],
+      [
+        "nightline-2",
+        838
+      ],
+      [
+        "nightline-3",
+        839
+      ],
+      [
+        "prime-begin",
+        840
+      ],
+      [
+        "prime-sent",
+        853
+      ],
+      [
+        "traffic",
+        868
+      ],
+      [
+        "body-used",
+        870
+      ],
+      [
+        "vehicle",
+        870
+      ],
+      [
+        "nightline-4",
+        876
+      ],
+      [
+        "nightline-5",
+        1059
+      ],
+      [
+        "west-start",
+        1238
+      ],
+      [
+        "typefaces",
+        1325
+      ]
+    ]
+  },
+  {
+    "kind": "mobile",
+    "cached": false,
+    "rateMbps": 8,
+    "run": 0,
+    "reference35": false,
+    "active": 1001,
+    "painted": 1014,
+    "fcp": 136,
+    "net": {
+      "path": "",
+      "duration": 881,
+      "start": 0,
+      "finish": 95,
+      "transferred": 28991,
+      "encoded": 28691
+    },
+    "requests": [
+      {
+        "path": "engine-fdec28161d63.js",
+        "duration": 351,
+        "start": 72,
+        "finish": 423,
+        "transferred": 63995,
+        "encoded": 63695
+      },
+      {
+        "path": "chunk-OD4TGGTG.js",
+        "duration": 303,
+        "start": 87,
+        "finish": 390,
+        "transferred": 52954,
+        "encoded": 52654
+      },
+      {
+        "path": "chunk-RDQVKA6J.js",
+        "duration": 345,
+        "start": 87,
+        "finish": 432,
+        "transferred": 61621,
+        "encoded": 61321
+      },
+      {
+        "path": "device-f21ce7f537d6.js",
+        "duration": 367,
+        "start": 103,
+        "finish": 470,
+        "transferred": 79032,
+        "encoded": 78732
+      },
+      {
+        "path": "chunk-KQMFXM7W.js",
+        "duration": 66,
+        "start": 103,
+        "finish": 169,
+        "transferred": 1215,
+        "encoded": 915
+      },
+      {
+        "path": "chunk-54Y3D2OD.js",
+        "duration": 68,
+        "start": 103,
+        "finish": 171,
+        "transferred": 509,
+        "encoded": 209
+      },
+      {
+        "path": "chunk-FQHHF6NC.js",
+        "duration": 151,
+        "start": 103,
+        "finish": 255,
+        "transferred": 3825,
+        "encoded": 3525
+      },
+      {
+        "path": "chunk-ESC5ABED.js",
+        "duration": 154,
+        "start": 103,
+        "finish": 257,
+        "transferred": 3641,
+        "encoded": 3341
+      },
+      {
+        "path": "chunk-WCQW3J27.js",
+        "duration": 306,
+        "start": 103,
+        "finish": 409,
+        "transferred": 15821,
+        "encoded": 15521
+      },
+      {
+        "path": "chunk-PNL74LOJ.js",
+        "duration": 352,
+        "start": 103,
+        "finish": 455,
+        "transferred": 31809,
+        "encoded": 31509
+      },
+      {
+        "path": "chunk-23PWMNO2.js",
+        "duration": 358,
+        "start": 103,
+        "finish": 462,
+        "transferred": 3601,
+        "encoded": 3301
+      },
+      {
+        "path": "chunk-VCEACQ7W.js",
+        "duration": 370,
+        "start": 103,
+        "finish": 473,
+        "transferred": 2364,
+        "encoded": 2064
+      },
+      {
+        "path": "chunk-YVPOBL6S.js",
+        "duration": 408,
+        "start": 103,
+        "finish": 511,
+        "transferred": 14354,
+        "encoded": 14054
+      },
+      {
+        "path": "chunk-O5B2TOWG.js",
+        "duration": 432,
+        "start": 103,
+        "finish": 535,
+        "transferred": 23897,
+        "encoded": 23597
+      },
+      {
+        "path": "game.js",
+        "duration": 486,
+        "start": 103,
+        "finish": 589,
+        "transferred": 62449,
+        "encoded": 62149
+      },
+      {
+        "path": "west.json",
+        "duration": 138,
+        "start": 1014,
+        "finish": 1152,
+        "transferred": 35617,
+        "encoded": 35317
+      }
+    ],
+    "critical": 440,
+    "long": [
+      [
+        462,
+        145
+      ],
+      [
+        641,
+        137
+      ],
+      [
+        808,
+        72
+      ],
+      [
+        883,
+        120
+      ]
+    ],
+    "marks": [
+      [
+        "survey-read",
+        449
+      ],
+      [
+        "body-start",
+        470
+      ],
+      [
+        "body-ready",
+        577
+      ],
+      [
+        "cast-start",
+        577
+      ],
+      [
+        "cast-cars",
+        596
+      ],
+      [
+        "cast-ready",
+        607
+      ],
+      [
+        "context",
+        624
+      ],
+      [
+        "paint-begin",
+        624
+      ],
+      [
+        "paint-sent",
+        640
+      ],
+      [
+        "town-start",
+        678
+      ],
+      [
+        "town-ready",
+        778
+      ],
+      [
+        "nightline-2",
+        820
+      ],
+      [
+        "nightline-3",
+        822
+      ],
+      [
+        "prime-begin",
+        822
+      ],
+      [
+        "prime-sent",
+        831
+      ],
+      [
+        "traffic",
+        843
+      ],
+      [
+        "body-used",
+        844
+      ],
+      [
+        "vehicle",
+        844
+      ],
+      [
+        "nightline-4",
+        876
+      ],
+      [
+        "nightline-5",
+        1000
+      ],
+      [
+        "west-start",
+        1164
+      ]
+    ]
+  },
+  {
+    "kind": "desktop",
+    "cached": false,
+    "rateMbps": 0,
+    "run": 0,
+    "reference35": true,
+    "active": 566,
+    "painted": 580,
+    "fcp": 64,
+    "net": {
+      "path": "",
+      "duration": 441,
+      "start": 0,
+      "finish": 8,
+      "transferred": 28979,
+      "encoded": 28679
+    },
+    "requests": [
+      {
+        "path": "engine-fdec28161d63.js",
+        "duration": 20,
+        "start": 9,
+        "finish": 28,
+        "transferred": 63995,
+        "encoded": 63695
+      },
+      {
+        "path": "chunk-KQMFXM7W.js",
+        "duration": 13,
+        "start": 9,
+        "finish": 21,
+        "transferred": 1215,
+        "encoded": 915
+      },
+      {
+        "path": "chunk-RDQVKA6J.js",
+        "duration": 16,
+        "start": 9,
+        "finish": 24,
+        "transferred": 61621,
+        "encoded": 61321
+      },
+      {
+        "path": "chunk-F6H5VIEV.js",
+        "duration": 16,
+        "start": 9,
+        "finish": 25,
+        "transferred": 52896,
+        "encoded": 52596
+      },
+      {
+        "path": "device-f21ce7f537d6.js",
+        "duration": 26,
+        "start": 9,
+        "finish": 34,
+        "transferred": 79032,
+        "encoded": 78732
+      },
+      {
+        "path": "chunk-54Y3D2OD.js",
+        "duration": 14,
+        "start": 9,
+        "finish": 22,
+        "transferred": 509,
+        "encoded": 209
+      },
+      {
+        "path": "chunk-FQHHF6NC.js",
+        "duration": 18,
+        "start": 9,
+        "finish": 26,
+        "transferred": 3825,
+        "encoded": 3525
+      },
+      {
+        "path": "chunk-ESC5ABED.js",
+        "duration": 18,
+        "start": 9,
+        "finish": 27,
+        "transferred": 3641,
+        "encoded": 3341
+      },
+      {
+        "path": "chunk-OBZIHOHS.js",
+        "duration": 21,
+        "start": 9,
+        "finish": 30,
+        "transferred": 16108,
+        "encoded": 15808
+      },
+      {
+        "path": "chunk-4X4M6NZJ.js",
+        "duration": 26,
+        "start": 9,
+        "finish": 34,
+        "transferred": 31506,
+        "encoded": 31206
+      },
+      {
+        "path": "chunk-23PWMNO2.js",
+        "duration": 22,
+        "start": 9,
+        "finish": 31,
+        "transferred": 3601,
+        "encoded": 3301
+      },
+      {
+        "path": "chunk-JQUBI7AQ.js",
+        "duration": 22,
+        "start": 9,
+        "finish": 31,
+        "transferred": 2366,
+        "encoded": 2066
+      },
+      {
+        "path": "chunk-YVPOBL6S.js",
+        "duration": 26,
+        "start": 9,
+        "finish": 35,
+        "transferred": 14354,
+        "encoded": 14054
+      },
+      {
+        "path": "chunk-5G7CFPQZ.js",
+        "duration": 27,
+        "start": 9,
+        "finish": 36,
+        "transferred": 23895,
+        "encoded": 23595
+      },
+      {
+        "path": "game.js",
+        "duration": 30,
+        "start": 9,
+        "finish": 39,
+        "transferred": 61853,
+        "encoded": 61553
+      },
+      {
+        "path": "crew-kit-MEH6WNWG.js",
+        "duration": 14,
+        "start": 579,
+        "finish": 594,
+        "transferred": 129282,
+        "encoded": 128982
+      },
+      {
+        "path": "west.json",
+        "duration": 5,
+        "start": 579,
+        "finish": 584,
+        "transferred": 35617,
+        "encoded": 35317
+      },
+      {
+        "path": "asphalt.jpg",
+        "duration": 14,
+        "start": 635,
+        "finish": 650,
+        "transferred": 732007,
+        "encoded": 731707
+      },
+      {
+        "path": "skyline.json",
+        "duration": 14,
+        "start": 635,
+        "finish": 649,
+        "transferred": 40515,
+        "encoded": 40215
+      },
+      {
+        "path": "cast.jpg",
+        "duration": 14,
+        "start": 635,
+        "finish": 650,
+        "transferred": 779858,
+        "encoded": 779558
+      },
+      {
+        "path": "initial.woff2",
+        "duration": 12,
+        "start": 695,
+        "finish": 707,
+        "transferred": 62672,
+        "encoded": 62372
+      },
+      {
+        "path": "extra.woff2",
+        "duration": 10,
+        "start": 698,
+        "finish": 707,
+        "transferred": 123532,
+        "encoded": 123232
+      }
+    ],
+    "critical": 439,
+    "long": [
+      [
+        59,
+        154
+      ],
+      [
+        216,
+        117
+      ],
+      [
+        361,
+        79
+      ],
+      [
+        443,
+        124
+      ],
+      [
+        639,
+        59
+      ]
+    ],
+    "marks": [
+      [
+        "survey-read",
+        58
+      ],
+      [
+        "body-start",
+        65
+      ],
+      [
+        "body-ready",
+        156
+      ],
+      [
+        "context",
+        166
+      ],
+      [
+        "paint-begin",
+        166
+      ],
+      [
+        "paint-sent",
+        182
+      ],
+      [
+        "cast-start",
+        182
+      ],
+      [
+        "cast-cars",
+        202
+      ],
+      [
+        "cast-ready",
+        214
+      ],
+      [
+        "town-start",
+        249
+      ],
+      [
+        "town-ready",
+        334
+      ],
+      [
+        "nightline-2",
+        369
+      ],
+      [
+        "nightline-3",
+        371
+      ],
+      [
+        "prime-begin",
+        371
+      ],
+      [
+        "prime-sent",
+        384
+      ],
+      [
+        "traffic",
+        397
+      ],
+      [
+        "body-used",
+        398
+      ],
+      [
+        "vehicle",
+        398
+      ],
+      [
+        "nightline-4",
+        438
+      ],
+      [
+        "nightline-5",
+        566
+      ],
+      [
+        "west-start",
+        595
+      ],
+      [
+        "typefaces",
+        635
+      ],
+      [
+        "perimeter",
+        727
+      ],
+      [
+        "portraits",
+        727
+      ],
+      [
+        "asphalt",
+        741
+      ],
+      [
+        "west-ready",
+        827
+      ]
+    ]
+  },
+  {
+    "kind": "desktop",
+    "cached": false,
+    "rateMbps": 0,
+    "run": 0,
+    "reference35": false,
+    "active": 532,
+    "painted": 545,
+    "fcp": 60,
+    "net": {
+      "path": "",
+      "duration": 409,
+      "start": 0,
+      "finish": 7,
+      "transferred": 28991,
+      "encoded": 28691
+    },
+    "requests": [
+      {
+        "path": "engine-fdec28161d63.js",
+        "duration": 24,
+        "start": 10,
+        "finish": 34,
+        "transferred": 63995,
+        "encoded": 63695
+      },
+      {
+        "path": "chunk-OD4TGGTG.js",
+        "duration": 20,
+        "start": 10,
+        "finish": 30,
+        "transferred": 52954,
+        "encoded": 52654
+      },
+      {
+        "path": "chunk-KQMFXM7W.js",
+        "duration": 16,
+        "start": 10,
+        "finish": 26,
+        "transferred": 1215,
+        "encoded": 915
+      },
+      {
+        "path": "chunk-RDQVKA6J.js",
+        "duration": 20,
+        "start": 10,
+        "finish": 30,
+        "transferred": 61621,
+        "encoded": 61321
+      },
+      {
+        "path": "device-f21ce7f537d6.js",
+        "duration": 28,
+        "start": 10,
+        "finish": 38,
+        "transferred": 79032,
+        "encoded": 78732
+      },
+      {
+        "path": "chunk-54Y3D2OD.js",
+        "duration": 17,
+        "start": 10,
+        "finish": 27,
+        "transferred": 509,
+        "encoded": 209
+      },
+      {
+        "path": "chunk-FQHHF6NC.js",
+        "duration": 22,
+        "start": 10,
+        "finish": 32,
+        "transferred": 3825,
+        "encoded": 3525
+      },
+      {
+        "path": "chunk-ESC5ABED.js",
+        "duration": 22,
+        "start": 10,
+        "finish": 32,
+        "transferred": 3641,
+        "encoded": 3341
+      },
+      {
+        "path": "chunk-WCQW3J27.js",
+        "duration": 25,
+        "start": 10,
+        "finish": 35,
+        "transferred": 15821,
+        "encoded": 15521
+      },
+      {
+        "path": "chunk-23PWMNO2.js",
+        "duration": 27,
+        "start": 10,
+        "finish": 37,
+        "transferred": 3601,
+        "encoded": 3301
+      },
+      {
+        "path": "chunk-PNL74LOJ.js",
+        "duration": 29,
+        "start": 10,
+        "finish": 40,
+        "transferred": 31809,
+        "encoded": 31509
+      },
+      {
+        "path": "chunk-VCEACQ7W.js",
+        "duration": 27,
+        "start": 10,
+        "finish": 37,
+        "transferred": 2364,
+        "encoded": 2064
+      },
+      {
+        "path": "chunk-O5B2TOWG.js",
+        "duration": 30,
+        "start": 10,
+        "finish": 41,
+        "transferred": 23897,
+        "encoded": 23597
+      },
+      {
+        "path": "chunk-YVPOBL6S.js",
+        "duration": 30,
+        "start": 10,
+        "finish": 40,
+        "transferred": 14354,
+        "encoded": 14054
+      },
+      {
+        "path": "game.js",
+        "duration": 35,
+        "start": 11,
+        "finish": 45,
+        "transferred": 62449,
+        "encoded": 62149
+      },
+      {
+        "path": "crew-kit-P6BZYURR.js",
+        "duration": 15,
+        "start": 544,
+        "finish": 559,
+        "transferred": 141359,
+        "encoded": 141059
+      },
+      {
+        "path": "west.json",
+        "duration": 6,
+        "start": 544,
+        "finish": 550,
+        "transferred": 35617,
+        "encoded": 35317
+      },
+      {
+        "path": "skyline.json",
+        "duration": 9,
+        "start": 587,
+        "finish": 595,
+        "transferred": 40515,
+        "encoded": 40215
+      },
+      {
+        "path": "cast.jpg",
+        "duration": 9,
+        "start": 587,
+        "finish": 596,
+        "transferred": 779858,
+        "encoded": 779558
+      },
+      {
+        "path": "asphalt.jpg",
+        "duration": 8,
+        "start": 587,
+        "finish": 595,
+        "transferred": 732007,
+        "encoded": 731707
+      },
+      {
+        "path": "initial.woff2",
+        "duration": 10,
+        "start": 643,
+        "finish": 653,
+        "transferred": 62672,
+        "encoded": 62372
+      },
+      {
+        "path": "extra.woff2",
+        "duration": 7,
+        "start": 646,
+        "finish": 653,
+        "transferred": 123804,
+        "encoded": 123504
+      }
+    ],
+    "critical": 440,
+    "long": [
+      [
+        56,
+        158
+      ],
+      [
+        217,
+        115
+      ],
+      [
+        411,
+        122
+      ],
+      [
+        587,
+        60
+      ]
+    ],
+    "marks": [
+      [
+        "survey-read",
+        56
+      ],
+      [
+        "body-start",
+        62
+      ],
+      [
+        "body-ready",
+        158
+      ],
+      [
+        "context",
+        166
+      ],
+      [
+        "paint-begin",
+        167
+      ],
+      [
+        "paint-sent",
+        183
+      ],
+      [
+        "cast-start",
+        183
+      ],
+      [
+        "cast-cars",
+        202
+      ],
+      [
+        "cast-ready",
+        215
+      ],
+      [
+        "town-start",
+        252
+      ],
+      [
+        "town-ready",
+        333
+      ],
+      [
+        "nightline-2",
+        369
+      ],
+      [
+        "nightline-3",
+        370
+      ],
+      [
+        "prime-begin",
+        371
+      ],
+      [
+        "prime-sent",
+        384
+      ],
+      [
+        "traffic",
+        397
+      ],
+      [
+        "body-used",
+        398
+      ],
+      [
+        "vehicle",
+        398
+      ],
+      [
+        "nightline-4",
+        406
+      ],
+      [
+        "nightline-5",
+        531
+      ],
+      [
+        "west-start",
+        558
+      ],
+      [
+        "typefaces",
+        586
+      ],
+      [
+        "perimeter",
+        677
+      ],
+      [
+        "portraits",
+        677
+      ],
+      [
+        "asphalt",
+        677
+      ],
+      [
+        "west-ready",
+        776
+      ]
+    ]
+  },
+  {
+    "kind": "offline",
+    "cached": false,
+    "rateMbps": 0,
+    "run": 0,
+    "reference35": true,
+    "active": 731,
+    "painted": 766,
+    "fcp": 72,
+    "net": {
+      "path": "Nightline.html",
+      "duration": 740,
+      "start": 0,
+      "finish": 100,
+      "transferred": 8587119,
+      "encoded": 8586819
+    },
+    "requests": [],
+    "critical": 8386,
+    "long": [
+      [
+        127,
+        444
+      ],
+      [
+        572,
+        161
+      ],
+      [
+        851,
+        56
+      ]
+    ],
+    "marks": [
+      [
+        "nightline-2",
+        234
+      ],
+      [
+        "context",
+        245
+      ],
+      [
+        "town-start",
+        247
+      ],
+      [
+        "town-ready",
+        367
+      ],
+      [
+        "nightline-3",
+        368
+      ],
+      [
+        "prime-begin",
+        369
+      ],
+      [
+        "prime-sent",
+        388
+      ],
+      [
+        "traffic",
+        442
+      ],
+      [
+        "vehicle",
+        526
+      ],
+      [
+        "paint-begin",
+        526
+      ],
+      [
+        "paint-sent",
+        538
+      ],
+      [
+        "nightline-4",
+        571
+      ],
+      [
+        "nightline-5",
+        730
+      ],
+      [
+        "asphalt",
+        787
+      ],
+      [
+        "portraits",
+        791
+      ]
+    ]
+  },
+  {
+    "kind": "offline",
+    "cached": false,
+    "rateMbps": 0,
+    "run": 0,
+    "reference35": false,
+    "active": 724,
+    "painted": 758,
+    "fcp": 88,
+    "net": {
+      "path": "Nightline.html",
+      "duration": 732,
+      "start": 0,
+      "finish": 99,
+      "transferred": 8618744,
+      "encoded": 8618444
+    },
+    "requests": [],
+    "critical": 8417,
+    "long": [
+      [
+        125,
+        440
+      ],
+      [
+        566,
+        162
+      ],
+      [
+        833,
+        54
+      ]
+    ],
+    "marks": [
+      [
+        "nightline-2",
+        223
+      ],
+      [
+        "context",
+        233
+      ],
+      [
+        "town-start",
+        235
+      ],
+      [
+        "town-ready",
+        354
+      ],
+      [
+        "nightline-3",
+        354
+      ],
+      [
+        "prime-begin",
+        355
+      ],
+      [
+        "prime-sent",
+        375
+      ],
+      [
+        "traffic",
+        433
+      ],
+      [
+        "vehicle",
+        521
+      ],
+      [
+        "paint-begin",
+        521
+      ],
+      [
+        "paint-sent",
+        533
+      ],
+      [
+        "nightline-4",
+        566
+      ],
+      [
+        "nightline-5",
+        724
+      ],
+      [
+        "asphalt",
+        776
+      ],
+      [
+        "portraits",
+        781
+      ]
+    ]
+  },
+  {
+    "kind": "mobile",
+    "cached": false,
+    "rateMbps": 8,
+    "run": 1,
+    "reference35": false,
+    "active": 966,
+    "painted": 981,
+    "fcp": 120,
+    "net": {
+      "path": "",
+      "duration": 849,
+      "start": 0,
+      "finish": 99,
+      "transferred": 28991,
+      "encoded": 28691
+    },
+    "requests": [
+      {
+        "path": "engine-fdec28161d63.js",
+        "duration": 319,
+        "start": 77,
+        "finish": 396,
+        "transferred": 63995,
+        "encoded": 63695
+      },
+      {
+        "path": "chunk-OD4TGGTG.js",
+        "duration": 295,
+        "start": 94,
+        "finish": 388,
+        "transferred": 52954,
+        "encoded": 52654
+      },
+      {
+        "path": "chunk-RDQVKA6J.js",
+        "duration": 335,
+        "start": 94,
+        "finish": 429,
+        "transferred": 61621,
+        "encoded": 61321
+      },
+      {
+        "path": "chunk-KQMFXM7W.js",
+        "duration": 70,
+        "start": 113,
+        "finish": 183,
+        "transferred": 1215,
+        "encoded": 915
+      },
+      {
+        "path": "chunk-54Y3D2OD.js",
+        "duration": 71,
+        "start": 113,
+        "finish": 184,
+        "transferred": 509,
+        "encoded": 209
+      },
+      {
+        "path": "chunk-FQHHF6NC.js",
+        "duration": 155,
+        "start": 113,
+        "finish": 268,
+        "transferred": 3825,
+        "encoded": 3525
+      },
+      {
+        "path": "device-f21ce7f537d6.js",
+        "duration": 361,
+        "start": 113,
+        "finish": 474,
+        "transferred": 79032,
+        "encoded": 78732
+      },
+      {
+        "path": "chunk-ESC5ABED.js",
+        "duration": 158,
+        "start": 114,
+        "finish": 271,
+        "transferred": 3641,
+        "encoded": 3341
+      },
+      {
+        "path": "chunk-WCQW3J27.js",
+        "duration": 302,
+        "start": 114,
+        "finish": 415,
+        "transferred": 15821,
+        "encoded": 15521
+      },
+      {
+        "path": "chunk-PNL74LOJ.js",
+        "duration": 345,
+        "start": 114,
+        "finish": 459,
+        "transferred": 31809,
+        "encoded": 31509
+      },
+      {
+        "path": "chunk-23PWMNO2.js",
+        "duration": 349,
+        "start": 114,
+        "finish": 463,
+        "transferred": 3601,
+        "encoded": 3301
+      },
+      {
+        "path": "chunk-VCEACQ7W.js",
+        "duration": 353,
+        "start": 114,
+        "finish": 466,
+        "transferred": 2364,
+        "encoded": 2064
+      },
+      {
+        "path": "chunk-YVPOBL6S.js",
+        "duration": 380,
+        "start": 114,
+        "finish": 494,
+        "transferred": 14354,
+        "encoded": 14054
+      },
+      {
+        "path": "chunk-O5B2TOWG.js",
+        "duration": 402,
+        "start": 114,
+        "finish": 516,
+        "transferred": 23897,
+        "encoded": 23597
+      },
+      {
+        "path": "game.js",
+        "duration": 470,
+        "start": 114,
+        "finish": 583,
+        "transferred": 62449,
+        "encoded": 62149
+      },
+      {
+        "path": "west.json",
+        "duration": 138,
+        "start": 981,
+        "finish": 1119,
+        "transferred": 35617,
+        "encoded": 35317
+      }
+    ],
+    "critical": 440,
+    "long": [
+      [
+        464,
+        140
+      ],
+      [
+        635,
+        117
+      ],
+      [
+        780,
+        68
+      ],
+      [
+        851,
+        117
+      ]
+    ],
+    "marks": [
+      [
+        "survey-read",
+        441
+      ],
+      [
+        "body-start",
+        470
+      ],
+      [
+        "body-ready",
+        573
+      ],
+      [
+        "cast-start",
+        573
+      ],
+      [
+        "cast-cars",
+        593
+      ],
+      [
+        "cast-ready",
+        604
+      ],
+      [
+        "context",
+        618
+      ],
+      [
+        "paint-begin",
+        618
+      ],
+      [
+        "paint-sent",
+        634
+      ],
+      [
+        "town-start",
+        667
+      ],
+      [
+        "town-ready",
+        752
+      ],
+      [
+        "nightline-2",
+        789
+      ],
+      [
+        "nightline-3",
+        791
+      ],
+      [
+        "prime-begin",
+        791
+      ],
+      [
+        "prime-sent",
+        803
+      ],
+      [
+        "traffic",
+        815
+      ],
+      [
+        "body-used",
+        815
+      ],
+      [
+        "vehicle",
+        816
+      ],
+      [
+        "nightline-4",
+        844
+      ],
+      [
+        "nightline-5",
+        965
+      ],
+      [
+        "west-start",
+        1128
+      ]
+    ]
+  },
+  {
+    "kind": "mobile",
+    "cached": false,
+    "rateMbps": 8,
+    "run": 1,
+    "reference35": true,
+    "active": 985,
+    "painted": 1000,
+    "fcp": 136,
+    "net": {
+      "path": "",
+      "duration": 865,
+      "start": 0,
+      "finish": 100,
+      "transferred": 28979,
+      "encoded": 28679
+    },
+    "requests": [
+      {
+        "path": "engine-fdec28161d63.js",
+        "duration": 321,
+        "start": 76,
+        "finish": 397,
+        "transferred": 63995,
+        "encoded": 63695
+      },
+      {
+        "path": "chunk-F6H5VIEV.js",
+        "duration": 309,
+        "start": 91,
+        "finish": 400,
+        "transferred": 52896,
+        "encoded": 52596
+      },
+      {
+        "path": "chunk-RDQVKA6J.js",
+        "duration": 341,
+        "start": 91,
+        "finish": 432,
+        "transferred": 61621,
+        "encoded": 61321
+      },
+      {
+        "path": "device-f21ce7f537d6.js",
+        "duration": 365,
+        "start": 102,
+        "finish": 466,
+        "transferred": 79032,
+        "encoded": 78732
+      },
+      {
+        "path": "chunk-KQMFXM7W.js",
+        "duration": 66,
+        "start": 102,
+        "finish": 168,
+        "transferred": 1215,
+        "encoded": 915
+      },
+      {
+        "path": "chunk-54Y3D2OD.js",
+        "duration": 69,
+        "start": 102,
+        "finish": 171,
+        "transferred": 509,
+        "encoded": 209
+      },
+      {
+        "path": "chunk-FQHHF6NC.js",
+        "duration": 152,
+        "start": 102,
+        "finish": 253,
+        "transferred": 3825,
+        "encoded": 3525
+      },
+      {
+        "path": "chunk-ESC5ABED.js",
+        "duration": 154,
+        "start": 102,
+        "finish": 256,
+        "transferred": 3641,
+        "encoded": 3341
+      },
+      {
+        "path": "chunk-OBZIHOHS.js",
+        "duration": 306,
+        "start": 102,
+        "finish": 408,
+        "transferred": 16108,
+        "encoded": 15808
+      },
+      {
+        "path": "chunk-4X4M6NZJ.js",
+        "duration": 347,
+        "start": 102,
+        "finish": 448,
+        "transferred": 31506,
+        "encoded": 31206
+      },
+      {
+        "path": "chunk-JQUBI7AQ.js",
+        "duration": 366,
+        "start": 102,
+        "finish": 468,
+        "transferred": 2366,
+        "encoded": 2066
+      },
+      {
+        "path": "chunk-23PWMNO2.js",
+        "duration": 367,
+        "start": 102,
+        "finish": 469,
+        "transferred": 3601,
+        "encoded": 3301
+      },
+      {
+        "path": "chunk-YVPOBL6S.js",
+        "duration": 382,
+        "start": 102,
+        "finish": 484,
+        "transferred": 14354,
+        "encoded": 14054
+      },
+      {
+        "path": "chunk-5G7CFPQZ.js",
+        "duration": 429,
+        "start": 102,
+        "finish": 531,
+        "transferred": 23895,
+        "encoded": 23595
+      },
+      {
+        "path": "game.js",
+        "duration": 481,
+        "start": 102,
+        "finish": 583,
+        "transferred": 61853,
+        "encoded": 61553
+      },
+      {
+        "path": "west.json",
+        "duration": 139,
+        "start": 999,
+        "finish": 1138,
+        "transferred": 35617,
+        "encoded": 35317
+      }
+    ],
+    "critical": 439,
+    "long": [
+      [
+        469,
+        144
+      ],
+      [
+        645,
+        122
+      ],
+      [
+        795,
+        70
+      ],
+      [
+        867,
+        120
+      ]
+    ],
+    "marks": [
+      [
+        "survey-read",
+        451
+      ],
+      [
+        "body-start",
+        476
+      ],
+      [
+        "body-ready",
+        583
+      ],
+      [
+        "cast-start",
+        583
+      ],
+      [
+        "cast-cars",
+        603
+      ],
+      [
+        "cast-ready",
+        614
+      ],
+      [
+        "context",
+        626
+      ],
+      [
+        "paint-begin",
+        626
+      ],
+      [
+        "paint-sent",
+        643
+      ],
+      [
+        "town-start",
+        682
+      ],
+      [
+        "town-ready",
+        768
+      ],
+      [
+        "nightline-2",
+        804
+      ],
+      [
+        "nightline-3",
+        806
+      ],
+      [
+        "prime-begin",
+        806
+      ],
+      [
+        "prime-sent",
+        818
+      ],
+      [
+        "traffic",
+        830
+      ],
+      [
+        "body-used",
+        831
+      ],
+      [
+        "vehicle",
+        831
+      ],
+      [
+        "nightline-4",
+        862
+      ],
+      [
+        "nightline-5",
+        984
+      ],
+      [
+        "west-start",
+        1155
+      ]
+    ]
+  },
+  {
+    "kind": "desktop",
+    "cached": false,
+    "rateMbps": 0,
+    "run": 1,
+    "reference35": false,
+    "active": 528,
+    "painted": 541,
+    "fcp": 48,
+    "net": {
+      "path": "",
+      "duration": 407,
+      "start": 0,
+      "finish": 4,
+      "transferred": 28991,
+      "encoded": 28691
+    },
+    "requests": [
+      {
+        "path": "engine-fdec28161d63.js",
+        "duration": 14,
+        "start": 6,
+        "finish": 20,
+        "transferred": 63995,
+        "encoded": 63695
+      },
+      {
+        "path": "chunk-OD4TGGTG.js",
+        "duration": 13,
+        "start": 6,
+        "finish": 19,
+        "transferred": 52954,
+        "encoded": 52654
+      },
+      {
+        "path": "chunk-KQMFXM7W.js",
+        "duration": 8,
+        "start": 6,
+        "finish": 14,
+        "transferred": 1215,
+        "encoded": 915
+      },
+      {
+        "path": "chunk-RDQVKA6J.js",
+        "duration": 13,
+        "start": 6,
+        "finish": 20,
+        "transferred": 61621,
+        "encoded": 61321
+      },
+      {
+        "path": "device-f21ce7f537d6.js",
+        "duration": 19,
+        "start": 6,
+        "finish": 25,
+        "transferred": 79032,
+        "encoded": 78732
+      },
+      {
+        "path": "chunk-54Y3D2OD.js",
+        "duration": 8,
+        "start": 6,
+        "finish": 15,
+        "transferred": 509,
+        "encoded": 209
+      },
+      {
+        "path": "chunk-ESC5ABED.js",
+        "duration": 12,
+        "start": 6,
+        "finish": 18,
+        "transferred": 3641,
+        "encoded": 3341
+      },
+      {
+        "path": "chunk-FQHHF6NC.js",
+        "duration": 12,
+        "start": 6,
+        "finish": 18,
+        "transferred": 3825,
+        "encoded": 3525
+      },
+      {
+        "path": "chunk-23PWMNO2.js",
+        "duration": 15,
+        "start": 6,
+        "finish": 22,
+        "transferred": 3601,
+        "encoded": 3301
+      },
+      {
+        "path": "chunk-VCEACQ7W.js",
+        "duration": 16,
+        "start": 6,
+        "finish": 23,
+        "transferred": 2364,
+        "encoded": 2064
+      },
+      {
+        "path": "chunk-WCQW3J27.js",
+        "duration": 15,
+        "start": 6,
+        "finish": 22,
+        "transferred": 15821,
+        "encoded": 15521
+      },
+      {
+        "path": "chunk-YVPOBL6S.js",
+        "duration": 17,
+        "start": 6,
+        "finish": 24,
+        "transferred": 14354,
+        "encoded": 14054
+      },
+      {
+        "path": "chunk-PNL74LOJ.js",
+        "duration": 18,
+        "start": 6,
+        "finish": 24,
+        "transferred": 31809,
+        "encoded": 31509
+      },
+      {
+        "path": "chunk-O5B2TOWG.js",
+        "duration": 20,
+        "start": 7,
+        "finish": 26,
+        "transferred": 23897,
+        "encoded": 23597
+      },
+      {
+        "path": "game.js",
+        "duration": 22,
+        "start": 7,
+        "finish": 28,
+        "transferred": 62449,
+        "encoded": 62149
+      },
+      {
+        "path": "crew-kit-P6BZYURR.js",
+        "duration": 15,
+        "start": 540,
+        "finish": 555,
+        "transferred": 141359,
+        "encoded": 141059
+      },
+      {
+        "path": "west.json",
+        "duration": 8,
+        "start": 541,
+        "finish": 549,
+        "transferred": 35617,
+        "encoded": 35317
+      },
+      {
+        "path": "asphalt.jpg",
+        "duration": 7,
+        "start": 573,
+        "finish": 580,
+        "transferred": 732007,
+        "encoded": 731707
+      },
+      {
+        "path": "cast.jpg",
+        "duration": 8,
+        "start": 573,
+        "finish": 581,
+        "transferred": 779858,
+        "encoded": 779558
+      },
+      {
+        "path": "skyline.json",
+        "duration": 8,
+        "start": 573,
+        "finish": 581,
+        "transferred": 40515,
+        "encoded": 40215
+      },
+      {
+        "path": "initial.woff2",
+        "duration": 13,
+        "start": 633,
+        "finish": 645,
+        "transferred": 62672,
+        "encoded": 62372
+      },
+      {
+        "path": "extra.woff2",
+        "duration": 13,
+        "start": 635,
+        "finish": 648,
+        "transferred": 123804,
+        "encoded": 123504
+      }
+    ],
+    "critical": 440,
+    "long": [
+      [
+        49,
+        124
+      ],
+      [
+        201,
+        113
+      ],
+      [
+        340,
+        66
+      ],
+      [
+        410,
+        119
+      ],
+      [
+        573,
+        63
+      ]
+    ],
+    "marks": [
+      [
+        "survey-read",
+        49
+      ],
+      [
+        "body-start",
+        53
+      ],
+      [
+        "body-ready",
+        144
+      ],
+      [
+        "cast-start",
+        144
+      ],
+      [
+        "cast-cars",
+        163
+      ],
+      [
+        "cast-ready",
+        174
+      ],
+      [
+        "context",
+        185
+      ],
+      [
+        "paint-begin",
+        185
+      ],
+      [
+        "paint-sent",
+        201
+      ],
+      [
+        "town-start",
+        234
+      ],
+      [
+        "town-ready",
+        314
+      ],
+      [
+        "nightline-2",
+        350
+      ],
+      [
+        "nightline-3",
+        352
+      ],
+      [
+        "prime-begin",
+        352
+      ],
+      [
+        "prime-sent",
+        364
+      ],
+      [
+        "traffic",
+        376
+      ],
+      [
+        "body-used",
+        377
+      ],
+      [
+        "vehicle",
+        377
+      ],
+      [
+        "nightline-4",
+        405
+      ],
+      [
+        "nightline-5",
+        528
+      ],
+      [
+        "typefaces",
+        572
+      ],
+      [
+        "west-start",
+        628
+      ],
+      [
+        "perimeter",
+        665
+      ],
+      [
+        "asphalt",
+        665
+      ],
+      [
+        "portraits",
+        689
+      ]
+    ]
+  },
+  {
+    "kind": "desktop",
+    "cached": false,
+    "rateMbps": 0,
+    "run": 1,
+    "reference35": true,
+    "active": 532,
+    "painted": 544,
+    "fcp": 56,
+    "net": {
+      "path": "",
+      "duration": 416,
+      "start": 0,
+      "finish": 4,
+      "transferred": 28979,
+      "encoded": 28679
+    },
+    "requests": [
+      {
+        "path": "engine-fdec28161d63.js",
+        "duration": 21,
+        "start": 5,
+        "finish": 26,
+        "transferred": 63995,
+        "encoded": 63695
+      },
+      {
+        "path": "chunk-RDQVKA6J.js",
+        "duration": 18,
+        "start": 5,
+        "finish": 23,
+        "transferred": 61621,
+        "encoded": 61321
+      },
+      {
+        "path": "chunk-F6H5VIEV.js",
+        "duration": 20,
+        "start": 5,
+        "finish": 25,
+        "transferred": 52896,
+        "encoded": 52596
+      },
+      {
+        "path": "device-f21ce7f537d6.js",
+        "duration": 25,
+        "start": 5,
+        "finish": 30,
+        "transferred": 79032,
+        "encoded": 78732
+      },
+      {
+        "path": "chunk-KQMFXM7W.js",
+        "duration": 11,
+        "start": 5,
+        "finish": 17,
+        "transferred": 1215,
+        "encoded": 915
+      },
+      {
+        "path": "chunk-54Y3D2OD.js",
+        "duration": 14,
+        "start": 5,
+        "finish": 19,
+        "transferred": 509,
+        "encoded": 209
+      },
+      {
+        "path": "chunk-FQHHF6NC.js",
+        "duration": 17,
+        "start": 5,
+        "finish": 23,
+        "transferred": 3825,
+        "encoded": 3525
+      },
+      {
+        "path": "chunk-ESC5ABED.js",
+        "duration": 20,
+        "start": 5,
+        "finish": 25,
+        "transferred": 3641,
+        "encoded": 3341
+      },
+      {
+        "path": "chunk-4X4M6NZJ.js",
+        "duration": 29,
+        "start": 5,
+        "finish": 34,
+        "transferred": 31506,
+        "encoded": 31206
+      },
+      {
+        "path": "chunk-OBZIHOHS.js",
+        "duration": 29,
+        "start": 5,
+        "finish": 34,
+        "transferred": 16108,
+        "encoded": 15808
+      },
+      {
+        "path": "chunk-23PWMNO2.js",
+        "duration": 28,
+        "start": 5,
+        "finish": 33,
+        "transferred": 3601,
+        "encoded": 3301
+      },
+      {
+        "path": "chunk-JQUBI7AQ.js",
+        "duration": 28,
+        "start": 5,
+        "finish": 33,
+        "transferred": 2366,
+        "encoded": 2066
+      },
+      {
+        "path": "chunk-YVPOBL6S.js",
+        "duration": 29,
+        "start": 5,
+        "finish": 35,
+        "transferred": 14354,
+        "encoded": 14054
+      },
+      {
+        "path": "chunk-5G7CFPQZ.js",
+        "duration": 31,
+        "start": 5,
+        "finish": 36,
+        "transferred": 23895,
+        "encoded": 23595
+      },
+      {
+        "path": "game.js",
+        "duration": 34,
+        "start": 5,
+        "finish": 39,
+        "transferred": 61853,
+        "encoded": 61553
+      },
+      {
+        "path": "crew-kit-MEH6WNWG.js",
+        "duration": 16,
+        "start": 543,
+        "finish": 559,
+        "transferred": 129282,
+        "encoded": 128982
+      },
+      {
+        "path": "west.json",
+        "duration": 7,
+        "start": 543,
+        "finish": 550,
+        "transferred": 35617,
+        "encoded": 35317
+      },
+      {
+        "path": "skyline.json",
+        "duration": 8,
+        "start": 572,
+        "finish": 580,
+        "transferred": 40515,
+        "encoded": 40215
+      },
+      {
+        "path": "asphalt.jpg",
+        "duration": 8,
+        "start": 572,
+        "finish": 581,
+        "transferred": 732007,
+        "encoded": 731707
+      },
+      {
+        "path": "cast.jpg",
+        "duration": 8,
+        "start": 572,
+        "finish": 580,
+        "transferred": 779858,
+        "encoded": 779558
+      },
+      {
+        "path": "initial.woff2",
+        "duration": 9,
+        "start": 626,
+        "finish": 635,
+        "transferred": 62672,
+        "encoded": 62372
+      },
+      {
+        "path": "extra.woff2",
+        "duration": 7,
+        "start": 628,
+        "finish": 636,
+        "transferred": 123532,
+        "encoded": 123232
+      }
+    ],
+    "critical": 439,
+    "long": [
+      [
+        57,
+        152
+      ],
+      [
+        212,
+        115
+      ],
+      [
+        354,
+        61
+      ],
+      [
+        418,
+        114
+      ],
+      [
+        572,
+        57
+      ]
+    ],
+    "marks": [
+      [
+        "survey-read",
+        57
+      ],
+      [
+        "body-start",
+        62
+      ],
+      [
+        "body-ready",
+        154
+      ],
+      [
+        "context",
+        162
+      ],
+      [
+        "paint-begin",
+        162
+      ],
+      [
+        "paint-sent",
+        178
+      ],
+      [
+        "cast-start",
+        178
+      ],
+      [
+        "cast-cars",
+        198
+      ],
+      [
+        "cast-ready",
+        210
+      ],
+      [
+        "town-start",
+        244
+      ],
+      [
+        "town-ready",
+        328
+      ],
+      [
+        "nightline-2",
+        363
+      ],
+      [
+        "nightline-3",
+        365
+      ],
+      [
+        "prime-begin",
+        365
+      ],
+      [
+        "prime-sent",
+        378
+      ],
+      [
+        "traffic",
+        389
+      ],
+      [
+        "body-used",
+        390
+      ],
+      [
+        "vehicle",
+        390
+      ],
+      [
+        "nightline-4",
+        413
+      ],
+      [
+        "nightline-5",
+        531
+      ],
+      [
+        "typefaces",
+        572
+      ],
+      [
+        "west-start",
+        622
+      ],
+      [
+        "perimeter",
+        647
+      ],
+      [
+        "asphalt",
+        661
+      ],
+      [
+        "portraits",
+        661
+      ]
+    ]
+  },
+  {
+    "kind": "offline",
+    "cached": false,
+    "rateMbps": 0,
+    "run": 1,
+    "reference35": false,
+    "active": 718,
+    "painted": 747,
+    "fcp": 68,
+    "net": {
+      "path": "Nightline.html",
+      "duration": 724,
+      "start": 0,
+      "finish": 82,
+      "transferred": 8618744,
+      "encoded": 8618444
+    },
+    "requests": [],
+    "critical": 8417,
+    "long": [
+      [
+        109,
+        469
+      ],
+      [
+        578,
+        141
+      ],
+      [
+        803,
+        51
+      ]
+    ],
+    "marks": [
+      [
+        "nightline-2",
+        214
+      ],
+      [
+        "context",
+        233
+      ],
+      [
+        "town-start",
+        235
+      ],
+      [
+        "town-ready",
+        363
+      ],
+      [
+        "nightline-3",
+        364
+      ],
+      [
+        "prime-begin",
+        365
+      ],
+      [
+        "prime-sent",
+        384
+      ],
+      [
+        "traffic",
+        450
+      ],
+      [
+        "vehicle",
+        536
+      ],
+      [
+        "paint-begin",
+        536
+      ],
+      [
+        "paint-sent",
+        549
+      ],
+      [
+        "nightline-4",
+        578
+      ],
+      [
+        "nightline-5",
+        717
+      ],
+      [
+        "asphalt",
+        767
+      ],
+      [
+        "portraits",
+        771
+      ]
+    ]
+  },
+  {
+    "kind": "offline",
+    "cached": false,
+    "rateMbps": 0,
+    "run": 1,
+    "reference35": true,
+    "active": 881,
+    "painted": 925,
+    "fcp": 76,
+    "net": {
+      "path": "Nightline.html",
+      "duration": 898,
+      "start": 0,
+      "finish": 85,
+      "transferred": 8587119,
+      "encoded": 8586819
+    },
+    "requests": [],
+    "critical": 8386,
+    "long": [
+      [
+        113,
+        545
+      ],
+      [
+        659,
+        227
+      ],
+      [
+        1003,
+        53
+      ]
+    ],
+    "marks": [
+      [
+        "nightline-2",
+        218
+      ],
+      [
+        "context",
+        227
+      ],
+      [
+        "town-start",
+        229
+      ],
+      [
+        "town-ready",
+        356
+      ],
+      [
+        "nightline-3",
+        357
+      ],
+      [
+        "prime-begin",
+        358
+      ],
+      [
+        "prime-sent",
+        377
+      ],
+      [
+        "traffic",
+        435
+      ],
+      [
+        "vehicle",
+        577
+      ],
+      [
+        "paint-begin",
+        577
+      ],
+      [
+        "paint-sent",
+        609
+      ],
+      [
+        "nightline-4",
+        659
+      ],
+      [
+        "nightline-5",
+        881
+      ],
+      [
+        "asphalt",
+        946
+      ],
+      [
+        "portraits",
+        950
+      ]
+    ]
+  },
+  {
+    "kind": "mobile",
+    "cached": false,
+    "rateMbps": 8,
+    "run": 2,
+    "reference35": true,
+    "active": 1048,
+    "painted": 1066,
+    "fcp": 136,
+    "net": {
+      "path": "",
+      "duration": 921,
+      "start": 0,
+      "finish": 92,
+      "transferred": 28979,
+      "encoded": 28679
+    },
+    "requests": [
+      {
+        "path": "engine-fdec28161d63.js",
+        "duration": 325,
+        "start": 69,
+        "finish": 394,
+        "transferred": 63995,
+        "encoded": 63695
+      },
+      {
+        "path": "chunk-F6H5VIEV.js",
+        "duration": 309,
+        "start": 82,
+        "finish": 391,
+        "transferred": 52896,
+        "encoded": 52596
+      },
+      {
+        "path": "chunk-RDQVKA6J.js",
+        "duration": 342,
+        "start": 82,
+        "finish": 424,
+        "transferred": 61621,
+        "encoded": 61321
+      },
+      {
+        "path": "device-f21ce7f537d6.js",
+        "duration": 363,
+        "start": 93,
+        "finish": 456,
+        "transferred": 79032,
+        "encoded": 78732
+      },
+      {
+        "path": "chunk-KQMFXM7W.js",
+        "duration": 69,
+        "start": 93,
+        "finish": 162,
+        "transferred": 1215,
+        "encoded": 915
+      },
+      {
+        "path": "chunk-54Y3D2OD.js",
+        "duration": 70,
+        "start": 93,
+        "finish": 163,
+        "transferred": 509,
+        "encoded": 209
+      },
+      {
+        "path": "chunk-FQHHF6NC.js",
+        "duration": 154,
+        "start": 93,
+        "finish": 247,
+        "transferred": 3825,
+        "encoded": 3525
+      },
+      {
+        "path": "chunk-ESC5ABED.js",
+        "duration": 157,
+        "start": 93,
+        "finish": 250,
+        "transferred": 3641,
+        "encoded": 3341
+      },
+      {
+        "path": "chunk-OBZIHOHS.js",
+        "duration": 308,
+        "start": 93,
+        "finish": 401,
+        "transferred": 16108,
+        "encoded": 15808
+      },
+      {
+        "path": "chunk-4X4M6NZJ.js",
+        "duration": 349,
+        "start": 93,
+        "finish": 442,
+        "transferred": 31506,
+        "encoded": 31206
+      },
+      {
+        "path": "chunk-JQUBI7AQ.js",
+        "duration": 367,
+        "start": 93,
+        "finish": 460,
+        "transferred": 2366,
+        "encoded": 2066
+      },
+      {
+        "path": "chunk-23PWMNO2.js",
+        "duration": 369,
+        "start": 93,
+        "finish": 462,
+        "transferred": 3601,
+        "encoded": 3301
+      },
+      {
+        "path": "chunk-YVPOBL6S.js",
+        "duration": 384,
+        "start": 93,
+        "finish": 477,
+        "transferred": 14354,
+        "encoded": 14054
+      },
+      {
+        "path": "chunk-5G7CFPQZ.js",
+        "duration": 420,
+        "start": 93,
+        "finish": 513,
+        "transferred": 23895,
+        "encoded": 23595
+      },
+      {
+        "path": "game.js",
+        "duration": 478,
+        "start": 93,
+        "finish": 571,
+        "transferred": 61853,
+        "encoded": 61553
+      },
+      {
+        "path": "crew-kit-MEH6WNWG.js",
+        "duration": 235,
+        "start": 1064,
+        "finish": 1299,
+        "transferred": 129282,
+        "encoded": 128982
+      },
+      {
+        "path": "west.json",
+        "duration": 139,
+        "start": 1066,
+        "finish": 1204,
+        "transferred": 35617,
+        "encoded": 35317
+      }
+    ],
+    "critical": 439,
+    "long": [
+      [
+        462,
+        155
+      ],
+      [
+        653,
+        143
+      ],
+      [
+        830,
+        91
+      ],
+      [
+        924,
+        127
+      ]
+    ],
+    "marks": [
+      [
+        "survey-read",
+        437
+      ],
+      [
+        "body-start",
+        469
+      ],
+      [
+        "body-ready",
+        582
+      ],
+      [
+        "cast-start",
+        582
+      ],
+      [
+        "cast-cars",
+        605
+      ],
+      [
+        "cast-ready",
+        618
+      ],
+      [
+        "context",
+        632
+      ],
+      [
+        "paint-begin",
+        632
+      ],
+      [
+        "paint-sent",
+        651
+      ],
+      [
+        "town-start",
+        694
+      ],
+      [
+        "town-ready",
+        797
+      ],
+      [
+        "nightline-2",
+        840
+      ],
+      [
+        "nightline-3",
+        841
+      ],
+      [
+        "prime-begin",
+        842
+      ],
+      [
+        "prime-sent",
+        857
+      ],
+      [
+        "traffic",
+        872
+      ],
+      [
+        "body-used",
+        873
+      ],
+      [
+        "vehicle",
+        873
+      ],
+      [
+        "nightline-4",
+        916
+      ],
+      [
+        "nightline-5",
+        1047
+      ],
+      [
+        "west-start",
+        1216
+      ],
+      [
+        "typefaces",
+        1303
+      ]
+    ]
+  },
+  {
+    "kind": "mobile",
+    "cached": false,
+    "rateMbps": 8,
+    "run": 2,
+    "reference35": false,
+    "active": 1005,
+    "painted": 1020,
+    "fcp": 140,
+    "net": {
+      "path": "",
+      "duration": 880,
+      "start": 0,
+      "finish": 100,
+      "transferred": 28991,
+      "encoded": 28691
+    },
+    "requests": [
+      {
+        "path": "engine-fdec28161d63.js",
+        "duration": 355,
+        "start": 75,
+        "finish": 429,
+        "transferred": 63995,
+        "encoded": 63695
+      },
+      {
+        "path": "chunk-OD4TGGTG.js",
+        "duration": 309,
+        "start": 90,
+        "finish": 399,
+        "transferred": 52954,
+        "encoded": 52654
+      },
+      {
+        "path": "chunk-RDQVKA6J.js",
+        "duration": 348,
+        "start": 90,
+        "finish": 438,
+        "transferred": 61621,
+        "encoded": 61321
+      },
+      {
+        "path": "device-f21ce7f537d6.js",
+        "duration": 377,
+        "start": 101,
+        "finish": 477,
+        "transferred": 79032,
+        "encoded": 78732
+      },
+      {
+        "path": "chunk-KQMFXM7W.js",
+        "duration": 66,
+        "start": 101,
+        "finish": 167,
+        "transferred": 1215,
+        "encoded": 915
+      },
+      {
+        "path": "chunk-54Y3D2OD.js",
+        "duration": 69,
+        "start": 101,
+        "finish": 170,
+        "transferred": 509,
+        "encoded": 209
+      },
+      {
+        "path": "chunk-FQHHF6NC.js",
+        "duration": 152,
+        "start": 101,
+        "finish": 252,
+        "transferred": 3825,
+        "encoded": 3525
+      },
+      {
+        "path": "chunk-ESC5ABED.js",
+        "duration": 156,
+        "start": 101,
+        "finish": 257,
+        "transferred": 3641,
+        "encoded": 3341
+      },
+      {
+        "path": "chunk-WCQW3J27.js",
+        "duration": 308,
+        "start": 101,
+        "finish": 408,
+        "transferred": 15821,
+        "encoded": 15521
+      },
+      {
+        "path": "chunk-PNL74LOJ.js",
+        "duration": 359,
+        "start": 101,
+        "finish": 459,
+        "transferred": 31809,
+        "encoded": 31509
+      },
+      {
+        "path": "chunk-23PWMNO2.js",
+        "duration": 367,
+        "start": 101,
+        "finish": 468,
+        "transferred": 3601,
+        "encoded": 3301
+      },
+      {
+        "path": "chunk-VCEACQ7W.js",
+        "duration": 373,
+        "start": 101,
+        "finish": 474,
+        "transferred": 2364,
+        "encoded": 2064
+      },
+      {
+        "path": "chunk-YVPOBL6S.js",
+        "duration": 411,
+        "start": 101,
+        "finish": 512,
+        "transferred": 14354,
+        "encoded": 14054
+      },
+      {
+        "path": "chunk-O5B2TOWG.js",
+        "duration": 438,
+        "start": 101,
+        "finish": 539,
+        "transferred": 23897,
+        "encoded": 23597
+      },
+      {
+        "path": "game.js",
+        "duration": 492,
+        "start": 101,
+        "finish": 593,
+        "transferred": 62449,
+        "encoded": 62149
+      },
+      {
+        "path": "west.json",
+        "duration": 141,
+        "start": 1019,
+        "finish": 1160,
+        "transferred": 35617,
+        "encoded": 35317
+      }
+    ],
+    "critical": 440,
+    "long": [
+      [
+        469,
+        151
+      ],
+      [
+        655,
+        127
+      ],
+      [
+        809,
+        71
+      ],
+      [
+        883,
+        126
+      ]
+    ],
+    "marks": [
+      [
+        "survey-read",
+        452
+      ],
+      [
+        "body-start",
+        475
+      ],
+      [
+        "body-ready",
+        585
+      ],
+      [
+        "cast-start",
+        585
+      ],
+      [
+        "cast-cars",
+        607
+      ],
+      [
+        "cast-ready",
+        620
+      ],
+      [
+        "context",
+        635
+      ],
+      [
+        "paint-begin",
+        635
+      ],
+      [
+        "paint-sent",
+        655
+      ],
+      [
+        "town-start",
+        693
+      ],
+      [
+        "town-ready",
+        782
+      ],
+      [
+        "nightline-2",
+        819
+      ],
+      [
+        "nightline-3",
+        820
+      ],
+      [
+        "prime-begin",
+        820
+      ],
+      [
+        "prime-sent",
+        831
+      ],
+      [
+        "traffic",
+        843
+      ],
+      [
+        "body-used",
+        844
+      ],
+      [
+        "vehicle",
+        844
+      ],
+      [
+        "nightline-4",
+        876
+      ],
+      [
+        "nightline-5",
+        1005
+      ],
+      [
+        "west-start",
+        1174
+      ]
+    ]
+  },
+  {
+    "kind": "desktop",
+    "cached": false,
+    "rateMbps": 0,
+    "run": 2,
+    "reference35": true,
+    "active": 619,
+    "painted": 634,
+    "fcp": 60,
+    "net": {
+      "path": "",
+      "duration": 489,
+      "start": 0,
+      "finish": 5,
+      "transferred": 28979,
+      "encoded": 28679
+    },
+    "requests": [
+      {
+        "path": "engine-fdec28161d63.js",
+        "duration": 20,
+        "start": 6,
+        "finish": 26,
+        "transferred": 63995,
+        "encoded": 63695
+      },
+      {
+        "path": "chunk-RDQVKA6J.js",
+        "duration": 19,
+        "start": 7,
+        "finish": 25,
+        "transferred": 61621,
+        "encoded": 61321
+      },
+      {
+        "path": "chunk-F6H5VIEV.js",
+        "duration": 20,
+        "start": 7,
+        "finish": 26,
+        "transferred": 52896,
+        "encoded": 52596
+      },
+      {
+        "path": "chunk-KQMFXM7W.js",
+        "duration": 14,
+        "start": 7,
+        "finish": 21,
+        "transferred": 1215,
+        "encoded": 915
+      },
+      {
+        "path": "device-f21ce7f537d6.js",
+        "duration": 31,
+        "start": 7,
+        "finish": 37,
+        "transferred": 79032,
+        "encoded": 78732
+      },
+      {
+        "path": "chunk-54Y3D2OD.js",
+        "duration": 14,
+        "start": 7,
+        "finish": 21,
+        "transferred": 509,
+        "encoded": 209
+      },
+      {
+        "path": "chunk-ESC5ABED.js",
+        "duration": 18,
+        "start": 7,
+        "finish": 25,
+        "transferred": 3641,
+        "encoded": 3341
+      },
+      {
+        "path": "chunk-FQHHF6NC.js",
+        "duration": 19,
+        "start": 7,
+        "finish": 25,
+        "transferred": 3825,
+        "encoded": 3525
+      },
+      {
+        "path": "chunk-OBZIHOHS.js",
+        "duration": 24,
+        "start": 7,
+        "finish": 31,
+        "transferred": 16108,
+        "encoded": 15808
+      },
+      {
+        "path": "chunk-23PWMNO2.js",
+        "duration": 21,
+        "start": 7,
+        "finish": 28,
+        "transferred": 3601,
+        "encoded": 3301
+      },
+      {
+        "path": "chunk-JQUBI7AQ.js",
+        "duration": 24,
+        "start": 7,
+        "finish": 30,
+        "transferred": 2366,
+        "encoded": 2066
+      },
+      {
+        "path": "chunk-4X4M6NZJ.js",
+        "duration": 25,
+        "start": 7,
+        "finish": 32,
+        "transferred": 31506,
+        "encoded": 31206
+      },
+      {
+        "path": "chunk-YVPOBL6S.js",
+        "duration": 26,
+        "start": 7,
+        "finish": 33,
+        "transferred": 14354,
+        "encoded": 14054
+      },
+      {
+        "path": "chunk-5G7CFPQZ.js",
+        "duration": 28,
+        "start": 7,
+        "finish": 35,
+        "transferred": 23895,
+        "encoded": 23595
+      },
+      {
+        "path": "game.js",
+        "duration": 36,
+        "start": 7,
+        "finish": 43,
+        "transferred": 61853,
+        "encoded": 61553
+      },
+      {
+        "path": "crew-kit-MEH6WNWG.js",
+        "duration": 20,
+        "start": 634,
+        "finish": 654,
+        "transferred": 129282,
+        "encoded": 128982
+      },
+      {
+        "path": "west.json",
+        "duration": 11,
+        "start": 634,
+        "finish": 645,
+        "transferred": 35617,
+        "encoded": 35317
+      },
+      {
+        "path": "skyline.json",
+        "duration": 8,
+        "start": 664,
+        "finish": 673,
+        "transferred": 40515,
+        "encoded": 40215
+      },
+      {
+        "path": "asphalt.jpg",
+        "duration": 9,
+        "start": 665,
+        "finish": 673,
+        "transferred": 732007,
+        "encoded": 731707
+      },
+      {
+        "path": "cast.jpg",
+        "duration": 9,
+        "start": 665,
+        "finish": 674,
+        "transferred": 779858,
+        "encoded": 779558
+      },
+      {
+        "path": "initial.woff2",
+        "duration": 11,
+        "start": 720,
+        "finish": 731,
+        "transferred": 62672,
+        "encoded": 62372
+      },
+      {
+        "path": "extra.woff2",
+        "duration": 8,
+        "start": 723,
+        "finish": 732,
+        "transferred": 123532,
+        "encoded": 123232
+      }
+    ],
+    "critical": 439,
+    "long": [
+      [
+        60,
+        171
+      ],
+      [
+        234,
+        130
+      ],
+      [
+        396,
+        92
+      ],
+      [
+        489,
+        131
+      ],
+      [
+        665,
+        60
+      ]
+    ],
+    "marks": [
+      [
+        "survey-read",
+        60
+      ],
+      [
+        "body-start",
+        67
+      ],
+      [
+        "body-ready",
+        169
+      ],
+      [
+        "context",
+        179
+      ],
+      [
+        "paint-begin",
+        179
+      ],
+      [
+        "paint-sent",
+        196
+      ],
+      [
+        "cast-start",
+        196
+      ],
+      [
+        "cast-cars",
+        219
+      ],
+      [
+        "cast-ready",
+        231
+      ],
+      [
+        "town-start",
+        269
+      ],
+      [
+        "town-ready",
+        364
+      ],
+      [
+        "nightline-2",
+        406
+      ],
+      [
+        "nightline-3",
+        408
+      ],
+      [
+        "prime-begin",
+        408
+      ],
+      [
+        "prime-sent",
+        424
+      ],
+      [
+        "traffic",
+        440
+      ],
+      [
+        "body-used",
+        441
+      ],
+      [
+        "vehicle",
+        441
+      ],
+      [
+        "nightline-4",
+        486
+      ],
+      [
+        "nightline-5",
+        619
+      ],
+      [
+        "typefaces",
+        664
+      ],
+      [
+        "west-start",
+        716
+      ],
+      [
+        "perimeter",
+        757
+      ],
+      [
+        "portraits",
+        758
+      ],
+      [
+        "asphalt",
+        758
+      ]
+    ]
+  },
+  {
+    "kind": "desktop",
+    "cached": false,
+    "rateMbps": 0,
+    "run": 2,
+    "reference35": false,
+    "active": 549,
+    "painted": 562,
+    "fcp": 56,
+    "net": {
+      "path": "",
+      "duration": 424,
+      "start": 0,
+      "finish": 4,
+      "transferred": 28991,
+      "encoded": 28691
+    },
+    "requests": [
+      {
+        "path": "engine-fdec28161d63.js",
+        "duration": 18,
+        "start": 7,
+        "finish": 25,
+        "transferred": 63995,
+        "encoded": 63695
+      },
+      {
+        "path": "chunk-RDQVKA6J.js",
+        "duration": 13,
+        "start": 7,
+        "finish": 20,
+        "transferred": 61621,
+        "encoded": 61321
+      },
+      {
+        "path": "chunk-OD4TGGTG.js",
+        "duration": 16,
+        "start": 7,
+        "finish": 23,
+        "transferred": 52954,
+        "encoded": 52654
+      },
+      {
+        "path": "device-f21ce7f537d6.js",
+        "duration": 24,
+        "start": 7,
+        "finish": 30,
+        "transferred": 79032,
+        "encoded": 78732
+      },
+      {
+        "path": "chunk-KQMFXM7W.js",
+        "duration": 11,
+        "start": 7,
+        "finish": 18,
+        "transferred": 1215,
+        "encoded": 915
+      },
+      {
+        "path": "chunk-54Y3D2OD.js",
+        "duration": 11,
+        "start": 7,
+        "finish": 18,
+        "transferred": 509,
+        "encoded": 209
+      },
+      {
+        "path": "chunk-FQHHF6NC.js",
+        "duration": 15,
+        "start": 7,
+        "finish": 21,
+        "transferred": 3825,
+        "encoded": 3525
+      },
+      {
+        "path": "chunk-ESC5ABED.js",
+        "duration": 17,
+        "start": 7,
+        "finish": 23,
+        "transferred": 3641,
+        "encoded": 3341
+      },
+      {
+        "path": "chunk-WCQW3J27.js",
+        "duration": 18,
+        "start": 7,
+        "finish": 25,
+        "transferred": 15821,
+        "encoded": 15521
+      },
+      {
+        "path": "chunk-23PWMNO2.js",
+        "duration": 20,
+        "start": 7,
+        "finish": 27,
+        "transferred": 3601,
+        "encoded": 3301
+      },
+      {
+        "path": "chunk-VCEACQ7W.js",
+        "duration": 20,
+        "start": 7,
+        "finish": 27,
+        "transferred": 2364,
+        "encoded": 2064
+      },
+      {
+        "path": "chunk-PNL74LOJ.js",
+        "duration": 23,
+        "start": 7,
+        "finish": 30,
+        "transferred": 31809,
+        "encoded": 31509
+      },
+      {
+        "path": "chunk-YVPOBL6S.js",
+        "duration": 23,
+        "start": 7,
+        "finish": 30,
+        "transferred": 14354,
+        "encoded": 14054
+      },
+      {
+        "path": "chunk-O5B2TOWG.js",
+        "duration": 24,
+        "start": 7,
+        "finish": 31,
+        "transferred": 23897,
+        "encoded": 23597
+      },
+      {
+        "path": "game.js",
+        "duration": 27,
+        "start": 7,
+        "finish": 34,
+        "transferred": 62449,
+        "encoded": 62149
+      },
+      {
+        "path": "crew-kit-P6BZYURR.js",
+        "duration": 38,
+        "start": 561,
+        "finish": 599,
+        "transferred": 141359,
+        "encoded": 141059
+      },
+      {
+        "path": "west.json",
+        "duration": 4,
+        "start": 561,
+        "finish": 565,
+        "transferred": 35617,
+        "encoded": 35317
+      },
+      {
+        "path": "asphalt.jpg",
+        "duration": 4,
+        "start": 613,
+        "finish": 617,
+        "transferred": 732007,
+        "encoded": 731707
+      },
+      {
+        "path": "skyline.json",
+        "duration": 4,
+        "start": 613,
+        "finish": 617,
+        "transferred": 40515,
+        "encoded": 40215
+      },
+      {
+        "path": "cast.jpg",
+        "duration": 4,
+        "start": 613,
+        "finish": 617,
+        "transferred": 779858,
+        "encoded": 779558
+      },
+      {
+        "path": "initial.woff2",
+        "duration": 8,
+        "start": 671,
+        "finish": 679,
+        "transferred": 62672,
+        "encoded": 62372
+      },
+      {
+        "path": "extra.woff2",
+        "duration": 6,
+        "start": 673,
+        "finish": 679,
+        "transferred": 123804,
+        "encoded": 123504
+      }
+    ],
+    "critical": 440,
+    "long": [
+      [
+        55,
+        159
+      ],
+      [
+        217,
+        115
+      ],
+      [
+        359,
+        64
+      ],
+      [
+        426,
+        124
+      ],
+      [
+        617,
+        57
+      ]
+    ],
+    "marks": [
+      [
+        "survey-read",
+        55
+      ],
+      [
+        "body-start",
+        61
+      ],
+      [
+        "body-ready",
+        153
+      ],
+      [
+        "context",
+        162
+      ],
+      [
+        "paint-begin",
+        162
+      ],
+      [
+        "paint-sent",
+        180
+      ],
+      [
+        "cast-start",
+        180
+      ],
+      [
+        "cast-cars",
+        203
+      ],
+      [
+        "cast-ready",
+        215
+      ],
+      [
+        "town-start",
+        249
+      ],
+      [
+        "town-ready",
+        332
+      ],
+      [
+        "nightline-2",
+        368
+      ],
+      [
+        "nightline-3",
+        370
+      ],
+      [
+        "prime-begin",
+        370
+      ],
+      [
+        "prime-sent",
+        387
+      ],
+      [
+        "traffic",
+        402
+      ],
+      [
+        "body-used",
+        403
+      ],
+      [
+        "vehicle",
+        404
+      ],
+      [
+        "nightline-4",
+        421
+      ],
+      [
+        "nightline-5",
+        548
+      ],
+      [
+        "west-start",
+        575
+      ],
+      [
+        "typefaces",
+        612
+      ],
+      [
+        "portraits",
+        675
+      ],
+      [
+        "asphalt",
+        675
+      ],
+      [
+        "perimeter",
+        703
+      ],
+      [
+        "west-ready",
+        805
+      ]
+    ]
+  },
+  {
+    "kind": "offline",
+    "cached": false,
+    "rateMbps": 0,
+    "run": 2,
+    "reference35": true,
+    "active": 723,
+    "painted": 754,
+    "fcp": 72,
+    "net": {
+      "path": "Nightline.html",
+      "duration": 730,
+      "start": 0,
+      "finish": 93,
+      "transferred": 8587119,
+      "encoded": 8586819
+    },
+    "requests": [],
+    "critical": 8386,
+    "long": [
+      [
+        122,
+        434
+      ],
+      [
+        592,
+        133
+      ],
+      [
+        834,
+        51
+      ]
+    ],
+    "marks": [
+      [
+        "nightline-2",
+        218
+      ],
+      [
+        "context",
+        227
+      ],
+      [
+        "town-start",
+        229
+      ],
+      [
+        "town-ready",
+        348
+      ],
+      [
+        "nightline-3",
+        349
+      ],
+      [
+        "prime-begin",
+        350
+      ],
+      [
+        "prime-sent",
+        369
+      ],
+      [
+        "traffic",
+        424
+      ],
+      [
+        "vehicle",
+        510
+      ],
+      [
+        "paint-begin",
+        510
+      ],
+      [
+        "paint-sent",
+        523
+      ],
+      [
+        "nightline-4",
+        556
+      ],
+      [
+        "nightline-5",
+        723
+      ],
+      [
+        "asphalt",
+        775
+      ],
+      [
+        "portraits",
+        780
+      ]
+    ]
+  },
+  {
+    "kind": "offline",
+    "cached": false,
+    "rateMbps": 0,
+    "run": 2,
+    "reference35": false,
+    "active": 694,
+    "painted": 730,
+    "fcp": 52,
+    "net": {
+      "path": "Nightline.html",
+      "duration": 703,
+      "start": 0,
+      "finish": 81,
+      "transferred": 8618744,
+      "encoded": 8618444
+    },
+    "requests": [],
+    "critical": 8417,
+    "long": [
+      [
+        106,
+        426
+      ],
+      [
+        533,
+        163
+      ],
+      [
+        827,
+        60
+      ]
+    ],
+    "marks": [
+      [
+        "nightline-2",
+        203
+      ],
+      [
+        "context",
+        212
+      ],
+      [
+        "town-start",
+        213
+      ],
+      [
+        "town-ready",
+        327
+      ],
+      [
+        "nightline-3",
+        327
+      ],
+      [
+        "prime-begin",
+        328
+      ],
+      [
+        "prime-sent",
+        347
+      ],
+      [
+        "traffic",
+        399
+      ],
+      [
+        "vehicle",
+        483
+      ],
+      [
+        "paint-begin",
+        483
+      ],
+      [
+        "paint-sent",
+        497
+      ],
+      [
+        "nightline-4",
+        533
+      ],
+      [
+        "nightline-5",
+        693
+      ],
+      [
+        "asphalt",
+        754
+      ],
+      [
+        "portraits",
+        760
+      ]
+    ]
+  }
+]

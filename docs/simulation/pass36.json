@@ -1,0 +1,896 @@
+[
+  {
+    "w": 1400,
+    "h": 900,
+    "touch": false,
+    "live": false,
+    "file": false,
+    "packed": false,
+    "errors": [],
+    "before": {
+      "width": 1400,
+      "poster": [
+        150,
+        650,
+        135,
+        760,
+        500,
+        625
+      ],
+      "go": [
+        1148,
+        1250,
+        22,
+        66,
+        102,
+        44
+      ],
+      "option": [
+        1013,
+        1059,
+        449,
+        497,
+        46,
+        48
+      ],
+      "copy": [
+        795,
+        1035,
+        665,
+        722,
+        240,
+        57
+      ],
+      "save": [
+        1045,
+        1250,
+        665,
+        722,
+        205,
+        57
+      ]
+    },
+    "url": "https://shko241125.github.io/teheran-road/play/?ride=gt&paint=4&weather=sunset",
+    "after": {
+      "width": 1400,
+      "poster": [
+        150,
+        650,
+        135,
+        760,
+        500,
+        625
+      ],
+      "go": [
+        1148,
+        1250,
+        22,
+        66,
+        102,
+        44
+      ],
+      "option": [
+        1013,
+        1059,
+        449,
+        497,
+        46,
+        48
+      ],
+      "copy": [
+        795,
+        1035,
+        665,
+        722,
+        240,
+        57
+      ],
+      "save": [
+        1045,
+        1250,
+        665,
+        722,
+        205,
+        57
+      ]
+    },
+    "screenQR": "https://shko241125.github.io/teheran-road/play/?ride=gt&paint=4&weather=sunset",
+    "bytes": 245294,
+    "spawn": [
+      0,
+      11723312,
+      1,
+      1,
+      2,
+      [
+        0
+      ]
+    ],
+    "preserved": true,
+    "chosen": 1
+  },
+  {
+    "w": 390,
+    "h": 844,
+    "touch": true,
+    "live": false,
+    "file": false,
+    "packed": false,
+    "errors": [],
+    "before": {
+      "width": 390,
+      "poster": [
+        64,
+        326,
+        113,
+        440,
+        262,
+        327
+      ],
+      "go": [
+        289,
+        373,
+        5,
+        49,
+        84,
+        44
+      ],
+      "option": [
+        169,
+        211,
+        536,
+        581,
+        42,
+        45
+      ],
+      "copy": [
+        16,
+        205,
+        700,
+        750,
+        189,
+        50
+      ],
+      "save": [
+        213,
+        374,
+        700,
+        750,
+        161,
+        50
+      ]
+    },
+    "url": "https://shko241125.github.io/teheran-road/play/?ride=moa&paint=3&weather=shower&lite=1",
+    "after": {
+      "width": 390,
+      "poster": [
+        64,
+        326,
+        113,
+        440,
+        262,
+        327
+      ],
+      "go": [
+        289,
+        373,
+        5,
+        49,
+        84,
+        44
+      ],
+      "option": [
+        169,
+        211,
+        556,
+        601,
+        42,
+        45
+      ],
+      "copy": [
+        16,
+        205,
+        720,
+        770,
+        189,
+        50
+      ],
+      "save": [
+        213,
+        374,
+        720,
+        770,
+        161,
+        50
+      ]
+    },
+    "bytes": 237666,
+    "spawn": [
+      1,
+      9989597,
+      2,
+      3,
+      0,
+      [
+        1
+      ]
+    ],
+    "preserved": true,
+    "chosen": 2
+  },
+  {
+    "w": 320,
+    "h": 568,
+    "touch": true,
+    "live": false,
+    "file": false,
+    "packed": false,
+    "errors": [],
+    "before": {
+      "width": 320,
+      "poster": [
+        75,
+        245,
+        87,
+        300,
+        170,
+        213
+      ],
+      "go": [
+        219,
+        303,
+        0,
+        44,
+        84,
+        44
+      ],
+      "option": [
+        124,
+        161,
+        357,
+        402,
+        37,
+        45
+      ],
+      "copy": [
+        16,
+        167,
+        498,
+        544,
+        151,
+        46
+      ],
+      "save": [
+        175,
+        304,
+        498,
+        544,
+        129,
+        46
+      ]
+    },
+    "url": "https://shko241125.github.io/teheran-road/play/?ride=seolho&paint=4&weather=sunset",
+    "after": {
+      "width": 320,
+      "poster": [
+        75,
+        245,
+        87,
+        300,
+        170,
+        213
+      ],
+      "go": [
+        219,
+        303,
+        0,
+        44,
+        84,
+        44
+      ],
+      "option": [
+        124,
+        161,
+        357,
+        402,
+        37,
+        45
+      ],
+      "copy": [
+        16,
+        167,
+        498,
+        544,
+        151,
+        46
+      ],
+      "save": [
+        175,
+        304,
+        498,
+        544,
+        129,
+        46
+      ]
+    },
+    "bytes": 245867
+  },
+  {
+    "w": 568,
+    "h": 320,
+    "touch": true,
+    "live": false,
+    "file": false,
+    "packed": false,
+    "errors": [],
+    "before": {
+      "width": 568,
+      "poster": [
+        24,
+        232,
+        55,
+        315,
+        208,
+        260
+      ],
+      "go": [
+        471,
+        555,
+        0,
+        44,
+        84,
+        44
+      ],
+      "option": [
+        371,
+        409,
+        105,
+        145,
+        38,
+        40
+      ],
+      "copy": [
+        262,
+        417,
+        238,
+        280,
+        155,
+        42
+      ],
+      "save": [
+        423,
+        556,
+        238,
+        280,
+        133,
+        42
+      ]
+    },
+    "url": "https://shko241125.github.io/teheran-road/play/?ride=moa&paint=1&weather=shower&lite=1",
+    "after": {
+      "width": 568,
+      "poster": [
+        24,
+        232,
+        55,
+        315,
+        208,
+        260
+      ],
+      "go": [
+        471,
+        555,
+        0,
+        44,
+        84,
+        44
+      ],
+      "option": [
+        371,
+        409,
+        105,
+        145,
+        38,
+        40
+      ],
+      "copy": [
+        262,
+        417,
+        238,
+        280,
+        155,
+        42
+      ],
+      "save": [
+        423,
+        556,
+        238,
+        280,
+        133,
+        42
+      ]
+    },
+    "bytes": 238934,
+    "spawn": [
+      1,
+      16403778,
+      2,
+      3,
+      0,
+      [
+        1
+      ]
+    ],
+    "preserved": true,
+    "chosen": 2
+  },
+  {
+    "w": 844,
+    "h": 390,
+    "touch": true,
+    "live": false,
+    "file": false,
+    "packed": false,
+    "errors": [],
+    "before": {
+      "width": 844,
+      "poster": [
+        80,
+        333,
+        55,
+        372,
+        254,
+        317
+      ],
+      "go": [
+        743,
+        832,
+        0,
+        44,
+        89,
+        44
+      ],
+      "option": [
+        647,
+        685,
+        134,
+        174,
+        38,
+        40
+      ],
+      "copy": [
+        419,
+        638,
+        267,
+        309,
+        219,
+        42
+      ],
+      "save": [
+        644,
+        832,
+        267,
+        309,
+        188,
+        42
+      ]
+    },
+    "url": "https://shko241125.github.io/teheran-road/play/?ride=seolho&paint=2&weather=shower",
+    "after": {
+      "width": 844,
+      "poster": [
+        80,
+        333,
+        55,
+        372,
+        254,
+        317
+      ],
+      "go": [
+        743,
+        832,
+        0,
+        44,
+        89,
+        44
+      ],
+      "option": [
+        647,
+        685,
+        134,
+        174,
+        38,
+        40
+      ],
+      "copy": [
+        419,
+        638,
+        267,
+        309,
+        219,
+        42
+      ],
+      "save": [
+        644,
+        832,
+        267,
+        309,
+        188,
+        42
+      ]
+    },
+    "bytes": 245010
+  },
+  {
+    "w": 768,
+    "h": 1024,
+    "touch": true,
+    "live": false,
+    "file": false,
+    "packed": true,
+    "errors": [],
+    "before": {
+      "width": 768,
+      "poster": [
+        22,
+        368,
+        176,
+        609,
+        346,
+        433
+      ],
+      "go": [
+        644,
+        746,
+        13,
+        57,
+        102,
+        44
+      ],
+      "option": [
+        541,
+        583,
+        408,
+        456,
+        42,
+        48
+      ],
+      "copy": [
+        400,
+        581,
+        601,
+        658,
+        181,
+        57
+      ],
+      "save": [
+        591,
+        746,
+        601,
+        658,
+        155,
+        57
+      ]
+    },
+    "url": "https://shko241125.github.io/teheran-road/play/?ride=gt&paint=1&weather=sunset&lite=1",
+    "after": {
+      "width": 768,
+      "poster": [
+        22,
+        368,
+        176,
+        609,
+        346,
+        433
+      ],
+      "go": [
+        644,
+        746,
+        13,
+        57,
+        102,
+        44
+      ],
+      "option": [
+        541,
+        583,
+        408,
+        456,
+        42,
+        48
+      ],
+      "copy": [
+        400,
+        581,
+        601,
+        658,
+        181,
+        57
+      ],
+      "save": [
+        591,
+        746,
+        601,
+        658,
+        155,
+        57
+      ]
+    },
+    "bytes": 238487,
+    "spawn": [
+      0,
+      2303057,
+      1,
+      1,
+      0,
+      [
+        0
+      ]
+    ],
+    "preserved": true,
+    "chosen": 1
+  },
+  {
+    "w": 360,
+    "h": 740,
+    "touch": true,
+    "live": false,
+    "file": false,
+    "packed": false,
+    "errors": [],
+    "before": {
+      "width": 360,
+      "poster": [
+        69,
+        291,
+        96,
+        373,
+        222,
+        278
+      ],
+      "go": [
+        259,
+        343,
+        2,
+        46,
+        84,
+        44
+      ],
+      "option": [
+        154,
+        193,
+        476,
+        521,
+        39,
+        45
+      ],
+      "copy": [
+        16,
+        188,
+        627,
+        677,
+        172,
+        50
+      ],
+      "save": [
+        196,
+        344,
+        627,
+        677,
+        148,
+        50
+      ]
+    },
+    "url": "https://shko241125.github.io/teheran-road/play/?ride=moa&paint=0&weather=shower",
+    "after": {
+      "width": 360,
+      "poster": [
+        69,
+        291,
+        96,
+        373,
+        222,
+        278
+      ],
+      "go": [
+        259,
+        343,
+        2,
+        46,
+        84,
+        44
+      ],
+      "option": [
+        154,
+        193,
+        476,
+        521,
+        39,
+        45
+      ],
+      "copy": [
+        16,
+        188,
+        627,
+        677,
+        172,
+        50
+      ],
+      "save": [
+        196,
+        344,
+        627,
+        677,
+        148,
+        50
+      ]
+    },
+    "bytes": 237191
+  },
+  {
+    "w": 1360,
+    "h": 768,
+    "touch": false,
+    "live": false,
+    "file": true,
+    "packed": false,
+    "errors": [],
+    "before": {
+      "width": 1360,
+      "poster": [
+        130,
+        630,
+        128,
+        753,
+        500,
+        625
+      ],
+      "go": [
+        1128,
+        1230,
+        22,
+        66,
+        102,
+        44
+      ],
+      "option": [
+        993,
+        1039,
+        442,
+        490,
+        46,
+        48
+      ],
+      "copy": [
+        775,
+        1015,
+        658,
+        715,
+        240,
+        57
+      ],
+      "save": [
+        1025,
+        1230,
+        658,
+        715,
+        205,
+        57
+      ]
+    },
+    "url": "https://shko241125.github.io/teheran-road/play/?ride=seolho&paint=3&weather=shower&lite=1",
+    "after": {
+      "width": 1360,
+      "poster": [
+        130,
+        630,
+        128,
+        753,
+        500,
+        625
+      ],
+      "go": [
+        1128,
+        1230,
+        22,
+        66,
+        102,
+        44
+      ],
+      "option": [
+        993,
+        1039,
+        442,
+        490,
+        46,
+        48
+      ],
+      "copy": [
+        775,
+        1015,
+        658,
+        715,
+        240,
+        57
+      ],
+      "save": [
+        1025,
+        1230,
+        658,
+        715,
+        205,
+        57
+      ]
+    },
+    "screenQR": "https://shko241125.github.io/teheran-road/play/?ride=seolho&paint=3&weather=shower&lite=1",
+    "localOriginal": [
+      1080,
+      1350
+    ]
+  },
+  {
+    "records": [
+      "gt-sunset-0",
+      "gt-sunset-0-lite",
+      "gt-shower-0",
+      "gt-shower-0-lite",
+      "gt-sunset-1",
+      "gt-sunset-1-lite",
+      "gt-shower-1",
+      "gt-shower-1-lite",
+      "gt-sunset-2",
+      "gt-sunset-2-lite",
+      "gt-shower-2",
+      "gt-shower-2-lite",
+      "gt-sunset-3",
+      "gt-sunset-3-lite",
+      "gt-shower-3",
+      "gt-shower-3-lite",
+      "gt-sunset-4",
+      "gt-sunset-4-lite",
+      "gt-shower-4",
+      "gt-shower-4-lite",
+      "moa-sunset-0",
+      "moa-sunset-0-lite",
+      "moa-shower-0",
+      "moa-shower-0-lite",
+      "moa-sunset-1",
+      "moa-sunset-1-lite",
+      "moa-shower-1",
+      "moa-shower-1-lite",
+      "moa-sunset-2",
+      "moa-sunset-2-lite",
+      "moa-shower-2",
+      "moa-shower-2-lite",
+      "moa-sunset-3",
+      "moa-sunset-3-lite",
+      "moa-shower-3",
+      "moa-shower-3-lite",
+      "moa-sunset-4",
+      "moa-sunset-4-lite",
+      "moa-shower-4",
+      "moa-shower-4-lite",
+      "seolho-sunset-0",
+      "seolho-sunset-0-lite",
+      "seolho-shower-0",
+      "seolho-shower-0-lite",
+      "seolho-sunset-1",
+      "seolho-sunset-1-lite",
+      "seolho-shower-1",
+      "seolho-shower-1-lite",
+      "seolho-sunset-2",
+      "seolho-sunset-2-lite",
+      "seolho-shower-2",
+      "seolho-shower-2-lite",
+      "seolho-sunset-3",
+      "seolho-sunset-3-lite",
+      "seolho-shower-3",
+      "seolho-shower-3-lite",
+      "seolho-sunset-4",
+      "seolho-sunset-4-lite",
+      "seolho-shower-4",
+      "seolho-shower-4-lite"
+    ],
+    "issues": []
+  }
+]

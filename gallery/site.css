@@ -715,14 +715,17 @@ dialog .compare img {
   object-fit: contain;
 }
 
+#paceGuide[hidden],
 #gardenGuide[hidden],
 #sceneLink[hidden] {
   display: none;
 }
 #sceneLink,
+#paceGuide,
 #gardenGuide {
   margin: 12px 16px 0 0;
 }
+#paceGuide,
 #gardenGuide {
   color: var(--blue);
 }
