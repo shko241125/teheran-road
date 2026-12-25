@@ -107,6 +107,16 @@ export function glazing(g, id, chart, paint, roof = paint) {
         9
       )
     }
+    for (const q of [0, 1]) {
+      const [px, py, pz] = ceiling(s, q)
+      const path = run(0.923, 1, 5, (v) => pane(!!q, s, v)).map(([x, y, z], i) => [
+        x + s * (0.019 - (0.019 * i) / 5),
+        y + 0.018 - (0.018 * i) / 5,
+        z,
+      ])
+      path.push(...run(0.025, 0.092, 4, (v) => ceiling(s, q ? 1 - v : v)))
+      cord(g, path, q ? 0.037 : 0.034, roof, 13, 9)
+    }
     const joint = (v) => mix(id ? 0.46 : 0.674, id ? 0.329 : 0.748, v)
     patch(g, seal, 5, 17, (u, v) => {
       const p = flank(s, joint(v) + (u - 0.5) * (id ? 0.048 : 0.031), v)

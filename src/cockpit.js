@@ -1,3 +1,5 @@
+import { consoleDetails } from './console.js'
+import { seatedDriver, dressedSleeves } from './occupant.js'
 import { createSleeves } from './sleeves.js'
 import * as T from 'three'
 import { mesh, box, bar, oval, material, unlit, rubber, charcoal, chrome, trim, bake } from './models.js'
@@ -187,18 +189,26 @@ export function cockpit(parent, id) {
       )
     box(g, x + s * 0.136, y - 0.054, -0.462, 0.084, 0.022, 0.02, leather, 0.009)
   }
+  consoleDetails(g, id, x, y, accent)
   const hands = gloves(wheel)
   const sleeves = createSleeves(g, tilt, wheel, x, y)
   bake(wheel)
   // The cabin display and wheel remain separate from the static tub.
   bake(g)
+  let streetDriver
   let last = -1,
     lastMap = '',
     elapsed = 0
   return (v, turn, dt, boost, inside, charge = 50, state) => {
-    hands.visible = inside
+    const occupied = !!state && !state.walk
+    if (occupied && !inside && !streetDriver) streetDriver = seatedDriver(g, drivingPosition(id))
+    if (streetDriver) {
+      streetDriver.torso.visible = occupied && !inside
+      if (streetDriver.torso.visible) streetDriver.update(dt, turn, v, state.helmet !== false)
+    }
+    hands.visible = inside || occupied
     wheel.rotation.z += (-clamp(turn, -1, 1) * 1.204 - wheel.rotation.z) * (1 - Math.exp(-dt * 18))
-    sleeves(inside)
+    sleeves(inside || occupied)
     elapsed += dt
     if (inside && state && elapsed >= 1 / 8) {
       elapsed = 0
@@ -231,4 +241,36 @@ export function cockpit(parent, id) {
 }
 function brushed() {
   return 0x778190
+}
+
+function drivingPosition(id) {
+  return new T.Vector3(seatCentre(id), id ? 1.334 : 1.113, 0.148)
+}
+// The showroom is an independent copy. Its steering and gear preview
+// must not steer the parked car, nor leave the player's camera inside it.
+export function withDriver(preview, id) {
+  const g = preview.getObjectByName('cabin')
+  const wheel = g.getObjectByName('steering')
+  const grip = g.getObjectByName('grip')
+  g.getObjectByName('driver arms')?.removeFromParent()
+  g.getObjectByName('driver street')?.removeFromParent()
+  const driver = seatedDriver(g, drivingPosition(id), true)
+  const sleeves = dressedSleeves(driver.arms, driver.torso, wheel.parent, wheel)
+  const links = new T.Group()
+  links.name = 'driver arms'
+  links.add(...driver.arms.flatMap((a) => [a.shoulder, a.elbow]))
+  links.position.y = -0.644
+  driver.torso.add(links)
+  let t = 0
+  return (visible, dt, helmet, motion) => {
+    grip.visible = driver.torso.visible = visible
+    if (visible) {
+      t += dt
+      const steer = motion ? 0.485 * Math.sin(t * 1.32) : 0
+      wheel.rotation.z = -steer * 1.204
+      driver.update(dt, steer, 0, helmet)
+    } else wheel.rotation.z = 0
+    links.visible = visible
+    if (visible) sleeves()
+  }
 }

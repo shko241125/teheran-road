@@ -2,7 +2,7 @@
   {
     "knuckles": 4,
     "brakes": 4,
-    "triangles": 186841,
+    "triangles": 213153,
     "materials": [
       "MeshPhongMaterial",
       "MeshPhysicalMaterial",
@@ -13,7 +13,7 @@
   {
     "knuckles": 4,
     "brakes": 4,
-    "triangles": 187672,
+    "triangles": 207316,
     "materials": [
       "MeshPhongMaterial",
       "MeshBasicMaterial",

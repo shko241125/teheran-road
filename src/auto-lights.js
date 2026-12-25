@@ -1,9 +1,11 @@
+import { lightBars } from './light-bars.js'
 import * as T from 'three'
 import { box } from './models.js'
 
 // The three independently lit parts remain separate after the rest of the
 // fascia is batched. Timers keep a lane-change tap visible after centring.
 export function runningLights(parent, id) {
+  const animate = lightBars(parent, id)
   const mat = (color) => new T.MeshBasicMaterial({ color })
   const backing = mat(0x35424f),
     left = mat(0x79291a),
@@ -14,11 +16,11 @@ export function runningLights(parent, id) {
     const indicator = s < 0 ? left : right
     if (id) {
       box(parent, s * 0.589, 0.376, 1.915, 0.089, 0.027, 0.027, backing, 0.011)
-      box(parent, s * 0.736, 0.641, 1.949, 0.131, 0.025, 0.018, indicator, 0.008)
+      box(parent, s * 0.736, 0.641, 1.949, 0.146, 0.027, 0.018, 0x35191d, 0.008)
       box(parent, s * 0.691, 0.39, -1.917, 0.107, 0.018, 0.017, indicator, 0.007)
     } else {
       box(parent, s * 0.471, 0.539, 2.365, 0.116, 0.021, 0.016, backing, 0.006)
-      box(parent, s * 0.735, 0.659, 2.374, 0.281, 0.017, 0.017, indicator, 0.007)
+      box(parent, s * 0.735, 0.659, 2.374, 0.336, 0.018, 0.017, 0x35191d, 0.007)
       box(parent, s * 0.765, 0.218, -2.417, 0.152, 0.016, 0.016, indicator, 0.006)
     }
     box(
@@ -47,6 +49,7 @@ export function runningLights(parent, id) {
       if (signal <= 0.41) signal += 0.68
     }
     const lit = signal > 0 && (!motion || (1.41 - signal) % 0.68 < 0.362)
+    animate(side, signal > 0 ? 1.41 - signal : -1, !motion)
     signal = Math.max(0, signal - dt)
     for (let k = 0; k < 2; k++) indicators[k].color.setHex(lit && 2 * k - 1 === side ? 0xffb222 : 0x652513)
     backing.color.setHex(speed < -0.36 ? 0xd5ffff : 0x34414d)

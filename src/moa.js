@@ -205,6 +205,30 @@ function hatch(g, paint, roof) {
     pulses.at(-1).name = 'exhaust'
     box(g, s * 0.511, 0.22, 1.953, 0.167, 0.036, 0.026, 0x246275, 0.011)
   }
+  // Separate bumper vents, towing cover, rear fog cells and tailgate jamb.
+  for (const s of [-1, 1]) {
+    box(g, s * 0.635, 0.247, 1.945, 0.203, 0.073, 0.051, 0x222835, 0.015)
+    for (let i = 0; i < 6; i++) {
+      box(g, s * (0.566 + i * 0.026), 0.245, 1.971, 0.013, 0.037, 0.007, 0x9a303c)
+      box(g, s * (0.566 + i * 0.026), 0.255, 1.976, 0.009, 0.006, 0.004, guide)
+    }
+    for (let i = 0; i < 4; i++)
+      box(g, s * (0.154 + i * 0.101), 0.155, 1.912, 0.013, 0.065, 0.149, graphite, 0.004).rotation.x =
+        -0.164
+    oval(g, s * 0.533, 0.377, 1.913, 0.019, 0.019, 0.008, graphite)
+    oval(g, s * 0.533, 0.377, 1.921, 0.013, 0.013, 0.004, 0x6caaa5)
+    cord(
+      g,
+      run(0.37, 0.737, 16, (y) => curve(s * 0.576, y, 0.012)),
+      0.0032,
+      graphite,
+      20,
+      5
+    )
+    box(g, s * 0.146, 0.476, 1.947, 0.052, 0.008, 0.016, 0xadbac4)
+  }
+  box(g, 0, 0.201, 1.96, 0.367, 0.019, 0.008, 0x1c2931)
+  for (let i = -5; i <= 5; i++) box(g, i * 0.029, 0.2, 1.966, 0.018, 0.008, 0.006, 0x76ada6)
   // Rain rail and upper hatch spoiler.
   box(g, 0, 1.527, 1.54, 1.499, 0.066, 0.31, graphite, 0.031)
   box(g, 0, 1.562, 1.548, 1.529, 0.059, 0.366, roof, 0.029)

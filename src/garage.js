@@ -1,3 +1,4 @@
+import { withDriver, seatCentre } from './cockpit.js'
 import { dodgeFrame, evadeTicks } from './sidestep.js'
 import { radioCue } from './eye-motion.js'
 import * as T from 'three'
@@ -174,14 +175,15 @@ export function createGarage(renderer, game, getVehicle, onFinish) {
     drag = null,
     start = 0
   const area = $('turntable')
+  let driving
   let carView = 0
   const carCams = [...$('carView').children]
   const wheelPoint = new T.Vector3(),
     upAxis = new T.Vector3(0, 1, 0)
   function carFraming(i) {
     carView = i
-    spin = [0.82, Math.PI - 0.288, 1.934, -0.054, 0.329][i]
-    height = [0.245, 0.157, 0.134, 0.286, 0.213][i]
+    spin = [0.82, Math.PI - 0.288, 1.934, -0.054, 0.329, 2.115][i]
+    height = [0.245, 0.157, 0.134, 0.286, 0.213, 0.089][i]
     for (const [k, b] of carCams.entries()) b.setAttribute('aria-pressed', k === i ? 'true' : 'false')
     $('dragText').textContent = i === 3 ? '드래그해서 실내 둘러보기' : '드래그해서 차량 둘러보기'
     start = performance.now()
@@ -252,10 +254,17 @@ export function createGarage(renderer, game, getVehicle, onFinish) {
       cfg = fleet[id],
       v = getVehicle(id)
     room.turntable.clear()
+    driving = null
     const preview = v.root.clone(true)
     preview.visible = true
     preview.traverse((m) => {
-      if (m.name === 'grip' || m.name === 'driver arms' || m.name === 'exhaust') m.visible = false
+      if (
+        m.name === 'driver street' ||
+        m.name === 'grip' ||
+        m.name === 'driver arms' ||
+        m.name === 'exhaust'
+      )
+        m.visible = false
       if (['steering', 'knuckle', 'rolling', 'coach'].includes(m.name)) m.rotation.set(0, 0, 0)
       if (m.name === 'wiper') m.rotation.z = 0.051
       if (m.name === 'active spoiler') {
@@ -389,6 +398,10 @@ export function createGarage(renderer, game, getVehicle, onFinish) {
     const aspect = rect.width / rect.height
     const { camera, turntable, shadow } = room
     camera.aspect = aspect
+    const focus = !crew && carView === 5
+    room.scene.userData.occupant = focus
+    if (focus && !driving) driving = withDriver(turntable.children[0], selected)
+    if (!crew && driving) driving(focus, dt, helmet, motion)
     if (crew) {
       const d = [3.67, 1.589, 0.884, 1.143, 1.204][frameIndex],
         up = [pace === 3 ? 1.052 : 0.877, 1.322, 1.566, 1.566, 1.573][frameIndex]
@@ -428,6 +441,14 @@ export function createGarage(renderer, game, getVehicle, onFinish) {
         0,
         travel
       )
+    } else if (focus) {
+      const d = 2.43
+      wheelPoint.set(seatCentre(selected), selected ? 1.235 : 1.044, 0.017).applyAxisAngle(upAxis, spin)
+      camera.position.copy(wheelPoint)
+      camera.position.z += d * Math.cos(height)
+      camera.position.y += d * Math.sin(height)
+      camera.fov = (Math.atan(Math.max(0.31, 0.398 / aspect) / d) * 360) / Math.PI
+      camera.lookAt(wheelPoint)
     } else if (carView === 3) {
       camera.fov = clamp((Math.atan(1.228 / aspect) * 360) / Math.PI, 62, 94)
       camera.position.set(-0.071, selected ? 1.368 : 1.17, 0.303)

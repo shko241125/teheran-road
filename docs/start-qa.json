@@ -2,6 +2,7 @@
   "version": "159.0.8154.113",
   "timing": [],
   "checks": [
+    "Early visibility change, low quality, direct H and lazy first exit",
     "Measured startup through first interactive render and verified cockpit input"
   ],
   "result": [],

@@ -1,3 +1,4 @@
+import { occupantQA } from './occupant-qa.mjs'
 import { dodgeQA } from './dodge-qa.mjs'
 import { echoQA } from './echo-qa.mjs'
 import { skyQA } from './sky-qa.mjs'
@@ -11,6 +12,7 @@ import { stillQA } from './stills.mjs'
 import { showcaseQA, onlineQA } from './showcase-qa.mjs'
 import { startQA } from './start-qa.mjs'
 const suites = {
+  occupant: occupantQA,
   dodge: dodgeQA,
   start: startQA,
   showcase: showcaseQA,
@@ -218,6 +220,7 @@ try {
     await strideQA(suite)
     await dodgeQA(suite)
     await chassisQA(suite)
+    await occupantQA(suite)
     {
       const p = await open(1440, 900)
       await snap(p, 'desktop')

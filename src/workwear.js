@@ -13,7 +13,8 @@ const graphite = 0x242636,
 const signpow = (v, p) => Math.sign(v) * Math.pow(Math.abs(v), p)
 const unit = 0.001398
 let fabric
-const lime = unlit(0x74fff7)
+let statusLED
+const lime = () => (statusLED ??= unlit(0x74fff7))
 export function pivot(parent, x = 0, y = 0, z = 0) {
   const g = new T.Group()
   parent.add(g)
@@ -416,7 +417,7 @@ function chest(body) {
   box(radio, 0, 0, 0, 0.054, 0.074, 0.032, midnight, 0.009)
   box(radio, 0, 0.003, -0.016, 0.045, 0.057, 0.008, webbing, 0.004)
   for (let j = 0; j < 5; j++) box(radio, 0, -0.011 + j * 0.005, -0.021, 0.036, 0.002, 0.003, rubber)
-  box(radio, 0.011, 0.02, -0.022, 0.014, 0.003, 0.003, lime)
+  box(radio, 0.011, 0.02, -0.022, 0.014, 0.003, 0.003, lime())
   bar(radio, [-0.019, 0.016, 0.003], [-0.019, 0.064, 0.001], 0.004, midnight)
   bake(radio)
   const coil = []
@@ -439,7 +440,7 @@ function radioPack(parent) {
   box(pack, 0, 0.072, 0.11, 0.194, 0.106, 0.026, graphite, 0.012)
   box(pack, 0, -0.053, 0.11, 0.191, 0.125, 0.027, graphite, 0.012)
   tag(pack, 0, 0.064, 0.1235, 0.117, 0.051, [860, 308, 942, 344])
-  box(pack, 0, 0.099, 0.125, 0.052, 0.004, 0.004, lime, 0.001)
+  box(pack, 0, 0.099, 0.125, 0.052, 0.004, 0.004, lime(), 0.001)
   for (const side of [-1, 1]) {
     box(pack, side * 0.106, 0.012, 0.048, 0.017, 0.218, 0.113, midnight, 0.008)
     box(pack, side * 0.124, -0.018, 0.036, 0.02, 0.115, 0.043, steel, 0.006)
@@ -455,7 +456,7 @@ function radioPack(parent) {
     box(pack, -0.031, -0.065 + 0.009 * j, 0.124, 0.082, 0.004, 0.003, rubber, 0.001)
   box(pack, 0.043, -0.048, 0.126, 0.038, 0.033, 0.004, midnight, 0.002)
   for (let i = 0; i < 4; i++)
-    box(pack, 0.032 + i * 0.0074, -0.048, 0.13, 0.003, 0.017, 0.001, i > 2 ? 0xb97142 : lime)
+    box(pack, 0.032 + i * 0.0074, -0.048, 0.13, 0.003, 0.017, 0.001, i > 2 ? 0xb97142 : lime())
   bar(pack, [0.08, 0.111, 0.074], [0.1, 0.232, 0.084], 0.0044, rubber)
   bar(pack, [0.08, 0.111, 0.074], [0.087, 0.153, 0.078], 0.0094, webbing)
   bar(pack, [0.086, 0.149, 0.078], [0.087, 0.156, 0.078], 0.0096, steel)
@@ -908,4 +909,23 @@ export function suit(body, hips) {
   bake(body)
   bake(hips)
   return sides
+}
+
+// Only the parts visible above the door line are needed in the studio.
+// Keep the sleeve pivots independent to solve both arms in cabin space.
+export function drivingSuit(parent) {
+  const body = pivot(parent, 0, -0.644, 0)
+  chest(body)
+  neck(body)
+  const arms = [-1, 1].map((side) => {
+    const { shoulder, elbow, hand } = sleeve(body, side)
+    hand.removeFromParent()
+    elbow.removeFromParent()
+    body.add(elbow)
+    bake(shoulder)
+    bake(elbow)
+    return { side, shoulder, elbow }
+  })
+  bake(body)
+  return arms
 }

@@ -88,7 +88,7 @@ const layer = `
  #ifdef WINDOW_FINISH
    vec3 gl=studio*(.157+.47*glancing);
    outgoingLight=outgoingLight*.48+gl+vec3(.012,.023,.034);
-   float alpha=depotView>.5?.518:opacity;
+   float alpha=depotView>1.5?.154:depotView>.5?.518:opacity;
    diffuseColor.a=alpha<.15?.008:clamp(alpha+.416*glancing+.087*max(gl.x,gl.y),alpha,.968);
    if(moisture>.05 && panelCoords.z<-.278){
      vec2 local=vec2(panelCoords.x,(panelCoords.y-wiperMounts.z)*wiperMounts.w);
@@ -137,7 +137,7 @@ export function coachFinish(color, glazed = false) {
   }
   const depotView = { value: 0 }
   material.onBeforeRender = (_, scene) => {
-    depotView.value = scene?.userData?.depot ? 1 : 0
+    depotView.value = scene?.userData?.occupant ? 2 : scene?.userData?.depot ? 1 : 0
   }
   material.onBeforeCompile = (s) => {
     s.uniforms.depotView = depotView

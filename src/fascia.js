@@ -270,6 +270,33 @@ function haetaeRear(g, paint, lamps) {
     const edge = box(g, 0.151 * i, 0.225, 2.339, 0.018, 0.15, 0.271, 0x0e1016, 0.006)
     edge.rotation.x = -0.358
   }
+  // A recessed graphite grille with a continuous lower return, parking
+  // sensors, number plate lamps and raised facets inside the red strip.
+  for (const s of [-1, 1]) {
+    for (let i = 0; i < 30; i++) {
+      const u = 0.081 + 0.0262 * i
+      box(g, s * u, 0.782, 2.38, 0.0018, 0.014, 0.0018, 0xff9393)
+    }
+    for (const x of [0.398, 0.865]) {
+      oval(g, s * x, 0.489, 2.364, 0.018, 0.018, 0.007, 0x0f1016)
+      oval(g, s * x, 0.489, 2.37, 0.013, 0.013, 0.004, 0x66616b)
+    }
+    box(g, s * 0.151, 0.612, 2.361, 0.051, 0.009, 0.016, 0x949ea2)
+    for (let i = 0; i < 8; i++) box(g, s * (0.195 + i * 0.048), 0.311, 2.388, 0.028, 0.009, 0.008, 0x33313b)
+    for (let k = 0; k < 2; k++) {
+      const x = s * (0.674 + k * 0.143)
+      mesh(g, new T.TorusGeometry(0.049, 0.0031, 5, 26), material(0x3e3a42), x, 0.321, 2.4)
+    }
+  }
+  for (let i = -2; i <= 2; i++) box(g, 0.143 * i, 0.262, 2.381, 0.123, 0.008, 0.012, 0x242432)
+  cord(
+    g,
+    run(-1, 1, 24, (t) => [t * 0.641, 0.158 + 0.029 * t * t, 2.427 - 0.091 * t * t]),
+    0.008,
+    0x79777d,
+    29,
+    6
+  )
   plateTag(g, 0, 0.517, 2.36)
   const logo = canvasTexture(768, 88, (c) => {
     c.font = '700 61px Arial'

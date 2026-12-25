@@ -25,3 +25,13 @@
 - [기하 검사](../tests/chassis.test.mjs)는 양쪽 최대 조향을 포함한 7단계와 제동 유무를 조합한다. 네 바퀴의 각 꼭짓점과 원호 사이 표본 최소 간격은 GT가 14.9mm, 모아가 17.2mm였다. 검사한 위치는 각각 377,720개와 359,576개다. 실제 차량의 모든 하중이나 모든 중간 프레임에 대한 보증은 아니다.
 - `npm run qa -- --chassis`는 [두 차량의 조립과 유한값](simulation/chassis.json), 차고와 키보드, [터치 에뮬레이션](screens/gt-mobile-driver.jpg), 거울과 조향을 검사한다. 모아 R의 분할 램프와 보조등을 차체에 합쳐 동일 차고 측면에서 그리기 호출이 159회에서 53회로 줄었다.
 - [초기 비용 측정](simulation/graphics-chassis.json)에서 여덟 장면에서 각각 110프레임을 기록했다. 1440 × 900 주행 시 GPU 시간 중앙값은 3.981ms, 운전석 4.672ms였다. Mac의 Chrome에서 실행했으며 실제 휴대폰 처리량을 측정한 수치는 아니다.
+
+## 빌드 05 · 운전자와 실내
+
+[GT 운전자](screens/gt-pilot.jpg) · [모아 운전자](screens/moa-pilot.jpg) · [GT 레버](screens/gt-controls.jpg) · [모아 회전식 조절기](screens/moa-controls.jpg) · [GT 후면](screens/gt-rear-detail.jpg) · [모아 후면](screens/moa-rear-detail.jpg)
+
+[현대차의 후면 설계 설명](https://www1.hyundai.com/eu/en/models/ioniq5-n/design.html), [포르쉐의 차체 디자인](https://newsroom.porsche.com/christophorus/en/2019/392/taycan-design-exterior-e-mobility.html), [Epic의 자동차 재질 기술 자료](https://dev.epicgames.com/documentation/unreal-engine/automotive-materials-pack-in-unreal-engine?lang=en-US)를 검토했다. 공개 사진과 3D 렌더에서 얇은 발광부와 이를 감싸는 어두운 외곽, 반사판과 후면 범퍼의 높이 차이를 관찰했다. 외부 메시·상표·사진은 게임에 넣지 않았다.
+
+- [운전 자세](../src/occupant.js)는 해솔의 얼굴과 소매, 반사띠를 쓰고 손목이 핸들을 따라 움직일 때 양팔의 길이에 맞춰 팔꿈치 위치를 구한다. 안전띠는 왼쪽 어깨 위를 지나는 곡면이다. 차고의 운전자 탭은 유리 반사를 낮춰 조향 자세가 보이게 했다. 주행 외부 시점에서는 간단한 형태의 모델을 사용하고, 1인칭 시점은 머리와 몸통을 숨긴다. 승하차 자체는 즉시 전환한다.
+- [콘솔](../src/console.js)의 변속기, 공조 다이얼, 문 손잡이와 스위치, 발판과 페달은 관찰용 부품이다. 화면을 터치해 직접 변속하는 기능은 없다. [방향지시등](../src/light-bars.js)은 16개 또는 24개 발광부를 하나의 버퍼로 묶고 조향 방향에 맞춰 차례로 켠다. 동작 효과를 줄이면 동시에 켠다.
+- [운전자 검사](occupant-qa.json)와 [차량 검사](chassis-qa.json)에서 하차와 재탑승, 두 차의 운전석 전환과 거울, 제동 장치, 터치와 키보드를 확인했다. [시작 측정](simulation/start-with-driver.json)에서 8Mbps를 적용한 지역 웹 실행의 초기 요청은 852KiB였다. [빌드 02의 같은 측정](simulation/start-start02.json)보다 11KiB 증가했다.

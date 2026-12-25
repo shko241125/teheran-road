@@ -44,7 +44,10 @@ export async function chassisQA({ open, snap, checks }) {
     if (touch) await page.locator('#viewBtn').tap()
     else await page.keyboard.press('v')
     await page.waitForFunction(
-      () => nightline.perspective === 0 && !nightline.vehicle.root.getObjectByName('grip').visible
+      () =>
+        nightline.perspective === 0 &&
+        nightline.vehicle.root.getObjectByName('driver street')?.visible &&
+        nightline.vehicle.root.getObjectByName('grip').visible
     )
   }
   let spin = 0.82
@@ -91,6 +94,8 @@ export async function chassisQA({ open, snap, checks }) {
     for (const [i, mode] of [
       [2, 'wheel'],
       [3, 'cabin'],
+      [4, 'rear'],
+      [5, 'occupant'],
       [0, 'entire'],
     ]) {
       await p.locator('#carView button').nth(i).click()
