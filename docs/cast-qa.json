@@ -1,0 +1,67 @@
+{
+  "version": "159.0.8154.113",
+  "timing": [],
+  "checks": [
+    {
+      "width": 1360,
+      "height": 820,
+      "offline": false,
+      "met": [
+        "han_isol",
+        "doha",
+        "ian",
+        "rival",
+        "agent",
+        "npc_office_m",
+        "npc_hoodie",
+        "npc_jogger",
+        "npc_office_f",
+        "npc_padded",
+        "npc_elder"
+      ],
+      "requests": 12
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "offline": false,
+      "met": [
+        "han_isol",
+        "doha"
+      ],
+      "requests": 2
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "offline": false,
+      "met": [
+        "han_isol",
+        "doha"
+      ],
+      "requests": 2
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "offline": false,
+      "met": [
+        "han_isol",
+        "doha"
+      ],
+      "requests": 2
+    },
+    {
+      "width": 1280,
+      "height": 800,
+      "offline": true,
+      "met": [
+        "han_isol",
+        "doha"
+      ],
+      "requests": 0
+    }
+  ],
+  "result": [],
+  "errors": []
+}

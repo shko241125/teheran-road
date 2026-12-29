@@ -1,8 +1,9 @@
+import { streetCast } from './cast.js'
 import { weather } from './weather.js'
 import { callSite } from './story-stops.js'
 import * as T from 'three'
 import { crowdShapes } from './street-cast.js'
-import { population, move, yieldTo } from './footpaths.js'
+import { move, yieldTo } from './footpaths.js'
 import { hash } from './world.js'
 import { finish } from './sky.js'
 
@@ -87,9 +88,9 @@ const shadow = new T.ShaderMaterial({
   #include <colorspace_fragment>
  }`,
 })
-export function pedestrians(scene) {
+export function pedestrians(scene, list, pool) {
   const max = 184,
-    list = population(),
+    people = streetCast(scene, list, pool),
     temp = new T.Object3D()
   const paint = new T.ShaderMaterial({ vertexShader, fragmentShader })
   function instances(geom, mat) {
@@ -114,14 +115,14 @@ export function pedestrians(scene) {
   }
   let last = 0
   return (game, t, quality) => {
-    const stamp = t,
-      dt = Math.min(0.1, t - last)
+    const dt = t - last
     last = t
     const car = game.activeCar
     const radius = [74, 111, 155][quality],
       near = [13, 22, 32][quality]
     for (const m of groups) m.count = 0
     shade.count = 0
+    const greeting = people.start(game, dt)
     for (const a of list) {
       if (Math.abs(a.homeZ - game.z) > radius + 19 || Math.abs(a.homeX - game.x) > radius + 19) continue
       move(a, t)
@@ -135,7 +136,10 @@ export function pedestrians(scene) {
         Math.abs(a.x - callSite.x) < 2.75
       )
         continue
-      if (ds < 30 || (game.walk && Math.abs(a.x - car.x) < 5 && Math.abs(a.z - car.z) < 5))
+      if (
+        !(a.person && people.greeting(a, game, ds)) &&
+        (ds < 30 || (game.walk && Math.abs(a.x - car.x) < 5 && Math.abs(a.z - car.z) < 5))
+      )
         yieldTo(a, t, dt, game, car)
       const dist = Math.sqrt(ds)
       let fade = Math.min(1, (radius - dist) * 0.08)
@@ -150,23 +154,27 @@ export function pedestrians(scene) {
           Math.max(Math.abs(u * c + v * s) - 0.96, Math.abs(u * s - v * c) - 2.385) * 2.21
         )
       }
+      // Leave a clear line of sight around a free-roam conversation.
+      if (greeting && !a.person && dist < 4.2) continue
       if (fade <= 0) continue
       const style = a.style === 2 && weather.value.y < 0.05 ? a.id % 2 : a.style
       const m = groups[style + (ds < near * near ? 4 : 0)]
       if (m.count >= max) continue
-      const i = m.count++,
-        g = m.geometry.attributes
-      temp.position.set(a.x, a.y, a.z)
-      temp.scale.setScalar(a.size)
-      temp.rotation.set(0, -a.a, 0)
-      temp.updateMatrix()
-      m.setMatrixAt(i, temp.matrix)
-      const idle = a.fixed !== undefined
-      const nod = (a.style === 3 ? -0.382 : -0.022) + 0.052 * Math.sin(t * 1.57 + a.id)
-      g.stride.setXYZW(i, idle ? t * 1.61 + a.id : a.phase, a.amp, nod, fade)
-      g.jacket.setXYZ(i, a.c.r, a.c.g, a.c.b)
+      if (!a.person || !people.draw(a, game, t, dt, dist, fade)) {
+        const i = m.count++,
+          g = m.geometry.attributes
+        temp.position.set(a.x, a.y, a.z)
+        temp.scale.setScalar(a.size)
+        temp.rotation.set(0, -a.a, 0)
+        temp.updateMatrix()
+        m.setMatrixAt(i, temp.matrix)
+        const idle = a.fixed !== undefined
+        const nod = (a.style === 3 ? -0.382 : -0.022) + 0.052 * Math.sin(t * 1.57 + a.id)
+        g.stride.setXYZW(i, idle ? t * 1.61 + a.id : a.phase, a.amp, nod, fade)
+        g.jacket.setXYZ(i, a.c.r, a.c.g, a.c.b)
+      }
       if (shade.count < max && fade > 0.32) {
-        temp.position.y += 0.017
+        temp.position.set(a.x, a.y + 0.017, a.z)
         temp.scale.set(1.02, 1.53, 1)
         temp.rotation.set(-Math.PI / 2, 0, 0)
         temp.updateMatrix()
@@ -180,6 +188,7 @@ export function pedestrians(scene) {
       m.geometry.attributes.stride.needsUpdate = true
       m.geometry.attributes.jacket.needsUpdate = true
     }
+    people.end()
     shade.instanceMatrix.needsUpdate = true
   }
 }

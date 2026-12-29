@@ -77,6 +77,7 @@ async function sequence(names, suite) {
 const suites = {
   figureCheck: (s) => sequence(['asset', 'mesh', 'headStudy'], s),
   actingCheck: (s) => sequence(['radio', 'voices', 'helm'], s),
+  cast: async (s) => (await import('./cast-qa.mjs')).castQA(s),
   gaze: async (s) => (await import('./gaze-qa.mjs')).gazeQA(s),
   routeCheck: (s) => sequence(['turns', 'stick', 'arrival', 'street', 'zone', 'narrow'], s),
   siteCheck: (s) =>
@@ -180,19 +181,21 @@ const suites = {
 }
 const testName = Object.keys(suites).find((k) => process.argv.includes('--' + k))
 const reportFile =
-  testName === 'paper' && process.argv.includes('--sample')
-    ? 'paper-layout'
-    : testName === 'online'
-      ? null
-      : testName === 'landmarks' && process.argv.includes('--paving')
-        ? 'paving-qa'
-        : testName === 'alley'
-          ? 'side-qa'
-          : testName === 'profile'
-            ? 'profile'
-            : testName
-              ? testName + '-qa'
-              : 'qa'
+  testName === 'cast' && process.argv.includes('--live')
+    ? null
+    : testName === 'paper' && process.argv.includes('--sample')
+      ? 'paper-layout'
+      : testName === 'online'
+        ? null
+        : testName === 'landmarks' && process.argv.includes('--paving')
+          ? 'paving-qa'
+          : testName === 'alley'
+            ? 'side-qa'
+            : testName === 'profile'
+              ? 'profile'
+              : testName
+                ? testName + '-qa'
+                : 'qa'
 import { streetQA } from './street-qa.mjs'
 import { sideQA } from './side-qa.mjs'
 import { chromium } from 'playwright-core'

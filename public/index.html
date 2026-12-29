@@ -63,6 +63,7 @@
       </symbol>
     </svg>
     <main id="hud">
+      <div id="streetLine" role="status" hidden><b></b><span></span></div>
       <header>
         <div class="identity">
           <svg><use href="#logo" /></svg>
@@ -399,6 +400,38 @@
         </div>
       </div>
     </section>
+    <dialog id="castSheet" aria-label="심야선 사람들">
+      <div id="castFrame" aria-label="인물을 좌우로 끌어 돌려 보세요"></div>
+      <div id="castLoad" role="status">
+        <span id="castStatus"></span><button id="castRetry" hidden>다시 불러오기</button>
+      </div>
+      <div class="castBrand">
+        <svg aria-hidden="true"><use href="#logo" /></svg>심야선 사람들
+      </div>
+      <button id="castBack" aria-label="게임으로 돌아가기" title="게임으로 돌아가기 (Esc)" autofocus>
+        ×
+      </button>
+      <section class="castInfo" aria-live="polite">
+        <div class="castRoute">
+          <strong id="castNumber"></strong><span> / 11</span><i></i><b id="castPlace"></b>
+        </div>
+        <h2 id="castName"></h2>
+        <p id="castLine"></p>
+        <div class="castActions">
+          <button id="castPrev" aria-label="이전 인물">←</button>
+          <button id="castNext" aria-label="다음 인물">→</button>
+          <button id="castMeet">거리에서 만나기</button>
+        </div>
+        <small>거리에서 만나면 자유 주행으로 전환됩니다.</small>
+      </section>
+      <div class="castTools">
+        <span>좌우로 끌어 회전</span>
+        <div>
+          <button id="castFull">전신</button><button id="castZoom">얼굴</button
+          ><button id="castWalk">걷기</button>
+        </div>
+      </div>
+    </dialog>
     <dialog id="panel">
       <div id="panelTop">
         <h2>일시정지</h2>
@@ -457,8 +490,8 @@
         </button>
         <div class="options tuningSettings">
           <button id="garageBtn">차고</button><button id="operatorBtn">윤해솔</button
-          ><button id="quality"></button><button id="cam">시점 변경</button
-          ><button id="bigmap">전체 지도</button>
+          ><button id="castBtn">등장인물</button><button id="quality"></button
+          ><button id="cam">시점 변경</button><button id="bigmap">전체 지도</button>
         </div>
         <div id="stickGuide">
           <button id="inputMode" type="button" hidden></button>
@@ -466,9 +499,9 @@
         </div>
         <div id="guide">
           W / S 가속·후진　 A / D 조향　 Space 제동·달리기<br />E 승하차·복구　 Shift 부스트·도약　 R 도로
-          복귀　 G 차고　 C 시점　 V 운전석　 M 소리　 Tab 지도<br />주행 중 A 또는 D를 짧게 누르면 한 차로
-          이동합니다. 도보에서 좌우 버튼을 두 번 누르면 그쪽으로 피합니다. 화면을 위로 끌면 건물 위쪽을 볼
-          수 있습니다.
+          복귀　 G 차고　 J 등장인물　 C 시점　 V 운전석　 M 소리　 Tab 지도<br />주행 중 A 또는 D를 짧게
+          누르면 한 차로 이동합니다. 도보에서 좌우 버튼을 두 번 누르면 그쪽으로 피합니다. 화면을 위로 끌면
+          건물 위쪽을 볼 수 있습니다.
         </div>
         <div class="options">
           <button id="restart">01 셔틀 찾기</button><button id="free">자유 주행</button
@@ -493,7 +526,7 @@
         </details>
         <small id="stats"></small>
         <details id="credits">
-          <summary>지도 출처와 라이선스</summary>
+          <summary>지도·인물 출처와 라이선스</summary>
           <a target="_blank" href="https://www.openstreetmap.org/copyright" rel="noopener"
             >© OpenStreetMap contributors</a
           >

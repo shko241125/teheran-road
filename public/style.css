@@ -2439,9 +2439,6 @@ html:not(.portraits) .portrait {
     font-size: 13px;
     padding: 11px 2px;
   }
-  .options.tuningSettings button:nth-child(-n + 2) {
-    grid-column: span 3;
-  }
 }
 /* Frame the technician and relay beside the signal meter. */
 #storyOverlay {
@@ -4288,5 +4285,338 @@ body.atClock.last-call #hud #touch {
   #starCue {
     width: 20px;
     height: 20px;
+  }
+}
+
+/* Nightline portraits */
+.inCast :is(#hud, #shade, #chargeFX, #impactFX) {
+  visibility: hidden;
+}
+#castBtn {
+  color: var(--accent);
+}
+#castSheet {
+  --pad: max(5vw, env(safe-area-inset-left), 18px);
+  --top: calc(env(safe-area-inset-top) + clamp(12px, 4vh, 42px));
+  --focus: 69%;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  overflow: hidden;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  touch-action: none;
+}
+#castSheet::backdrop {
+  background: transparent;
+  backdrop-filter: none;
+}
+#castSheet button {
+  height: 48px;
+  min-width: 48px;
+  border-radius: 50px;
+}
+#castSheet button:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 3px;
+}
+#castFrame {
+  position: absolute;
+  inset: 3% 6% 13% 44%;
+  cursor: grab;
+  touch-action: none;
+}
+#castFrame:active {
+  cursor: grabbing;
+}
+#castBack {
+  position: absolute;
+  right: max(3vw, env(safe-area-inset-right), 16px);
+  top: var(--top);
+  font: 300 28px ui;
+}
+.castBrand,
+.castActions,
+.castRoute,
+.castTools div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.castBrand {
+  position: absolute;
+  left: var(--pad);
+  top: var(--top);
+  font-size: clamp(16px, 1.8vw, 25px);
+  font-weight: 850;
+  letter-spacing: -0.05em;
+}
+.castBrand svg {
+  width: 1.65em;
+  height: 1.65em;
+  color: var(--accent);
+}
+.castInfo {
+  position: absolute;
+  left: var(--pad);
+  top: 52%;
+  transform: translateY(-50%);
+  width: min(38%, 560px);
+}
+.castRoute {
+  font-size: clamp(14px, 1.2vw, 21px);
+  color: var(--accent);
+  gap: 9px;
+}
+.castRoute strong {
+  font: italic 700 2em speed;
+}
+.castRoute span {
+  font: italic 700 1.2em speed;
+  color: #b6c4d2;
+}
+.castRoute i {
+  width: clamp(20px, 5vw, 92px);
+  height: 1px;
+  background: #a6b6cb88;
+}
+.castInfo h2 {
+  font-size: clamp(30px, 5.4vw, 90px);
+  line-height: 1.12;
+  letter-spacing: -0.055em;
+  text-wrap: balance;
+  word-break: keep-all;
+  margin: 2.5vh 0;
+}
+.castInfo p {
+  font-size: clamp(16px, 1.5vw, 25px);
+  line-height: 1.6;
+  word-break: keep-all;
+  text-wrap: pretty;
+  max-width: 22em;
+  margin: 0 0 5vh;
+  color: #e1eaf1;
+}
+#castPrev,
+#castNext {
+  font-size: 23px;
+}
+#castMeet {
+  background: var(--accent);
+  color: #101620;
+  font-weight: 850;
+  padding: 0 24px;
+  margin-left: 8px;
+}
+#castMeet:disabled {
+  opacity: 0.5;
+}
+.castInfo small,
+.castTools span {
+  display: block;
+  color: #b6c9d5;
+  font-size: 13px;
+  margin-top: 15px;
+}
+.castTools,
+#castLoad {
+  position: absolute;
+  left: var(--focus);
+  transform: translateX(-50%);
+  text-align: center;
+  white-space: nowrap;
+}
+.castTools {
+  bottom: calc(env(safe-area-inset-bottom) + 4vh);
+}
+.castTools span {
+  margin: 0 auto 10px;
+}
+.castTools div {
+  gap: 3px;
+  border: var(--line);
+  border-radius: 35px;
+  background: #08111fc9;
+  padding: 4px;
+}
+#castSheet .castTools button {
+  height: 40px;
+  padding: 0 17px;
+  background: transparent;
+  border: none;
+}
+#castSheet .castTools button[aria-pressed='true'] {
+  background: #e5f4f9;
+  color: #0a1424;
+}
+#castLoad {
+  top: 45%;
+  font-weight: 700;
+}
+#castRetry {
+  margin: 15px auto;
+  padding: 0 18px;
+}
+#streetLine {
+  position: absolute;
+  bottom: 18%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: min(46vw, 580px);
+  text-align: center;
+  line-height: 1.45;
+  word-break: keep-all;
+  background: #08111fd9;
+  padding: 10px 18px;
+  border-radius: 14px;
+  font-weight: 650;
+  pointer-events: none;
+}
+#streetLine b {
+  color: var(--accent);
+  margin-right: 10px;
+}
+@media (max-height: 580px) and (orientation: landscape) {
+  #castSheet {
+    --pad: max(4vw, env(safe-area-inset-left), 14px);
+  }
+  .castInfo {
+    width: 44%;
+    top: 55%;
+  }
+  .castInfo h2 {
+    font-size: clamp(22px, 5vw, 42px);
+    margin: 1vh 0;
+  }
+  .castInfo p {
+    font-size: 13px;
+    margin-bottom: 3vh;
+    line-height: 1.42;
+  }
+  .castInfo small {
+    font-size: 11px;
+    margin-top: 7px;
+  }
+  .castRoute {
+    font-size: 12px;
+  }
+  #castSheet button {
+    min-width: 40px;
+    height: 40px;
+  }
+  #castMeet {
+    padding: 0 12px;
+    margin-left: 0;
+    font-size: 13px;
+  }
+  #castSheet .castTools button {
+    height: 34px;
+    padding: 0 10px;
+    font-size: 13px;
+  }
+  .castTools span {
+    display: none;
+  }
+  #castFrame {
+    inset: 1% 10% 16% 48%;
+  }
+}
+@media (orientation: portrait), (max-width: 540px) and (min-height: 440px) {
+  #castSheet {
+    --focus: 50%;
+    --detail: clamp(220px, 30vh, 290px);
+    --foot: calc(env(safe-area-inset-bottom) + var(--detail));
+  }
+  #castFrame {
+    inset: 5% 1% calc(var(--foot) + 68px);
+  }
+  .castInfo {
+    top: auto;
+    bottom: calc(env(safe-area-inset-bottom) + 2.5vh);
+    width: 90%;
+    left: 5%;
+    transform: none;
+    text-align: center;
+  }
+  .castRoute,
+  .castActions {
+    justify-content: center;
+  }
+  .castRoute {
+    font-size: 13px;
+  }
+  .castInfo h2 {
+    font-size: clamp(22px, 7.2vw, 44px);
+    margin: 1.1vh 0;
+  }
+  .castInfo p {
+    font-size: clamp(14px, 1.9vh, 18px);
+    margin: 0 auto 2.2vh;
+    line-height: 1.45;
+    max-width: 26em;
+  }
+  .castInfo small {
+    font-size: 12px;
+    margin-top: 9px;
+  }
+  #castSheet button {
+    min-width: 44px;
+    height: 44px;
+  }
+  #castMeet {
+    padding: 0 15px;
+    margin-left: 2px;
+  }
+  .castTools {
+    bottom: var(--foot);
+  }
+  .castTools span {
+    display: none;
+  }
+  #castLoad {
+    top: 29%;
+  }
+}
+@media (orientation: portrait), (max-width: 540px) and (min-height: 440px) {
+  #castSheet.closeup {
+    background: linear-gradient(transparent 38%, rgba(5, 13, 26, 0.94) 70%);
+  }
+  .castInfo h2 {
+    margin: 0.7vh 0;
+  }
+}
+@media (max-height: 650px) and (orientation: portrait) {
+  .castInfo p {
+    font-size: 13px;
+    margin-bottom: 12px;
+  }
+  .castInfo small {
+    margin-top: 6px;
+  }
+}
+@media (pointer: coarse), (max-width: 1000px), (max-height: 600px) {
+  #streetLine {
+    top: calc(env(safe-area-inset-top) + clamp(64px, 11vh, 102px));
+    bottom: auto;
+    padding: 9px 13px;
+    max-width: min(90vw, 560px);
+    font-size: 14px;
+    z-index: 2;
+  }
+  #streetLine:not([hidden]) ~ :is(#mission, #target) {
+    visibility: hidden;
+  }
+}
+@media (max-height: 450px) and (orientation: landscape) {
+  #streetLine {
+    top: calc(env(safe-area-inset-top) + 54px);
+    padding: 5px 10px;
+    font-size: 12px;
+    max-width: 86vw;
   }
 }

@@ -12,7 +12,7 @@ export async function renderModule() {
   // materials and geometry classes, even when the car runs first.
   const core = fileURLToPath(new URL('./three.core.js', import.meta.resolve('three')))
   const result = await build({
-    entryPoints: ['geometry', 'device'],
+    entryPoints: { geometry: 'geometry', device: 'device', actors: 'src/cast-model.js' },
     format: 'esm',
     minify: true,
     bundle: true,
@@ -24,6 +24,10 @@ export async function renderModule() {
       {
         name: 'render-parts',
         setup(b) {
+          // The GLB loader and animation player share math and materials with the road.
+          b.onResolve({ filter: /^three$/ }, ({ importer }) =>
+            importer === 'device' ? undefined : { path: core }
+          )
           b.onResolve({ filter: /^(geometry|device)$/ }, ({ path }) => ({
             path,
             namespace: 'render-parts',
@@ -43,7 +47,7 @@ export async function renderModule() {
   // at the matching core file distributed with this exact Three version.
   const shared = result.outputFiles.find((f) => basename(f.path).startsWith('chunk-'))
   const part = (name) => result.outputFiles.find((f) => basename(f.path) === name + '.js').text
-  if (!shared || result.outputFiles.length !== 3 || part('geometry').length > 4096)
+  if (!shared || result.outputFiles.length !== 4 || part('geometry').length > 4096)
     throw Error('Unexpected renderer partition')
   const data = shared.contents,
     hash = id(data),
@@ -56,11 +60,17 @@ export async function renderModule() {
     throw Error('Expected one shared geometry implementation')
   const exports = part('geometry').replaceAll(original, JSON.stringify(reference))
   const driver = part('device').replaceAll(original, JSON.stringify('./' + basename(path)))
+  const player = part('actors').replaceAll(original, JSON.stringify('./' + basename(path)))
+  const actors = 'stages/actors-' + id(player) + '.js'
   const name = 'stages/device-' + id(driver) + '.js',
     device = 'teheran-device/' + id(driver)
   const plugin = {
     name: 'one-renderer',
     setup(builder) {
+      builder.onResolve({ filter: /^\.\/cast-model\.js$/ }, () => ({
+        path: 'teheran-actors/' + id(player),
+        external: true,
+      }))
       builder.onResolve({ filter: /^three$/ }, ({ importer }) => ({
         path: importer === resolve('src/display.js') ? 'main' : 'geometry',
         namespace: 'interface',
@@ -80,6 +90,7 @@ export async function renderModule() {
     return file.text
       .replaceAll(JSON.stringify(reference), JSON.stringify(local(path)))
       .replaceAll(JSON.stringify(device), JSON.stringify(local(name)))
+      .replaceAll(JSON.stringify('teheran-actors/' + id(player)), JSON.stringify(local(actors)))
   }
-  return { path, data, plugin, link, device: name, driver }
+  return { path, data, plugin, link, device: name, driver, actors, player }
 }

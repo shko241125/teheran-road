@@ -1,3 +1,5 @@
+import { cast } from '../src/cast-list.js'
+import { gzipSync } from 'node:zlib'
 import { reuseStages } from './reuse-stages.mjs'
 import { previousRelease } from './pin-stages.mjs'
 import { pageImages } from './page-images.mjs'
@@ -292,14 +294,18 @@ for (const dir of ['dist', 'play']) {
   for (const [name, text] of releases.linked) writeFileSync(dir + '/' + name, text)
   writeFileSync(dir + '/' + engine.path, engine.data)
   writeFileSync(dir + '/' + engine.device, engine.driver)
+  writeFileSync(dir + '/' + engine.actors, engine.player)
   // Only Pages needs the previous release. Retire older assets and all
   // intermediate bundles outside the distribution.
   for (const file of readdirSync(dir + '/stages')) {
     if (
-      !/^(?:(?:crew-kit|grove-scene|chunk)-[A-Z0-9]{8}|(?:engine|device)-[a-f0-9]{12})\.js$/.test(file) ||
+      !/^(?:(?:crew-kit|grove-scene|chunk)-[A-Z0-9]{8}|(?:engine|device|actors)-[a-f0-9]{12})\.js$/.test(
+        file
+      ) ||
       (dir === 'play' && previous['stages/' + file]) ||
       releases.linked.has('stages/' + file) ||
       'stages/' + file === engine.path ||
+      'stages/' + file === engine.actors ||
       'stages/' + file === engine.device
     )
       continue
@@ -345,7 +351,19 @@ if (process.argv.includes('--warm-control')) {
 }
 // Keep old web bookmarks lightweight. This redirect never runs in a downloaded file.
 const oldBookmark = `<script>if(location.hostname==='shko241125.github.io'&&location.pathname==='/teheran-road/Nightline.html'){location.replace('play/'+location.search+location.hash)}</script>`
+// The published GLBs are the canonical assets. Only the local single-file
+// edition needs a lossless embedded copy. Decode one on demand, never at boot.
+mkdirSync('dist/characters', { recursive: true })
+const people = cast
+  .map(({ id }) => {
+    const file = 'characters/' + id + '.glb'
+    copyFileSync('play/' + file, 'dist/' + file)
+    const data = gzipSync(readFileSync('play/' + file)).toString('base64')
+    return '<script type="application/octet-stream" id="glb-' + id + '">' + data + '</script>'
+  })
+  .join('')
 const standalone = html
+  .replace('<script id="runtime"', () => people + '<script id="runtime"')
   .replace('<head>', '<head>' + oldBookmark)
   .replace(/<link rel="preload" href="game\.js"[^>]*>/, '')
   .replace(/<link rel="stylesheet" href="style\.css"\s*\/?\s*>/, () => '<style>' + css + '</style>')

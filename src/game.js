@@ -23,6 +23,7 @@ import mapData from '../data/corridor.json' with { type: 'json' }
 import districtData from '../data/district.json' with { type: 'json' }
 import footpathData from '../data/footpaths.json' with { type: 'json' }
 import { firstStreet } from './first-street.js'
+import characterCredit from '../public/licenses/Characters.txt'
 import dataCredit from '../public/licenses/Data.txt'
 import threeCredit from '../public/licenses/Three.txt'
 import uiCredit from '../public/licenses/Pretendard.txt'
@@ -34,10 +35,11 @@ import { area, center, fillBuildings, buildings } from './world.js'
 import { Session, badges, gates, relay, distance, angleDelta } from './session.js'
 import { crewGate } from './crew-gate.js'
 import { traffic } from './motorpool.js'
+import { actorPool, meetOnFoot } from './cast.js'
 import { pedestrians } from './crowd.js'
 import { gardenY, gardenFrame, atGrove, upstairs } from './grove-plan.js'
 import { plazaY, stairFrame } from './square-plan.js'
-import { curbY } from './footpaths.js'
+import { curbY, population } from './footpaths.js'
 import { shuttle } from './models.js'
 import { missionScenery } from './signals.js'
 import { readCheckpoint, restore, whereSaved } from './progress.js'
@@ -56,7 +58,7 @@ const $ = (id) => document.getElementById(id)
 const text = (id, value) => {
   if ($(id).textContent !== value) $(id).textContent = value
 }
-$('licenses').textContent = [dataCredit, threeCredit, uiCredit, speedCredit].join('\n\n')
+$('licenses').textContent = [dataCredit, characterCredit, threeCredit, uiCredit, speedCredit].join('\n\n')
 // Never serialize a partially populated map. While only the first layer is
 // ready, the existing link still points at the complete district file.
 function prepareDistrict() {
@@ -222,7 +224,9 @@ prime(renderer, scene, camera, quality)
 const vehicles = [],
   updateLights = trafficLights(scene),
   updateTraffic = traffic(scene),
-  updatePeds = pedestrians(scene),
+  people = population(),
+  actors = actorPool(),
+  updatePeds = pedestrians(scene, people, actors),
   updateBus = shuttle(scene),
   updateBeacons = missionScenery(scene)
 let walker = null,
@@ -288,7 +292,7 @@ performance.mark('vehicle')
 if (painted !== player) prime(renderer, scene, camera, quality, player.root)
 const stepHeight = (x, z) => (z < 610 ? gardenY(x, z) : plazaY(x, z))
 let drawGarden, drawCourtyard, drawEcho, drawPaper, drawSteel, drawSummer, drawPace
-let garage
+let garage, castSheet
 function getGarage() {
   if (!kit.current) return null
   return (garage ??= kit.current.createGarage(
@@ -325,6 +329,30 @@ function openGarage(crew = false, showId, pair = false) {
 }
 $('garageBtn').onclick = () => openGarage()
 $('operatorBtn').onclick = () => openGarage(true)
+function openCast(id = actors.current?.id) {
+  if (!kit.current) return kit.run(() => openCast(id))
+  clearInput()
+  $('panel').close()
+  paused = true
+  audioState()
+  castSheet ??= kit.current.castView(renderer, actors, (person) => {
+    if (touch && quality > 0) resize()
+    resume()
+    if (!person) return
+    const a = people[person.path]
+    kit.run(
+      () => {
+        meetOnFoot(game, a, t)
+        cameraMode = 2
+      },
+      () => panel(),
+      a.homeZ < 1950
+    )
+  })
+  castSheet.enter(id)
+  if (touch && quality > 0) resize()
+}
+$('castBtn').onclick = () => openCast()
 const ring = new T.Mesh(
   new T.RingGeometry(0.9, 1, 64),
   new T.MeshBasicMaterial({ color: 0xcdff51, side: T.DoubleSide, transparent: true, opacity: 0.86 })
@@ -362,7 +390,9 @@ function resize() {
   // anti-aliasing. Subpixel headset wires and flyaways need more than one
   // sample while inspecting. Retain the same total mobile pixel cap.
   const dpr =
-    touch && garage?.open && quality > 0 ? 2 : Math.min(devicePixelRatio, quality === 2 ? 1.7 : 1.25)
+    touch && (garage?.open || castSheet?.open) && quality > 0
+      ? 2
+      : Math.min(devicePixelRatio, quality === 2 ? 1.7 : 1.25)
   const cap = [860000, 1440000, 2800000][quality]
   renderer.setPixelRatio(Math.min(dpr, Math.sqrt(cap / (innerWidth * innerHeight))))
   renderer.setSize(innerWidth, innerHeight, false)
@@ -792,6 +822,7 @@ function command(k, when = performance.now(), pending = pressed) {
     else if (k === 'Digit2' || k === 'Numpad2') selectRoute('decoy')
     return
   }
+  if (k === 'KeyJ' && !game.interaction) return openCast()
   if ((k === 'KeyG' || k === 'KeyH') && !game.interaction) {
     openGarage(k === 'KeyH')
     return
@@ -849,7 +880,7 @@ function command(k, when = performance.now(), pending = pressed) {
   if (k === 'KeyM') $('sound').click()
 }
 addEventListener('keydown', (e) => {
-  if ($('photoSheet').open) return
+  if ($('photoSheet').open || castSheet?.open) return
   if (
     garage?.open &&
     (e.code === 'Tab' ||
@@ -1087,6 +1118,7 @@ function frame(now) {
     dt = clamp(elapsed, 0.0001, 0.12)
   last = now
   if (renderer.getContext().isContextLost()) return
+  if (castSheet?.open) return castSheet.draw(dt)
   if (garage?.open) {
     garage.draw(now, dt, motion)
     return
@@ -1449,7 +1481,8 @@ function frame(now) {
     ) {
       openGarage(true)
       garage.previewCharacter(studio)
-    } else if (studio === 'helm') {
+    } else if (studio === 'cast') openCast(launchParams.get('person'))
+    else if (studio === 'helm') {
       openGarage(false, 0)
       garage.previewWheel()
     } else if (studio === 'haetae') openGarage(false, 0)
@@ -1487,6 +1520,7 @@ if (location.search.includes('qa'))
       return cameraMode
     },
     scene,
+    actors,
     perimeter: drawSkyline.status,
     loadedCars: () => vehicles.flatMap((v, i) => (v ? [i] : [])),
     get vehicle() {
