@@ -51,7 +51,7 @@ const cache = []
 const { cos, sin, exp, PI } = Math
 const tau = PI * 2
 const bump = (x) => exp(-x * x)
-function sew(side, ascent) {
+function sew(side, ascent, unit) {
   const shape = forms[+ascent],
     p = parts(side)
   const curves = (a, y, lift = 0) => {
@@ -90,21 +90,27 @@ function sew(side, ascent) {
           ? 0x192533
           : y < 92
             ? 0x121924
-            : ascent
-              ? y < 125
-                ? 0x1c2332
-                : y < 202
-                  ? 0xc47a57
-                  : y < 300
-                    ? 0xd5926c
-                    : 0xd0895e
-              : y < 137
-                ? 0xf77a36
-                : y < 167
-                  ? 0xd54e22
-                  : y < 255
-                    ? 0xe36528
-                    : 0xe57532
+            : unit
+              ? y < 132
+                ? 0x303341
+                : y < 230
+                  ? 0x393d48
+                  : 0x262b38
+              : ascent
+                ? y < 125
+                  ? 0x1c2332
+                  : y < 202
+                    ? 0xc47a57
+                    : y < 300
+                      ? 0xd5926c
+                      : 0xd0895e
+                : y < 137
+                  ? 0xf77a36
+                  : y < 167
+                    ? 0xd54e22
+                    : y < 255
+                      ? 0xe36528
+                      : 0xe57532
   p.grid(28, 98, (u, t) => curves(u * tau, 340 * t), dye, { loop: true, flip: true })
   const band = (h, w, size, col, cut = 0) =>
     p.grid(
@@ -132,7 +138,9 @@ function sew(side, ascent) {
     for (const a0 of [0.32, 3.364]) {
       const seam = (u, t, raise) =>
         curves(a0 + 0.28 * (u - 0.5) + 0.11 * sin(3.8 * t), 103 + 193 * t, raise)
-      p.grid(6, 50, (u, t) => seam(u, t, 0.64 + 0.94 * sin(u * PI)), 0x8e3421, { flip: true })
+      p.grid(6, 50, (u, t) => seam(u, t, 0.64 + 0.94 * sin(u * PI)), unit ? 0x121423 : 0x8e3421, {
+        flip: true,
+      })
       for (let k = 0; k < 23; k++) {
         p.grid(2, 3, (u, t) => seam(0.434 + 0.108 * u, (k + 0.15 + 0.54 * t) / 23, 1.87), 0xffb15d, {
           flip: true,
@@ -157,9 +165,9 @@ function sew(side, ascent) {
   }
   return p.finish()
 }
-export function makeCuff(side, ascent) {
-  const k = 2 * Number(ascent) + Number(side > 0)
-  const sleeve = new Mesh((cache[k] ??= sew(side, ascent)), cloth())
+export function makeCuff(side, ascent, unit = false) {
+  const k = 2 * (unit ? 2 : Number(ascent)) + Number(side > 0)
+  const sleeve = new Mesh((cache[k] ??= sew(side, ascent, unit)), cloth())
   sleeve.name = 'sleeve'
   return sleeve
 }

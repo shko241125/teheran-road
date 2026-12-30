@@ -154,7 +154,177 @@ function strands(moving = false) {
   }
   return { line, make }
 }
+// Several sweeps share a parting above the left brow. Each guide describes
+// the fall of a lock in millimetres. Its children separate towards the tips.
+function forelock(parent) {
+  const layer = strands()
+  const locks = [
+    [
+      1,
+      128,
+      [
+        [2, 101, 36],
+        [11, 101, 62],
+        [22, 92, 79],
+        [36, 77, 84],
+        [52, 61, 79],
+        [67, 44, 62],
+        [74, 24, 43],
+        [75, 2, 31],
+        [71, -21, 28],
+      ],
+    ],
+    [
+      1,
+      64,
+      [
+        [0, 103, 42],
+        [11, 95, 69],
+        [19, 86, 81],
+        [28, 66, 89],
+        [39, 49, 87],
+        [56, 33, 72],
+        [65, 15, 62],
+        [69, -5, 59],
+        [67, -30, 63],
+      ],
+    ],
+    [
+      1,
+      23,
+      [
+        [4, 99, 59],
+        [15, 88, 79],
+        [19, 71, 87],
+        [23, 56, 91],
+        [34, 42, 89],
+        [49, 30, 81],
+        [57, 16, 77],
+      ],
+    ],
+    [
+      -1,
+      114,
+      [
+        [1, 103, 32],
+        [12, 104, 57],
+        [30, 96, 72],
+        [50, 83, 71],
+        [63, 66, 67],
+        [69, 39, 63],
+        [71, 19, 60],
+        [69, 1, 62],
+        [64, -23, 67],
+        [68, -39, 62],
+      ],
+    ],
+    [
+      -1,
+      62,
+      [
+        [4, 100, 58],
+        [17, 96, 72],
+        [33, 84, 81],
+        [46, 67, 82],
+        [53, 49, 80],
+        [61, 28, 75],
+        [60, 10, 78],
+        [56, -6, 80],
+        [58, -21, 79],
+      ],
+    ],
+    [
+      -1,
+      17,
+      [
+        [4, 95, 60],
+        [14, 79, 83],
+        [20, 65, 89],
+        [33, 50, 88],
+        [43, 39, 85],
+        [50, 28, 81],
+      ],
+    ],
+  ]
+  for (const [side, count, guide] of locks) {
+    for (let i = 0; i < count; i++) {
+      const cluster = Math.floor(i / 8)
+      const part = hash(cluster * 13 + count + side) - 0.5
+      const noise = hash(i * 31.6 + count) - 0.5
+      const spread = part + 0.13 * noise
+      const fly = i % 9 === 0
+      const weight = hash(i * 4.12 - side * 7.1)
+      const thick = count > 80 ? 1 : count > 40 ? 0.65 : 0.37
+      const points = guide.map(([x, y, z], k) => {
+        const s = k / (guide.length - 1)
+        const wave = Math.sin(Math.PI * s)
+        const fan = 0.33 + 0.67 * wave
+        const w = (thick * 21 + 3) * spread * fan
+        const scatter = noise * (fly ? 12 : 3) * wave
+        return [
+          (side * (x + w + scatter + Math.sin(s * 7 + cluster) * s * 0.9)) / 1000,
+          (y + spread * 12 * wave + weight * 7 * wave - (15 * part + noise * 13) * s ** 4) / 1000,
+          -(z - 5 * spread + (fly ? 4 : 1.1) * wave + hash(i + 3) * 3 + scatter * 0.32) / 1000,
+        ]
+      })
+      const radius = (fly ? 0.000091 : 0.00032 * thick + 0.000064) * (0.81 + weight * 0.39)
+      layer.line(points, radius, 0.55, 0.009, i % 13 === 0 ? 0x422f2d : null, 1.26, 22, 4)
+    }
+  }
+  // Connect the part to the pulled-back crown with fine wisps.
+  for (const side of [-1, 1])
+    for (let i = 0; i < 65; i++) {
+      const seed = hash(i * 21 + side * 14)
+      const s = hash(2 + side * 81 + i) * 0.014
+      const r = seed * 0.012
+      layer.line(
+        [
+          [side * 0.006, 0.102, -0.036],
+          [side * (0.018 + s), 0.103 - r * 0.5, -0.064],
+          [side * (0.035 + s), 0.096 - r, -0.065],
+          [side * (0.055 + s), 0.078 - r, -0.061],
+          [side * (0.068 + s * 0.6), 0.062 - r, -0.047],
+          [side * 0.079, 0.023 + r, -0.017],
+        ],
+        0.00017 + seed * 0.00029,
+        0.22,
+        0.016,
+        null,
+        1.2,
+        16,
+        4
+      )
+    }
+  const mesh = layer.make(parent)
+  mesh.name = 'Haesol • side fringe'
+  const surface = mesh.material
+  const add = surface.onBeforeCompile
+  const sway = { value: new T.Vector2() }
+  surface.customProgramCacheKey = () => 'fringe-aa'
+  surface.onBeforeCompile = (shader) => {
+    add(shader)
+    shader.uniforms.fringe = sway
+    shader.vertexShader =
+      'uniform vec2 fringe;\n' +
+      shader.vertexShader.replace(
+        '#include <begin_vertex>',
+        `
+    #include <begin_vertex>
+    float flex=wisp.z*wisp.z;
+    transformed.x+=flex*fringe.x;
+    transformed.z+=flex*fringe.y;
+    `
+      )
+  }
+  return (dt, side, pitch, cover) => {
+    mesh.visible = !cover
+    const mix = 1 - Math.exp(-dt * 12)
+    sway.value.x += (0.014 * side - sway.value.x) * mix
+    sway.value.y += (0.011 * pitch - sway.value.y) * mix
+  }
+}
 function hair(parent, field = false) {
+  const fall = field ? null : forelock(parent)
   const hair = group(parent)
   const roots = strands(),
     tail = strands(true)
@@ -291,12 +461,13 @@ function hair(parent, field = false) {
     thread.scale.y = 0.963
   }
   bake(pony)
-  return function (t, dt, gait, amp, yaw, crouch) {
+  return function (t, dt, gait, amp, yaw, crouch, cover) {
     const side =
       -yaw * 0.503 + Math.sin(gait - 0.96) * 0.211 * amp + 0.031 * Math.sin(t * 2.31) + 0.27 * crouch
     const pitch =
       Math.sin(gait * 2 - 1) * 0.185 * amp - 0.028 * Math.cos(t * 2) - 0.207 * amp - 0.289 * crouch
     motion(dt, side, pitch)
+    fall?.(dt, side, pitch, cover)
   }
 }
 function helmet(parent) {
@@ -467,6 +638,20 @@ export function createHead(parent, field = false) {
   oval(radio, 0.096, -0.018, -0.002, 0.002, 0.0078, 0.0057, 0x142031)
   oval(radio, 0.0976, -0.0145, -0.002, 0.001, 0.001, 0.0027, unlit(0x6bffec))
   bake(ears)
+  const bezel = mesh(
+    radio,
+    new T.TorusGeometry(0.0114, 0.00125, 7, 32),
+    material(0xb07454),
+    0.093,
+    -0.018,
+    -0.002
+  )
+  bezel.rotation.y = Math.PI / 2
+  bezel.scale.y = 1.42
+  for (let j = -2; j <= 2; j++) {
+    const z = -0.101 + j * 0.00175
+    oval(radio, 0.0515 - 0.0002 * j * j, -0.081, z, 0.00065, 0.00275 - 0.00025 * j * j, 0.00045, 0x070913)
+  }
   bake(radio)
   return {
     cap,
@@ -486,7 +671,7 @@ export function createHead(parent, field = false) {
     ) {
       cap.visible = cover
       faceUpdate(t, cover, emotion, look, breath, shut, effort)
-      hairUpdate(t, dt, gait, amp, yaw, crouch)
+      hairUpdate(t, dt, gait, amp, yaw, crouch, cover)
     },
   }
 }

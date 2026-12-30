@@ -77,6 +77,7 @@ async function sequence(names, suite) {
 const suites = {
   figureCheck: (s) => sequence(['asset', 'mesh', 'headStudy'], s),
   actingCheck: (s) => sequence(['radio', 'voices', 'helm'], s),
+  unit: async (s) => (await import('./unit-qa.mjs')).unitQA(s),
   bori: async (s) => (await import('./bori-qa.mjs')).boriQA(s),
   cast: async (s) => (await import('./cast-qa.mjs')).castQA(s),
   gaze: async (s) => (await import('./gaze-qa.mjs')).gazeQA(s),
@@ -182,7 +183,7 @@ const suites = {
 }
 const testName = Object.keys(suites).find((k) => process.argv.includes('--' + k))
 const reportFile =
-  ['cast', 'bori'].includes(testName) && process.argv.includes('--live')
+  ['cast', 'bori', 'unit'].includes(testName) && process.argv.includes('--live')
     ? null
     : testName === 'paper' && process.argv.includes('--sample')
       ? 'paper-layout'

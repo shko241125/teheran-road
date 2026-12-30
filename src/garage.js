@@ -248,6 +248,7 @@ export function createGarage(renderer, game, getVehicle, crewKit, onFinish) {
     inspect,
     helmet = true,
     climb = false,
+    classic = false,
     pace = 0,
     expression = 0,
     previewT = 0,
@@ -294,15 +295,27 @@ export function createGarage(renderer, game, getVehicle, crewKit, onFinish) {
     previewT = transmissions[(radioCue(previewT).idx + 1) % transmissions.length].start + 0.06
   }
   const loaded = new Map()
-  function fit(active) {
+  function profession() {
+    const title = climb
+      ? '심야선 복구반　·　고층 구조 장비'
+      : classic
+        ? '심야선 통신 복구반　·　작업복'
+        : inspect.uniform === 'loading'
+          ? '219 기동복을 불러오는 중'
+          : inspect.uniform === 'fallback'
+            ? '기동복 연결 실패　·　작업복 착용 중'
+            : '통신 복구반　·　219 기동복'
+    if ($('profession').textContent !== title) $('profession').textContent = title
+  }
+  function fit(active, original = false) {
     climb = active
-    if (!loaded.has(climb)) loaded.set(climb, crewKit().runner(climb))
-    inspect = loaded.get(climb)
+    classic = original
+    const suit = climb ? 'ascent' : classic ? 'work' : 'unit'
+    if (!loaded.has(suit)) loaded.set(suit, crewKit().runner(climb, classic))
+    inspect = loaded.get(suit)
     room.turntable.clear()
     room.turntable.add(inspect.root)
-    $('profession').textContent = climb
-      ? '심야선 복구반　·　고층 구조 장비'
-      : '심야선 통신 복구반　·　현장 기사'
+    profession()
   }
   const racks = ['frameRack', 'paceRack', 'gearRack', 'moodRack']
   function mark() {
@@ -314,7 +327,9 @@ export function createGarage(renderer, game, getVehicle, crewKit, onFinish) {
       for (const [j, button] of [...$(rack).children].entries()) {
         button.setAttribute(
           'aria-pressed',
-          j === [frameIndex, pace, climb ? 2 : helmet ? 0 : 1, expression][i] ? 'true' : 'false'
+          j === [frameIndex, pace, climb ? 2 : classic ? 3 : helmet ? 0 : 1, expression][i]
+            ? 'true'
+            : 'false'
         )
       }
   }
@@ -329,8 +344,8 @@ export function createGarage(renderer, game, getVehicle, crewKit, onFinish) {
         }
         if (i === 2) {
           helmet = j === 0
-          if (climb !== (j === 2)) {
-            fit(j === 2)
+          if (climb !== (j === 2) || classic !== (j === 3)) {
+            fit(j === 2, j === 3)
             frameIndex = 0
             pace = 0
             previewT = 0
@@ -367,7 +382,7 @@ export function createGarage(renderer, game, getVehicle, crewKit, onFinish) {
     $('dragText').textContent = crew ? '드래그해서 둘러보기' : '드래그해서 차량 둘러보기'
     start = performance.now()
     if (crew) {
-      fit(climb)
+      fit(climb, classic)
       spin = Math.PI + (expression === 4 ? 0 : 0.281)
       height = expression === 4 ? 0 : 0.016
       room.turntable.clear()
@@ -418,7 +433,7 @@ export function createGarage(renderer, game, getVehicle, crewKit, onFinish) {
     room.setGround(id)
     room.shadow.scale.set(cfg.width * 1.7, cfg.length * 1.37, 1)
     $('carName').textContent = cfg.name
-    coupled = climb !== !!game.climb || helmet !== (game.helmet !== false)
+    coupled = classic !== !!game.classic || climb !== !!game.climb || helmet !== (game.helmet !== false)
     $('carChoose').textContent = coupled ? '장비와 차량 함께 적용' : '이 차량 선택'
     $('carCode').textContent = cfg.code
     $('carInfo').textContent = cfg.summary
@@ -467,6 +482,7 @@ export function createGarage(renderer, game, getVehicle, crewKit, onFinish) {
     $('hud').inert = true
     helmet = !pair && game.helmet !== false
     climb = pair || !!game.climb
+    classic = !climb && !!game.classic
     coupled = false
     pace = 0
     expression = 0
@@ -480,6 +496,7 @@ export function createGarage(renderer, game, getVehicle, crewKit, onFinish) {
       if (crew || coupled) {
         game.helmet = helmet
         game.climb = climb
+        game.classic = classic
       }
       if (!crew) {
         installVehicle(game, selected)
@@ -495,7 +512,16 @@ export function createGarage(renderer, game, getVehicle, crewKit, onFinish) {
     room.turntable.clear()
     renderer.setViewport(0, 0, innerWidth, innerHeight)
     drag = null
-    const gear = coupled && !crew ? (climb ? '등강복' : helmet ? '현장 헬멧' : '무전 이어셋') : ''
+    const gear =
+      coupled && !crew
+        ? climb
+          ? '등강복'
+          : classic
+            ? '기존 작업복'
+            : helmet
+              ? '현장 헬멧'
+              : '무전 이어셋'
+        : ''
     for (const actor of actors) actor?.torso.removeFromParent()
     driving = null
     onFinish(commit, crew, gear)
@@ -576,9 +602,11 @@ export function createGarage(renderer, game, getVehicle, crewKit, onFinish) {
     room.scene.userData.occupant = focus
     const handle = !crew && carView === 6
     if (!handle && !crew && steering) steering(false, 0, climb)
-    if (focus && !driving) driving = withDriver(turntable.children[0], selected, crewKit(), climb, actors)
+    if (focus && !driving)
+      driving = withDriver(turntable.children[0], selected, crewKit(), climb, actors, classic)
     if (!crew && driving) driving(focus, dt, helmet, motion)
     if (crew) {
+      profession()
       const d = [3.67, 1.589, 0.884, 1.143, 1.204][frameIndex]
       const width = [pace === 4 ? 0.975 : 0.5, 0.405, 0.184, 0.152, 0.074][frameIndex]
       let span = [pace === 3 ? 1.35 : 1.19, 0.48, 0.208, 0.147, 0.061][frameIndex]
@@ -662,7 +690,7 @@ export function createGarage(renderer, game, getVehicle, crewKit, onFinish) {
         motion || drag || $('poseHold').getAttribute('aria-pressed') === 'true'
           ? -1.204 * Math.sin(handTime * 1.28)
           : 0
-      const center = steering(true, angle, climb)
+      const center = steering(true, angle, climb, !climb && !classic)
       const d = 0.494
       wheelPoint.copy(center)
       const margin = clamp((480 - rect.height) / 234, 0, 1)
@@ -751,6 +779,10 @@ export function createGarage(renderer, game, getVehicle, crewKit, onFinish) {
         previewT = 0.914
         playback.control('KeyL')
         playback.control('KeyL')
+      }
+      if (studio === 'unit') {
+        pace = 0
+        expression = 0
       }
       if (studio === 'radio') expression = 3
       if (studio === 'gaze') expression = 4

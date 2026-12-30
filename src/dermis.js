@@ -77,10 +77,22 @@ const tint = `
     float shadow=patchAt(vec2((ax-33.)/18.,(h-543.)/29.));
     diffuseColor.rgb*=1.-shadow*.16;
  }
+ // Small variations of melanin follow the cheeks and nose. The tone and
+ // relief occupy the same rest coordinates while she speaks or squints.
+ float pigment=pore(uvDetail*.84+vec2(2.51,1.27)*.08*grain);
+ float spots=smoothstep(.755,.993,pigment)*fine*socket*skinOnly;
+ float flushing=cheekHigh+.42*nose+.4*warmth;
+ diffuseColor.rgb*=1.-vec3(.152,.212,.224)*spots*flushing;
+ float blush=patchAt(vec2((ax-46.)/22.,(h-698.)/112.));
+ diffuseColor.rgb*=1.+vec3(.086,-.038,-.021)*blush*socket;
+ float corner=patchAt(vec2((ax-44.)/9.,(h-534.)/32.));
+ diffuseColor.rgb*=1.-vec3(.18,.234,.22)*corner*socket;
+ float mark=patchAt(vec2((mm.x+45.4)/.59,(mm.y+20.4)/.53));
+ diffuseColor.rgb*=1.-vec3(.67,.73,.78)*mark*socket;
  float smile=max(expression.x,0.);
  float focus=max(-expression.x,0.);
  diffuseColor.rgb*=1.-socket*(browOcclusion*(.075+.185*focus)+nostrils*.67+dimple*(.18+.38*smile));
- diffuseColor.rgb*=1.+vec3(.084,-.05,-.058)*mouth;
+ diffuseColor.rgb*=1.+vec3(.155,-.148,-.083)*mouth;
  // Mouth cavity is a narrow strip between the two actual lip ridges.
  // The static upper arch behind the lining is real geometry.
  float creasePath=14.46+.083*(h-788.)-.00021*(h-808.)*(h-808.);
@@ -144,7 +156,7 @@ const scatter = `
       +skinOnly*(1.-gap)*(
       warm*al*vec3(.047,.019,.011)*(.77+.35*nose)
       +vec3(.139,.073,.046)*rim*(1.-.81*chinDrop-.12*chinShade)
-      +spark*vec3(.033,.032,.032)*(.28+.72*oil+.6*lower)*(1.+cells*1.03*fine));
+      +spark*vec3(.043,.041,.04)*(.31+.74*oil+1.34*lower)*(1.+cells*1.03*fine));
  #include <opaque_fragment>
 `
 export function skinSurface(field = false) {

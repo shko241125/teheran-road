@@ -146,6 +146,7 @@ function save(g, choice) {
         precip: seasonal.precip ?? g.precip,
         helmet: g.helmet !== false,
         climb: !!g.climb,
+        classic: !!g.classic,
         car: seasonal.car ?? g.vehicleId,
         paint: seasonal.paint ?? g.paint,
       })
@@ -188,7 +189,8 @@ try {
   if (Number.isInteger(prefs.precip) && rainNames[prefs.precip]) game.precip = prefs.precip
   installVehicle(game, prefs.car)
   game.climb = prefs.climb === true
-  game.helmet = !game.climb && prefs.helmet !== false
+  game.classic = !game.climb && prefs.classic === true
+  game.helmet = !game.climb && !game.classic && prefs.helmet === true
   for (let i = 0; i < fleet.length; i++) {
     const color = prefs.paint?.[i]
     if (Number.isInteger(color) && fleet[i].colors[color]) game.paint[i] = color
@@ -266,10 +268,12 @@ Object.defineProperty(game, 'stories', { get: () => kit.current?.stories })
 const walkers = new Map()
 function ensureWalker() {
   const climb = !!game.climb
-  if (!walker || walker.climb !== climb) {
+  const classic = !climb && !!game.classic
+  const gear = climb ? 'ascent' : classic ? 'work' : 'unit'
+  if (!walker || walker.climb !== climb || walker.classic !== classic) {
     if (walker) walker.root.visible = false
-    if (!walkers.has(climb)) walkers.set(climb, kit.current.runner(climb))
-    walker = walkers.get(climb)
+    if (!walkers.has(gear)) walkers.set(gear, kit.current.runner(climb, classic))
+    walker = walkers.get(gear)
     walker.root.visible = false
     scene.add(walker.root)
   }
@@ -307,7 +311,16 @@ function getGarage() {
       if (touch && quality > 0) resize()
       resume()
       if (commit && crew)
-        toast('윤해솔  ·  ' + (game.climb ? '등강복' : game.helmet ? '현장 헬멧' : '무전 이어셋'))
+        toast(
+          '윤해솔  ·  ' +
+            (game.climb
+              ? '등강복'
+              : game.classic
+                ? '기존 작업복'
+                : game.helmet
+                  ? '기동복 · 헬멧'
+                  : '기동복 · 이어셋')
+        )
       else if (commit)
         toast(
           game.vehicle.name +
@@ -1262,6 +1275,7 @@ function frame(now) {
   }
   if (game.echo?.phase === 'call') kit.current.poseLastCall(walker, game, dt)
   if (game.interaction && walk) operateRadio(walker, game, t)
+  if ((walk && (game.interaction || game.stage === 9)) || game.echo?.phase === 'call') walker.gesture()
   const bus = framePose.bus || (rescue && Math.hypot(x - shelter.x, z - shelter.z) < 220 ? shelter : null)
   updateTraffic(
     framePose.s,
@@ -1480,6 +1494,7 @@ function frame(now) {
     if (
       studio === 'ascent' ||
       studio === 'haesol' ||
+      studio === 'unit' ||
       studio === 'eyes' ||
       studio === 'gaze' ||
       studio === 'gear' ||

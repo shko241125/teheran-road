@@ -379,13 +379,13 @@ export function turnPreview(root, id, cache) {
   }
   const { anchor, bind, sleeves } = cache[id]
   tilt.parent.add(anchor)
-  return (enabled, angle, climb) => {
+  return (enabled, angle, climb, unit) => {
     anchor.visible = enabled
     grip.visible = enabled
     wheel.rotation.z = enabled ? angle : 0
     if (enabled) {
       bind.quaternion.copy(wheel.quaternion)
-      sleeves(true, climb)
+      sleeves(true, climb, unit)
     }
     return origin
   }

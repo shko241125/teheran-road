@@ -18,3 +18,12 @@ https://opengame.io/gcd/layla-salameh
 https://github.com/opengamehq/game-character-database/blob/main/LICENSE.md
 OpenGame의 모델은 게임에 통합된 형태로만 배포합니다. 별도 모델로 추출하거나 재배포할 수 없습니다.
 우산을 쥐고 보리를 반기는 동작은 게임에서 계산합니다.
+
+테헤란로 심야선 · 윤해솔의 219 기동복
+기동복과 전신 리그 · Seoyeon Ahn, OpenGame Game Character Database
+https://opengame.io/gcd/seoyeon-ahn
+동작 · breathing_idle, standard_walk, standard_run, walk_backward, running_jump (OpenGame GCD)
+https://opengame.io/gcd/for/coding-agents-mcp
+https://github.com/opengamehq/game-character-database/blob/main/LICENSE.md
+게임의 윤해솔 얼굴과 머리카락에 맞춰 목깃과 장비를 제작하고 동작을 보폭과 지면에 맞게 조정했습니다.
+이 모델과 동작은 게임에 통합된 형태로만 배포합니다. 별도 자산으로 추출하거나 재배포할 수 없습니다.

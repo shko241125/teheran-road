@@ -15,7 +15,7 @@ export function reuseStages(web, engine, previous) {
   for (const [name, text] of outputs) {
     if (
       !name.startsWith('stages/chunk-') ||
-      /"(?:\.\/|\.\.\/)(?:crew-kit|grove-scene|puppy|yellow-coat|chunk)-/.test(text)
+      /"(?:\.\/|\.\.\/)(?:crew-kit|grove-scene|puppy|yellow-coat|field-unit|chunk)-/.test(text)
     )
       continue
     const hash = fingerprint(text)

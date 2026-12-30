@@ -215,10 +215,12 @@ export function cockpit(parent, id, cabinMap = () => {}) {
     clock?.(state?.time ?? 0)
     const occupied = !!state && !state.walk
     const climb = !!state?.climb
-    if (occupied && !inside && outerKit !== climb) {
+    const unit = !climb && !state?.classic
+    const outfit = unit ? 2 : +climb
+    if (occupied && !inside && outerKit !== outfit) {
       streetDriver?.torso.removeFromParent()
-      outerKit = climb
-      streetDriver = outfits[+climb] ??= seatedDriver(g, drivingPosition(id), null, climb)
+      outerKit = outfit
+      streetDriver = outfits[outfit] ??= seatedDriver(g, drivingPosition(id), null, climb, unit)
       if (!streetDriver.torso.parent) g.add(streetDriver.torso)
     }
     if (streetDriver) {
@@ -227,7 +229,7 @@ export function cockpit(parent, id, cabinMap = () => {}) {
     }
     hands.visible = inside || occupied
     wheel.rotation.z += (-clamp(turn, -1, 1) * 1.204 - wheel.rotation.z) * (1 - Math.exp(-dt * 18))
-    sleeves(inside || occupied, climb)
+    sleeves(inside || occupied, climb, unit)
     elapsed += dt
     if (inside && state && elapsed >= 1 / 8) {
       elapsed = 0
@@ -267,7 +269,7 @@ function drivingPosition(id) {
 }
 // The showroom is an independent copy. Its steering and gear preview
 // must not steer the parked car, nor leave the player's camera inside it.
-export function withDriver(preview, id, kit, climb = false, cache = []) {
+export function withDriver(preview, id, kit, climb = false, cache = [], classic = false) {
   const g = preview.getObjectByName('cabin')
   const wheel = g.getObjectByName('steering')
   const grip = g.getObjectByName('grip')
@@ -277,9 +279,11 @@ export function withDriver(preview, id, kit, climb = false, cache = []) {
   // wrist targets depend on this particular wheel. Keeping one under each
   // detached preview used to leak GPU buffers every time the car changed.
   const seat = drivingPosition(id)
-  let driver = cache[+climb]
+  const unit = !climb && !classic
+  const outfit = unit ? 2 : +climb
+  let driver = cache[outfit]
   if (!driver) {
-    driver = cache[+climb] = seatedDriver(g, seat, kit, climb)
+    driver = cache[outfit] = seatedDriver(g, seat, kit, climb, unit)
     const links = new T.Group()
     links.name = 'driver arms'
     links.add(...driver.arms.flatMap((a) => [a.shoulder, a.elbow]))

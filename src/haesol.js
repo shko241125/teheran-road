@@ -12,7 +12,7 @@ import { perform } from './effort.js'
 import { weightShift } from './balance.js'
 import { clamp } from './sim.js'
 
-export function runner(climb = false) {
+export function runner(climb = false, classic = false) {
   const root = new T.Group(),
     hips = pivot(root, 0, 0.935),
     body = pivot(hips)
@@ -37,7 +37,28 @@ export function runner(climb = false) {
   }
   const balance = weightShift(),
     expressionRig = perform()
-  let shifting
+  let shifting, field, frame
+  const fit = streetFit(root)
+  let status = climb || classic ? 'original' : 'loading'
+  if (status === 'loading') {
+    // Snapshot the original garment before a mission can attach props.
+    const hide = []
+    hips.traverse((o) => {
+      if (!o.isMesh || o.name === 'Haesol • throat') return
+      for (let p = o; p; p = p.parent) if (p === head) return
+      hide.push(o)
+    })
+    import('./field-unit.js')
+      .then((m) => m.fieldUnit(root, hips, body, sides, hide))
+      .then((result) => {
+        field = result
+        status = 'ready'
+      })
+      .catch((error) => {
+        status = 'fallback'
+        console.warn('Haesol • field uniform', error)
+      })
+  }
   let cycle = 0,
     t = 0,
     motion = 0,
@@ -47,7 +68,17 @@ export function runner(climb = false) {
     look = 0
   return {
     root,
-    street: streetFit(root),
+    classic,
+    get uniform() {
+      return status
+    },
+    street(camera, height, override) {
+      if (frame?.listen) field.pose(frame)
+      fit(camera, height, override)
+    },
+    gesture() {
+      if (frame) frame.listen = 1
+    },
     listen: (helmet, t) => earpiece(sides[1], head, helmet, t),
     climb,
     head,
@@ -77,6 +108,7 @@ export function runner(climb = false) {
       shut = 0,
       travel = null
     ) {
+      body.position.set(0, 0, 0)
       emotion += (clamp(expression, -1, 1) - emotion) * (1 - Math.exp(-dt * 7.84))
       // Target tracking already integrates eye & neck lag in world time.
       // A second filter here would let the head catch up to the eyes.
@@ -259,6 +291,10 @@ export function runner(climb = false) {
       else shadow.position.y = 0.035
       for (const { kneeGuide, shin } of sides) kneeGuide.rotation.x = shin.rotation.x * 0.5
       sides.tick?.(dt, t, beat, active, weight.bank, j.land)
+      if (field) {
+        frame = { t, v, cycle, motion, crouch, weight }
+        field.pose(frame)
+      }
     },
   }
 }

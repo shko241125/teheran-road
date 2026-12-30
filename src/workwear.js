@@ -728,7 +728,26 @@ export function suit(body, hips) {
 
 // Only the parts visible above the door line are needed in the studio.
 // Keep the sleeve pivots independent to solve both arms in cabin space.
-export function drivingSuit(parent) {
+let seatedPanels
+function fieldPanels() {
+  if (seatedPanels) return seatedPanels
+  const base = fabricMaterial()
+  seatedPanels = base.clone()
+  seatedPanels.onBeforeCompile = (shader) => {
+    base.onBeforeCompile(shader)
+    shader.fragmentShader = shader.fragmentShader.replace(
+      '#include <color_fragment>',
+      `
+       #include <color_fragment>
+       float suitDye=smoothstep(.065,.31,diffuseColor.r-diffuseColor.b);
+       vec3 neutral=vec3(.68,.73,.8)*diffuseColor.r;
+       diffuseColor.rgb=mix(diffuseColor.rgb,neutral,suitDye);
+    `
+    )
+  }
+  return seatedPanels
+}
+export function drivingSuit(parent, field = false) {
   const body = pivot(parent, 0, -0.644, 0)
   chest(body)
   const throat = neck(body)
@@ -743,6 +762,10 @@ export function drivingSuit(parent) {
   })
   arms.throat = throat
   bake(body)
+  if (field)
+    body.traverse((o) => {
+      if (o.material === fabric) o.material = fieldPanels()
+    })
   return arms
 }
 

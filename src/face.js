@@ -58,9 +58,9 @@ function eyelid(group, side, mat) {
         lower,
         spread:
           side * (u * u * 0.46 + 0.045 + 0.192 * (cluster - 0.5) + sway * 0.172 + 0.065 * (1 - (i % 3))),
-        width: (lower ? 0.000045 : 0.000101) + (lower ? 0.000038 : 0.000061) * rnd,
+        width: (lower ? 0.000045 : 0.000132) + (lower ? 0.000038 : 0.000079) * rnd,
         length:
-          ((lower ? 0.00055 : 0.00181) + (lower ? 0.00129 : 0.00279) * Math.sin((u - 0.12) * 2.82)) *
+          ((lower ? 0.00055 : 0.00245) + (lower ? 0.00129 : 0.00371) * Math.sin((u - 0.12) * 2.82)) *
           (0.63 + 0.41 * rnd + 0.205 * cluster),
         rnd,
         sway,
@@ -145,7 +145,7 @@ function eyelid(group, side, mat) {
     for (let i = 0; i < count; i++) {
       const id = 3 * (i + (levels - 1) * count)
       const edge = coords[i].edge
-      const rise = 0.00059 * edge * (0.57 + (0.78 * i) / n)
+      const rise = 0.00087 * edge * (0.57 + (0.78 * i) / n)
       const v = liner + i * 2,
         z = p[id + 2] - 0.000165
       curl.setXYZ(v, p[id], p[id + 1] - 0.000022, z)

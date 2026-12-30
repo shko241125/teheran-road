@@ -1,3 +1,4 @@
+import { fieldKit } from './field-kit.mjs'
 import { guardianAsset } from './opengame.mjs'
 import { cast } from '../src/cast-list.js'
 import { gzipSync } from 'node:zlib'
@@ -36,10 +37,13 @@ const shared = {
   write: false,
   logLevel: 'warning',
 }
+const uniform = await fieldKit()
 const guardianBytes = gzipSync(await guardianAsset())
 const guardianPlugin = {
   name: 'yellow-umbrella',
   setup(b) {
+    b.onResolve({ filter: /^nightline:field$/ }, () => ({ path: 'kit', namespace: 'field' }))
+    b.onLoad({ filter: /.*/, namespace: 'field' }, () => ({ contents: uniform, loader: 'binary' }))
     b.onResolve({ filter: /^nightline:layla$/ }, () => ({ path: 'layla', namespace: 'rescue' }))
     b.onLoad({ filter: /.*/, namespace: 'rescue' }, () => ({ contents: guardianBytes, loader: 'binary' }))
   },
@@ -309,7 +313,7 @@ for (const dir of ['dist', 'play']) {
   // intermediate bundles outside the distribution.
   for (const file of readdirSync(dir + '/stages')) {
     if (
-      !/^(?:(?:crew-kit|grove-scene|puppy|yellow-coat|chunk)-[A-Z0-9]{8}|(?:engine|device|actors)-[a-f0-9]{12})\.js$/.test(
+      !/^(?:(?:crew-kit|grove-scene|puppy|yellow-coat|field-unit|chunk)-[A-Z0-9]{8}|(?:engine|device|actors)-[a-f0-9]{12})\.js$/.test(
         file
       ) ||
       (dir === 'play' && previous['stages/' + file]) ||

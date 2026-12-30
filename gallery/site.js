@@ -66,6 +66,7 @@ function select(i) {
   const launch = by('sceneLink')
   const studio = chapter.id === '14' && document.documentElement.dataset.studio
   const extra = {
+    41: ['윤해솔 만나기', '?studio=unit'],
     40: ['보리 만나기', '?studio=bori'],
     39: ['열한 명 만나기', '?studio=cast'],
     38: ['해솔의 시선 움직이기', '?studio=gaze'],

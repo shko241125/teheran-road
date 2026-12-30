@@ -1,0 +1,114 @@
+{
+  "version": "159.0.8154.113",
+  "timing": [],
+  "checks": [
+    {
+      "width": 1400,
+      "height": 870,
+      "offline": false,
+      "bones": 52,
+      "triangles": 124614,
+      "map": 4096,
+      "morphs": 5,
+      "requests": 1,
+      "soles": [
+        {
+          "motion": "breathing_idle",
+          "speed": 0,
+          "frames": 156,
+          "low": 0,
+          "high": 3
+        },
+        {
+          "motion": "standard_walk",
+          "speed": 2.35,
+          "frames": 81,
+          "low": -9,
+          "high": 3
+        },
+        {
+          "motion": "standard_run",
+          "speed": 6.35,
+          "frames": 36,
+          "low": -3,
+          "high": 4
+        },
+        {
+          "motion": "walk_backward",
+          "speed": -1.6,
+          "frames": 81,
+          "low": -2,
+          "high": 3
+        }
+      ],
+      "streetJump": true
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "offline": false,
+      "bones": 52,
+      "triangles": 124614,
+      "map": 2048,
+      "morphs": 5,
+      "requests": 1,
+      "soles": [],
+      "streetJump": true
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "offline": false,
+      "bones": 52,
+      "triangles": 124614,
+      "map": 2048,
+      "morphs": 5,
+      "requests": 1,
+      "soles": [],
+      "streetJump": true
+    },
+    {
+      "width": 1280,
+      "height": 800,
+      "offline": true,
+      "bones": 52,
+      "triangles": 124614,
+      "map": 4096,
+      "morphs": 5,
+      "requests": 0,
+      "soles": [
+        {
+          "motion": "breathing_idle",
+          "speed": 0,
+          "frames": 156,
+          "low": 0,
+          "high": 3
+        },
+        {
+          "motion": "standard_walk",
+          "speed": 2.35,
+          "frames": 81,
+          "low": -9,
+          "high": 3
+        },
+        {
+          "motion": "standard_run",
+          "speed": 6.35,
+          "frames": 36,
+          "low": -3,
+          "high": 4
+        },
+        {
+          "motion": "walk_backward",
+          "speed": -1.6,
+          "frames": 81,
+          "low": -2,
+          "high": 3
+        }
+      ],
+      "streetJump": true
+    }
+  ],
+  "result": [],
+  "errors": []
+}

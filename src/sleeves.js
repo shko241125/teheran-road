@@ -2,7 +2,7 @@ import * as T from 'three'
 import { bar, box, bake, material, mesh } from './models.js'
 
 const up = new T.Vector3(0, 1, 0)
-function makeSegment(parent, forearm, sign, climb) {
+function makeSegment(parent, forearm, sign, climb, unit) {
   const part = new T.Group()
   part.name = forearm ? 'sleeve' : 'upper sleeve'
   parent.add(part)
@@ -63,7 +63,8 @@ function makeSegment(parent, forearm, sign, climb) {
     const [b, r, color] = shape[i],
       [a, q] = shape[i - 1]
     const length = b - a
-    mesh(part, new T.CylinderGeometry(r, q, length, count, 1, true), material(color), 0, (b + a) * 0.5, 0)
+    const shade = unit && (!forearm || b > 0.11) ? (forearm || b < 0.13 ? 0x343846 : 0xb7c0c6) : color
+    mesh(part, new T.CylinderGeometry(r, q, length, count, 1, true), material(shade), 0, (b + a) * 0.5, 0)
   }
   if (forearm && climb) {
     box(part, 0, 0.051, 0.035, 0.042, 0.048, 0.012, 0x19202c, 0.005)
@@ -93,11 +94,11 @@ export function createSleeves(cabin, tilt, wheel, seat, height) {
   cabin.add(rig)
   const sets = []
   let sides, active
-  const makeSides = (climb) =>
+  const makeSides = (climb, unit) =>
     [-1, 1].map((sign) => ({
       sign,
-      upper: makeSegment(rig, false, sign, climb),
-      fore: wheel.makeCuff?.(sign, climb) ?? makeSegment(rig, true, sign, climb),
+      upper: makeSegment(rig, false, sign, climb, unit),
+      fore: wheel.makeCuff?.(sign, climb, unit) ?? makeSegment(rig, true, sign, climb, unit),
       shoulder: new T.Vector3(seat + sign * 0.194, height + 0.065, 0.163),
     }))
   const wrist = new T.Vector3(),
@@ -105,14 +106,14 @@ export function createSleeves(cabin, tilt, wheel, seat, height) {
     axis = new T.Vector3(),
     elbow = new T.Vector3()
   rig.visible = false
-  return (inside, climb = false) => {
+  return (inside, climb = false, unit = false) => {
     rig.visible = inside
     if (!inside) return
-    const pattern = (wheel.makeCuff ? 2 : 0) + Number(climb)
+    const pattern = (wheel.makeCuff ? 3 : 0) + (unit ? 2 : Number(climb))
     if (active !== pattern) {
       active = pattern
       rig.clear()
-      sides = sets[pattern] ??= makeSides(climb)
+      sides = sets[pattern] ??= makeSides(climb, unit)
       for (const pair of sides) rig.add(pair.upper, pair.fore)
     }
     for (const item of sides) {
