@@ -64,7 +64,7 @@ const light = `
  outgoingLight+=lips*vec3(.052,.026,.023)*max(.0,1.+grain)*smoothstep(.65,1.,1.-grazing);
 `
 const iris = `
- vec2 pos=vec2(p.x-sign(p.x)*29.31,y-1617.84);
+ vec2 pos=vec2(p.x-sign(p.x)*29.55,y-1617.73);
  vec2 uv=(pos-eyeDir.xy)/6.47;
  float r=length(uv),a=atan(uv.y,uv.x);
  float w=clamp(fwidth(r)*.64,.026,.2);

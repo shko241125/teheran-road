@@ -399,7 +399,16 @@
             <button id="labReset">자세와 조명 초기화</button>
           </div>
           <div id="wardrobe" class="labOnly">
-            <div class="fitLabel">상의</div>
+            <div class="fitLabel">한이솔의 옷장</div>
+            <div class="rack" id="lookRack">
+              <button id="uniformSet">재킷 · 레깅스</button>
+              <button data-look="tee">반팔 티 · 레깅스</button>
+              <button data-look="crop_jeans">크롭티 · 청바지</button>
+              <button data-look="tee_skirt">반팔 티 · 치마</button>
+              <button data-look="base">민소매 · 속바지</button>
+              <button id="baseSet">스포츠 이너</button>
+            </div>
+            <div class="fitLabel">상의 조합</div>
             <div class="rack" id="topRack">
               <button data-top="sport">스포츠 브라</button><button data-top="tee">반팔 티</button>
             </div>
@@ -408,12 +417,11 @@
               <button data-bottom="base">기본 쇼츠</button><button data-bottom="leggings">레깅스</button
               ><button data-bottom="denim">청바지</button><button data-bottom="skirt">치마</button>
             </div>
-            <div class="rack" id="setRack">
-              <button id="baseSet">기본 속옷</button><button id="uniformSet">219 기동복</button>
-            </div>
-            <small>상·하의를 따로 선택하세요. 치마 안에는 쇼츠를 입습니다.</small>
+            <small>상의와 하의를 따로 고르면 조합 의상으로 바뀝니다.</small>
           </div>
-          <div class="labOnly" id="labNote">표정과 자세는 미리보기입니다. 의상은 도보에 적용됩니다.</div>
+          <div class="labOnly" id="labNote">
+            표정과 자세는 미리보기입니다. 의상은 거리와 운전석에 적용됩니다.
+          </div>
           <div class="fitLabel gearSet">착용 장비</div>
           <div class="rack" id="gearRack">
             <button>헬멧</button><button>이어셋</button><button>등강복</button><button>작업복</button>

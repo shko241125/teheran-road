@@ -121,7 +121,7 @@ export async function castQA({ browser, checks }) {
         await tap('castWalk')
         await p.waitForTimeout(340)
         await tap('castWalk')
-        const ids = !quick && !live && width === 1360 ? cast : cast.slice(0, 2)
+        const ids = !quick && width === 1360 ? cast : cast.slice(0, 2)
         for (const [index, person] of ids.entries()) {
           if (index) {
             if (mobile) await tap('castNext')
@@ -129,6 +129,11 @@ export async function castQA({ browser, checks }) {
             await ready(person.id)
           }
           if (index === 1 || (width === 1360 && index > 1)) await shot(person.id + '-' + width)
+          assert.equal(await p.innerText('#castName'), person.name)
+          if (width === 1360) {
+            await tap('castZoom')
+            await shot('portrait-' + person.id)
+          }
           await tap('castMeet')
           await p.waitForFunction(
             (id) =>
@@ -138,6 +143,8 @@ export async function castQA({ browser, checks }) {
               !document.getElementById('streetLine').hidden,
             person.id
           )
+          assert.equal(await p.innerText('#streetLine b'), person.name)
+          assert.equal(await p.innerText('#streetLine span'), person.line)
           const state = await p.evaluate(() => {
             const { game, actors, scene, blocked } = nightline
             const { root } = actors.current

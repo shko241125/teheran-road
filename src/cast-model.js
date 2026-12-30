@@ -1,9 +1,13 @@
+import { restoreLook } from './restore-look.js'
+import { isLook } from './isol-looks.js'
 import { AnimationMixer } from 'three'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 
 export const parseCharacter = (buffer) => new GLTFLoader().parseAsync(buffer, '')
 
+let offlineIsol
 async function bytes(id, signal) {
+  if (id === 'han_isol' && offlineIsol) return offlineIsol
   const packed = document.getElementById('glb-' + id)
   if (packed) {
     const encoded = packed.textContent
@@ -15,9 +19,15 @@ async function bytes(id, signal) {
       for (let i = 0; i < text.length; i++) data[i] = text.charCodeAt(i)
     }
     const stream = new Blob([data]).stream().pipeThrough(new DecompressionStream('gzip'))
-    return new Response(stream).arrayBuffer()
+    const plain = await new Response(stream).arrayBuffer()
+    if (id === 'han_isol') offlineIsol = plain
+    if (packed.hasAttribute('data-outfit')) {
+      const base = await bytes('han_isol', signal)
+      return restoreLook(new Uint8Array(plain), new Uint8Array(base)).buffer
+    }
+    return plain
   }
-  const response = await fetch('characters/' + id + '.glb', { signal })
+  const response = await fetch('characters/' + id + '.glb?v=45', { signal })
   if (!response.ok) throw Error('Character HTTP ' + response.status)
   return response.arrayBuffer()
 }
@@ -112,4 +122,61 @@ export async function loadIsol() {
   root.name = 'Han Isol'
   root.rotation.y = Math.PI
   return { root, animations, bones: Object.fromEntries(bones) }
+}
+
+// The supplied outfits have identical bind transforms, heads and clips.
+// Retain only the two changing primitives and the textures that they use.
+// Every actor binds its own copies to its own animated skeleton.
+const outfits = new Map()
+async function outfitParts(key) {
+  const ctrl = new AbortController()
+  const timer = setTimeout(() => ctrl.abort(), 30000)
+  try {
+    const { scene } = await parseCharacter(await bytes('han_isol_' + key, ctrl.signal))
+    const parts = [],
+      keep = new Set(),
+      images = new Set()
+    scene.traverse((o) => {
+      if (!o.isSkinnedMesh) return
+      const take = ['cloth', 'hands'].includes(o.material.name)
+      if (take) parts.push(o)
+      for (const tex of Object.values(o.material))
+        if (tex?.isTexture) {
+          images.add(tex.image)
+          if (take) keep.add(tex.image)
+        }
+    })
+    if (parts.length !== 2 || parts.some((o) => !o.material.map?.image?.width))
+      throw Error('Incomplete outfit ' + key)
+    for (const image of images) if (!keep.has(image)) image?.close?.()
+    return parts.map((o) => {
+      const { geometry, material } = o
+      return { geometry, material, joints: o.skeleton.bones.map((b) => b.name) }
+    })
+  } finally {
+    clearTimeout(timer)
+  }
+}
+export async function fittedLook(key, shell) {
+  if (!isLook(key)) throw Error('Unknown outfit')
+  if (!outfits.has(key))
+    outfits.set(
+      key,
+      outfitParts(key).catch((error) => {
+        outfits.delete(key)
+        throw error
+      })
+    )
+  const parts = await outfits.get(key)
+  return parts.map(({ geometry, material, joints }) => {
+    if (joints.some((joint, i) => shell.skeleton.bones[i]?.name !== joint))
+      throw Error('Mismatched outfit rig')
+    const part = shell.clone(false)
+    part.name = 'Isol • ' + key + ' / ' + material.name
+    part.geometry = geometry
+    part.material = material
+    part.bind(shell.skeleton, shell.bindMatrix)
+    part.visible = false
+    return part
+  })
 }

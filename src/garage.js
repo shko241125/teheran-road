@@ -1,3 +1,4 @@
+import { looks } from './isol-looks.js'
 import { equipWheel, turnPreview } from './handwheel.js'
 import { targetUI } from './look-at.js'
 import { inspection } from './inspection.js'
@@ -298,8 +299,21 @@ export function createGarage(renderer, game, getVehicle, crewKit, onFinish) {
   const loaded = new Map()
   $('retryIsol').onclick = () => inspect.retry()
   function profession() {
-    $('retryIsol').hidden = inspect.uniform !== 'fallback'
-
+    const ready = inspect.uniform === 'ready'
+    const failed = inspect.uniform === 'fallback'
+    $('retryIsol').hidden = !failed
+    const apply = $('gearApply')
+    apply.disabled = !ready
+    const label = failed
+      ? '불러오기 실패'
+      : !ready
+        ? outfit?.look
+          ? '의상을 불러오는 중…'
+          : '한이솔을 불러오는 중…'
+        : lab
+          ? '의상 적용 후 돌아가기'
+          : '장비 적용'
+    if (apply.textContent !== label) apply.textContent = label
     const title = climb
       ? '심야선 복구반　·　고층 구조 장비'
       : classic
@@ -308,11 +322,13 @@ export function createGarage(renderer, game, getVehicle, crewKit, onFinish) {
           ? '219 기동복을 불러오는 중'
           : inspect.uniform === 'fallback'
             ? '연결을 확인하고 다시 시도하세요'
-            : outfit
-              ? (outfit.top === 'tee' ? '반팔 티' : '스포츠 브라') +
-                '　/　' +
-                { base: '기본 쇼츠', leggings: '레깅스', denim: '청바지', skirt: '치마' }[outfit.bottom]
-              : '통신 복구반　·　219 기동복'
+            : outfit?.look
+              ? looks[outfit.look]
+              : outfit
+                ? (outfit.top === 'tee' ? '반팔 티' : '스포츠 브라') +
+                  '　/　' +
+                  { base: '기본 쇼츠', leggings: '레깅스', denim: '청바지', skirt: '치마' }[outfit.bottom]
+                : '통신 복구반　·　재킷과 레깅스'
     if ($('profession').textContent !== title) $('profession').textContent = title
   }
   function fit(active, original = false) {
@@ -331,7 +347,7 @@ export function createGarage(renderer, game, getVehicle, crewKit, onFinish) {
     if (lab) {
       $('ridePose').setAttribute('aria-pressed', !!lab.clip)
       $('scanLook').setAttribute('aria-pressed', lab.scanning)
-      for (const name of ['top', 'bottom', 'section']) {
+      for (const name of ['look', 'top', 'bottom', 'section']) {
         for (const b of $('gearPage').querySelectorAll('[data-' + name + ']'))
           b.setAttribute(
             'aria-pressed',
@@ -492,7 +508,9 @@ export function createGarage(renderer, game, getVehicle, crewKit, onFinish) {
   }
   const baseLayer = { top: 'sport', bottom: 'base' }
   for (const b of $('wardrobe').querySelectorAll('[data-top],[data-bottom]'))
-    b.onclick = () => wear({ ...(outfit || baseLayer), ...b.dataset })
+    b.onclick = () => wear({ ...(outfit?.top ? outfit : baseLayer), ...b.dataset })
+  for (const b of $('lookRack').querySelectorAll('[data-look]'))
+    b.onclick = () => wear({ look: b.dataset.look })
   $('baseSet').onclick = () => wear(baseLayer)
   $('uniformSet').onclick = () => wear(null)
   function inspectCrew(active) {
@@ -621,6 +639,7 @@ export function createGarage(renderer, game, getVehicle, crewKit, onFinish) {
     if (pair) carFraming(5)
   }
   function finish(commit) {
+    if (commit && crew && inspect.uniform !== 'ready') return
     if ($('showroom').hidden) return
     if (commit) {
       if (crew || coupled) {

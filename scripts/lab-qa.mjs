@@ -160,6 +160,39 @@ export async function labQA({ browser, checks }) {
           )
         await tap('ridePose')
         await tab(2)
+        await orbit(0)
+        await shot('jacket')
+        const chooseLook = async (key) => {
+          await tap('lookRack [data-look="' + key + '"]')
+          await p.waitForFunction(
+            (key) =>
+              nightline.garage.inspecting.model.userData.look === key &&
+              nightline.garage.inspecting.uniform === 'ready',
+            key
+          )
+          await next()
+          const pieces = await p.evaluate((key) => {
+            const unit = nightline.garage.inspecting.model
+            const face = unit.getObjectByName('Isol • face')
+            const parts = []
+            unit.traverseVisible((m) => {
+              if (!m.isSkinnedMesh) return
+              if (m.skeleton !== face.skeleton) throw Error('unbound piece ' + m.name)
+              if (['cloth', 'hands'].includes(m.material.name)) {
+                if (m.name !== 'Isol • ' + key + ' / ' + m.material.name) throw Error('overlapping costume')
+                if (!m.material.map?.image?.width) throw Error('missing texture')
+                parts.push(m.material.name)
+              }
+            })
+            return parts.sort()
+          }, key)
+          assert.deepEqual(pieces, ['cloth', 'hands'])
+        }
+        const looks = ['tee', 'base', 'crop_jeans', 'tee_skirt']
+        for (const key of looks) {
+          await chooseLook(key)
+          await shot(key)
+        }
         await tap('baseSet')
         assert.deepEqual(await shown(), ['sport', 'base'])
         await shot('sports')
@@ -184,13 +217,19 @@ export async function labQA({ browser, checks }) {
         await tap('topRack button', 1)
         assert.deepEqual(await shown(), ['tee', 'base'])
         await tap('bottomRack button', 2)
+        assert.deepEqual(await shown(), ['tee', 'denim'])
+        const wear = mobile ? 'tee_skirt' : 'crop_jeans'
+        await chooseLook(wear)
         await tap('gearApply')
         await p.waitForFunction(() => !nightline.garage.open && !nightline.info().paused)
-        assert.deepEqual(await outfit(), { top: 'tee', bottom: 'denim' })
+        assert.deepEqual(await outfit(), { look: wear })
         if (mobile) await tap('use')
         else await p.keyboard.press('e')
         await p.waitForFunction(
-          () => nightline.game.walk && nightline.walker.root.getObjectByName('Isol • denim')?.visible
+          (key) =>
+            nightline.game.walk &&
+            nightline.walker.model?.getObjectByName('Isol • ' + key + ' / cloth')?.visible,
+          wear
         )
         // The street witness has an independent GLB. Navigating to the
         // closet while its images are decoding aborts those blob URLs.
@@ -207,10 +246,14 @@ export async function labQA({ browser, checks }) {
         await shot('street')
         if (mobile) await tap('use')
         else await p.keyboard.press('e')
-        await p.waitForFunction(() => {
+        await p.waitForFunction((key) => {
           const rig = nightline.vehicle.root.getObjectByName('Isol • driver')
-          return !nightline.game.walk && rig?.parent.visible && rig.getObjectByName('Isol • denim')?.visible
-        })
+          return (
+            !nightline.game.walk &&
+            rig?.parent.visible &&
+            rig.getObjectByName('Isol • ' + key + ' / cloth')?.visible
+          )
+        }, wear)
         assert.ok(
           await p.evaluate(() => {
             const body = nightline.vehicle.root.getObjectByName('Isol • driver')
@@ -227,10 +270,10 @@ export async function labQA({ browser, checks }) {
         if (width === 1400) {
           await p.goto(url + '?qa&studio=closet')
           await p.waitForFunction(() => window.nightline?.garage.inspecting?.uniform === 'ready')
-          assert.deepEqual(await shown(), ['tee', 'denim'])
+          assert.equal(await p.evaluate(() => nightline.garage.inspecting.model.userData.look), wear)
           await tap('baseSet')
           await tap('carBack')
-          assert.deepEqual(await outfit(), { top: 'tee', bottom: 'denim' })
+          assert.deepEqual(await outfit(), { look: wear })
         }
         assert.deepEqual(errors, [])
         checks.push({
@@ -241,7 +284,8 @@ export async function labQA({ browser, checks }) {
           combinations: 8,
           driverTransfer: true,
           witnessMaps,
-          street: ['tee', 'denim'],
+          originalLooks: ['jacket', ...looks],
+          street: wear,
           ...(width === 1400 ? { reload: true, cancel: true } : {}),
         })
         console.log('Lab passed', width, scan)

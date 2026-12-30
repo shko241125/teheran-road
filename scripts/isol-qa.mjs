@@ -55,9 +55,13 @@ export async function isolQA({ browser, checks }, tune, driveBranch) {
     assert.equal(await p.evaluate(() => nightline.game.stage), 1)
     if (!live) {
       // Simulate one truncated response, then allow the unmodified model.
-      await p.route('**/characters/han_isol.glb', (route) => route.fulfill({ status: 200, body: 'glTF' }), {
-        times: 1,
-      })
+      await p.route(
+        '**/characters/han_isol.glb*',
+        (route) => route.fulfill({ status: 200, body: 'glTF' }),
+        {
+          times: 1,
+        }
+      )
     }
     await p.keyboard.press('e')
     if (!live) {

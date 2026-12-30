@@ -63,7 +63,7 @@ function makeSegment(parent, forearm, sign, climb, unit) {
     const [b, r, color] = shape[i],
       [a, q] = shape[i - 1]
     const length = b - a
-    const shade = unit && (!forearm || b > 0.11) ? (forearm || b < 0.13 ? 0x343846 : 0xb7c0c6) : color
+    const shade = unit && (!forearm || b > 0.11) ? (forearm || b < 0.13 ? 0xb792a1 : 0xdcb4bf) : color
     mesh(part, new T.CylinderGeometry(r, q, length, count, 1, true), material(shade), 0, (b + a) * 0.5, 0)
   }
   if (forearm && climb) {

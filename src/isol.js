@@ -127,12 +127,13 @@ export function runner(climb = false, classic = false) {
     },
     retry() {
       if (status === 'fallback') load()
+      else if (field?.unit.userData.fit === 'fallback') field.dress(outfit, true)
     },
     get model() {
       return field?.unit
     },
     get uniform() {
-      return status
+      return status === 'ready' ? field.unit.userData.fit : status
     },
     street() {
       if (frame?.listen) field.pose(frame)

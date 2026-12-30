@@ -1,3 +1,4 @@
+import { isLook } from './isol-looks.js'
 import { applyInvitation } from './ride.js'
 import { display } from './display.js'
 import { streetSites, avenueProps } from './transit-layout.js'
@@ -193,6 +194,8 @@ try {
     !prefs.classic
   )
     game.outfit = { top: prefs.outfit.top, bottom: prefs.outfit.bottom }
+  if (!prefs.climb && !prefs.classic && isLook(prefs.outfit?.look))
+    game.outfit = { look: prefs.outfit.look }
   if (Number.isInteger(prefs.lighting) && timeNames[prefs.lighting]) game.lighting = prefs.lighting
   if (Number.isInteger(prefs.precip) && rainNames[prefs.precip]) game.precip = prefs.precip
   installVehicle(game, prefs.car)

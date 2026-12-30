@@ -1,3 +1,5 @@
+import { costumePacker } from './pack-looks.mjs'
+import { isolFiles } from '../src/isol-looks.js'
 import { guardianAsset } from './opengame.mjs'
 import { cast } from '../src/cast-list.js'
 import { gzipSync } from 'node:zlib'
@@ -364,12 +366,23 @@ const oldBookmark = `<script>if(location.hostname==='shko241125.github.io'&&loca
 // The published GLBs are the canonical assets. Only the local single-file
 // edition needs a lossless embedded copy. Decode one on demand, never at boot.
 mkdirSync('dist/characters', { recursive: true })
-const people = [{ id: 'han_isol' }, ...cast]
+const packLook = costumePacker(readFileSync('play/characters/han_isol.glb'))
+const people = [...isolFiles.map((id) => ({ id })), ...cast]
   .map(({ id }) => {
     const file = 'characters/' + id + '.glb'
     copyFileSync('play/' + file, 'dist/' + file)
-    const data = gzipSync(readFileSync('play/' + file)).toString('base64')
-    return '<script type="application/octet-stream" id="glb-' + id + '">' + data + '</script>'
+    const glb = readFileSync('play/' + file)
+    const isOutfit = id.startsWith('han_isol_')
+    const data = gzipSync(isOutfit ? packLook(glb) : glb, { level: 9 }).toString('base64')
+    return (
+      '<script type="application/octet-stream" ' +
+      (isOutfit ? 'data-outfit ' : '') +
+      'id="glb-' +
+      id +
+      '">' +
+      data +
+      '</script>'
+    )
   })
   .join('')
 const standalone = html

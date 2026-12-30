@@ -1,1 +1,0 @@
-import{d as o,e,j as f}from"./chunk-ANNOBGLH.js";function g(t){let n=new e(16771071,8484249,1.68),i=new f(16765356,2.3);return i.position.set(-40,55,-70),t.add(n,i),t.fog=new o(14257311,.00235),{hemi:n,sun:i}}export{g as a};

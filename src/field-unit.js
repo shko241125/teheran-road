@@ -1,7 +1,7 @@
 // Drive the complete, uncut Han Isol GLB. No secondary head, throat or
 // face shell. GLB split boundaries keep the same bind matrix and bones.
 import * as T from 'three'
-import { loadIsol } from './cast-model.js'
+import { loadIsol, fittedLook } from './cast-model.js'
 import { portrait, uniformMaterial } from './isol-portrait.js'
 import { wardrobe } from './wardrobe.js'
 import { clamp } from './sim.js'
@@ -11,15 +11,17 @@ const { PI, sin, cos, abs, max, min } = Math
 async function actor(parent, climb, classic) {
   const { root: unit, animations, bones: by } = await loadIsol()
   const gear = []
-  let shell, closet, outfit
+  let shell, hands, closet, outfit
+  const sets = new Map()
   unit.traverse((o) => {
     if (!o.isSkinnedMesh) return
     const key = o.material.name
     if (key === 'cloth') {
       shell = o
       shell.name = 'Isol • field suit'
-      uniformMaterial(o.material, climb, classic)
+      if (climb || classic) uniformMaterial(o.material, climb, classic)
     }
+    if (key === 'hands') hands = o
     if (['zip', 'hem', 'zip_slider', 'cloth'].includes(key)) gear.push(o)
   })
   const face = portrait(unit, by)
@@ -50,12 +52,41 @@ async function actor(parent, climb, classic) {
       } else if (position) bone.position.fromArray(curve.evaluate(clip.duration * phase))
     }
   }
-  function dress(value) {
-    if (outfit === value) return
-    if (value) closet ??= wardrobe(unit, shell)
-    closet?.choose(value)
+  // Change all visible pieces in one frame. A late download may fill the
+  // cache, but cannot replace a newer selection, including a cancellation.
+  unit.userData.fit = 'ready'
+  unit.userData.look = 'jacket'
+  function show(value) {
+    const key = value?.look
+    const mix = value && !key
+    if (mix) closet ??= wardrobe(unit, shell)
+    closet?.choose(mix ? value : null)
     for (const obj of gear) obj.visible = !value
+    hands.visible = !key
+    for (const [name, parts] of sets) for (const part of parts) part.visible = key === name
+    unit.userData.look = key || (mix ? 'custom' : 'jacket')
+    unit.userData.fit = 'ready'
+  }
+  function dress(value, retry = false) {
+    if (!retry && outfit === value) return
     outfit = value
+    const key = value?.look
+    if (!key || sets.has(key)) return show(value)
+    unit.userData.fit = 'loading'
+    fittedLook(key, shell)
+      .then((parts) => {
+        if (outfit !== value) return
+        if (!sets.has(key)) {
+          sets.set(key, parts)
+          shell.parent.add(...parts)
+        }
+        show(value)
+      })
+      .catch((e) => {
+        if (outfit !== value) return
+        unit.userData.fit = 'fallback'
+        console.warn('의상을 불러오지 못했습니다', e)
+      })
   }
   parent.add(unit)
   return { unit, by, sample, face, dress, drape: () => closet?.drape() }

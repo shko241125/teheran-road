@@ -1,3 +1,5 @@
+import { restoreLook } from '../src/restore-look.js'
+import { isolFiles } from '../src/isol-looks.js'
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
@@ -11,11 +13,11 @@ import { actorPool, meetOnFoot } from '../src/cast.js'
 import { population } from '../src/footpaths.js'
 import originals from './cast-hashes.json' with { type: 'json' }
 
-test('all eleven web and offline actors match the original GLBs', async () => {
+test('all fifteen web and offline character files match the original GLBs', async () => {
   const html = readFileSync('Nightline.html', 'utf8')
   assert.equal(cast.length, 10)
   assert.ok(!cast.some((p) => p.id === 'han_isol'))
-  const actors = [{ id: 'han_isol' }, ...cast]
+  const actors = [...isolFiles.map((id) => ({ id })), ...cast]
   assert.deepEqual(actors.map((p) => p.id).sort(), Object.keys(originals).sort())
   for (const { id } of actors) {
     const data = readFileSync('play/characters/' + id + '.glb')
@@ -23,8 +25,16 @@ test('all eleven web and offline actors match the original GLBs', async () => {
     const index = html.indexOf('id="glb-' + id + '">')
     assert.ok(index > 0)
     const packed = html.slice(html.indexOf('>', index) + 1, html.indexOf('</script>', index))
-    assert.ok(gunzipSync(Buffer.from(packed, 'base64')).equals(data), id)
+    const plain = gunzipSync(Buffer.from(packed, 'base64'))
+    const isOutfit = html.slice(html.lastIndexOf('<script', index), index).includes('data-outfit')
+    assert.equal(isOutfit, id.startsWith('han_isol_'))
+    const restored = isOutfit ? restoreLook(plain, readFileSync('play/characters/han_isol.glb')) : plain
+    assert.ok(data.equals(restored), id)
     const model = JSON.parse(data.subarray(20, 20 + data.readUInt32LE(12)))
+    const actor = isolFiles.includes(id) ? 'han_isol' : id
+    const scene = model.scenes[model.scene ?? 0]
+    assert.equal(scene.name, actor)
+    assert.equal(model.nodes[scene.nodes[0]].name, actor)
     assert.ok(model.images.every((img) => !img.uri))
     assert.equal(model.skins[0].joints.length, 52)
     assert.equal(model.animations.length, 30)
@@ -87,4 +97,36 @@ test('an interrupted model request can be retried', async () => {
   assert.equal(pool.loading, undefined)
   fail = false
   assert.equal((await pool.get('a')).id, 'a')
+})
+
+// A clothing swap reuses the live skeleton. It is valid only if the bind
+// transforms, joint order and retained face geometry really are identical.
+test('all five Isol looks have the same bind pose, face and body seam', () => {
+  const signatures = isolFiles.map((id) => {
+    const data = readFileSync('play/characters/' + id + '.glb')
+    const size = data.readUInt32LE(12)
+    const doc = JSON.parse(data.subarray(20, 20 + size))
+    const slice = (key) => {
+      const a = doc.accessors[key],
+        v = doc.bufferViews[a.bufferView]
+      const start = 28 + size + (v.byteOffset || 0)
+      return createHash('sha256')
+        .update(data.subarray(start, start + v.byteLength))
+        .digest('hex')
+    }
+    const skin = doc.skins[0]
+    const upper = doc.meshes[0].primitives[0]
+    const body = doc.meshes[1].primitives
+    const names = body.map((p) => doc.materials[p.material].name)
+    for (const part of ['hands', 'cloth']) assert.equal(names.filter((name) => name === part).length, 1)
+    return {
+      joints: skin.joints.map((i) => doc.nodes[i].name),
+      bind: slice(skin.inverseBindMatrices),
+      boundary: [upper, body[names.indexOf('skin')]].map((p) =>
+        ['POSITION', 'WEIGHTS_0', 'JOINTS_0'].map((k) => slice(p.attributes[k]))
+      ),
+      shapes: upper.targets.map((t) => slice(t.POSITION)),
+    }
+  })
+  for (const signature of signatures.slice(1)) assert.deepEqual(signature, signatures[0])
 })

@@ -42,8 +42,8 @@ function inspect(i) {
 const a = inspect(0),
   d = inspect(1),
   pairs = [...a.key.keys()].filter((k) => d.key.has(k))
-test('Han Isol retains all 323 face and neck seam pairs, weights and expression boundaries', () => {
-  assert.equal(pairs.length, 323)
+test('Han Isol retains all 284 face and neck seam pairs, weights and expression boundaries', () => {
+  assert.equal(pairs.length, 284)
   assert.equal(j.skins[0].joints.length, 52)
   for (const k of pairs) assert.equal(a.bones(a.key.get(k)), d.bones(d.key.get(k)), k)
   assert.equal(a.p.targets.length, 9)

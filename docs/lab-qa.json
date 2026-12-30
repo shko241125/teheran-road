@@ -13,10 +13,15 @@
       ],
       "combinations": 8,
       "driverTransfer": true,
-      "street": [
+      "witnessMaps": 6,
+      "originalLooks": [
+        "jacket",
         "tee",
-        "denim"
+        "base",
+        "crop_jeans",
+        "tee_skirt"
       ],
+      "street": "crop_jeans",
       "reload": true,
       "cancel": true
     },
@@ -31,10 +36,15 @@
       ],
       "combinations": 8,
       "driverTransfer": true,
-      "street": [
+      "witnessMaps": 6,
+      "originalLooks": [
+        "jacket",
         "tee",
-        "denim"
-      ]
+        "base",
+        "crop_jeans",
+        "tee_skirt"
+      ],
+      "street": "tee_skirt"
     },
     {
       "width": 844,
@@ -42,15 +52,20 @@
       "offline": false,
       "scan": [
         "scan",
-        -37,
+        -38,
         36
       ],
       "combinations": 8,
       "driverTransfer": true,
-      "street": [
+      "witnessMaps": 6,
+      "originalLooks": [
+        "jacket",
         "tee",
-        "denim"
-      ]
+        "base",
+        "crop_jeans",
+        "tee_skirt"
+      ],
+      "street": "tee_skirt"
     },
     {
       "width": 1280,
@@ -63,13 +78,17 @@
       ],
       "combinations": 8,
       "driverTransfer": true,
-      "street": [
+      "witnessMaps": 6,
+      "originalLooks": [
+        "jacket",
         "tee",
-        "denim"
-      ]
+        "base",
+        "crop_jeans",
+        "tee_skirt"
+      ],
+      "street": "crop_jeans"
     }
   ],
   "result": [],
-  "errors": [],
-  "slowBrowserCleanupMs": 31068
+  "errors": []
 }

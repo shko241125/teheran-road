@@ -4686,8 +4686,7 @@ body.atClock.last-call #hud #touch {
   color: var(--ice);
   border-color: var(--ice);
 }
-#orbitRack,
-#setRack {
+#orbitRack {
   margin-top: 8px;
 }
 #orbitRack button,
@@ -4746,6 +4745,7 @@ body.atClock.last-call #hud #touch {
 #gearPage.lab #gearApply {
   margin-top: 14px;
 }
+#wardrobe #lookRack,
 #wardrobe #bottomRack {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -4877,5 +4877,33 @@ body.atClock.last-call #hud #touch {
     47% {
       opacity: 1;
     }
+  }
+}
+
+#wardrobe #lookRack button {
+  font-size: clamp(12px, 1.1vw, 14px);
+  padding: 10px 3px;
+  white-space: nowrap;
+}
+#gearApply:disabled {
+  background: #314156;
+  color: #c5d8eb;
+  cursor: wait;
+}
+#retryIsol:not([hidden]) {
+  background: #ee795c;
+  color: #111d29;
+  padding: 10px;
+  border-radius: 10px;
+}
+@media (max-width: 900px), (max-height: 700px) {
+  #wardrobe #lookRack button {
+    padding: 7px 0;
+    font-size: 12px;
+  }
+  #gearPage.lab[data-panel='closet'] #gearApply {
+    position: sticky;
+    bottom: 0;
+    z-index: 1;
   }
 }
