@@ -72,8 +72,9 @@ export async function gazeQA({ browser, checks }) {
         await p.waitForSelector('#sightCue:visible')
         await p.waitForFunction(
           () =>
-            window.nightline?.garage.inspecting?.head.getObjectByName('Haesol • face').material.map.image
-              ?.width > 1200
+            window.nightline?.garage.inspecting?.head
+              .getObjectByName('Seoyeon Ahn • 219')
+              ?.getObjectByName('Haesol • face')?.material.map.image?.width === 600
         )
         await p.evaluate(() => document.fonts.ready)
         const start = await p.evaluate(pose)

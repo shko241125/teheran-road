@@ -6,6 +6,10 @@
 
 게임에서 오른쪽 위 일시정지 또는 Esc → **링크 복사**를 누르면 공개 플레이 주소가 복사됩니다. 게임 진행 상황은 각자 쓰는 브라우저에 남습니다. 복사 권한이 없으면 나타나는 주소를 직접 선택할 수 있습니다.
 
+**[42판 윤해솔 얼굴](https://shko241125.github.io/teheran-road/play/?studio=haesol)** · [시선 조작](https://shko241125.github.io/teheran-road/play/?studio=gaze) · [무전 연기](https://shko241125.github.io/teheran-road/play/?studio=radio) · [41판과 비교](https://shko241125.github.io/teheran-road/#build-42)
+
+[Seoyeon Ahn](https://opengame.io/gcd/seoyeon-ahn)의 얼굴과 머리카락을 윤해솔에게 적용했습니다. 원본 얼굴 표면에서 눈꺼풀과 입술이 움직일 부분을 다시 구성하고 표정, 눈 깜빡임, 시선과 한국어 발음에 연결했습니다. 인물 보기에서 **시선**을 누르고 불빛을 움직이거나 **무전**을 선택해 자막과 입 모양을 함께 살펴보세요. 무전 미리보기는 자막과 동작으로 진행됩니다.
+
 **[윤해솔의 219 기동복](https://shko241125.github.io/teheran-road/play/?studio=unit)** · [얼굴 확대](https://shko241125.github.io/teheran-road/play/?studio=haesol) · [40판과 비교](https://shko241125.github.io/teheran-road/#build-41)
 
 일시정지 → **윤해솔**에서 **전신**과 **달리기**를 선택한 뒤 옆으로 돌려 보세요. **확대**와 **시선**을 선택하면 해솔이 손가락이나 마우스를 따라봅니다. **장비 적용**으로 헬멧, 이어셋, 등강복, 기존 작업복을 선택할 수 있습니다.
@@ -22,7 +26,7 @@
 
 일시정지 → **등장인물** 또는 **J**로 한이솔, 윤도하, 이안, 라이벌, 요원과 행인 6명을 살펴보세요. 좌우 화살표로 사람을 바꾸고 옆으로 끌어 돌려 볼 수 있습니다. **거리에서 만나기**를 누르면 자유 주행으로 전환되고, 윤해솔이 해당 인물 앞에 도착합니다. 진행 중인 임무로 돌아가려면 이동 전에 × 또는 Esc로 닫으세요.
 
-웹에서는 걸어서 다가가거나 인물을 선택할 때 해당 모델만 불러옵니다. 오프라인 파일(약 49 MB)에는 원본 11개가 모두 들어 있습니다. 원본은 `play/characters`에 보관하며 `npm run build`가 웹 배포본과 단일 HTML을 만듭니다. `npm run qa -- --cast`로 인물 선택, 이동, 대사, 터치와 오프라인 실행을 확인할 수 있습니다.
+웹에서는 걸어서 다가가거나 인물을 선택할 때 해당 모델만 불러옵니다. 오프라인 파일(약 50 MB)에는 원본 11개가 모두 들어 있습니다. 원본은 `play/characters`에 보관하며 `npm run build`가 웹 배포본과 단일 HTML을 만듭니다. `npm run qa -- --cast`로 인물 선택, 이동, 대사, 터치와 오프라인 실행을 확인할 수 있습니다.
 
 **[불빛을 따라 · 해솔의 시선](https://shko241125.github.io/teheran-road/play/?studio=gaze)** · [얼굴 전후 비교](https://shko241125.github.io/teheran-road/#build-38) · [눈과 목의 움직임, 조작과 검증](docs/GAZE.md)
 

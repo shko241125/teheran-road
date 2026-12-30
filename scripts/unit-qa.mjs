@@ -61,7 +61,10 @@ export async function unitQA({ browser, checks }) {
           await tap('frameRack button', 0)
         } else await p.goto(url + '?qa&studio=unit')
         await p.waitForFunction(
-          () => window.nightline?.kit?.current && nightline.garage.inspecting?.uniform === 'ready'
+          () =>
+            window.nightline?.kit?.current &&
+            nightline.garage.inspecting?.uniform === 'ready' &&
+            nightline.garage.inspecting.head.getObjectByName('Seoyeon Ahn • 219')
         )
         await shot('idle')
         const facts = await p.evaluate(() => {
@@ -75,7 +78,7 @@ export async function unitQA({ browser, checks }) {
           }
         })
         assert.equal(facts.bones, 52)
-        assert.equal(facts.morphs, 5)
+        assert.equal(facts.morphs, 7)
         assert.equal(facts.map, mobile ? 2048 : 4096)
         console.log(width, facts)
         let soles = []
@@ -83,6 +86,36 @@ export async function unitQA({ browser, checks }) {
         await shot('chest')
         await tap('frameRack button', 3)
         await shot('face')
+        const facial = await p.evaluate(() => {
+          const a = nightline.garage.inspecting
+          const face = a.head.getObjectByName('Haesol • face')
+          const eyes = a.head.getObjectByName('Haesol • corneas')
+          const lips = a.head.getObjectByName('Haesol • articulation')
+          const pose = (jaw, round, spread, blink) => {
+            a.update(0.016, 0, 0, false, 0, 0, 0, blink, { voice: { drive: 1, jaw, round, spread } })
+            return [...face.morphTargetInfluences]
+          }
+          const seal = pose(0, 0, 0, 1)
+          const hidden = !eyes.visible
+          const open = pose(0.94, 0.03, 0.11, 0),
+            circle = pose(0.36, 1, 0, 0),
+            wide = pose(0.33, 0, 0.93, 0)
+          const linked = wide.every((x, i) => x === lips.morphTargetInfluences[i])
+          return {
+            seal,
+            open,
+            circle,
+            wide,
+            hidden,
+            linked,
+            vertices: face.geometry.attributes.position.count,
+          }
+        })
+        assert.ok(facial.hidden && facial.linked)
+        assert.ok(Math.abs(facial.seal[5] + facial.seal[6] - 1) < 0.0001)
+        assert.deepEqual(facial.open.slice(2, 5), [0.94, 0.03, 0.11])
+        assert.deepEqual(facial.circle.slice(2, 5), [0.36, 1, 0])
+        assert.deepEqual(facial.wide.slice(2, 5), [0.33, 0, 0.93])
         await tap('frameRack button', 4)
         await shot('eyes')
         await tap('frameRack button', 0)
@@ -171,6 +204,19 @@ export async function unitQA({ browser, checks }) {
         await shot('radio', 560)
         await tap('moodRack button', 4)
         await shot('gaze', 330)
+        const area = await p.locator('#turntable').boundingBox()
+        for (const side of [1, -1]) {
+          const x = area.x + area.width * (0.5 + side * 0.34),
+            y = area.y + area.height * (side > 0 ? 0.31 : 0.6)
+          if (mobile) await p.touchscreen.tap(x, y)
+          else await p.mouse.click(x, y)
+          await p.waitForFunction((s) => {
+            const a = nightline.garage.inspecting
+            const gaze = a.head.getObjectByName('Haesol • corneas').material.uniforms.gaze.value.x
+            return s * a.head.rotation.y > 0.15 && s * gaze < -1
+          }, side)
+          await shot(side === 1 ? 'look-right' : 'look-left', 285)
+        }
         if (!mobile) {
           await tap('inspectMode')
           await tap('carView button', 5)
@@ -238,6 +284,7 @@ export async function unitQA({ browser, checks }) {
           height,
           offline: !!offline,
           ...facts,
+          facial,
           requests: requests.length,
           soles,
           streetJump: true,

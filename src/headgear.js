@@ -589,11 +589,10 @@ function helmet(parent) {
   bake(helmet)
   return helmet
 }
-export function createHead(parent, field = false) {
+function fallbackHead(parent, field) {
   const skin = group(parent)
   const faceUpdate = face(skin, field),
-    hairUpdate = hair(parent, field),
-    cap = helmet(parent)
+    hairUpdate = hair(parent, field)
   const ears = group(parent),
     radio = group(parent)
   for (const s of [-1, 1]) {
@@ -653,6 +652,35 @@ export function createHead(parent, field = false) {
     oval(radio, 0.0515 - 0.0002 * j * j, -0.081, z, 0.00065, 0.00275 - 0.00025 * j * j, 0.00045, 0x070913)
   }
   bake(radio)
+  return (t, dt, gait, amp, yaw, crouch, cover, emotion, look, breath, shut, effort) => {
+    faceUpdate(t, cover, emotion, look, breath, shut, effort)
+    hairUpdate(t, dt, gait, amp, yaw, crouch, cover)
+  }
+}
+let mountPortrait
+export function createHead(mount, field = false) {
+  const cap = helmet(mount)
+  let animate
+  function install(make) {
+    animate = make(mount)
+    mountPortrait = make
+    cap.scale.setScalar(0.971)
+    cap.position.y = 0.003
+  }
+  // Use the old rig while streaming. After the first successful load
+  // create subsequent actors directly from shared facial geometry.
+  if (mountPortrait) install(mountPortrait)
+  else {
+    const proxy = group(mount)
+    animate = fallbackHead(proxy, field)
+    import('./field-unit.js')
+      .then((m) => m.portraitFactory())
+      .then((make) => {
+        install(make)
+        proxy.removeFromParent()
+      })
+      .catch((error) => console.warn('Haesol • portrait', error))
+  }
   return {
     cap,
     update(
@@ -670,8 +698,7 @@ export function createHead(parent, field = false) {
       effort
     ) {
       cap.visible = cover
-      faceUpdate(t, cover, emotion, look, breath, shut, effort)
-      hairUpdate(t, dt, gait, amp, yaw, crouch, cover)
+      animate(t, dt, gait, amp, yaw, crouch, cover, emotion, look, breath, shut, effort)
     },
   }
 }

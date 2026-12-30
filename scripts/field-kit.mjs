@@ -1,10 +1,11 @@
-// Compile a costume for Haesol, not the original model. Keep only the surface
-// below the collar and the local rotation tracks used by the runtime rig.
+// Compile the 219 suit, retargeted motion and editable portrait together.
+// They share the original texture atlas and load as one gameplay module.
 import { createHash } from 'node:crypto'
 import { readFileSync, existsSync, writeFileSync, mkdirSync } from 'node:fs'
 import { Quaternion } from 'three'
 import { gzipSync } from 'node:zlib'
 import assert from 'node:assert/strict'
+import { portraitKit } from './portrait-kit.mjs'
 import { queryGCD } from './opengame.mjs'
 
 const character = 'seoyeon-ahn'
@@ -161,8 +162,27 @@ export async function fieldKit() {
     tracks.push(turns)
   }
   const images = j.images.map((o) => view(o.bufferView))
-  const parts = [new Uint32Array(triangles), positions, uv, ...tracks, normal, joints, weights, ...images]
-  const meta = { bones, base, clips, n, indices: triangles.length, textures: images.map((b) => b.length) }
+  const head = portraitKit(vertices, index, images[0])
+  const parts = [
+    new Uint32Array(triangles),
+    positions,
+    uv,
+    ...tracks,
+    normal,
+    joints,
+    weights,
+    ...head.parts,
+    ...images,
+  ]
+  const meta = {
+    portrait: head.info,
+    bones,
+    base,
+    clips,
+    n,
+    indices: triangles.length,
+    textures: images.map((b) => b.length),
+  }
   const header = Buffer.from(JSON.stringify(meta))
   const lead = Buffer.alloc((header.length + 7) & ~3)
   lead.writeUInt32LE(header.length)

@@ -112,7 +112,7 @@ export async function radioQA({ browser, checks }) {
           type: 'jpeg',
           quality: 95,
         })
-        assert.equal(record.shape.length, 5)
+        assert.equal(record.shape.length, 7)
         assert.equal(record.gl, 0)
         assert.ok(record.shape.every((x) => x >= 0 && x <= 1))
         if (!diagnose) {
@@ -128,7 +128,7 @@ export async function radioQA({ browser, checks }) {
         await page.goto(target + '?studio=radio&qa', { waitUntil: 'domcontentloaded', timeout: 25600 })
         await page.waitForFunction(
           () =>
-            window.nightline?.garage?.inspecting &&
+            window.nightline?.garage?.inspecting?.head.getObjectByName('Seoyeon Ahn • 219') &&
             document.getElementById('airSay')?.textContent &&
             !document.getElementById('broadcast').hidden,
           null,

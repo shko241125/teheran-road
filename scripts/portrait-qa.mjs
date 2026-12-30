@@ -6,6 +6,7 @@ export async function portraitQA({ open, snap, checks }) {
   await p.locator('#operatorBtn').click()
   await p.locator('#gearRack button').nth(1).click()
   await p.locator('#frameRack button').nth(3).click()
+  await p.waitForFunction(() => nightline.garage.inspecting.head.getObjectByName('Seoyeon Ahn • 219'))
   const geometry = await p.evaluate(() => {
     const subject = nightline.garage.inspecting
     const mesh = subject.head.getObjectByName('Haesol • face')
@@ -14,7 +15,11 @@ export async function portraitQA({ open, snap, checks }) {
     const state = (window.faceControl = { blink: 0, breath: 0 })
     subject.update = (dt, v, t, h, e, look, speak) =>
       keep(dt, v, t, h, e, look, state.breath ?? speak, state.blink)
-    const f32 = [...Object.values(g.attributes), ...g.morphAttributes.position, ...g.morphAttributes.normal]
+    const f32 = [
+      ...Object.values(g.attributes),
+      ...g.morphAttributes.position,
+      ...(g.morphAttributes.normal ?? []),
+    ]
     return {
       vertices: g.attributes.position.count,
       triangles: g.index.count / 3,
@@ -23,7 +28,7 @@ export async function portraitQA({ open, snap, checks }) {
     }
   })
   assert.equal(geometry.finite, true)
-  assert.equal(geometry.poses, 5)
+  assert.equal(geometry.poses, 7)
   await p.mouse.move(403, 370)
   await p.mouse.down()
   await p.mouse.move(374, 373, { steps: 4 })

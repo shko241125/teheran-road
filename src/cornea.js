@@ -40,7 +40,14 @@ const fragmentShader = `
    // A shallow convex lens over the stroma. The iris sits back from the
    // surface, so it appears to shift with respect to the reflected light.
    vec2 view=viewFacing*vec2(1.,-1.);
-   vec2 relative = locationPx-gaze;
+   // Seoyeon faces +Z in the GLB; the original procedural head faces -Z.
+   vec2 aim=gaze;
+   vec2 target=beacon.xy;
+   #ifdef SCANNED_LIDS
+   aim.x=-aim.x;
+   target.x=-target.x;
+   #endif
+   vec2 relative = locationPx-aim;
    float dome = 1.-smoothstep(24.,47.,length(relative));
    vec2 disk=(relative-view*(2.63+1.23*dome))*vec2(.03335,.0333);
    disk.x*=1.-.038*abs(view.x);
@@ -74,13 +81,17 @@ const fragmentShader = `
    }
    white*=1.-vec3(.03,.177,.205)*veins*(1.-smoothstep(.11,.33,min(u,1.-u)));
    white*=1.-.085*(1.-smoothstep(.944,1.171,r));
+   #ifdef SCANNED_LIDS
+   iris*=vec3(.63,.57,.59);
+   white*=vec3(.855,.794,.786)*(.49+.51*sin(3.14159*u));
+   #endif
    vec3 c=mix(white,iris,limbus);
    float occlusion=1.-.48*exp(-4.72*aperture)-.148*exp(-9.35*(1.-aperture));
    float warm = 1.-.156*pow(abs(2.*u-1.),1.52);
    c*=occlusion*(.957-.11*evening)*warm;
    c*=1.-.216*shield;
    // Horizon strip and two distinct reflected sources at eye height.
-   vec2 cornea=locationPx-gaze*.45-view*14.25;
+   vec2 cornea=locationPx-aim*.45-view*14.25;
    float broadBand=exp(-square((cornea.y+9.6+.004*cornea.x*cornea.x)*.113))*(1.-smoothstep(12.,43.,abs(cornea.x)));
    c+=vec3(.066,.086,.105)*broadBand*(1.-.3*evening);
    vec2 lamp=cornea+vec2(-8.11,9.56);
@@ -102,7 +113,7 @@ const fragmentShader = `
    // A warm local reflection remains on the convex film as the
    // pupil follows the screen target. Clip it to both moving margins.
    if(beacon.z>.0){
-     vec2 lightDelta=cornea-beacon.xy;
+     vec2 lightDelta=cornea-target;
      float halo=exp(-dot(lightDelta,lightDelta)*.054);
      float pin=exp(-dot(lightDelta,lightDelta)/(1.54+aa*11.));
      c+=vec3(.91,.741,.39)*(.22*halo+.74*pin)*beacon.z*
@@ -113,6 +124,11 @@ const fragmentShader = `
    c+=vec3(.134,.128,.154)*tearDuct*exp(-square((v-.46)*9.));
    float fade=smoothstep(.0,.065,v)*(1.-smoothstep(.945,1.,v))*smoothstep(.0,.069,u)*(1.-smoothstep(.915,1.,u));
    fade*=smoothstep(up-.044,up+.026,v)*(1.-smoothstep(down-.017,down+.038,v));
+   #ifdef SCANNED_LIDS
+   fade=smoothstep(up-.078,up+.055,v)*(1.-smoothstep(down-.06,down+.066,v));
+   c*=1.-.29*exp(-4.82*aperture)-.16*exp(-9.*(1.-aperture));
+   c+=vec3(.094,.055,.041)*exp(-square((aperture-.904)*23.))*sin(u*3.14159);
+   #endif
    gl_FragColor=vec4(pow(max(c,vec3(0.)),vec3(2.2)),fade);
    #include <colorspace_fragment>
  }
@@ -156,12 +172,16 @@ export function eyes(parent, eyeline, scale) {
   ])
     g.setAttribute(name, new T.Float32BufferAttribute(data, n))
   g.setIndex(ids)
+  return corneas(parent, g)
+}
+export function corneas(parent, g, margins = aperture) {
   const gaze = { value: new T.Vector2() },
     shield = { value: 0 },
     beacon = { value: new T.Vector3() },
     irisMotion = { value: new T.Vector3() }
   const evening = { value: 0 }
   const material = new T.ShaderMaterial({
+    defines: margins === aperture ? {} : { SCANNED_LIDS: 1 },
     uniforms: { gaze, shield, irisMotion, evening, beacon },
     side: T.DoubleSide,
     transparent: true,
@@ -192,7 +212,7 @@ export function eyes(parent, eyeline, scale) {
     const light =
       -0.044 * beacon.value.z + (cover ? 0.046 : 0) + evening.value * 0.076 + 0.018 * Math.sin(0.914 * time)
     pupil += (light - pupil) * (1 - Math.exp(-dt * 4.67))
-    const margin = aperture(feeling, shut, gaze.value.y)
+    const margin = margins(feeling, shut, gaze.value.y)
     irisMotion.value.set(...margin, pupil)
     shield.value = cover ? 1 : 0
     eyes.visible = shut < 0.934

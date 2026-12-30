@@ -661,7 +661,7 @@ export function createGarage(renderer, game, getVehicle, crewKit, onFinish) {
       if (frameIndex >= 2) {
         subjectPoint.set(
           0,
-          frameIndex === 4 ? -0.003 : -0.012,
+          frameIndex === 4 ? 0.002 : 0.003,
           frameIndex === 4 ? -0.081 : frameIndex === 3 ? -0.023 : -0.016
         )
         inspect.head.localToWorld(subjectPoint)

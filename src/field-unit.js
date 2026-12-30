@@ -1,6 +1,7 @@
 // A single, lazy-loaded uniform and performance shared by street and studio.
 // Geometry and animation are compiled for Nightline by scripts/field-kit.mjs.
 import * as T from 'three'
+import { faceParts, mountFace } from './seoyeon.js'
 import packed from 'nightline:field'
 import { clamp } from './sim.js'
 import { canvasTexture } from './surface.js'
@@ -36,6 +37,13 @@ async function surface() {
   set('normal', read(Int8Array, n * 3), 3, true)
   set('skinIndex', read(Uint8Array, n * 4), 4)
   set('skinWeight', read(Uint8Array, n * 4), 4, true)
+  const { points, groups, bytes } = meta.portrait
+  const head = read(Uint16Array, points * 11)
+  const tris = read(
+    Uint16Array,
+    groups.reduce((a, b) => a + b)
+  )
+  const depth = read(Uint16Array, 300 * 360)
   async function texture(size) {
     const blob = new Blob([read(Uint8Array, size)], { type: 'image/jpeg' })
     // Downsample before GPU upload on compact or low-power devices.
@@ -69,7 +77,9 @@ async function surface() {
     t.needsUpdate = true
     return t
   }
-  const [map, normalMap, orm] = await Promise.all(meta.textures.map(texture))
+  const [front, map, normalMap, orm] = await Promise.all([bytes, ...meta.textures].map(texture))
+  front.colorSpace = T.SRGBColorSpace
+  front.anisotropy = 4
   map.colorSpace = T.SRGBColorSpace
   map.anisotropy = 4
   const mat = new T.MeshStandardMaterial({
@@ -93,7 +103,18 @@ async function surface() {
     `
     )
   }
-  return { geo, mat, ...meta }
+  const headRig = faceParts({ head, tris, groups, depth, map, front })
+  return { geo, mat, headRig, ...meta }
+}
+function shared() {
+  return (data ??= surface().catch((e) => {
+    data = null
+    throw e
+  }))
+}
+export async function portraitFactory() {
+  const { headRig } = await shared()
+  return (parent) => mountFace(parent, headRig)
 }
 function harness(chest) {
   const badge = new T.Group()
@@ -226,10 +247,7 @@ function harness(chest) {
   chest.attach(pack)
 }
 export async function fieldUnit(root, hips, body, sides, hide) {
-  const { geo, mat, bones, base, clips } = await (data ??= surface().catch((e) => {
-    data = null
-    throw e
-  }))
+  const { geo, mat, bones, base, clips } = await shared()
   const unit = new T.Group(),
     armature = new T.Group()
   unit.name = 'Haesol • Nightline 219'
