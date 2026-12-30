@@ -7,7 +7,6 @@
       "height": 820,
       "offline": false,
       "met": [
-        "han_isol",
         "doha",
         "ian",
         "rival",
@@ -19,15 +18,15 @@
         "npc_padded",
         "npc_elder"
       ],
-      "requests": 12
+      "requests": 11
     },
     {
       "width": 390,
       "height": 844,
       "offline": false,
       "met": [
-        "han_isol",
-        "doha"
+        "doha",
+        "ian"
       ],
       "requests": 2
     },
@@ -36,8 +35,8 @@
       "height": 320,
       "offline": false,
       "met": [
-        "han_isol",
-        "doha"
+        "doha",
+        "ian"
       ],
       "requests": 2
     },
@@ -46,8 +45,8 @@
       "height": 568,
       "offline": false,
       "met": [
-        "han_isol",
-        "doha"
+        "doha",
+        "ian"
       ],
       "requests": 2
     },
@@ -56,8 +55,8 @@
       "height": 800,
       "offline": true,
       "met": [
-        "han_isol",
-        "doha"
+        "doha",
+        "ian"
       ],
       "requests": 0
     }

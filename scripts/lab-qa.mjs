@@ -28,7 +28,7 @@ export async function labQA({ browser, checks }) {
         requests = []
       p.setDefaultTimeout(live ? 65000 : 17000)
       p.on('request', (r) => {
-        if (/field-unit-.*\.js/.test(r.url())) requests.push(r.url())
+        if (/\/characters\/han_isol\.glb/.test(r.url())) requests.push(r.url())
       })
       p.on('pageerror', (e) => {
         console.log(e.message, e.stack?.slice(0, 200))
@@ -61,7 +61,7 @@ export async function labQA({ browser, checks }) {
         await p.waitForFunction(
           () =>
             window.nightline?.garage.inspecting?.uniform === 'ready' &&
-            nightline.garage.inspecting.head.getObjectByName('Haesol • occiput')
+            nightline.garage.inspecting.model?.getObjectByName('Isol • face')
         )
         await p.evaluate(() => document.fonts.ready)
         const next = () =>
@@ -84,7 +84,7 @@ export async function labQA({ browser, checks }) {
         const shown = () =>
           p.evaluate(() => {
             const root = nightline.garage.inspecting.root
-            const part = (name) => root.getObjectByName('Haesol • ' + name)
+            const part = (name) => root.getObjectByName('Isol • ' + name)
             const suit = part('field suit')
             const active = []
             for (const key of ['field suit', 'sport', 'tee', 'base', 'leggings', 'denim', 'skirt']) {
@@ -111,10 +111,11 @@ export async function labQA({ browser, checks }) {
         assert.ok(
           await p.evaluate(() => {
             const a = nightline.garage.inspecting.head
+            const face = nightline.garage.inspecting.model.getObjectByName('Isol • face')
             return (
               a.rotation.y > 0.56 &&
               a.rotation.x < -0.18 &&
-              a.getObjectByName('Haesol • occiput').morphTargetInfluences[0] > 0.57
+              face.morphTargetInfluences[face.morphTargetDictionary.open] > 0.49
             )
           })
         )
@@ -134,11 +135,11 @@ export async function labQA({ browser, checks }) {
             bounds.push(obj.head.rotation.y)
           }
           return [
-            obj.root.getObjectByName('Haesol • Nightline 219').userData.motion,
+            obj.model.userData.motion,
             ...[Math.min(...bounds), Math.max(...bounds)].map((v) => Math.round((v * 180) / Math.PI)),
           ]
         })
-        assert.equal(scan[0], 'look_around_idle')
+        assert.equal(scan[0], 'scan')
         assert.ok(scan[1] < -22 && scan[2] > 22)
         await shot('scan', 500)
         await tap('poseHold')
@@ -151,6 +152,13 @@ export async function labQA({ browser, checks }) {
         assert.notEqual(yaw, await turn())
         await tap('poseHold')
         await tap('scanLook')
+        await tap('ridePose')
+        for (const phase of ['enter_car', 'drive', 'exit_car'])
+          await p.waitForFunction(
+            (phase) => nightline.garage.inspecting.model.userData.motion === phase,
+            phase
+          )
+        await tap('ridePose')
         await tab(2)
         await tap('baseSet')
         assert.deepEqual(await shown(), ['sport', 'base'])
@@ -182,9 +190,27 @@ export async function labQA({ browser, checks }) {
         if (mobile) await tap('use')
         else await p.keyboard.press('e')
         await p.waitForFunction(
-          () => nightline.game.walk && nightline.walker.root.getObjectByName('Haesol • denim')?.visible
+          () => nightline.game.walk && nightline.walker.root.getObjectByName('Isol • denim')?.visible
         )
         await shot('street')
+        if (mobile) await tap('use')
+        else await p.keyboard.press('e')
+        await p.waitForFunction(() => {
+          const rig = nightline.vehicle.root.getObjectByName('Isol • driver')
+          return !nightline.game.walk && rig?.parent.visible && rig.getObjectByName('Isol • denim')?.visible
+        })
+        assert.ok(
+          await p.evaluate(() => {
+            const body = nightline.vehicle.root.getObjectByName('Isol • driver')
+            const driver = body.getObjectByName('Isol • face')
+            const player = nightline.walker.model.getObjectByName('Isol • face')
+            return (
+              driver.skeleton !== player.skeleton &&
+              driver.geometry === player.geometry &&
+              !nightline.scene.getObjectByName('cast-han_isol')
+            )
+          })
+        )
         assert.equal(requests.length, offline ? 0 : 1)
         if (width === 1400) {
           await p.goto(url + '?qa&studio=closet')
@@ -201,6 +227,7 @@ export async function labQA({ browser, checks }) {
           offline: !!offline,
           scan,
           combinations: 8,
+          driverTransfer: true,
           street: ['tee', 'denim'],
           ...(width === 1400 ? { reload: true, cancel: true } : {}),
         })

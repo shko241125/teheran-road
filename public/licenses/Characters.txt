@@ -19,14 +19,20 @@ https://github.com/opengamehq/game-character-database/blob/main/LICENSE.md
 OpenGame의 모델은 게임에 통합된 형태로만 배포합니다. 별도 모델로 추출하거나 재배포할 수 없습니다.
 우산을 쥐고 보리를 반기는 동작은 게임에서 계산합니다.
 
-테헤란로 심야선 · 윤해솔의 219 기동복
+테헤란로 심야선 · 44판 한이솔
+제공된 한이솔 원본 전신 모델과 골격, 표정, 머리카락 및 동작은 위 11명 중 한이솔의 자료입니다.
+한이솔이 주인공이며 거리에서 만나는 동료와 행인은 10명입니다.
+이 게임에서 피부와 눈의 재질, 머리카락의 움직임, 통신 장비와 219 기동복, 옷장 의상을 제작하거나 조정했습니다.
+무전 초상화는 관찰실의 실시간 렌더링입니다.
+
+이전 배포본 41~43판 · 219 기동복
 기동복과 전신 리그 · Seoyeon Ahn, OpenGame Game Character Database
 https://opengame.io/gcd/seoyeon-ahn
 동작 · breathing_idle, standard_walk, standard_run, walk_backward, running_jump, look_around_idle (OpenGame GCD)
 https://opengame.io/gcd/for/coding-agents-mcp
 https://github.com/opengamehq/game-character-database/blob/main/LICENSE.md
 41판에는 목깃과 장비를 제작하고 동작을 보폭과 지면에 맞게 조정했습니다.
-42판부터 윤해솔의 얼굴, 머리카락, 쪽머리와 통신 장비에도 Seoyeon Ahn의 메시와 텍스처를 사용합니다.
+42~43판의 얼굴과 머리카락, 쪽머리와 통신 장비에도 Seoyeon Ahn의 메시와 텍스처를 사용했습니다.
 눈꺼풀, 입술의 메시와 표정 리그, 각막, 눈동자, 치아와 입 안, 한국어 발음 동작은 게임을 위해 제작했습니다.
 43판은 Alert look around 동작을 관찰실에 연결했습니다. 목덜미와 턱 안쪽의 입체 표면, 상·하의와 치마 변형은 게임에서 제작했습니다. 장갑과 부츠는 Seoyeon Ahn의 장비를 사용합니다.
 동작과 옷을 비교하는 조작 방식 참고 https://ntsapp.dev/bust-motion/ (코드와 모델 미포함)

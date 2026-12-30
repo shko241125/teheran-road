@@ -19,7 +19,7 @@ export const memories = [
     sway: 0,
     rate: 0,
     intro: '언니, 유리 안에 종이배가 반쪽만 보여. 옆으로 걸어 볼래?',
-    who: 'haesol',
+    who: 'isol',
     reply: '네가 접은 배다. 소나기가 그치면 구두 상자에 한 척씩 말려 뒀지.',
   },
   {
@@ -29,7 +29,7 @@ export const memories = [
     sway: 0.066,
     rate: 1.44,
     intro: '그날은 배 한 척이 없어졌어. 219번 창가에 두고 내렸나 봐.',
-    who: 'haesol',
+    who: 'isol',
     reply: '네가 잠들어서 한 정거장 더 갔던 날? 난 네가 깰까 봐 숨도 못 쉬었어.',
   },
   {

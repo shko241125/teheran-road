@@ -179,7 +179,7 @@ function completeLink(g) {
   g.effect('pickup')
   addCharge(g, e.index === 3 ? 65 : 21)
   note(e, (quick ? '정밀 복사' : '기록 복구') + '  ·  ' + e.index + ' / 3')
-  if (e.index === 3) g.say('haesol', '반복 호출을 끊었어. 남은 전기로 승강기나 막차를 살릴 수 있어.', 5)
+  if (e.index === 3) g.say('isol', '반복 호출을 끊었어. 남은 전기로 승강기나 막차를 살릴 수 있어.', 5)
   else g.say(...links[e.index].line, 6)
   save(g)
 }

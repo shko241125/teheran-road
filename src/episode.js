@@ -16,8 +16,8 @@ export const gates = [259, 508, 765, 1010, 1334, 1600, 1810, 2070, 2270, 2500].m
 export const routeNames = { escort: '셔틀 호송', decoy: '회수차 유인' }
 export const cast = {
   control: { name: '강도윤', role: '관제실', tile: 0 },
-  byeol: { name: '윤별', role: '219번 승객', tile: 1 },
-  haesol: { name: '윤해솔', role: '복구 기사', tile: 2 },
+  byeol: { name: '한별', role: '219번 승객', tile: 1 },
+  isol: { name: '한이솔', role: '복구 기사', tile: 2 },
   driver: { name: '박기수', role: '219번 기사', tile: 3 },
 }
 export const badges = [
@@ -91,9 +91,9 @@ export const lamps = [
   beacon(205, 5.76, 3.2),
 ]
 export const signalLines = [
-  ['control', '해솔아, 별이가 탄 219번이 사라졌어. 파란 신호를 따라가.'],
-  ['byeol', '언니, 들려? 버스 안에 불이 다 꺼졌어.'],
-  ['haesol', '별아, 창문 밖에 뭐가 보여?'],
+  ['control', '이솔아, 219번이 끊겼어. 도하가 뒷자리에서 불빛을 세 번 봤대.'],
+  ['byeol', '언니, 나야. 손전등 세 번! 어릴 때 우리 약속 기억나?'],
+  ['isol', '세 번이면 여기 있다는 뜻이지. 별아, 창밖에 뭐가 보여?'],
   ['byeol', '선릉역 9번 출구야. 사람들이 손전등을 켜고 있어.'],
   ['control', '정전으로 자동 회수차가 출동했어. 셔틀 배터리를 가져갈 거야.'],
   ['driver', '배터리가 없으면 여기 갇힙니다. 9번 출구 중계기부터 살려 주세요.'],
@@ -102,12 +102,12 @@ export const endings = {
   escort: [
     ['driver', '역삼역 도착했습니다. 다들 한 분씩, 천천히 내리세요.'],
     ['byeol', '언니, 오늘은 내가 데리러 오기로 했는데 또 반대네.'],
-    ['haesol', '그럼 집까지는 네가 운전해.'],
+    ['isol', '그럼 집에 가는 길은 네가 앞장서. 손전등, 세 번 잊지 마.'],
   ],
   decoy: [
     ['control', '회수차가 빈 신호를 따라갔어. 219번은 역삼역에 무사히 도착했어.'],
     ['byeol', '언니, 지금 여기 불 켜지는 거 보여?'],
-    ['haesol', '보여. 거기 꼼짝 말고 있어. 이번엔 같이 가자.'],
+    ['isol', '응, 세 번 다 보였어. 이번엔 내가 네 쪽으로 갈게.'],
   ],
 }
 export const calibrationTargets = [0.36, 0.71, 0.49, 0.28]

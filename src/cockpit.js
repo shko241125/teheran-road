@@ -1,6 +1,6 @@
 import { cluster, touringDash } from './touring-dash.js'
 import { consoleDetails } from './console.js'
-import { seatedDriver, dressedSleeves } from './occupant.js'
+import { seatedDriver } from './occupant.js'
 import { createSleeves } from './sleeves.js'
 import * as T from 'three'
 import { mesh, box, bar, oval, material, unlit, rubber, charcoal, chrome, trim, bake } from './models.js'
@@ -206,7 +206,8 @@ export function cockpit(parent, id, cabinMap = () => {}) {
   bake(wheel)
   // The cabin display and wheel remain separate from the static tub.
   bake(g)
-  let streetDriver, outerKit
+  let streetDriver, outerKit, seated
+  const drivers = []
   const outfits = []
   let last = -1,
     lastMap = '',
@@ -223,13 +224,22 @@ export function cockpit(parent, id, cabinMap = () => {}) {
       streetDriver = outfits[outfit] ??= seatedDriver(g, drivingPosition(id), null, climb, unit)
       if (!streetDriver.torso.parent) g.add(streetDriver.torso)
     }
-    if (streetDriver) {
-      streetDriver.torso.visible = occupied && !inside
-      if (streetDriver.torso.visible) streetDriver.update(dt, turn, v, state.helmet !== false)
-    }
-    hands.visible = inside || occupied
     wheel.rotation.z += (-clamp(turn, -1, 1) * 1.204 - wheel.rotation.z) * (1 - Math.exp(-dt * 18))
-    sleeves(inside || occupied, climb, unit)
+    const outside = occupied && !inside
+    const make = outside && state.driverRig
+    if (seated) seated.torso.visible = false
+    if (make) {
+      seated = drivers[outfit] ??= make(g, drivingPosition(id), climb, !!state.classic)
+      seated.torso.visible = seated.ready
+      seated.update(dt, clamp(turn, -1, 1), state.helmet !== false, state.outfit, wheel)
+    }
+    const simple = outside && !(make && seated.ready)
+    if (streetDriver) {
+      streetDriver.torso.visible = simple
+      if (simple) streetDriver.update(dt, turn, v, state.helmet !== false)
+    }
+    hands.visible = inside || simple
+    sleeves(inside || simple, climb, unit)
     elapsed += dt
     if (inside && state && elapsed >= 1 / 8) {
       elapsed = 0
@@ -279,33 +289,19 @@ export function withDriver(preview, id, kit, climb = false, cache = [], classic 
   // wrist targets depend on this particular wheel. Keeping one under each
   // detached preview used to leak GPU buffers every time the car changed.
   const seat = drivingPosition(id)
-  const unit = !climb && !classic
-  const outfit = unit ? 2 : +climb
-  let driver = cache[outfit]
-  if (!driver) {
-    driver = cache[outfit] = seatedDriver(g, seat, kit, climb, unit)
-    const links = new T.Group()
-    links.name = 'driver arms'
-    links.add(...driver.arms.flatMap((a) => [a.shoulder, a.elbow]))
-    links.position.y = -0.644
-    driver.torso.add(links)
-    driver.links = links
-  } else {
-    driver.torso.position.copy(seat)
-    g.add(driver.torso)
-  }
-  const { links } = driver
-  const sleeves = dressedSleeves(driver.arms, driver.torso, wheel.parent, wheel)
+  const slot = climb ? 1 : classic ? 0 : 2
+  const driver = (cache[slot] ??= kit.driver(g, seat, climb, classic))
+  driver.torso.position.copy(seat)
+  g.add(driver.torso)
   let t = 0
-  return (visible, dt, helmet, motion) => {
-    grip.visible = driver.torso.visible = visible
+  return (visible, dt, helmet, motion, outfit) => {
+    grip.visible = false
+    driver.torso.visible = visible
     if (visible) {
       t += dt
       const steer = motion ? 0.485 * Math.sin(t * 1.32) : 0
       wheel.rotation.z = -steer * 1.204
-      driver.update(dt, steer, 0, helmet)
+      driver.update(dt, steer, helmet, outfit, wheel)
     } else wheel.rotation.z = 0
-    links.visible = visible
-    if (visible) sleeves()
   }
 }

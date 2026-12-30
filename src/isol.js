@@ -1,24 +1,79 @@
 import * as T from 'three'
-import { ascentSuit } from './ascent.js'
-import { createHead } from './headgear.js'
 import { mesh } from './models.js'
 import { canvasTexture } from './city.js'
-import { pivot, suit } from './workwear.js'
 import { fitTreads, matchStairs, stairPosture } from './stair-pose.js'
 import { earpiece } from './ear-contact.js'
-import { streetFit } from './street-stitch.js'
 import { gait, hipHeight, footPose } from './stride.js'
 import { perform } from './effort.js'
 import { weightShift } from './balance.js'
 import { clamp } from './sim.js'
 
+function pivot(parent, x = 0, y = 0, z = 0) {
+  const joint = new T.Group()
+  parent.add(joint)
+  joint.position.set(x, y, z)
+  return joint
+}
+// Simulation anchors for stairs, hand props and contact shadows. Only the
+// native GLB is drawn, including during equipment and mission changes.
+function targets(body, hips, s) {
+  const shoulder = pivot(body, 0.171 * s, 0.466, 0.005),
+    elbow = pivot(shoulder, 0, -0.263),
+    hand = pivot(elbow, 0, -0.227)
+  hand.userData.grip = (amount) => {
+    hand.userData.curl = amount
+  }
+  const thigh = pivot(hips, 0.081 * s, -0.031),
+    shin = pivot(thigh, 0, -0.416),
+    foot = pivot(shin, 0, -0.395)
+  const sole = new Float32Array([
+    -0.038, -0.098, -0.176, 0.038, -0.098, -0.176, -0.039, -0.098, 0.045, 0.039, -0.098, 0.045,
+  ])
+  return { s, thigh, shin, foot, shoulder, elbow, hand, sole }
+}
+// A lightweight silhouette covers the first driving frame. Only switch
+// after the player has requested the original GLB in the field or studio.
+let decoded = false
+export const hasIsol = () => decoded
+export function driver(parent, seat, climb, classic) {
+  const torso = pivot(parent, ...seat.toArray())
+  torso.name = 'driver close'
+  let drive, attempt
+  // A failed download must never turn into a request on every draw.
+  let retryAt = 0,
+    backoff = 2500
+  const load = () => {
+    attempt = import('./field-unit.js')
+      .then((m) => m.drivingIsol(torso, climb, classic))
+      .then((fn) => {
+        drive = fn
+        decoded = true
+      })
+      .catch((e) => {
+        console.warn('Isol driver', e)
+        retryAt = performance.now() + backoff
+        backoff = Math.min(30000, backoff * 2)
+        attempt = null
+      })
+  }
+  load()
+  return {
+    torso,
+    get ready() {
+      return !!drive
+    },
+    update(dt, steer, helmet, outfit, wheel) {
+      if (drive) drive(dt, steer, helmet, outfit, wheel)
+      else if (!attempt && performance.now() >= retryAt) load()
+    },
+  }
+}
 export function runner(climb = false, classic = false) {
   const root = new T.Group(),
     hips = pivot(root, 0, 0.935),
     body = pivot(hips)
   const head = pivot(body, 0, 0.644, -0.014)
-  const portrait = createHead(head, climb),
-    sides = climb ? ascentSuit(body, hips) : suit(body, hips)
+  const sides = [-1, 1].map((s) => targets(body, hips, s))
   const shadeMap = canvasTexture(96, 96, (c) => {
     const gradient = c.createRadialGradient(48, 48, 6, 48, 48, 48)
     gradient.addColorStop(0, '#030511c0')
@@ -38,28 +93,23 @@ export function runner(climb = false, classic = false) {
   const balance = weightShift(),
     expressionRig = perform()
   let shifting, field, frame, outfit
-  const fit = streetFit(root)
-  let status = climb || classic ? 'original' : 'loading'
-  if (status === 'loading') {
-    // Snapshot the original garment before a mission can attach props.
-    const hide = []
-    hips.traverse((o) => {
-      if (!o.isMesh || o.name === 'Haesol • throat') return
-      for (let p = o; p; p = p.parent) if (p === head) return
-      hide.push(o)
-    })
+  let status = 'loading'
+  function load() {
+    status = 'loading'
     import('./field-unit.js')
-      .then((m) => m.fieldUnit(root, hips, body, sides, hide))
+      .then((m) => m.fieldUnit(root, hips, body, head, sides, climb, classic))
       .then((result) => {
         field = result
+        decoded = true
         field.dress(outfit)
         status = 'ready'
       })
       .catch((error) => {
         status = 'fallback'
-        console.warn('Haesol • field uniform', error)
+        console.warn('한이솔 모델을 불러오지 못했습니다', error)
       })
   }
+  load()
   let cycle = 0,
     t = 0,
     motion = 0,
@@ -75,12 +125,17 @@ export function runner(climb = false, classic = false) {
       outfit = value
       field?.dress(outfit)
     },
+    retry() {
+      if (status === 'fallback') load()
+    },
+    get model() {
+      return field?.unit
+    },
     get uniform() {
       return status
     },
-    street(camera, height, override) {
+    street() {
       if (frame?.listen) field.pose(frame)
-      fit(camera, height, override)
     },
     gesture() {
       if (frame) frame.listen = 1
@@ -125,7 +180,7 @@ export function runner(climb = false, classic = false) {
         look = scan ? clamp(scan.y * 0.67, -0.94, 0.94) : lab.gaze
       }
       const watch = travel?.fixation
-      if (watch) look = watch.look
+      if (watch) look = -watch.look
       else if (!lab) look += (clamp(gaze, -1, 1) - look) * (1 - Math.exp(-dt * 14))
       t += dt
       const target = clamp(Math.abs(v) / 1.52, 0, 1)
@@ -199,7 +254,7 @@ export function runner(climb = false, classic = false) {
         head.rotation.y += clamp(lab.turn + (scan ? scan.y * 0.635 : 0), -0.85, 0.85)
         if (scan) head.rotation.z += scan.z * 0.49
       }
-      sides.throat(head)
+
       const effort = expressionRig(dt, v, j, weight.dodge)
       const detail = watch
         ? {
@@ -213,7 +268,7 @@ export function runner(climb = false, classic = false) {
       // A deliberate smile or a radio line still takes precedence over a
       // passing effort. A neutral face is free to react to the whole move.
       const feeling = emotion - (1 - Math.abs(emotion)) * effort.brow
-      portrait.update(
+      field?.face(
         t,
         dt,
         beat,
@@ -306,10 +361,19 @@ export function runner(climb = false, classic = false) {
       }
       if (travel?.stair) fitTreads(hips, sides, shadow, travel.stair, j)
       else shadow.position.y = 0.035
-      for (const { kneeGuide, shin } of sides) kneeGuide.rotation.x = shin.rotation.x * 0.5
-      sides.tick?.(dt, t, beat, active, weight.bank, j.land)
       if (field) {
-        frame = { t, v, cycle, motion, crouch, weight, scan: lab?.scan }
+        frame = {
+          t,
+          v,
+          cycle,
+          motion,
+          crouch,
+          weight,
+          scan: lab?.scan,
+          preview: lab?.clip,
+          time: lab?.time,
+          radio: !!voice,
+        }
         field.pose(frame)
       }
     },

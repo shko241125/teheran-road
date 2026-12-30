@@ -195,7 +195,7 @@ export function actRescue(g) {
     r.hand = 0
     g.s[3] = 0
     g.s[2] = face(g, dog)
-    g.say('haesol', '보리야, 나 해솔이야. 이렇게 손부터, 기억나?', 3.5)
+    g.say('isol', '보리야, 나 이솔이야. 이렇게 손부터, 기억나?', 3.5)
     g.resetCamera = true
     g.effect('open')
     return
@@ -229,7 +229,7 @@ export function actRescue(g) {
     dog.pose = 'stand'
     r.called = true
     r.usedCall = true
-    g.say('haesol', '보리야, 이리 와. 같이 가자.', 2.5)
+    g.say('isol', '보리야, 이리 와. 같이 가자.', 2.5)
     g.effect('radio')
   }
   const o = rescueTarget(g)
@@ -283,7 +283,7 @@ function updateWalk(g) {
   if (r.phase === 'trail') {
     if (r.trail < pawTrail.length - 1 && distance(g, pawTrail[r.trail]) < 1.48) {
       r.trail++
-      if (r.trail === 2) g.say('haesol', '보리야? 나 여기 있어. 집에 가자.')
+      if (r.trail === 2) g.say('isol', '보리야? 나 여기 있어. 집에 가자.')
     }
     r.hide = Math.max(0, r.hide - dt)
     if (gap < 8.6 && g.speed > 19 && !r.spooked) {
@@ -522,7 +522,7 @@ export function updateRescue(g) {
       if (r.index === 1)
         g.say('control', '목줄에서 신호가 와. 사진관 앞 골목이야. 모퉁이 전에 방향을 짧게 눌러.')
       if (r.index === 3) g.say('byeol', '지난번에 봤을 땐 언니 손부터 킁킁거렸잖아.')
-      if (r.index === 4) g.say('haesol', '노란 간판이 보여. 여기부터는 걸어갈게.')
+      if (r.index === 4) g.say('isol', '노란 간판이 보여. 여기부터는 걸어갈게.')
     } else {
       if (r.index === 1) g.say('byeol', '차 안에서는 얌전하네. 창밖에 뭘 그렇게 보니?')
       if (r.index === 3) g.say('driver', '정류장에 노란 우산 보이죠? 그분이 보리 주인이에요.')

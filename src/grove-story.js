@@ -84,7 +84,7 @@ export function startClock(g) {
 }
 export function advanceFilm(g) {
   const t = ++g.grove.film
-  if (t === 218) g.say('haesol', '그래야 너랑 정류장에 오 분 더 있잖아.', 4.04)
+  if (t === 218) g.say('isol', '그래야 너랑 정류장에 오 분 더 있잖아.', 4.04)
   if (t > duration) back(g)
 }
 export function stepClock(g) {

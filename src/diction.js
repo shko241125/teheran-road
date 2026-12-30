@@ -140,7 +140,7 @@ export function poseAt(score, t) {
 // if a paused walk switches camera or changes equipment.
 const messages = new WeakMap()
 export function lineMotion(radio) {
-  if (radio?.who !== 'haesol' || !radio.line) return null
+  if (radio?.who !== 'isol' || !radio.line) return null
   let score = messages.get(radio)
   if (!score) {
     const total = radio.duration ?? radio.left

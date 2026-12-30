@@ -19,7 +19,7 @@ test('Modern Korean syllables have valid initials, vowel poses, finals and lip c
   for (const s of '맘밥앞') assert.equal(decompose(s).release, true)
 })
 test('Voice timing follows the message, releases the chin and leaves other speakers untouched', () => {
-  const r = { who: 'haesol', line: '보리야, 이리 와. 같이 가자.', duration: 2.5, left: 2.5 }
+  const r = { who: 'isol', line: '보리야, 이리 와. 같이 가자.', duration: 2.5, left: 2.5 }
   const track = pronunciation(r.line, 2.5)
   assert.ok(track.end <= 2.5)
   assert.equal(lineMotion(r), null)

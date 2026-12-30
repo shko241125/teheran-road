@@ -296,7 +296,10 @@ export function createGarage(renderer, game, getVehicle, crewKit, onFinish) {
     previewT = transmissions[(radioCue(previewT).idx + 1) % transmissions.length].start + 0.06
   }
   const loaded = new Map()
+  $('retryIsol').onclick = () => inspect.retry()
   function profession() {
+    $('retryIsol').hidden = inspect.uniform !== 'fallback'
+
     const title = climb
       ? '심야선 복구반　·　고층 구조 장비'
       : classic
@@ -304,7 +307,7 @@ export function createGarage(renderer, game, getVehicle, crewKit, onFinish) {
         : inspect.uniform === 'loading'
           ? '219 기동복을 불러오는 중'
           : inspect.uniform === 'fallback'
-            ? '기동복 연결 실패　·　작업복 착용 중'
+            ? '연결을 확인하고 다시 시도하세요'
             : outfit
               ? (outfit.top === 'tee' ? '반팔 티' : '스포츠 브라') +
                 '　/　' +
@@ -326,6 +329,7 @@ export function createGarage(renderer, game, getVehicle, crewKit, onFinish) {
   const racks = ['frameRack', 'paceRack', 'gearRack', 'moodRack']
   function mark() {
     if (lab) {
+      $('ridePose').setAttribute('aria-pressed', !!lab.clip)
       $('scanLook').setAttribute('aria-pressed', lab.scanning)
       for (const name of ['top', 'bottom', 'section']) {
         for (const b of $('gearPage').querySelectorAll('[data-' + name + ']'))
@@ -348,7 +352,7 @@ export function createGarage(renderer, game, getVehicle, crewKit, onFinish) {
           j ===
             [
               frameIndex,
-              lab?.scanning ? -1 : pace,
+              lab?.scanning || lab?.clip ? -1 : pace,
               outfit ? -1 : climb ? 2 : classic ? 3 : helmet ? 0 : 1,
               expression,
             ][i]
@@ -361,7 +365,10 @@ export function createGarage(renderer, game, getVehicle, crewKit, onFinish) {
     for (const [j, button] of [...$(rack).children].entries()) {
       button.onclick = () => {
         if (i === 0) frameIndex = j
-        if (i === 1 && lab) lab.scanning = false
+        if (i === 1 && lab) {
+          lab.scanning = false
+          lab.clip = null
+        }
         if (i === 1) {
           pace = j
           previewT = 0
@@ -409,6 +416,7 @@ export function createGarage(renderer, game, getVehicle, crewKit, onFinish) {
   }
   function switchTab(tab) {
     section = tab
+    lab.clip = null
     $('gearPage').scrollTop = 0
     $('gearPage').dataset.panel = section
     if (section === 'face') {
@@ -461,9 +469,18 @@ export function createGarage(renderer, game, getVehicle, crewKit, onFinish) {
     }
   $('labReset').onclick = resetLab
   $('scanLook').onclick = () => {
+    lab.clip = null
     lab.scanning = !lab.scanning
     previewT = pace = expression = 0
     if (lab.scanning) frameIndex = 2
+    mark()
+  }
+  $('ridePose').onclick = () => {
+    lab.scanning = false
+    lab.clip = lab.clip ? null : 'ride'
+    previewT = pace = expression = frameIndex = 0
+    height = 0
+    spin = lab.clip ? Math.PI * 1.39 : Math.PI
     mark()
   }
   function wear(value) {
@@ -487,8 +504,8 @@ export function createGarage(renderer, game, getVehicle, crewKit, onFinish) {
     area.classList.toggle('airing', !log.hidden)
     $('gearPage').hidden = !crew
     $('carPage').hidden = crew
-    $('inspectMode').textContent = crew ? '차량 보기　↗' : '윤해솔 보기　↗'
-    $('inspectMode').ariaLabel = crew ? '차량 보기' : '윤해솔 인물 보기'
+    $('inspectMode').textContent = crew ? '차량 보기　↗' : '한이솔 보기　↗'
+    $('inspectMode').ariaLabel = crew ? '차량 보기' : '한이솔 인물 보기'
     $('dragText').textContent = crew ? '드래그해서 둘러보기' : '드래그해서 차량 둘러보기'
     start = performance.now()
     if (crew) {
@@ -514,6 +531,8 @@ export function createGarage(renderer, game, getVehicle, crewKit, onFinish) {
     room.turntable.clear()
     driving = null
     const preview = v.root.clone(true)
+    // A clone of a live SkinnedMesh would still point at the road skeleton.
+    for (const driver of preview.getObjectsByProperty('name', 'driver close')) driver.removeFromParent()
     equipWheel(preview, id)
     steering = null
     preview.visible = true
@@ -716,12 +735,12 @@ export function createGarage(renderer, game, getVehicle, crewKit, onFinish) {
     if (!handle && !crew && steering) steering(false, 0, climb)
     if (focus && !driving)
       driving = withDriver(turntable.children[0], selected, crewKit(), climb, actors, classic)
-    if (!crew && driving) driving(focus, dt, helmet, motion)
+    if (!crew && driving) driving(focus, dt, helmet, motion, outfit)
     if (crew) {
       profession()
       const d = [3.67, 1.589, 0.884, 1.143, 1.204][frameIndex]
       const width = [pace === 4 ? 0.975 : 0.5, 0.405, 0.184, 0.152, 0.074][frameIndex]
-      let span = [pace === 3 ? 1.35 : 1.19, 0.48, 0.208, 0.147, 0.061][frameIndex]
+      let span = [pace === 3 ? 1.35 : 1.19, 0.48, 0.235, 0.172, 0.061][frameIndex]
       let up = pace === 3 ? 1.052 : 0.877
       if (!frameIndex && rect.height < 480) {
         // Reserve the band occupied by the playback controls on a phone.
@@ -765,6 +784,7 @@ export function createGarage(renderer, game, getVehicle, crewKit, onFinish) {
             ...lab,
             mood: expression < 3 ? [0, -1, 1][expression] : null,
             scan: lab.scanning ? previewT : null,
+            time: previewT,
           },
         }
       }
@@ -783,8 +803,8 @@ export function createGarage(renderer, game, getVehicle, crewKit, onFinish) {
       if (frameIndex >= 2) {
         subjectPoint.set(
           0,
-          frameIndex === 4 ? 0.002 : 0.003,
-          frameIndex === 4 ? -0.081 : frameIndex === 3 ? -0.023 : -0.016
+          frameIndex === 4 ? 0.001 : -0.008,
+          frameIndex === 4 ? -0.081 : frameIndex === 3 ? -0.012 : -0.016
         )
         inspect.head.localToWorld(subjectPoint)
       } else if (frameIndex === 1) {
@@ -884,7 +904,7 @@ export function createGarage(renderer, game, getVehicle, crewKit, onFinish) {
     renderer.setViewport(0, innerHeight - rect.bottom, rect.width, rect.height)
     renderer.info.reset()
     renderer.render(room.scene, camera)
-    playback.capture(renderer, room, rect, crew ? 'Haesol' : ['Haetae-GT', 'Moa-R', 'Seolho-S'][selected])
+    playback.capture(renderer, room, rect, crew ? 'Isol' : ['Haetae-GT', 'Moa-R', 'Seolho-S'][selected])
   }
   return {
     enter,
@@ -918,7 +938,7 @@ export function createGarage(renderer, game, getVehicle, crewKit, onFinish) {
       frameIndex =
         studio === 'eyes'
           ? 4
-          : studio === 'gaze' || studio === 'haesol' || studio === 'motion' || studio === 'radio'
+          : studio === 'gaze' || studio === 'isol' || studio === 'motion' || studio === 'radio'
             ? 3
             : 0
       if (!climb) {

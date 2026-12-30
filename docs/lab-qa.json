@@ -7,11 +7,12 @@
       "height": 870,
       "offline": false,
       "scan": [
-        "look_around_idle",
-        -49,
-        39
+        "scan",
+        -39,
+        37
       ],
       "combinations": 8,
+      "driverTransfer": true,
       "street": [
         "tee",
         "denim"
@@ -24,11 +25,12 @@
       "height": 844,
       "offline": false,
       "scan": [
-        "look_around_idle",
-        -49,
-        39
+        "scan",
+        -38,
+        36
       ],
       "combinations": 8,
+      "driverTransfer": true,
       "street": [
         "tee",
         "denim"
@@ -39,11 +41,12 @@
       "height": 390,
       "offline": false,
       "scan": [
-        "look_around_idle",
-        -49,
-        38
+        "scan",
+        -37,
+        36
       ],
       "combinations": 8,
+      "driverTransfer": true,
       "street": [
         "tee",
         "denim"
@@ -54,11 +57,12 @@
       "height": 800,
       "offline": true,
       "scan": [
-        "look_around_idle",
-        -49,
-        39
+        "scan",
+        -38,
+        37
       ],
       "combinations": 8,
+      "driverTransfer": true,
       "street": [
         "tee",
         "denim"
@@ -66,5 +70,6 @@
     }
   ],
   "result": [],
-  "errors": []
+  "errors": [],
+  "slowBrowserCleanupMs": 31068
 }

@@ -62,7 +62,7 @@ export function paperAction(g) {
   p.phase = 'sent'
   p.elapsed = 0
   g.say(
-    'haesol',
+    'isol',
     p.choice < 0 ? '별아, 집에 가자. 내가 오늘 설거지할게.' : '한 바퀴만 더 돌까? 이번엔 네가 길을 정해.',
     3.15
   )
@@ -160,7 +160,7 @@ export function updatePaper(g) {
     }
     p.blink = 0.74
     p.index++
-    if (p.index === 4) g.say('haesol', '이거, 네가 접은 파란 비행기잖아.', 2.6)
+    if (p.index === 4) g.say('isol', '이거, 네가 접은 파란 비행기잖아.', 2.6)
     if (p.index === 7)
       g.say(
         'byeol',

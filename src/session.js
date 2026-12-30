@@ -350,7 +350,7 @@ export class Session {
     this.s[2] = Math.atan2(this.car.x - this.x, this.z - this.car.z)
     this.resetCamera = true
     this.say(
-      'haesol',
+      'isol',
       route === 'escort'
         ? '내 차를 따라오세요. 길은 제가 밝힐게요.'
         : '회수차에 제 신호를 보낼게요. 그 틈에 빠져나가세요.'

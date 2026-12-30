@@ -17,7 +17,7 @@ export function callHUD(g) {
   $('callStrip').hidden = !show
   if (!show) return
   const row = garden
-    ? [g.radio?.who === 'byeol' ? '윤별  ·  02:19' : '윤해솔  ·  02:19', g.radio?.line || '']
+    ? [g.radio?.who === 'byeol' ? '한별  ·  02:19' : '한이솔  ·  02:19', g.radio?.line || '']
     : e.phase === 'parking'
       ? [
           '삼성역 1번 출구',

@@ -31,13 +31,13 @@ export function crewGate({ hold, restore, west }) {
   let command, timer, token
   function show() {
     by('kitName').textContent =
-      command.area === 'garden' ? '역삼역 · 물시계 정원' : command.area ? '선릉역 · 역삼역' : '해솔의 장비'
+      command.area === 'garden' ? '역삼역 · 물시계 정원' : command.area ? '선릉역 · 역삼역' : '이솔의 장비'
     line.textContent =
       command.area === 'garden'
         ? '정원의 계단과 물길을 준비하고 있습니다.'
         : command.area
           ? '다음 구간의 건물과 골목을 준비하고 있습니다.'
-          : '해솔과 현장 장비를 불러오고 있습니다. 준비가 끝나면 바로 이어집니다.'
+          : '이솔과 현장 장비를 불러오고 있습니다. 준비가 끝나면 바로 이어집니다.'
     retry.hidden = true
     if (!dialog.open) dialog.showModal()
   }

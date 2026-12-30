@@ -91,9 +91,9 @@ export function alleyEnding(g) {
     .filter((i) => i >= 8)
     .map((i) => ['먼저 내민 손', '마지막 승객', '골목의 달인', '발맞추기'][i - 8])
   $('outcome').innerHTML =
-    '<div class="quote"><span class="portrait" data-face="1"></span><div><b>윤별</b><p>' +
+    '<div class="quote"><span class="portrait" data-face="1"></span><div><b>한별</b><p>' +
     msg +
-    '</p></div></div><div class="quote"><span class="portrait" data-face="2"></span><div><b>윤해솔</b><p>알고 보니 내가 길을 잃을까 봐 기다려 준 거 아냐?</p></div></div><div class="quote"><span class="portrait" data-face="3"></span><div><b>박기수</b><p>보리도 집에 갑니다. 오늘 운행은 여기까지예요.</p></div></div><div class="summary">' +
+    '</p></div></div><div class="quote"><span class="portrait" data-face="2"></span><div><b>한이솔</b><p>알고 보니 내가 길을 잃을까 봐 기다려 준 거 아냐?</p></div></div><div class="quote"><span class="portrait" data-face="3"></span><div><b>박기수</b><p>보리도 집에 갑니다. 오늘 운행은 여기까지예요.</p></div></div><div class="summary">' +
     [
       ['정밀 회전', r.precise + '/7'],
       ['방향 실수', r.misses],

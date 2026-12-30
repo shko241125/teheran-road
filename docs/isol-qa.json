@@ -1,0 +1,29 @@
+{
+  "version": "159.0.8154.113",
+  "timing": [],
+  "checks": [
+    {
+      "truncatedModelRecovered": true
+    },
+    {
+      "route": "decoy",
+      "stage": 4,
+      "speakers": [
+        "강도윤",
+        "한별",
+        "한이솔"
+      ]
+    },
+    {
+      "route": "escort",
+      "stage": 4,
+      "speakers": [
+        "박기수",
+        "한별",
+        "한이솔"
+      ]
+    }
+  ],
+  "result": [],
+  "errors": []
+}

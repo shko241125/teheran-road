@@ -46,7 +46,7 @@ export async function castQA({ browser, checks }) {
         }
       })
       p.on('request', (req) => {
-        if (req.url().includes('.glb')) requests.push(req.url())
+        if (req.url().includes('.glb') && !req.url().includes('han_isol.glb')) requests.push(req.url())
       })
       p.setDefaultTimeout(live ? 45000 : 15000)
       const shot = async (label) => {
@@ -74,11 +74,11 @@ export async function castQA({ browser, checks }) {
           )
           assert.equal(requests.length, 0)
           await p.keyboard.press('e')
-          await p.waitForFunction(() => nightline.scene.getObjectByName('cast-han_isol')?.visible)
+          await p.waitForFunction(() => nightline.scene.getObjectByName('cast-doha')?.visible)
           await p.keyboard.press('j')
           await p.waitForSelector('#castSheet:visible')
         } else await p.goto(src + '?qa&studio=cast')
-        await ready('han_isol')
+        await ready('doha')
         assert.equal(requests.length, offline ? 0 : 1)
         const controls = await p.evaluate(() => {
           const elements = [
@@ -104,7 +104,7 @@ export async function castQA({ browser, checks }) {
         })
         assert.deepEqual(controls, [])
         console.log('viewer', width)
-        await shot('isol-' + width)
+        await shot('doha-' + width)
         await tap('castZoom')
         await shot('face-' + width)
         await tap('castFull')

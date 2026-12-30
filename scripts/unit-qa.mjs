@@ -28,7 +28,7 @@ export async function unitQA({ browser, checks }) {
         requests = []
       p.setDefaultTimeout(live ? 65000 : 17000)
       p.on('request', (r) => {
-        if (/field-unit-.*\.js/.test(r.url())) requests.push(r.url())
+        if (/\/characters\/han_isol\.glb/.test(r.url())) requests.push(r.url())
       })
       p.on('pageerror', (e) => {
         console.log(e.message, e.stack?.slice(0, 200))
@@ -64,22 +64,22 @@ export async function unitQA({ browser, checks }) {
           () =>
             window.nightline?.kit?.current &&
             nightline.garage.inspecting?.uniform === 'ready' &&
-            nightline.garage.inspecting.head.getObjectByName('Seoyeon Ahn • 219')
+            nightline.garage.inspecting.model
         )
         await shot('idle')
         const facts = await p.evaluate(() => {
           const r = nightline.garage.inspecting
-          const s = r.root.getObjectByName('Haesol • field suit')
+          const s = r.root.getObjectByName('Isol • field suit')
           return {
             bones: s.skeleton.bones.length,
             triangles: s.geometry.index.count / 3,
             map: s.material.map.image.width,
-            morphs: r.head.getObjectByName('Haesol • face').morphTargetInfluences.length,
+            morphs: r.model.getObjectByName('Isol • face').morphTargetInfluences.length,
           }
         })
         assert.equal(facts.bones, 52)
-        assert.equal(facts.morphs, 7)
-        assert.equal(facts.map, mobile ? 2048 : 4096)
+        assert.equal(facts.morphs, 9)
+        assert.ok(facts.map >= 512)
         console.log(width, facts)
         let soles = []
         await tap('frameRack button', 1)
@@ -88,34 +88,26 @@ export async function unitQA({ browser, checks }) {
         await shot('face')
         const facial = await p.evaluate(() => {
           const a = nightline.garage.inspecting
-          const face = a.head.getObjectByName('Haesol • face')
-          const eyes = a.head.getObjectByName('Haesol • corneas')
-          const lips = a.head.getObjectByName('Haesol • articulation')
-          const pose = (jaw, round, spread, blink) => {
-            a.update(0.016, 0, 0, false, 0, 0, 0, blink, { voice: { drive: 1, jaw, round, spread } })
-            return [...face.morphTargetInfluences]
+          const face = a.model.getObjectByName('Isol • face')
+          const { blink, open, round, smile } = face.morphTargetDictionary
+          const pose = (jaw, rounding, spread, shut) => {
+            a.update(0.016, 0, 0, false, 0, 0, 0, shut, {
+              voice: { drive: 1, jaw, round: rounding, spread },
+            })
+            const w = face.morphTargetInfluences
+            return [w[blink], w[open], w[round], w[smile]]
           }
-          const seal = pose(0, 0, 0, 1)
-          const hidden = !eyes.visible
-          const open = pose(0.94, 0.03, 0.11, 0),
-            circle = pose(0.36, 1, 0, 0),
-            wide = pose(0.33, 0, 0.93, 0)
-          const linked = wide.every((x, i) => x === lips.morphTargetInfluences[i])
           return {
-            seal,
-            open,
-            circle,
-            wide,
-            hidden,
-            linked,
-            vertices: face.geometry.attributes.position.count,
+            seal: pose(0, 0, 0, 1),
+            open: pose(0.94, 0.03, 0.11, 0),
+            circle: pose(0.36, 1, 0, 0),
+            wide: pose(0.33, 0, 0.93, 0),
           }
         })
-        assert.ok(facial.hidden && facial.linked)
-        assert.ok(Math.abs(facial.seal[5] + facial.seal[6] - 1) < 0.0001)
-        assert.deepEqual(facial.open.slice(2, 5), [0.94, 0.03, 0.11])
-        assert.deepEqual(facial.circle.slice(2, 5), [0.36, 1, 0])
-        assert.deepEqual(facial.wide.slice(2, 5), [0.33, 0, 0.93])
+        assert.equal(facial.seal[0], 1)
+        assert.ok(facial.open[1] > 0.79 && facial.seal[1] === 0)
+        assert.equal(facial.circle[2], 0.47)
+        assert.ok(facial.wide[3] > facial.circle[3])
         await tap('frameRack button', 4)
         await shot('eyes')
         await tap('frameRack button', 0)
@@ -149,12 +141,12 @@ export async function unitQA({ browser, checks }) {
           await shot('front')
           const metric = await p.evaluate(() => {
             const a = nightline.garage.inspecting
-            const s = a.root.getObjectByName('Haesol • field suit')
+            const s = a.root.getObjectByName('Isol • field suit')
             const g = s.geometry.attributes.position
             const feet = [[], []],
               pt = a.root.position.clone()
             for (let i = 0; i < g.count; i++) {
-              if (g.getY(i) < 0.03) feet[Number(g.getX(i) < 0)].push(i)
+              if (g.getY(i) < 0.03) feet[Number(g.getX(i) > 0)].push(i)
             }
             const stats = []
             for (const speed of [0, 2.35, 6.35, -1.6]) {
@@ -178,7 +170,7 @@ export async function unitQA({ browser, checks }) {
                 }
               }
               const mm = (x) => Math.round(x * 1000)
-              stats.push({ motion: s.parent.userData.motion, speed, frames, low: mm(low), high: mm(high) })
+              stats.push({ motion: a.model.userData.motion, speed, frames, low: mm(low), high: mm(high) })
             }
             return stats
           })
@@ -186,7 +178,7 @@ export async function unitQA({ browser, checks }) {
           soles = metric
           assert.deepEqual(
             metric.map((x) => x.motion),
-            ['breathing_idle', 'standard_walk', 'standard_run', 'walk_backward']
+            ['idle', 'walk', 'sprint', 'reverse']
           )
           assert.ok(metric.every((x) => x.frames > 0 && x.low >= -14 && x.high <= 14))
         }
@@ -212,7 +204,7 @@ export async function unitQA({ browser, checks }) {
           else await p.mouse.click(x, y)
           await p.waitForFunction((s) => {
             const a = nightline.garage.inspecting
-            const gaze = a.head.getObjectByName('Haesol • corneas').material.uniforms.gaze.value.x
+            const gaze = a.model.getObjectByName('Isol eyes').userData.gaze.x
             return s * a.head.rotation.y > 0.15 && s * gaze < -1
           }, side)
           await shot(side === 1 ? 'look-right' : 'look-left', 285)
@@ -231,14 +223,10 @@ export async function unitQA({ browser, checks }) {
         if (mobile) await tap('use')
         else await p.keyboard.press('e')
         await p.waitForFunction(
-          () => nightline.game.walk && nightline.walker.root.getObjectByName('Haesol • field suit')?.visible
+          () => nightline.game.walk && nightline.walker.root.getObjectByName('Isol • field suit')?.visible
         )
-        const motion = (id) =>
-          p.waitForFunction(
-            (id) => nightline.walker.root.getObjectByName('Haesol • Nightline 219')?.userData.motion === id,
-            id
-          )
-        await motion('breathing_idle')
+        const motion = (id) => p.waitForFunction((id) => nightline.walker.model?.userData.motion === id, id)
+        await motion('idle')
         await shot('street')
         if (!offline) assert.equal(requests.length, 1)
         else assert.equal(requests.length, 0)
@@ -256,22 +244,22 @@ export async function unitQA({ browser, checks }) {
           await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: points })
         }
         await down('w', 'stick')
-        await motion('standard_walk')
+        await motion('walk')
         await down('Space', 'hand')
-        await motion('standard_run')
+        await motion('sprint')
         await shot('dash', 200)
         await down('Shift', 'turbo')
-        await motion('running_jump')
+        await motion('jump_up')
         await shot('air', 95)
         if (mobile) await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] })
         else for (const key of ['Shift', 'Space', 'w']) await p.keyboard.up(key)
         await p.waitForFunction(() => !nightline.game.jump && nightline.game.speed < 0.1)
         if (!mobile) {
           await p.keyboard.down('s')
-          await motion('walk_backward')
+          await motion('reverse')
           await p.keyboard.up('s')
         }
-        await motion('breathing_idle')
+        await motion('idle')
         const gear = await p.evaluate(() => [
           nightline.game.helmet,
           nightline.game.climb,

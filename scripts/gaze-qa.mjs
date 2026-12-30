@@ -1,24 +1,23 @@
 import assert from 'node:assert/strict'
 import { once } from 'node:events'
 import { fileURLToPath, pathToFileURL } from 'node:url'
-import { writeFileSync } from 'node:fs'
+import { mkdirSync, writeFileSync } from 'node:fs'
 import { createFileServer } from './http.mjs'
 const live = process.argv.includes('--live')
 const quick = process.argv.includes('--quick')
-const tag = process.argv.find((s) => /^--tag=[a-z0-9-]+$/.test(s))?.slice(6) || 'gaze38'
+const tag = process.argv.find((s) => /^--tag=[a-z0-9-]+$/.test(s))?.slice(6) || 'gaze44'
 const root = fileURLToPath(new URL('../', import.meta.url))
 const pose = () => {
   const a = nightline.garage.inspecting
-  const throat = a.body.getObjectByName('Haesol • throat')
-  const eyes = a.head.getObjectByName('Haesol • corneas')
+  const throat = a.model.getObjectByName('neck')
+  const eyes = a.model.getObjectByName('Isol eyes')
   return {
     yaw: a.head.rotation.y,
     pitch: a.head.rotation.x,
     roll: a.head.rotation.z,
-    eyes: eyes.material.uniforms.gaze.value.toArray(),
-    beacon: eyes.material.uniforms.beacon.value.toArray(),
+    eyes: eyes.userData.gaze.toArray(),
     visible: eyes.visible,
-    neck: throat.morphTargetInfluences.slice(),
+    neck: throat.rotation.toArray().slice(0, 3),
     angle: a.root.parent.rotation.y,
     climb: a.climb,
   }
@@ -34,6 +33,7 @@ const tapSizes = [
   [1344, 820],
 ]
 export async function gazeQA({ browser, checks }) {
+  mkdirSync('.tools/gaze', { recursive: true })
   const runs = []
   const server = createFileServer(root + 'play')
   server.listen(0, '127.0.0.1')
@@ -54,7 +54,7 @@ export async function gazeQA({ browser, checks }) {
       p.setDefaultTimeout(14000)
       const shot = (id) =>
         p.screenshot({
-          path: 'docs/screens/' + tag + '-' + w + '-' + id + '.jpg',
+          path: '.tools/gaze/' + tag + '-' + w + '-' + id + '.jpg',
           quality: 95,
           type: 'jpeg',
         })
@@ -72,9 +72,8 @@ export async function gazeQA({ browser, checks }) {
         await p.waitForSelector('#sightCue:visible')
         await p.waitForFunction(
           () =>
-            window.nightline?.garage.inspecting?.head
-              .getObjectByName('Seoyeon Ahn • 219')
-              ?.getObjectByName('Haesol • face')?.material.map.image?.width === 600
+            window.nightline?.garage.inspecting?.uniform === 'ready' &&
+            !!nightline.garage.inspecting.model?.getObjectByName('Isol eyes')
         )
         await p.evaluate(() => document.fonts.ready)
         const start = await p.evaluate(pose)
@@ -122,10 +121,7 @@ export async function gazeQA({ browser, checks }) {
         await p.waitForFunction(() => nightline.garage.inspecting.head.rotation.y > 0.246)
         await p.waitForTimeout(325)
         const right = (rec.right = await p.evaluate(pose))
-        assert.ok(
-          right.yaw > 0.24 && right.pitch > 0.05 && right.neck[0] > 0.5 && right.neck[2] > 0.1,
-          JSON.stringify(right)
-        )
+        assert.ok(right.yaw > 0.24 && right.pitch > 0.05 && right.neck[1] > 0.05, JSON.stringify(right))
         assert.ok(right.eyes[0] < -1.1)
         await shot('above')
         if (mobile) {
@@ -148,14 +144,11 @@ export async function gazeQA({ browser, checks }) {
         await p.waitForTimeout(420)
         const left = (rec.left = await p.evaluate(pose))
         assert.ok(
-          left.yaw < -0.22 && left.eyes[0] > 1.3 && left.neck[1] > 0.4 && left.pitch < -0.02,
+          left.yaw < -0.22 && left.eyes[0] > 1.3 && left.neck[1] < -0.05 && left.pitch < -0.02,
           JSON.stringify(left)
         )
         assert.equal(left.angle, right.angle)
-        assert.ok(
-          right.beacon[0] < 0 && left.beacon[0] > 0 && left.beacon[2] > 0.9 && right.beacon[2] > 0.9
-        )
-        assert.ok(right.beacon[1] < left.beacon[1])
+        assert.ok(right.eyes[1] > left.eyes[1])
         await shot('below')
         if (mobile) await p.touchscreen.tap(x(0.509), y(0.498))
         else await p.keyboard.press('Space')
@@ -185,7 +178,7 @@ export async function gazeQA({ browser, checks }) {
         await tap('#gearRack button:nth-child(3)')
         await p.waitForTimeout(420)
         rec.gear = await p.evaluate(pose)
-        assert.ok(rec.gear.climb && rec.gear.neck[0] > 0.18)
+        assert.ok(rec.gear.climb && rec.gear.neck[1] > 0.035)
         await shot('gear')
         await tap('#moodRack button:nth-child(4)')
         await p.waitForSelector('#broadcast:visible')

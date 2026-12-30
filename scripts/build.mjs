@@ -1,4 +1,3 @@
-import { fieldKit } from './field-kit.mjs'
 import { guardianAsset } from './opengame.mjs'
 import { cast } from '../src/cast-list.js'
 import { gzipSync } from 'node:zlib'
@@ -37,13 +36,10 @@ const shared = {
   write: false,
   logLevel: 'warning',
 }
-const uniform = await fieldKit()
 const guardianBytes = gzipSync(await guardianAsset())
 const guardianPlugin = {
   name: 'yellow-umbrella',
   setup(b) {
-    b.onResolve({ filter: /^nightline:field$/ }, () => ({ path: 'kit', namespace: 'field' }))
-    b.onLoad({ filter: /.*/, namespace: 'field' }, () => ({ contents: uniform, loader: 'binary' }))
     b.onResolve({ filter: /^nightline:layla$/ }, () => ({ path: 'layla', namespace: 'rescue' }))
     b.onLoad({ filter: /.*/, namespace: 'rescue' }, () => ({ contents: guardianBytes, loader: 'binary' }))
   },
@@ -368,7 +364,7 @@ const oldBookmark = `<script>if(location.hostname==='shko241125.github.io'&&loca
 // The published GLBs are the canonical assets. Only the local single-file
 // edition needs a lossless embedded copy. Decode one on demand, never at boot.
 mkdirSync('dist/characters', { recursive: true })
-const people = cast
+const people = [{ id: 'han_isol' }, ...cast]
   .map(({ id }) => {
     const file = 'characters/' + id + '.glb'
     copyFileSync('play/' + file, 'dist/' + file)

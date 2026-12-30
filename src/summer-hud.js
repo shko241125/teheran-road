@@ -107,7 +107,7 @@ export function postcard(p) {
   type('TEHERAN–RO    •    SEOUL     05', 675, 66, 22, jade, 850, 355, 'Arial')
   rule(50, 87, 980)
   type('유리 속의 여름', 48, 167, 71, blue, 850)
-  type('윤해솔    ×    윤별', 747, 157, 29, ink, 700, 283)
+  type('한이솔    ×    한별', 747, 157, 29, ink, 700, 283)
   const verses = [
     ['소나기가 지나면', '종이배를 말렸다.'],
     ['창가에 비친 막차.', '어깨가 따뜻했다.'],
@@ -198,7 +198,7 @@ export function summerPanel(g, mode) {
   $('panel').querySelector('h2').textContent = '한 정거장 더'
   label(
     'story',
-    '별에게서 다시 문자가 왔다. “언니, 내일 비 온대.” 해솔은 신발장 위에서 빈 구두 상자를 꺼냈다.'
+    '별에게서 다시 문자가 왔다. “언니, 내일 비 온대.” 이솔은 신발장 위에서 빈 구두 상자를 꺼냈다.'
   )
   const awards = g.newBadges.length
     ? '<div class="reward">새 배지　' + g.newBadges.map((i) => badges[i]).join(' · ') + '</div>'

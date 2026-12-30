@@ -198,7 +198,7 @@ test('Memory on the terrace works in any order and only once per visit', () => {
       g.update({ gas: 1 })
       if (i < duration - 1) assert.equal(g.x, 110)
     }
-    assert.deepEqual([...who], ['byeol', 'haesol'])
+    assert.deepEqual([...who], ['byeol', 'isol'])
     assert.equal(g.grove.film, 0)
     assert.equal(g.prompt, '차량 안내')
     assert.deepEqual(g.newBadges, [23])

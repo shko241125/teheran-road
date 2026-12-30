@@ -76,3 +76,40 @@ export async function loadActor(id, signal) {
   }
   return { id, root, pose, dispose }
 }
+
+// The street, fitting room and cockpit must not share live bone transforms.
+// Decode the supplied Isol once. Clones share immutable buffers and textures.
+let template
+export async function loadIsol() {
+  if (!template) {
+    const ctrl = new AbortController()
+    const timer = setTimeout(() => ctrl.abort(), 30000)
+    template = bytes('han_isol', ctrl.signal)
+      .then(parseCharacter)
+      .catch((e) => {
+        template = null
+        throw e
+      })
+      .finally(() => clearTimeout(timer))
+  }
+  const { scene, animations } = await template
+  const root = scene.clone(true)
+  const bones = new Map()
+  root.traverse((n) => {
+    if (n.isBone) bones.set(n.name, n)
+  })
+  let skin
+  root.traverse((n) => {
+    if (!n.isSkinnedMesh) return
+    if (!skin) {
+      skin = n.skeleton.clone()
+      skin.bones = n.skeleton.bones.map((b) => bones.get(b.name))
+    }
+    n.bind(skin, n.bindMatrix)
+    n.material = n.material.clone()
+    n.frustumCulled = false
+  })
+  root.name = 'Han Isol'
+  root.rotation.y = Math.PI
+  return { root, animations, bones: Object.fromEntries(bones) }
+}

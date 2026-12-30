@@ -29,7 +29,7 @@ function shell(parent, rows, n = 18) {
   mesh(parent, g, new T.MeshPhongMaterial({ vertexColors: true, side: T.DoubleSide, specular: 0x231b13 }))
 }
 function jacket(parent, climb, unit) {
-  const panel = unit ? 0xc1c4cb : climb ? 0x24516a : 0xde6328,
+  const panel = unit ? 0x263950 : climb ? 0xd96633 : 0xce7893,
     ink = 0x212336
   shell(
     parent,
@@ -142,7 +142,9 @@ function smallHead(parent) {
     oval(parent, s * 0.078, -0.016, 0.001, 0.01, 0.027, 0.014, s > 0 ? 0x242439 : 0xba7961)
   }
   oval(parent, 0, -0.074, -0.087, 0.02, 0.004, 0.004, 0x73362c)
-  oval(parent, 0, 0.008, 0.091, 0.063, 0.052, 0.072, 0x1a151b)
+  oval(parent, 0, -0.022, 0.093, 0.035, 0.031, 0.037, 0x241b24)
+  oval(parent, 0, -0.07, 0.128, 0.032, 0.071, 0.032, 0x382832).rotation.x = -0.41
+  oval(parent, 0, -0.16, 0.136, 0.027, 0.079, 0.026, 0x392833).rotation.x = 0.19
   bake(parent)
   const cap = new T.Group()
   parent.add(cap)

@@ -3,10 +3,14 @@
 // Do not create a separate undressed torso, even briefly while changing.
 import * as T from 'three'
 import { canvasTexture } from './surface.js'
-import { ease } from './portrait-motion.js'
+import { clamp } from './sim.js'
+const ease = (x) => {
+  const t = clamp(x, 0, 1)
+  return t * t * (3 - 2 * t)
+}
 
 const { sin, cos, abs, max, min, PI, exp } = Math
-const skin = 0xe7ac8d,
+const skin = 0xe6b6a0,
   ink = 0x202337,
   trim = 0x6ef0da,
   piping = 0x424a66,
@@ -23,6 +27,7 @@ function spine(y) {
 function panels(bones) {
   const p = [],
     uv = [],
+    pattern = [],
     dye = [],
     index = [],
     joints = [],
@@ -36,7 +41,16 @@ function panels(bones) {
         const [x, y, z, tint, [b, c, f], ao = 1] = cut(rows[i], sin(a), cos(a), a, i)
         color.setHex(tint)
         uv.push(start ? 1 : 0, i)
-        p.push(x * 0.001, y * 0.001, z * 0.001)
+        pattern.push(x, y, z)
+        // Convert tailoring coordinates to Isol's native -Z bind frame.
+        const arm = /Arm|Hand/.test(b)
+        const leg = /Leg|Foot/.test(b)
+        const along = clamp((1444 - y) / 433, 0, 1)
+        const u = leg ? ease((y - 170) / 485) : 1
+        const ax = arm ? x + Math.sign(x) * (-12 + 55 * along) : 0.91 * x
+        const ay = arm ? y - 29 + 35 * along : y * (0.996 - 0.041 * u) + max(0, y - 1300) * 0.097
+        const az = arm ? z + 10 + 21 * bell((y - 1220) / 120) : leg ? z * 0.9 + 52 * (1 - u) : z * 0.89
+        p.push(-ax * 0.001, ay * 0.001, -az * 0.001)
         dye.push(color.r * ao, color.g * ao, color.b * ao)
         joints.push(bones[b], bones[c], 0, 0)
         weights.push(1 - f, f, 0, 0)
@@ -50,6 +64,7 @@ function panels(bones) {
     for (const [key, values, stride] of [
       ['position', p, 3],
       ['uv', uv, 2],
+      ['pattern', pattern, 3],
       ['color', dye, 3],
       ['skinWeight', weights, 4],
     ])
@@ -85,7 +100,7 @@ const patterns = {
       float neck=smoothstep(74.,76.,rim);
       vec3 collar=mix(vec3(.018,.020,.048),vec3(.065,.08,.12),.5+.5*sin(1.32*rim));
       vec3 band=mix(collar,vec3(.85,.82,.77),smoothstep(91.,94.,rim));
-      diffuseColor.rgb=mix(vec3(.695,.389,.254),band,neck);
+      diffuseColor.rgb=mix(vec3(.72,.437,.312),band,neck);
     }
     if(panel<.5&&cut.y<1110.)diffuseColor.rgb=vec3(.021,.024,.046);
   `,
@@ -98,7 +113,7 @@ const patterns = {
       fabric=max(fabric,cut.y-1509.);
       vec3 cloth=mix(vec3(.013,.018,.041),vec3(.055,.069,.119),smoothstep(98.,136.,arm));
       cloth=mix(cloth,vec3(.124,.652,.528),.88*(1.-smoothstep(1.,2.6,abs(fabric+5.))));
-      diffuseColor.rgb=mix(cloth,vec3(.72,.410,.27),smoothstep(-1.,1.,fabric));
+      diffuseColor.rgb=mix(cloth,vec3(.74,.469,.361),smoothstep(-1.,1.,fabric));
     }
   `,
   denim: `
@@ -137,11 +152,8 @@ function textile(style) {
   m.onBeforeCompile = (s) => {
     if (print) s.uniforms.stamp = { value: stamp() }
     s.vertexShader =
-      'varying float panel;varying vec3 cut;\n' +
-      s.vertexShader.replace(
-        '#include <begin_vertex>',
-        '#include <begin_vertex>\n cut=position*1000.;panel=uv.x;'
-      )
+      'attribute vec3 pattern;varying float panel;varying vec3 cut;\n' +
+      s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n cut=pattern;panel=uv.x;')
     s.fragmentShader =
       'varying float panel; uniform sampler2D stamp; varying vec3 cut;\n' +
       s.fragmentShader
@@ -448,14 +460,13 @@ function lower(part, style) {
   }
 }
 function accessories(geo) {
-  // Keep the source boots and fingers with their own exact skin weights.
+  // Shoes remain part of the original cloth primitive. Hands have their own mesh.
   const result = new T.BufferGeometry(),
     ids = [],
     p = geo.attributes.position
   for (const [name, attr] of Object.entries(geo.attributes)) result.setAttribute(name, attr)
   const src = geo.index.array
-  const inside = (i) =>
-    p.getY(i) < 0.158 || (abs(p.getX(i)) * 0.595 - p.getY(i) * 0.804 > -0.553 && abs(p.getX(i)) > 0.36)
+  const inside = (i) => p.getY(i) < 0.175
   for (let i = 0; i < src.length; i += 3)
     if (inside(src[i]) && inside(src[i + 1]) && inside(src[i + 2])) ids.push(src[i], src[i + 1], src[i + 2])
   result.setIndex(ids)
@@ -477,7 +488,7 @@ function pleats(anchor, by, mat) {
   )
   const g = part.finish(),
     obj = new T.Mesh(g, mat)
-  obj.name = 'Haesol • skirt'
+  obj.name = 'Isol • skirt'
   obj.frustumCulled = false
   anchor.add(obj)
   const p = g.attributes.position
@@ -493,15 +504,17 @@ function pleats(anchor, by, mat) {
         lift = ease(v * 2)
       const [[{ v: r }, { v: rk }], [{ v: l }, { v: lk }]] = legs
       const h = max(0, 378 * v - 128)
-      const right = max(120, r.y - rk.y),
-        left = max(120, l.y - lk.y)
+      // Slide along each thigh at high flexion to keep the hem continuous.
+      const right = max(318, r.y - rk.y),
+        left = max(318, l.y - lk.y)
       const z1 = r.z + (rk.z - r.z) * min(0.77, h / right),
         z2 = l.z + (lk.z - l.z) * min(0.77, h / left)
       const x1 = r.x + ((rk.x - r.x) * h) / 423,
         x2 = l.x + ((lk.x - l.x) * h) / 423
       const dx = (x2 - x1) / 2,
         dz = (z2 - z1) / 2
-      const bend = 1 - min(1, min(r.y - rk.y, l.y - lk.y) / 445)
+      const bend = max(0, min(1, 1 - min(r.y - rk.y, l.y - lk.y) / 445))
+      const fold = ease(max(0, (v - 0.22) / 0.78))
       for (let k = 0; k < n; k++) {
         const a = (k * 2 * PI) / n,
           s = sin(a),
@@ -514,11 +527,13 @@ function pleats(anchor, by, mat) {
           (z1 + z2) * 0.5 + dz * bias + f * (156 + v * 16 + ripple + 10 * bend + max(0, -f) * 22),
           fall
         )
-        const y = 1105 - 365 * v + lift * (3 * sin(5 * a) + bend * (121 + 85 * f))
+        const y = 1105 - 365 * v + lift * 3 * sin(5 * a) + fold * bend * (166 + 112 * f)
         p.setXYZ(j * n + k, x * 0.001, y * 0.001, z * 0.001)
+        g.attributes.pattern.setXYZ(j * n + k, x, y, z)
       }
     }
     p.needsUpdate = true
+    g.attributes.pattern.needsUpdate = true
     g.computeVertexNormals()
   }
   return { obj, update }
@@ -526,18 +541,34 @@ function pleats(anchor, by, mat) {
 export function wardrobe(unit, shell) {
   const bones = shell.skeleton.bones
   const by = Object.fromEntries(bones.map((b) => [b.name, b]))
-  const ids = Object.fromEntries(bones.map((b, i) => [b.name, i]))
+  const keys = { Hips: 'hips', Spine: 'spine', Spine1: 'chest', Spine2: 'chest' }
+  for (const side of ['Left', 'Right'])
+    for (const [label, joint] of Object.entries({
+      Arm: 'upperarm',
+      ForeArm: 'forearm',
+      Hand: 'hand',
+      UpLeg: 'thigh',
+      Leg: 'shin',
+      Foot: 'foot',
+    }))
+      keys[side + label] = joint + '_' + side[0]
+  const ids = {}
+  for (const [key, name] of Object.entries(keys)) {
+    by[key] = by[name]
+    ids[key] = bones.indexOf(by[name])
+    if (ids[key] < 0) throw Error('Missing joint ' + name)
+  }
   const items = new Map()
   let skirt
   function bind(id, geometry, fabric = textile(id)) {
     const mesh = new T.SkinnedMesh(geometry, fabric)
     mesh.bind(shell.skeleton, shell.bindMatrix)
     mesh.frustumCulled = false
-    mesh.name = 'Haesol • ' + id
+    mesh.name = 'Isol • ' + id
     unit.add(mesh)
     items.set(id, mesh)
   }
-  bind('gloves & boots', accessories(shell.geometry), shell.material)
+  bind('shoes', accessories(shell.geometry), shell.material)
   function make(id, construct) {
     if (items.has(id)) return
     const part = panels(ids)
@@ -546,7 +577,7 @@ export function wardrobe(unit, shell) {
   }
   return {
     choose(outfit) {
-      for (const [key, m] of items) m.visible = !!outfit && key === 'gloves & boots'
+      for (const [key, m] of items) m.visible = !!outfit && key === 'shoes'
       if (skirt) skirt.obj.visible = false
       if (!outfit) return
       const { top, bottom } = outfit
@@ -561,6 +592,8 @@ export function wardrobe(unit, shell) {
           // Inverse bind is defined in unit space, independent of the current pose.
           anchor.matrix.copy(shell.skeleton.boneInverses[ids.Hips])
           anchor.matrix.decompose(anchor.position, anchor.quaternion, anchor.scale)
+          anchor.rotation.y = Math.PI
+          anchor.scale.set(0.91, 0.955, 0.89)
           by.Hips.add(anchor)
           skirt = pleats(anchor, by, textile('skirt'))
         }

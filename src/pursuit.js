@@ -93,7 +93,7 @@ export function updatePursuit(g) {
     if (m.route === 'escort') {
       if (!m.pausedAtEnd) {
         m.pausedAtEnd = true
-        g.say('haesol', '역삼역 도착. 기사님, 여기서 기다릴게요.')
+        g.say('isol', '역삼역 도착. 기사님, 여기서 기다릴게요.')
       }
       g.s[3] = 0
       g.stun = 0.1

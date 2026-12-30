@@ -13,9 +13,11 @@ import originals from './cast-hashes.json' with { type: 'json' }
 
 test('all eleven web and offline actors match the original GLBs', async () => {
   const html = readFileSync('Nightline.html', 'utf8')
-  assert.equal(cast.length, 11)
-  assert.deepEqual(cast.map((p) => p.id).sort(), Object.keys(originals).sort())
-  for (const { id } of cast) {
+  assert.equal(cast.length, 10)
+  assert.ok(!cast.some((p) => p.id === 'han_isol'))
+  const actors = [{ id: 'han_isol' }, ...cast]
+  assert.deepEqual(actors.map((p) => p.id).sort(), Object.keys(originals).sort())
+  for (const { id } of actors) {
     const data = readFileSync('play/characters/' + id + '.glb')
     assert.equal(createHash('sha256').update(data).digest('hex'), originals[id], id)
     const index = html.indexOf('id="glb-' + id + '">')

@@ -1,5 +1,6 @@
 import { mayJump } from './leap.js'
 import { guidance } from './coach.js'
+import isolPortrait from './isol.jpg'
 import portraits from './cast.jpg'
 import {
   cast,
@@ -26,6 +27,7 @@ export function showPortraits() {
     .decode()
     .then(() => {
       document.documentElement.style.setProperty('--cast', 'url("' + portraits + '")')
+      document.documentElement.style.setProperty('--isol', 'url("' + isolPortrait + '")')
       document.documentElement.classList.add('portraits')
       performance.mark('portraits')
     })
@@ -154,7 +156,9 @@ export function episodeHUD(g, motion, touch) {
   $('radio').hidden = !r
   if (r) {
     const who = cast[r.who]
-    $('speakerPic').dataset.face = who.tile
+    const portrait = $('speakerPic')
+    portrait.dataset.face = who.tile
+    portrait.classList.toggle('signal', r.who === 'byeol' && r.line.includes('손전등 세 번'))
     text('speakerName', who.name)
     text('speakerRole', who.role)
     text('line', r.line)

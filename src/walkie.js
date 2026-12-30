@@ -5,7 +5,7 @@ import { pronunciation, poseAt } from './diction.js'
 export const transmissions = [
   { text: '별아, 내 말 들리니?', time: 4.4, feeling: -0.81, gaze: 0.48, nod: -0.049 },
   { text: '나 지금 삼성역이야.', time: 3.32, feeling: -0.32, gaze: -0.51, nod: 0.073 },
-  { text: '보라색 우산 기억나?', time: 3.85, feeling: 0.34, gaze: 0.35, nod: -0.024 },
+  { text: '손전등, 세 번이야.', time: 3.85, feeling: 0.34, gaze: 0.35, nod: -0.024 },
   { text: '오늘은 내가 마중 갈게.', time: 4.21, feeling: 0.74, gaze: -0.16, nod: 0.072 },
 ]
 let span = 0

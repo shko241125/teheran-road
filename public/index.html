@@ -63,6 +63,7 @@
       </symbol>
     </svg>
     <main id="hud">
+      <button id="isolStatus" hidden aria-live="polite"></button>
       <div id="streetLine" role="status" hidden><b></b><span></span></div>
       <header>
         <div class="identity">
@@ -253,7 +254,7 @@
           <div class="quote">
             <span class="portrait" data-face="1"></span>
             <div>
-              <b>윤별</b>
+              <b>한별</b>
               <p>언니, 회수차가 오고 있어. 배터리를 가져가면 여기 있는 사람들은 어떻게 해?</p>
             </div>
           </div>
@@ -338,15 +339,16 @@
           <b id="airNo"></b><span id="airSay" aria-live="off"></span><i aria-hidden="true">›</i>
         </button>
         <div class="dragHint" id="dragText">드래그해서 차량 둘러보기</div>
-        <button id="inspectMode" type="button" aria-label="윤해솔 인물 보기">윤해솔 보기　↗</button>
+        <button id="inspectMode" type="button" aria-label="한이솔 인물 보기">한이솔 보기　↗</button>
       </div>
       <div class="garageControls">
         <button id="carBack" aria-label="차고 닫기">×</button>
         <div class="garageScroll" id="gearPage" hidden>
-          <div class="garageKicker">FIELD UNIT　/　219</div>
-          <h2>윤해솔</h2>
+          <div class="garageKicker">NIGHTLINE　/　219</div>
+          <h2>한이솔</h2>
           <div class="profession" id="profession">심야선 통신 복구반　·　현장 기사</div>
-          <p>“별아, 기다려. 네가 켜 준 불빛을 따라갈게.”</p>
+          <button hidden id="retryIsol">한이솔 다시 불러오기</button>
+          <p>“손전등 세 번. 별아, 우리 약속 기억하고 있지?”</p>
           <button id="visitLab">캐릭터 관찰실　·　의상 변경　↗</button>
           <div id="labTabs" class="rack labOnly" role="group" aria-label="관찰 도구">
             <button data-section="face">얼굴</button><button data-section="pose">자세</button
@@ -365,7 +367,8 @@
             <button>대기</button><button>걷기</button><button>달리기</button><button>도약</button
             ><button>회피</button>
           </div>
-          <button id="scanLook" class="labOnly poseSet">주변 살피기 <small>GCD　/　4초</small></button>
+          <button id="scanLook" class="labOnly poseSet">주변 살피기 <small>4초</small></button>
+          <button id="ridePose" class="labOnly poseSet">승차 · 운전 · 하차</button>
           <div class="fitLabel faceSet">표정 미리보기</div>
           <div class="rack" id="moodRack">
             <button>평상시</button><button>집중</button><button>안도</button><button>무전</button
@@ -499,7 +502,7 @@
         ></textarea>
       </label>
       <div id="settings">
-        <p id="story">야간 셔틀 219번과 연락이 끊겼습니다. 윤해솔이 되어 동생 별이 탄 셔틀을 찾으세요.</p>
+        <p id="story">야간 셔틀 219번과 연락이 끊겼습니다. 한이솔이 되어 동생 별이 탄 셔틀을 찾으세요.</p>
         <button id="continueRun" hidden></button
         ><button id="continueSide" hidden>보리 찾기 이어하기</button>
         <button id="continueEcho" hidden>유령 주파수 이어하기</button>
@@ -532,11 +535,11 @@
           <span>05</span><b>유리 속의 여름</b><small>유리홀 촬영</small><i>›</i>
         </button>
         <div class="options tuningSettings">
-          <button id="garageBtn">차고</button><button id="operatorBtn">윤해솔</button
+          <button id="garageBtn">차고</button><button id="operatorBtn">한이솔</button
           ><button id="castBtn">등장인물</button><button id="quality"></button
           ><button id="cam">시점 변경</button><button id="bigmap">전체 지도</button>
         </div>
-        <button id="labBtn">윤해솔 관찰실　·　얼굴과 의상　›</button>
+        <button id="labBtn">한이솔 관찰실　·　얼굴과 의상　›</button>
         <button id="boriBtn">보리와 노란 우산　›</button>
         <div id="stickGuide">
           <button id="inputMode" type="button" hidden></button>
@@ -621,7 +624,7 @@
       <button id="resume">계속하기</button>
     </dialog>
     <dialog id="kitDialog" aria-labelledby="kitName" aria-describedby="kitInfo">
-      <strong id="kitName">해솔의 장비</strong>
+      <strong id="kitName">이솔의 장비</strong>
       <p id="kitInfo" role="status">장비를 준비하고 있습니다.</p>
       <div>
         <button id="kitBack">돌아가기</button>

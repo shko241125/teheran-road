@@ -273,6 +273,11 @@ const kit = crewGate({
 // failed import cannot replace the module the player actually resumed.
 Object.defineProperty(game, 'gardenRules', { get: () => kit.garden.current?.rules })
 Object.defineProperty(game, 'stories', { get: () => kit.current?.stories })
+Object.defineProperty(game, 'driverRig', {
+  get: () => (kit.current?.hasIsol() ? kit.current.driver : null),
+})
+const waitingForIsol = $('isolStatus')
+waitingForIsol.onclick = () => walker?.retry()
 const walkers = new Map()
 function ensureWalker() {
   const climb = !!game.climb
@@ -321,7 +326,7 @@ function getGarage() {
       resume()
       if (commit && crew)
         toast(
-          '윤해솔  ·  ' +
+          '한이솔  ·  ' +
             (game.climb
               ? '등강복'
               : game.classic
@@ -541,7 +546,7 @@ function panel(mode = 'pause', heightMode = false) {
           '초  ·  최고 기록 ' +
           game.best.toFixed(1) +
           '초. 이제 자유롭게 달릴 수 있습니다.'
-      : '퇴근길 정전으로 219번과 연락이 끊겼습니다. 복구 기사 윤해솔이 되어 동생 별이 탄 셔틀을 찾으세요.'
+      : '퇴근길 정전으로 219번과 연락이 끊겼습니다. 복구 기사 한이솔이 되어 동생 별이 탄 셔틀을 찾으세요.'
   )
   if (mode === 'end' && game.trialResult) {
     $('panel').querySelector('h2').textContent = '기록 도전 완료'
@@ -1077,7 +1082,7 @@ function hud(dt) {
     walk
       ? r?.phase === 'heel'
         ? '보리와 ' + distance(game, r.dog).toFixed(1) + ' m'
-        : '윤해솔   /   도보'
+        : '한이솔   /   도보'
       : game.vehicle.name + '   /   ' + game.vehicle.className
   )
   $('target').hidden = !goal || r?.phase === 'comfort'
@@ -1260,6 +1265,13 @@ function frame(now) {
     ensureWalker()
   }
   if (walker) walker.root.visible = walk
+  const waiting = walk && walker?.uniform !== 'ready'
+  if (waitingForIsol.hidden === !!waiting) waitingForIsol.hidden = !waiting
+  if (waiting) {
+    const failed = walker.uniform === 'fallback'
+    if (waitingForIsol.disabled === failed) waitingForIsol.disabled = !failed
+    text('isolStatus', failed ? '한이솔 다시 불러오기' : '한이솔을 불러오는 중…')
+  }
   const ground = walk ? stepHeight(x, z) : 0
   if (walk) {
     walker.root.position.set(x, ground + Math.max(rescue?.phase ? 0.048 : 0, curbY(x, z)), z)
@@ -1513,6 +1525,7 @@ function frame(now) {
       studio === 'lab' ||
       studio === 'closet' ||
       studio === 'ascent' ||
+      studio === 'isol' ||
       studio === 'haesol' ||
       studio === 'unit' ||
       studio === 'eyes' ||
@@ -1522,7 +1535,10 @@ function frame(now) {
       studio === 'motion'
     ) {
       openGarage(true)
-      garage.previewCharacter(studio)
+      garage.previewCharacter(studio === 'haesol' ? 'isol' : studio)
+    } else if (studio === 'cast' && launchParams.get('person') === 'han_isol') {
+      openGarage(true)
+      garage.previewCharacter('lab')
     } else if (studio === 'cast') openCast(launchParams.get('person'))
     else if (studio === 'bori' || studio === 'reunion') openCast(studio)
     else if (studio === 'helm') {
@@ -1598,7 +1614,7 @@ if (!directEpisode) {
   else if (visit === 'grove') game.visitGrove()
 }
 if (directEpisode || game.walk || launchParams.has('studio')) {
-  boot(4, '해솔과 현장 장비를 준비하는 중')
+  boot(4, '이솔과 현장 장비를 준비하는 중')
   const gardenVisit = launchParams.get('visit') === 'grove' && game.walk
   const ready = gardenVisit
     ? kit.grove.request()

@@ -1,9 +1,6 @@
 // Detailed rigs belong to inspection and on-foot play. The light cabin
 // silhouette can be drawn independently on the first frame.
-export { runner } from './haesol.js'
-export { createHead } from './headgear.js'
-export { seatedAscent } from './ascent.js'
-export { drivingSuit } from './workwear.js'
+export { runner, driver, hasIsol } from './isol.js'
 
 // All these actions already wait for the on-foot rig. Share its request.
 export { castView } from './cast-view.js'

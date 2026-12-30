@@ -1,13 +1,12 @@
 // Each route is an existing surveyed footpath along Teheran-ro.
 // IDs index data/footpaths.json. Keep the original GLB file stems.
 export const cast = [
-  ['han_isol', 104, '한이솔', '삼성역', '219번이 지나갈 때, 맨 뒷자리에서 누가 불빛을 세 번 흔들었어요.'],
   [
     'doha',
-    224,
+    104,
     '윤도하',
     '삼성역',
-    '신호등이 다 꺼져도 버스가 멈춘 자리는 보여요. 저기, 찻길에 남은 자국이요.',
+    '저기 바퀴 자국 보이죠? 219번이 멈췄을 때 맨 뒷자리에서 불빛이 세 번 반짝였어요.',
   ],
   [
     'ian',

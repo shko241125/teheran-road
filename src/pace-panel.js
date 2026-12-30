@@ -51,7 +51,7 @@ export function paceHud(game) {
     const story = active.rival.kind === 'line',
       guest = active.rival.kind === 'friend'
     lead.querySelector('span').hidden = !story
-    write(speaker, story ? '윤별　·　야간 연습' : guest ? '친구의 도전' : '내 최고 기록에 도전')
+    write(speaker, story ? '한별　·　야간 연습' : guest ? '친구의 도전' : '내 최고 기록에 도전')
     write(
       voice,
       story
@@ -122,7 +122,7 @@ export function pacePanel(game, mode, { begin, copy, cancelCopy, address, lite }
   write(
     get('story'),
     rival.kind === 'line'
-      ? '윤별　“' + message + '”'
+      ? '한별　“' + message + '”'
       : title + '과 비교해 보세요. 숫자를 누르면 구간별 차이가 보입니다.'
   )
   const outcome = get('outcome')
