@@ -16,6 +16,7 @@ const hashes = {
   standard_run: '07233c2be0aab520f732e89e681ddb25a95e85a2c3be9ce49b80589f296be44f',
   walk_backward: 'd053be9728facdde403eb6da2f4877ba51f736072c3bc141a4d1bc102e2efc83',
   running_jump: '2db860273ddc13ff40ca20e0c431df2e86dd252aaf95c4a5417ebddbd6520903',
+  look_around_idle: '9ebfc2ffd82bec2fc776f0c88f6be966758015119eeb524577a289fefb3331fa',
 }
 async function asset(id) {
   const path = '.tools/hero/' + id + '.glb',

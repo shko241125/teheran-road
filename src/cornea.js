@@ -82,8 +82,8 @@ const fragmentShader = `
    white*=1.-vec3(.03,.177,.205)*veins*(1.-smoothstep(.11,.33,min(u,1.-u)));
    white*=1.-.085*(1.-smoothstep(.944,1.171,r));
    #ifdef SCANNED_LIDS
-   iris*=vec3(.63,.57,.59);
-   white*=vec3(.855,.794,.786)*(.49+.51*sin(3.14159*u));
+   iris*=vec3(.81,.755,.763);
+   white*=vec3(.99,.969,.954)*(.64+.36*sin(3.14159*u));
    #endif
    vec3 c=mix(white,iris,limbus);
    float occlusion=1.-.48*exp(-4.72*aperture)-.148*exp(-9.35*(1.-aperture));
@@ -126,7 +126,7 @@ const fragmentShader = `
    fade*=smoothstep(up-.044,up+.026,v)*(1.-smoothstep(down-.017,down+.038,v));
    #ifdef SCANNED_LIDS
    fade=smoothstep(up-.078,up+.055,v)*(1.-smoothstep(down-.06,down+.066,v));
-   c*=1.-.29*exp(-4.82*aperture)-.16*exp(-9.*(1.-aperture));
+   c*=1.-.225*exp(-4.82*aperture)-.13*exp(-9.*(1.-aperture));
    c+=vec3(.094,.055,.041)*exp(-square((aperture-.904)*23.))*sin(u*3.14159);
    #endif
    gl_FragColor=vec4(pow(max(c,vec3(0.)),vec3(2.2)),fade);

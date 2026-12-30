@@ -6,6 +6,12 @@
 
 게임에서 오른쪽 위 일시정지 또는 Esc → **링크 복사**를 누르면 공개 플레이 주소가 복사됩니다. 게임 진행 상황은 각자 쓰는 브라우저에 남습니다. 복사 권한이 없으면 나타나는 주소를 직접 선택할 수 있습니다.
 
+**[43판 윤해솔 관찰실](https://shko241125.github.io/teheran-road/play/?studio=lab)** · [옷장 열기](https://shko241125.github.io/teheran-road/play/?studio=closet) · [42판과 비교](https://shko241125.github.io/teheran-road/#build-43)
+
+일시정지 메뉴에서 **윤해솔 관찰실**을 엽니다. 얼굴 탭에서 고개, 눈동자, 입 벌림과 보조 조명을 조절하고 화면을 끌어 회전하세요. 자세 탭에서 주변 살피기, 걷기, 달리기, 도약, 회피를 재생하거나 정지하고 한 프레임씩 살펴볼 수 있습니다.
+
+옷장에서는 기본 스포츠 브라와 쇼츠 위주로 상·하의를 교체합니다. 반팔 티, 레깅스, 청바지와 쇼츠가 들어간 치마를 고를 수 있습니다. **의상 적용 후 돌아가기**를 누르면 같은 브라우저에서 도보 의상을 유지합니다. × 또는 Esc로 닫으면 바뀌지 않습니다. 표정과 자세는 관찰실에서만 미리 봅니다. 현장 장비로 돌아가려면 **219 기동복**을 선택하세요.
+
 **[42판 윤해솔 얼굴](https://shko241125.github.io/teheran-road/play/?studio=haesol)** · [시선 조작](https://shko241125.github.io/teheran-road/play/?studio=gaze) · [무전 연기](https://shko241125.github.io/teheran-road/play/?studio=radio) · [41판과 비교](https://shko241125.github.io/teheran-road/#build-42)
 
 [Seoyeon Ahn](https://opengame.io/gcd/seoyeon-ahn)의 얼굴과 머리카락을 윤해솔에게 적용했습니다. 원본 얼굴 표면에서 눈꺼풀과 입술이 움직일 부분을 다시 구성하고 표정, 눈 깜빡임, 시선과 한국어 발음에 연결했습니다. 인물 보기에서 **시선**을 누르고 불빛을 움직이거나 **무전**을 선택해 자막과 입 모양을 함께 살펴보세요. 무전 미리보기는 자막과 동작으로 진행됩니다.
@@ -14,7 +20,7 @@
 
 일시정지 → **윤해솔**에서 **전신**과 **달리기**를 선택한 뒤 옆으로 돌려 보세요. **확대**와 **시선**을 선택하면 해솔이 손가락이나 마우스를 따라봅니다. **장비 적용**으로 헬멧, 이어셋, 등강복, 기존 작업복을 선택할 수 있습니다.
 
-[OpenGame GCD](https://opengame.io/gcd/for/coding-agents-mcp)에서 [Seoyeon Ahn](https://opengame.io/gcd/seoyeon-ahn)의 기동복과 전신 리그, 다섯 동작을 가져왔습니다. 해솔의 표정과 무전 연기를 유지하고 머리카락, 피부, 눈빛, 목깃과 통신 장비를 다듬었습니다. 웹에서는 하차하거나 인물을 살펴볼 때 기동복을 불러옵니다. [제작과 확인 과정](docs/PROGRESS.md#41판--윤해솔-219-기동복) · [검증 기록](docs/unit-qa.json)
+[OpenGame GCD](https://opengame.io/gcd/for/coding-agents-mcp)에서 [Seoyeon Ahn](https://opengame.io/gcd/seoyeon-ahn)의 기동복과 전신 리그, 주변 살피기를 포함한 여섯 동작을 가져왔습니다. 해솔의 표정과 무전 연기를 유지하고 머리카락, 피부, 눈빛, 목깃과 통신 장비를 다듬었습니다. 웹에서는 하차하거나 인물을 살펴볼 때 기동복을 불러옵니다. [제작과 확인 과정](docs/PROGRESS.md#41판--윤해솔-219-기동복) · [검증 기록](docs/unit-qa.json)
 
 **[보리 만나기](https://shko241125.github.io/teheran-road/play/?studio=bori)** · [노란 우산 아래 재회](https://shko241125.github.io/teheran-road/play/?studio=reunion) · [40판 전후 비교](https://shko241125.github.io/teheran-road/#build-40)
 

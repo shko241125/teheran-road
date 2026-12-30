@@ -12,9 +12,9 @@ export function orbit(x) {
   const ax = abs(x)
   const t = max(0, min(1, (ax - 21) / 33))
   const edge = sin(PI * t) ** 0.69
-  const y = 1665.1 + 4.29 * t + 1.48 * edge
-  const top = y + 6.38 * edge,
-    bottom = y - 3.32 * edge
+  const y = 1665.83 + 2.32 * t + 1.96 * edge
+  const top = y + 6.18 * edge,
+    bottom = y - 3.91 * edge
   return { top, bottom, t, edge }
 }
 export function globe(x, y) {
@@ -70,7 +70,7 @@ export function shapes(x, y, z, lower, lid) {
   return a
 }
 export function lids(feeling, blink, elevation) {
-  const up = 0.092 * max(0, -feeling) + 0.015 * max(0, feeling) + 0.016 * (elevation - 1.78)
+  const up = 0.075 * max(0, -feeling) + 0.015 * max(0, feeling) + 0.016 * (elevation - 1.78)
   const down = 0.068 * max(0, -feeling) + 0.118 * max(0, feeling) - 0.006 * (elevation - 1.78)
   const close = blink
   return [max(0, up) + (0.774 - max(0, up)) * close, max(0, down) + (0.226 - max(0, down)) * close]

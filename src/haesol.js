@@ -37,7 +37,7 @@ export function runner(climb = false, classic = false) {
   }
   const balance = weightShift(),
     expressionRig = perform()
-  let shifting, field, frame
+  let shifting, field, frame, outfit
   const fit = streetFit(root)
   let status = climb || classic ? 'original' : 'loading'
   if (status === 'loading') {
@@ -52,6 +52,7 @@ export function runner(climb = false, classic = false) {
       .then((m) => m.fieldUnit(root, hips, body, sides, hide))
       .then((result) => {
         field = result
+        field.dress(outfit)
         status = 'ready'
       })
       .catch((error) => {
@@ -69,6 +70,11 @@ export function runner(climb = false, classic = false) {
   return {
     root,
     classic,
+    outfit(value) {
+      if (value === outfit) return
+      outfit = value
+      field?.dress(outfit)
+    },
     get uniform() {
       return status
     },
@@ -112,9 +118,15 @@ export function runner(climb = false, classic = false) {
       emotion += (clamp(expression, -1, 1) - emotion) * (1 - Math.exp(-dt * 7.84))
       // Target tracking already integrates eye & neck lag in world time.
       // A second filter here would let the head catch up to the eyes.
+      const lab = travel?.lab
+      const scan = lab?.scan != null && field ? field.scan(lab.scan) : null
+      if (lab) {
+        if (lab.mood != null) emotion = lab.mood
+        look = scan ? clamp(scan.y * 0.67, -0.94, 0.94) : lab.gaze
+      }
       const watch = travel?.fixation
       if (watch) look = watch.look
-      else look += (clamp(gaze, -1, 1) - look) * (1 - Math.exp(-dt * 14))
+      else if (!lab) look += (clamp(gaze, -1, 1) - look) * (1 - Math.exp(-dt * 14))
       t += dt
       const target = clamp(Math.abs(v) / 1.52, 0, 1)
       motion += (target - motion) * (1 - Math.exp(-dt * 19))
@@ -181,6 +193,11 @@ export function runner(climb = false, classic = false) {
         head.rotation.x += watch.pitch
         head.rotation.y += watch.yaw - 0.047 * Math.sin(t * 1.334)
         head.rotation.z += watch.roll
+      }
+      if (lab) {
+        head.rotation.x += clamp(lab.nod + (scan ? (scan.x + 0.12) * 0.68 : 0), -0.31, 0.32)
+        head.rotation.y += clamp(lab.turn + (scan ? scan.y * 0.635 : 0), -0.85, 0.85)
+        if (scan) head.rotation.z += scan.z * 0.49
       }
       sides.throat(head)
       const effort = expressionRig(dt, v, j, weight.dodge)
@@ -292,7 +309,7 @@ export function runner(climb = false, classic = false) {
       for (const { kneeGuide, shin } of sides) kneeGuide.rotation.x = shin.rotation.x * 0.5
       sides.tick?.(dt, t, beat, active, weight.bank, j.land)
       if (field) {
-        frame = { t, v, cycle, motion, crouch, weight }
+        frame = { t, v, cycle, motion, crouch, weight, scan: lab?.scan }
         field.pose(frame)
       }
     },

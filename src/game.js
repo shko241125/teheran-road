@@ -147,6 +147,7 @@ function save(g, choice) {
         helmet: g.helmet !== false,
         climb: !!g.climb,
         classic: !!g.classic,
+        outfit: g.outfit,
         car: seasonal.car ?? g.vehicleId,
         paint: seasonal.paint ?? g.paint,
       })
@@ -185,6 +186,13 @@ try {
   if (savedSide?.version === 1) game.rescueSave = savedSide
   game.resumeData = readCheckpoint(JSON.parse(localStorage.getItem('blackout-journey') || 'null'))
   const prefs = JSON.parse(localStorage.getItem('blackout-prefs') || '{}')
+  if (
+    ['sport', 'tee'].includes(prefs.outfit?.top) &&
+    ['base', 'leggings', 'denim', 'skirt'].includes(prefs.outfit?.bottom) &&
+    !prefs.climb &&
+    !prefs.classic
+  )
+    game.outfit = { top: prefs.outfit.top, bottom: prefs.outfit.bottom }
   if (Number.isInteger(prefs.lighting) && timeNames[prefs.lighting]) game.lighting = prefs.lighting
   if (Number.isInteger(prefs.precip) && rainNames[prefs.precip]) game.precip = prefs.precip
   installVehicle(game, prefs.car)
@@ -277,6 +285,7 @@ function ensureWalker() {
     walker.root.visible = false
     scene.add(walker.root)
   }
+  walker.outfit(game.outfit)
   return walker
 }
 performance.mark('traffic')
@@ -317,9 +326,11 @@ function getGarage() {
               ? '등강복'
               : game.classic
                 ? '기존 작업복'
-                : game.helmet
-                  ? '기동복 · 헬멧'
-                  : '기동복 · 이어셋')
+                : game.outfit
+                  ? '관찰실 의상'
+                  : game.helmet
+                    ? '기동복 · 헬멧'
+                    : '기동복 · 이어셋')
         )
       else if (commit)
         toast(
@@ -342,6 +353,11 @@ function openGarage(crew = false, showId, pair = false) {
 }
 $('garageBtn').onclick = () => openGarage()
 $('operatorBtn').onclick = () => openGarage(true)
+$('labBtn').onclick = function enterLab() {
+  if (!kit.current) return kit.run(enterLab)
+  openGarage(true)
+  garage.previewCharacter('lab')
+}
 function openCast(id = actors.current?.id) {
   if (!kit.current) return kit.run(() => openCast(id))
   clearInput()
@@ -904,6 +920,8 @@ addEventListener('keydown', (e) => {
   if (
     garage?.open &&
     (e.code === 'Tab' ||
+      (e.target.matches?.('#adjust input') && e.code.startsWith('Arrow')) ||
+      (e.code === 'Enter' && e.target.closest?.('#gearPage button')) ||
       (e.code === 'Enter' && e.target.closest?.('#motionRack button, #broadcast, #moodRack button')))
   )
     return
@@ -1492,6 +1510,8 @@ function frame(now) {
     requestAnimationFrame(warmDetails)
     const studio = new URLSearchParams(location.search).get('studio')
     if (
+      studio === 'lab' ||
+      studio === 'closet' ||
       studio === 'ascent' ||
       studio === 'haesol' ||
       studio === 'unit' ||

@@ -3,7 +3,8 @@ import { blinkAt } from './eye-motion.js'
 import { corneas } from './cornea.js'
 import { reliefRig } from './portrait-relief.js'
 import { mouth, lids, ease } from './portrait-motion.js'
-import { skinGrain } from './skin-grain.js'
+import { fitNape } from './nape.js'
+import { skinGrain, jawBlend } from './skin-grain.js'
 
 export function faceParts({ head, tris, groups, depth, map, front }) {
   const tint = [],
@@ -63,6 +64,7 @@ function complexion(map, outer) {
     s.fragmentShader =
       (outer ? 'varying vec3 original;' : '') +
       skinGrain +
+      jawBlend +
       'varying vec3 rest; uniform vec3 expression;\n' +
       s.fragmentShader
         .replace(
@@ -75,7 +77,10 @@ function complexion(map, outer) {
     ${
       outer
         ? `
-    float cheekRepair=smoothstep(3.,14.,rest.x)*smoothstep(16.,54.,rest.z)*(1.-smoothstep(1679.,1696.,y));
+    // Remove disconnected skin scraps at the clipped scan boundary.
+    float under=min(1612.,1558.+.535*(89.-rest.z));
+    if(rest.z> -31. && rest.z<62. && y<under && x>42.)discard;
+    float cheekRepair=smoothstep(3.,14.,rest.x)*smoothstep(16.,54.,rest.z)*(1.-smoothstep(1662.,1682.,y));
     cheekRepair*=smoothstep(.06,.2,original.r);
     diffuseColor.rgb=mix(diffuseColor.rgb,pow(original,vec3(2.2))*1.057,cheekRepair);
     `
@@ -89,26 +94,48 @@ function complexion(map, outer) {
     diffuseColor.rgb*=1.+brow*((strands-.56)*.58-.07)*(1.-smoothstep(.18,.62,fwidth(surf)));
     float u=clamp((x-21.)/33.,0.,1.);
     float span=pow(max(.0,sin(u*3.14159)),.69);
-    float arc=1665.1+4.29*u+1.48*span;
-    float top=y-arc-6.38*span,bot=y-arc+3.32*span;
+    float arc=1665.83+2.32*u+1.96*span;
+    float top=y-arc-6.18*span,bot=y-arc+3.91*span;
     float lid=exp(-top*top*.18);
     float crease=exp(-pow(abs((top-4.75*span)*.82),2.));
     float rim=exp(-bot*bot*.35);
     float hollow=exp(-pow(abs((bot+4.6*span)*.47),2.));
     float weight=smoothstep(13.,24.,x)*(1.-smoothstep(51.,62.,x));
-    float shadow=lid*.75+crease*.33+rim*.43+hollow*.137;
+    float shadow=lid*.68+crease*.245+rim*.32+hollow*.105;
     diffuseColor.rgb*=1.-weight*shadow*vec3(.91,1.,.97);
     diffuseColor.rgb+=vec3(.042,.021,.017)*weight*exp(-pow(abs((bot+2.45*span)*.87),2.));
     `
     }
-    float hair=1.-smoothstep(.008,.065,diffuseColor.r);
+    // The portrait atlas contains baked studio shadows. Remove the
+    // second layer of occlusion before applying the game lights.
+    float hair=(1.-smoothstep(.018,.099,diffuseColor.r))*smoothstep(1648.,1735.,y);
+    float region=smoothstep(17.,74.,rest.z)*(1.-smoothstep(1712.,1744.,y));
+    float pigment=smoothstep(.017,.14,diffuseColor.r)*(1.-hair);
+    float surround=1.-smoothstep(.0,1.,length(vec2((x-36.)/29.,(y-1670.)/13.)));
+    float nose=1.-smoothstep(.0,1.,length(vec2(x/19.,(y-1620.)/8.)));
+    float paint=1.-smoothstep(.0,1.,length(vec2(x/28.,(y-1599.)/13.)));
+    float forward=smoothstep(50.,97.,rest.z);
+    paint*=forward; nose*=forward;surround*=forward;
+    float tissue=region*pigment*(1.-.78*paint)*(1.-.48*surround);
+    vec3 albedo=pow(max(diffuseColor.rgb,vec3(.0001)),vec3(.83,.84,.845));
+    diffuseColor.rgb=mix(diffuseColor.rgb,albedo,.77*region+.14);
+    diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.734,.405,.292),.20*tissue);
+    diffuseColor.rgb+=vec3(.055,.020,.013)*nose;
+    diffuseColor.rgb+=vec3(.018,.007,.006)*surround;
+    diffuseColor.rgb*=1.+vec3(.11,.014,.028)*paint;
+    float bridge=smoothstep(-18.,15.,rest.z)*smoothstep(28.,54.,x)*(1.-smoothstep(31.,82.,rest.z))*(1.-smoothstep(1604.,1631.,y));
+    diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.47,.246,.186),bridge*.92);
+    if(y>1667.&&x>72.&&rest.z<54.&&rest.z>14.&&diffuseColor.r>.18)
+      diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.054,.042,.044),smoothstep(1667.,1674.,y));
+    float sideSkin=(1.-smoothstep(1580.,1616.,y))*(1.-smoothstep(48.,101.,rest.z))*smoothstep(-25.,15.,rest.z);
+    diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.40,.202,.145),.7*sideSkin);
     vec2 plane=rest.xy+rest.zz*vec2(.181,.266);
     float fine=1.-smoothstep(.28,1.2,max(length(dFdx(plane)),length(dFdy(plane))));
     float grain=pore(plane*2.38)-.5;
     float fleck=pore(plane*.89)-.5;
     float pit=smoothstep(.31,.482,fleck);
     float cheek=exp(-dot((vec2(x,y)-vec2(44.,1634.))/vec2(19.,17.),(vec2(x,y)-vec2(44.,1634.))/vec2(19.,17.)));
-    float warmth=cheek*(.64+.49*expression.z+.2*expression.x);
+    float warmth=forward*cheek*(.64+.49*expression.z+.2*expression.x);
     float lip=(1.-smoothstep(22.,28.,x))*(1.-smoothstep(6.,11.,abs(y-1599.)))*smoothstep(115.,125.,rest.z);
     diffuseColor.rgb*=1.+fine*(grain*.162+fleck*.103-pit*(.11+.23*cheek));
     diffuseColor.rgb*=1.+warmth*vec3(.09,-.10,-.073)+lip*vec3(.066,-.06,-.05);
@@ -120,10 +147,18 @@ function complexion(map, outer) {
           '#include <opaque_fragment>',
           `
     float edge=1.-clamp(dot(normal,normalize(vViewPosition)),0.,1.);
-    outgoingLight*=.77;
-    outgoingLight+=diffuseColor.rgb*vec3(.324,.309,.303);
+    outgoingLight*=.76;
+    outgoingLight+=vec3(.016,.009,.006)*region;
+    outgoingLight+=diffuseColor.rgb*vec3(.394,.381,.374);
+    outgoingLight+=vec3(.049,.017,.009)*tissue*pow(edge,.72);
+    outgoingLight+=vec3(.056,.026,.021)*paint*pow(max(0.,1.-edge),5.);
     outgoingLight+=vec3(.039,.048,.071)*pow(edge,3.3)*(.45+hair);
     outgoingLight+=vec3(.89,.54,.48)*lip*max(.0,grain+.04)*fine*.068;
+    float boundary=1.-smoothstep(6.,36.,y-min(1617.,1557.+.47*(91.-rest.z)));
+    boundary*=smoothstep(-14.,9.,rest.z)*(1.-smoothstep(87.,113.,rest.z));
+    float temple=smoothstep(56.,73.,x)*(1.-smoothstep(36.,78.,rest.z))*smoothstep(2.,21.,rest.z);
+    temple*=1.-smoothstep(1613.,1648.,y);
+    outgoingLight=mandible(outgoingLight,rest,max(boundary,temple)*.94);
     #include <opaque_fragment>
     `
         )
@@ -175,6 +210,7 @@ export function mountFace(parent, rig) {
     actor.add(part)
     return part
   }
+  const neck = fitNape(actor)
   const main = complexion(rig.map, true)
   const glass = new T.MeshPhongMaterial({
     color: 0xff9f47,
@@ -246,6 +282,7 @@ export function mountFace(parent, rig) {
     spring += (amp * Math.sin(gait) * 0.85 - yaw * 1.35 - drift) * h * 137
     spring *= Math.exp(-14 * h)
     drift += spring * h
+    neck(jaw, drift)
     shell.morphTargetInfluences[0] = jaw
     shell.morphTargetInfluences[1] = drift
     for (const m of [main, skin.material]) m.userData.expression.value.set(feeling, jaw, effort?.heat || 0)

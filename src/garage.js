@@ -253,6 +253,7 @@ export function createGarage(renderer, game, getVehicle, crewKit, onFinish) {
     expression = 0,
     previewT = 0,
     frameIndex = 1
+  let outfit, lab, section
   const log = $('broadcast'),
     caption = $('airSay'),
     lamp = $('airNo')
@@ -304,7 +305,11 @@ export function createGarage(renderer, game, getVehicle, crewKit, onFinish) {
           ? '219 기동복을 불러오는 중'
           : inspect.uniform === 'fallback'
             ? '기동복 연결 실패　·　작업복 착용 중'
-            : '통신 복구반　·　219 기동복'
+            : outfit
+              ? (outfit.top === 'tee' ? '반팔 티' : '스포츠 브라') +
+                '　/　' +
+                { base: '기본 쇼츠', leggings: '레깅스', denim: '청바지', skirt: '치마' }[outfit.bottom]
+              : '통신 복구반　·　219 기동복'
     if ($('profession').textContent !== title) $('profession').textContent = title
   }
   function fit(active, original = false) {
@@ -313,12 +318,25 @@ export function createGarage(renderer, game, getVehicle, crewKit, onFinish) {
     const suit = climb ? 'ascent' : classic ? 'work' : 'unit'
     if (!loaded.has(suit)) loaded.set(suit, crewKit().runner(climb, classic))
     inspect = loaded.get(suit)
+    inspect.outfit(outfit)
     room.turntable.clear()
     room.turntable.add(inspect.root)
     profession()
   }
   const racks = ['frameRack', 'paceRack', 'gearRack', 'moodRack']
   function mark() {
+    if (lab) {
+      $('scanLook').setAttribute('aria-pressed', lab.scanning)
+      for (const name of ['top', 'bottom', 'section']) {
+        for (const b of $('gearPage').querySelectorAll('[data-' + name + ']'))
+          b.setAttribute(
+            'aria-pressed',
+            b.dataset[name] === (name === 'section' ? section : outfit?.[name])
+          )
+      }
+      $('baseSet').setAttribute('aria-pressed', outfit?.top === 'sport' && outfit.bottom === 'base')
+      $('uniformSet').setAttribute('aria-pressed', !outfit)
+    }
     sight.show(crew && expression === 4)
     log.hidden = !crew || expression !== 3
     $('dragText').hidden = !log.hidden
@@ -327,7 +345,13 @@ export function createGarage(renderer, game, getVehicle, crewKit, onFinish) {
       for (const [j, button] of [...$(rack).children].entries()) {
         button.setAttribute(
           'aria-pressed',
-          j === [frameIndex, pace, climb ? 2 : classic ? 3 : helmet ? 0 : 1, expression][i]
+          j ===
+            [
+              frameIndex,
+              lab?.scanning ? -1 : pace,
+              outfit ? -1 : climb ? 2 : classic ? 3 : helmet ? 0 : 1,
+              expression,
+            ][i]
             ? 'true'
             : 'false'
         )
@@ -337,12 +361,15 @@ export function createGarage(renderer, game, getVehicle, crewKit, onFinish) {
     for (const [j, button] of [...$(rack).children].entries()) {
       button.onclick = () => {
         if (i === 0) frameIndex = j
+        if (i === 1 && lab) lab.scanning = false
         if (i === 1) {
           pace = j
           previewT = 0
           if (j) frameIndex = 0
         }
         if (i === 2) {
+          outfit = null
+          inspect.outfit(null)
           helmet = j === 0
           if (climb !== (j === 2) || classic !== (j === 3)) {
             fit(j === 2, j === 3)
@@ -369,7 +396,90 @@ export function createGarage(renderer, game, getVehicle, crewKit, onFinish) {
         mark()
       }
     }
+  function resetLab() {
+    lab = { scanning: false }
+    for (const input of $('adjust').querySelectorAll('input')) {
+      input.value = input.defaultValue
+      input.oninput()
+    }
+    spin = Math.PI
+    height = 0
+    expression = pace = previewT = 0
+    mark()
+  }
+  function switchTab(tab) {
+    section = tab
+    $('gearPage').scrollTop = 0
+    $('gearPage').dataset.panel = section
+    if (section === 'face') {
+      pace = 0
+      lab.scanning = false
+      frameIndex = 3
+    } else {
+      frameIndex = 0
+      if (expression >= 3) expression = 0
+    }
+    mark()
+  }
+  function toggleLab(active) {
+    const title = active ? '캐릭터 관찰실' : '테헤란 차고'
+    $('roomName').textContent = title
+    $('inspectMode').hidden = active
+    $('showroom').ariaLabel = title
+    $('gearPage').classList.toggle('lab', active)
+    $('gearPage').scrollTop = 0
+    $('gearApply').textContent = active ? '의상 적용 후 돌아가기' : '장비 적용'
+    if (!active) {
+      lab = null
+      return
+    }
+    helmet = false
+    fit(false)
+    resetLab()
+    switchTab('face')
+  }
+  $('visitLab').onclick = () => toggleLab(true)
+  for (const b of $('labTabs').children) b.onclick = () => switchTab(b.dataset.section)
+  for (const [i, b] of [...$('orbitRack').children].entries())
+    b.onclick = () => {
+      spin = [Math.PI, Math.PI * 1.5, 0, 5.56][i]
+      height = i === 3 ? -0.32 : 0
+      if (i === 3) frameIndex = 3
+      if (expression === 4) expression = 0
+      mark()
+    }
+  for (const input of $('adjust').querySelectorAll('input'))
+    input.oninput = () => {
+      const key = input.id.slice(3).toLowerCase(),
+        degrees = key === 'turn' || key === 'nod'
+      lab[key] = Number(input.value) * (degrees ? Math.PI / 180 : 0.01)
+      input.nextElementSibling.value = input.value + (degrees ? '°' : '%')
+      if ((key === 'jaw' || key === 'gaze') && expression >= 3) {
+        expression = 0
+        mark()
+      }
+    }
+  $('labReset').onclick = resetLab
+  $('scanLook').onclick = () => {
+    lab.scanning = !lab.scanning
+    previewT = pace = expression = 0
+    if (lab.scanning) frameIndex = 2
+    mark()
+  }
+  function wear(value) {
+    outfit = value
+    inspect.outfit(value)
+    frameIndex = 0
+    height = 0
+    mark()
+  }
+  const baseLayer = { top: 'sport', bottom: 'base' }
+  for (const b of $('wardrobe').querySelectorAll('[data-top],[data-bottom]'))
+    b.onclick = () => wear({ ...(outfit || baseLayer), ...b.dataset })
+  $('baseSet').onclick = () => wear(baseLayer)
+  $('uniformSet').onclick = () => wear(null)
   function inspectCrew(active) {
+    toggleLab(false)
     crew = active
     if (!crew) sight.show(false)
     log.hidden = !crew || expression !== 3
@@ -480,6 +590,7 @@ export function createGarage(renderer, game, getVehicle, crewKit, onFinish) {
     $('showroom').hidden = false
     document.body.classList.add('inGarage')
     $('hud').inert = true
+    outfit = pair ? null : game.outfit
     helmet = !pair && game.helmet !== false
     climb = pair || !!game.climb
     classic = !climb && !!game.classic
@@ -497,6 +608,7 @@ export function createGarage(renderer, game, getVehicle, crewKit, onFinish) {
         game.helmet = helmet
         game.climb = climb
         game.classic = classic
+        game.outfit = climb || classic ? null : outfit
       }
       if (!crew) {
         installVehicle(game, selected)
@@ -646,6 +758,16 @@ export function createGarage(renderer, game, getVehicle, crewKit, onFinish) {
         updateCaption(cue)
         travel = { ...travel, voice: cue }
       }
+      if (lab) {
+        travel = {
+          ...travel,
+          lab: {
+            ...lab,
+            mood: expression < 3 ? [0, -1, 1][expression] : null,
+            scan: lab.scanning ? previewT : null,
+          },
+        }
+      }
       inspect.update(
         dt,
         [0, 2.35, 6.35, 5.33, 0][pace],
@@ -653,7 +775,7 @@ export function createGarage(renderer, game, getVehicle, crewKit, onFinish) {
         helmet,
         cue?.expression ?? (aim ? -aim.interest * 0.24 : [0, -1, 1][expression]),
         cue?.gaze ?? aim?.look ?? [0, 0.45, -0.36][expression],
-        cue?.jaw ?? 0,
+        cue?.jaw ?? lab?.jaw ?? 0,
         0,
         travel
       )
@@ -735,7 +857,7 @@ export function createGarage(renderer, game, getVehicle, crewKit, onFinish) {
       camera.position.set(0, 0.78 + Math.sin(height) * d, Math.cos(height) * d)
       camera.lookAt(0, selected === 1 ? 0.88 : 0.74, 0)
     }
-    const close = crew && (frameIndex >= 1 || climb)
+    const close = crew && (!!lab || frameIndex >= 1 || climb)
     room.shell.visible = !close
     room.sweep.visible = close
     room.shadow.visible = !close || (crew && frameIndex === 0)
@@ -750,10 +872,12 @@ export function createGarage(renderer, game, getVehicle, crewKit, onFinish) {
     }
     const [key, rim, fill] = room.lamps
     key.position.set(...(crew ? [4.6, 6.7, 6.92] : [6, 12, 3]))
-    key.intensity = crew ? 2.06 : 2.43
+    key.intensity = crew ? 2.32 : 2.43
     rim.position.set(...(crew ? [-5, 3, -3] : [-8, 6, -4]))
     rim.intensity = crew ? 2.55 : 2.03
-    fill.intensity = crew ? 2.07 : 1.24
+    fill.position.set(...(crew ? [-4, 1.8, 6.7] : [2, 3, -7]))
+    fill.color.setHex(crew ? 0xffeee5 : 0xffb6ae)
+    fill.intensity = crew ? 1.4 * (lab?.light ?? 1) : 1.24
     camera.updateProjectionMatrix()
     turntable.rotation.y = !crew && (carView === 3 || handle) ? 0 : spin
     shadow.rotation.set(-Math.PI / 2, 0, spin, 'YXZ')
@@ -772,6 +896,11 @@ export function createGarage(renderer, game, getVehicle, crewKit, onFinish) {
     previewCharacter(studio) {
       if (!crew) return
       helmet = false
+      if (studio === 'lab' || studio === 'closet') {
+        toggleLab(true)
+        if (studio === 'closet') switchTab('closet')
+        return
+      }
       fit(studio === 'ascent')
       if (studio === 'gear') pace = 1
       if (studio === 'motion') {

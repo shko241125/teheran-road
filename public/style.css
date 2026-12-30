@@ -4636,3 +4636,191 @@ body.atClock.last-call #hud #touch {
     0 1px 3px #071022,
     0 0 8px #071022;
 }
+
+#labBtn,
+#visitLab,
+#scanLook,
+#labReset {
+  width: 100%;
+  background: #6ee2ff0d;
+  color: var(--ice);
+  border: 1px solid #79dffc4a;
+  padding: 12px;
+  margin: 9px 0 0;
+  font-weight: 780;
+  font-size: 14px;
+}
+#labBtn {
+  margin: 0 0 7px;
+}
+#panel.ending #labBtn,
+#gearPage:not(.lab) .labOnly,
+.lab > p,
+.lab #visitLab,
+.lab #gearRack,
+.lab .gearSet,
+.lab:not([data-panel='pose']) :is(#paceRack, .poseSet),
+.lab:not([data-panel='face']) :is(#moodRack, .faceSet),
+.lab:not([data-panel='closet']) #wardrobe,
+.lab[data-panel='closet'] #adjust {
+  display: none;
+}
+#labTabs {
+  margin-top: 20px;
+  border-bottom: 1px solid #778ea74a;
+  gap: 0;
+}
+#labTabs button {
+  font-size: 16px;
+  letter-spacing: 0.02em;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: #93a8c2;
+  border-bottom: 2px solid transparent;
+}
+#labTabs [aria-pressed='true'] {
+  color: var(--ice);
+  border-color: var(--ice);
+}
+#orbitRack,
+#setRack {
+  margin-top: 8px;
+}
+#orbitRack button,
+#labReset {
+  font-size: 13px;
+  background: none;
+  border: none;
+  color: #acd4ec;
+  padding: 8px;
+}
+#scanLook[aria-pressed='true'] {
+  background: #6ee2ff22;
+  border-color: var(--ice);
+}
+#scanLook small {
+  color: #a5bedb;
+  margin-left: 12px;
+}
+#adjust {
+  margin: 14px 0 4px;
+}
+#adjust label {
+  display: grid;
+  grid-template-columns: 70px 1fr 48px;
+  align-items: center;
+  min-height: 35px;
+  font-size: 13px;
+  color: #e1ebf7;
+  font-weight: 680;
+}
+#adjust input {
+  width: 100%;
+  accent-color: var(--ice);
+  cursor: pointer;
+  min-width: 0;
+  touch-action: pan-y;
+}
+#adjust output {
+  color: var(--ice);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+#labNote,
+#wardrobe small {
+  display: block;
+  color: #aabed5;
+  font-size: 12px;
+  line-height: 1.55;
+  margin: 13px 0 0;
+  word-break: keep-all;
+}
+#gearPage:not(.lab) #labNote {
+  display: none;
+}
+#gearPage.lab #gearApply {
+  margin-top: 14px;
+}
+#wardrobe #bottomRack {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+#wardrobe [data-bottom]::before,
+#wardrobe [data-top]::before {
+  content: '';
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  border: 1px solid #c5dbf273;
+  vertical-align: -1px;
+  margin-right: 7px;
+  background: #222539;
+}
+#wardrobe [data-top='tee']::before {
+  background: #f2ede8;
+}
+#wardrobe [data-bottom='denim']::before {
+  background: #456b93;
+}
+#wardrobe [data-bottom='leggings']::before {
+  background: #494868;
+}
+#wardrobe [data-bottom='skirt']::before {
+  background: repeating-linear-gradient(100deg, #37435a, #37435a 2px, #697994 3px);
+}
+@media (max-width: 900px), (max-height: 700px) {
+  .lab .garageKicker,
+  .lab .profession {
+    display: none;
+  }
+  #gearPage.lab h2 {
+    font-size: 20px;
+    margin: 0 0 4px;
+  }
+  #labTabs {
+    margin: 0;
+  }
+  #labTabs button {
+    padding: 8px 0;
+    font-size: 14px;
+  }
+  #adjust label {
+    min-height: 31px;
+  }
+  #adjust {
+    margin-top: 8px;
+  }
+  #orbitRack {
+    margin-top: 3px;
+  }
+  #orbitRack button {
+    padding: 7px 0;
+  }
+  #labNote,
+  #wardrobe small {
+    font-size: 11px;
+    margin-top: 6px;
+  }
+}
+@media (max-width: 900px), (max-height: 700px) {
+  #gearPage.lab {
+    padding-block-start: 10px;
+  }
+  #gearPage.lab h2 {
+    display: none;
+  }
+  #gearPage.lab .fitLabel {
+    margin: 8px 0 5px;
+  }
+  #gearPage.lab #gearApply {
+    margin: 10px 0 0;
+  }
+  #gearPage.lab #labNote {
+    margin-top: 5px;
+  }
+  #gearPage.lab[data-panel='closet'] #labNote {
+    display: none;
+  }
+}

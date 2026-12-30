@@ -16,8 +16,8 @@ function build() {
   const p = [],
     tint = [],
     faces = [],
-    light = new T.Color(0xd59d80),
-    shadow = new T.Color(0x54291f),
+    light = new T.Color(0xe7ad94),
+    shadow = new T.Color(0x875d4c),
     c = new T.Color()
   const steps = 76,
     rows = 44
@@ -39,7 +39,7 @@ function build() {
       const tendons = 3.14 * chord + 1.58 * throat - 1.34 * hollow
       const flare = bell((t - 0.738) / 0.25)
       const base = bell(t / 0.267)
-      const width = 37.55 + 17.3 * base + 8.93 * flare + 2.84 * t + tendons
+      const width = 38.5 + 18.3 * base + 8.93 * flare + 2.84 * t + tendons
       const depth =
         39.64 + 10.11 * base + 6.83 * flare + 10.21 * bell((t - 0.562) / 0.162) * u + 2.45 * t + tendons
       const x = side * width
@@ -52,7 +52,7 @@ function build() {
       const collar = 1 / (1 + exp((y - 493 + 9 * u) / 4.7))
       const grain = 0.016 * sin(3.17 * x + 2.35 * y) * cos(z * 1.07)
       const occlusion =
-        0.121 + 0.756 * dark + 0.39 * collar + 0.137 * hollow - 0.076 * chord + 0.031 * throat + grain
+        0.05 + 0.64 * dark + 0.39 * collar + 0.137 * hollow - 0.076 * chord + 0.031 * throat + grain
       c.copy(light).lerp(shadow, Math.min(1, occlusion))
       tint.push(c.r, c.g, c.b)
       if (j) {
@@ -136,6 +136,12 @@ function build() {
       diffuseColor.rgb*=1.+(.093*cell+.064*grain-.15*fleck-.07*crease)*fine;
     `
       )
+    s.fragmentShader = s.fragmentShader.replace(
+      '#include <opaque_fragment>',
+      `
+      outgoingLight=outgoingLight*.76+diffuseColor.rgb*.32;
+      #include <opaque_fragment>`
+    )
   }
   return { geometry, material }
 }

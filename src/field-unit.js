@@ -2,6 +2,7 @@
 // Geometry and animation are compiled for Nightline by scripts/field-kit.mjs.
 import * as T from 'three'
 import { faceParts, mountFace } from './seoyeon.js'
+import { wardrobe } from './wardrobe.js'
 import packed from 'nightline:field'
 import { clamp } from './sim.js'
 import { canvasTexture } from './surface.js'
@@ -245,6 +246,7 @@ function harness(chest) {
   }
   chest.attach(collar)
   chest.attach(pack)
+  return [badge, collar, pack]
 }
 export async function fieldUnit(root, hips, body, sides, hide) {
   const { geo, mat, bones, base, clips } = await shared()
@@ -269,7 +271,7 @@ export async function fieldUnit(root, hips, body, sides, hide) {
   unit.add(shell)
   unit.updateMatrixWorld(true)
   shell.bind(new T.Skeleton(rig))
-  harness(by.Spine2)
+  const props = harness(by.Spine2)
   const scale = 0.963
   const flip = Q().setFromAxisAngle(new T.Vector3(0, 1, 0), Math.PI)
   const rest = rig.map((b) => b.quaternion.clone())
@@ -364,10 +366,24 @@ export async function fieldUnit(root, hips, body, sides, hide) {
       .normalize()
       .slerp(sampleEnd, f - a)
   }
-  let last
+  let last, rack
+  const turn = new T.Euler(),
+    headIndex = rig.indexOf(by.Head),
+    neckIndex = rig.indexOf(by.Neck)
   return {
     unit,
-    pose({ t, v, cycle, motion, crouch, weight, listen }) {
+    dress(outfit) {
+      if (outfit) rack ??= wardrobe(unit, shell)
+      rack?.choose(outfit)
+      for (const object of [shell, ...props]) object.visible = !outfit
+    },
+    scan(t) {
+      const phase = (t / clips[5].duration) % 1
+      sample(clips[5], phase, neckIndex, q0)
+      sample(clips[5], phase, headIndex, q1)
+      return turn.setFromQuaternion(q0.multiply(q1), 'YXZ')
+    },
+    pose({ t, v, cycle, motion, crouch, weight, listen, scan }) {
       if (!unit.visible) {
         for (const o of hide) o.visible = false
         unit.visible = true
@@ -378,7 +394,7 @@ export async function fieldUnit(root, hips, body, sides, hide) {
       // Right heel contact occurs at different frames in the three cycles.
       const phase = reverse ? (1.28 - cycle) % 1 : (cycle + 0.737) % 1
       const runPhase = (cycle + 0.77) % 1
-      const id = jump > 0.1 ? 4 : motion < 0.18 ? 0 : reverse ? 3 : blend > 0.5 ? 2 : 1
+      const id = scan != null ? 5 : jump > 0.1 ? 4 : motion < 0.18 ? 0 : reverse ? 3 : blend > 0.5 ? 2 : 1
       if (id !== last) {
         unit.userData.motion = clips[id].id
         last = id
@@ -389,6 +405,7 @@ export async function fieldUnit(root, hips, body, sides, hide) {
         const b = rig[i],
           q = b.quaternion
         sample(clips[0], (t / clips[0].duration) % 1, i, q)
+        if (scan != null && i > 0) q.slerp(sample(clips[5], (scan / clips[5].duration) % 1, i, q2), 0.67)
         if (motion > 0.001) {
           sample(clips[reverse ? 3 : 1], phase, i, q2)
           if (!reverse && blend > 0) q2.slerp(sample(clips[2], runPhase, i, q3), blend)
@@ -409,6 +426,7 @@ export async function fieldUnit(root, hips, body, sides, hide) {
       hips.worldToLocal(by.Neck.getWorldPosition(offset))
       body.position.copy(offset).sub(dir.set(0, 0.508, 0.018).applyQuaternion(body.quaternion))
       for (const leg of legs) solve(leg, jump, gesture)
+      rack?.drape()
     },
   }
 }
