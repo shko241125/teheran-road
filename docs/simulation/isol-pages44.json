@@ -1,0 +1,44 @@
+{
+  "version": "159.0.8154.113",
+  "timing": [],
+  "checks": [
+    {
+      "width": 1400,
+      "height": 870,
+      "offline": false,
+      "scan": [
+        "scan",
+        -38,
+        36
+      ],
+      "combinations": 8,
+      "driverTransfer": true,
+      "witnessMaps": 6,
+      "street": [
+        "tee",
+        "denim"
+      ],
+      "reload": true,
+      "cancel": true
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "offline": false,
+      "scan": [
+        "scan",
+        -35,
+        34
+      ],
+      "combinations": 8,
+      "driverTransfer": true,
+      "witnessMaps": 6,
+      "street": [
+        "tee",
+        "denim"
+      ]
+    }
+  ],
+  "result": [],
+  "errors": []
+}

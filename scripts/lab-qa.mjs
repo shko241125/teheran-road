@@ -192,6 +192,18 @@ export async function labQA({ browser, checks }) {
         await p.waitForFunction(
           () => nightline.game.walk && nightline.walker.root.getObjectByName('Isol • denim')?.visible
         )
+        // The street witness has an independent GLB. Navigating to the
+        // closet while its images are decoding aborts those blob URLs.
+        await p.waitForFunction(() => nightline.actors.current?.id === 'doha')
+        const witnessMaps = await p.evaluate(() => {
+          const maps = new Set()
+          nightline.actors.current.root.traverse((obj) => {
+            for (const texture of [obj.material?.map, obj.material?.normalMap])
+              if (texture?.image?.width > 0) maps.add(texture.image)
+          })
+          return maps.size
+        })
+        assert.equal(witnessMaps, 6)
         await shot('street')
         if (mobile) await tap('use')
         else await p.keyboard.press('e')
@@ -228,6 +240,7 @@ export async function labQA({ browser, checks }) {
           scan,
           combinations: 8,
           driverTransfer: true,
+          witnessMaps,
           street: ['tee', 'denim'],
           ...(width === 1400 ? { reload: true, cancel: true } : {}),
         })
