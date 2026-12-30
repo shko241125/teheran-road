@@ -1,3 +1,4 @@
+import { guardianAsset } from './opengame.mjs'
 import { cast } from '../src/cast-list.js'
 import { gzipSync } from 'node:zlib'
 import { reuseStages } from './reuse-stages.mjs'
@@ -35,7 +36,15 @@ const shared = {
   write: false,
   logLevel: 'warning',
 }
-const loaders = { '.css': 'text', '.wasm': 'binary', '.txt': 'text', '.webp': 'dataurl' }
+const guardianBytes = gzipSync(await guardianAsset())
+const guardianPlugin = {
+  name: 'yellow-umbrella',
+  setup(b) {
+    b.onResolve({ filter: /^nightline:layla$/ }, () => ({ path: 'layla', namespace: 'rescue' }))
+    b.onLoad({ filter: /.*/, namespace: 'rescue' }, () => ({ contents: guardianBytes, loader: 'binary' }))
+  },
+}
+const loaders = { '.pelt': 'binary', '.css': 'text', '.wasm': 'binary', '.txt': 'text', '.webp': 'dataurl' }
 // Free-roam routing is requested from the atlas. Keep the graph in the
 // offline build, and keep its small coordinate header in the web entry.
 const splitGrid = {
@@ -113,7 +122,7 @@ const pictures = pageImages()
 const engine = await renderModule()
 const warmEntries = ['early-body.js', 'early-display.js', 'early-survey.js', 'early-city.js']
 const [embedded, web] = await Promise.all([
-  build({ ...shared, loader: { ...loaders, '.jpg': 'dataurl' }, plugins: [packMap] }),
+  build({ ...shared, loader: { ...loaders, '.jpg': 'dataurl' }, plugins: [packMap, guardianPlugin] }),
   build({
     ...shared,
     entryPoints: ['src/game.js', ...warmEntries.map((name) => 'src/' + name)],
@@ -121,6 +130,7 @@ const [embedded, web] = await Promise.all([
     logOverride: { 'import-is-undefined': 'error' },
     charset: 'utf8',
     plugins: [
+      guardianPlugin,
       pictures.plugin,
       engine.plugin,
       zone.plugin,
@@ -299,7 +309,7 @@ for (const dir of ['dist', 'play']) {
   // intermediate bundles outside the distribution.
   for (const file of readdirSync(dir + '/stages')) {
     if (
-      !/^(?:(?:crew-kit|grove-scene|chunk)-[A-Z0-9]{8}|(?:engine|device|actors)-[a-f0-9]{12})\.js$/.test(
+      !/^(?:(?:crew-kit|grove-scene|puppy|yellow-coat|chunk)-[A-Z0-9]{8}|(?:engine|device|actors)-[a-f0-9]{12})\.js$/.test(
         file
       ) ||
       (dir === 'play' && previous['stages/' + file]) ||

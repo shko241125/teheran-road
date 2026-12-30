@@ -339,6 +339,12 @@ function openCast(id = actors.current?.id) {
     if (touch && quality > 0) resize()
     resume()
     if (!person) return
+    if (person.rescue)
+      return kit.run(
+        () => game.startSide(),
+        () => panel(),
+        true
+      )
     const a = people[person.path]
     kit.run(
       () => {
@@ -353,6 +359,7 @@ function openCast(id = actors.current?.id) {
   if (touch && quality > 0) resize()
 }
 $('castBtn').onclick = () => openCast()
+$('boriBtn').onclick = () => openCast('bori')
 const ring = new T.Mesh(
   new T.RingGeometry(0.9, 1, 64),
   new T.MeshBasicMaterial({ color: 0xcdff51, side: T.DoubleSide, transparent: true, opacity: 0.86 })
@@ -1482,6 +1489,7 @@ function frame(now) {
       openGarage(true)
       garage.previewCharacter(studio)
     } else if (studio === 'cast') openCast(launchParams.get('person'))
+    else if (studio === 'bori' || studio === 'reunion') openCast(studio)
     else if (studio === 'helm') {
       openGarage(false, 0)
       garage.previewWheel()

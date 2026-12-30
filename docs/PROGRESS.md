@@ -472,3 +472,30 @@
 - 제공된 ZIP에서 캐릭터 GLB 11개만 사용했다. [원본 SHA-256](../tests/cast-hashes.json)과 웹 파일, 단일 HTML에서 압축을 푼 파일을 대조했다. 파일마다 관절 52개, 동작 30개와 얼굴 변형 9개가 있으며, 게임에서는 원본의 idle, walk, talk와 눈 깜빡임, 입 벌림을 사용한다. glTF 검사 오류는 0건이다. 원본의 노멀 맵 접선 자동 생성과 스킨을 적용한 메시의 상위 노드에 관한 경고는 원본 보존을 위해 그대로 두었다.
 - 일반 주행 시작 시 GLB 요청은 없다. 도보 이동 중 34m 이내에 들어오거나 인물 화면에서 선택할 때만 해당 모델을 요청한다. 다음 인물을 선택하면 이전 요청을 취소하고 교체한 모델의 그래픽 자원을 해제한다. 단일 HTML은 약 31 MB이며 오프라인에서 선택한 사람의 데이터만 압축 해제한다.
 - `npm test`와 `npm run qa -- --cast`로 확인했다. Chrome에서 1360×820으로 11명을 차례로 만나고, 터치 모사 390×844, 568×320, 320×568과 네트워크를 끈 1280×800 단일 HTML에서 한이솔과 윤도하를 만났다. 휴대폰 실기기 측정은 하지 않았다.
+
+## 40판 · 보리와 노란 우산
+
+[보리 만나기](https://shko241125.github.io/teheran-road/play/?studio=bori) · [역삼역 재회](https://shko241125.github.io/teheran-road/play/?studio=reunion) · [39판과 화면 비교](https://shko241125.github.io/teheran-road/#build-40)
+
+- 보리의 몸통, 네 다리, 볼과 귀를 한 표면으로 조형했다. 몸과 꼬리의 합계는 정점 59,752개와 삼각형 119,496개다. 표면의 털 방향과 길이에 따라 잔털을 더했다. 가까이에서는 털도 피부와 같은 가중치로 움직인다.
+- 각 발의 위치를 먼저 정하고 어깨와 팔꿈치, 엉덩이와 무릎의 각도를 구한다. 걷거나 뛸 때 보폭과 발을 딛는 시간이 달라진다. 앉을 때 뒷발은 앞으로 모이고 엉덩이는 낮아진다. 안심하면 귀가 펴지고 다섯 관절로 이어진 꼬리가 빨라진다.
+- 달빛 사진관에선 달려들지 말고 가까이서 손을 내밀어 보자. 역삼역에 도착하면 보호자가 왼손에 우산을 쥔 채 오른쪽 무릎을 굽혀 보리 머리를 쓰다듬는다. 보리의 얼굴과 걷는 모습, 재회 장면은 일시정지 메뉴에서 바로 열 수 있다.
+- 기본 주행과 보리 단독 화면에서는 보호자를 요청하지 않는다. 미션과 인물 화면은 같은 모델과 리그를 공유한다. 네트워크를 끈 상태에서는 약 43 MB의 단일 HTML에 포함한 데이터를 쓴다.
+
+### 모델을 다시 만들 때
+
+보리의 원본 조형 절차는 [sculpt-bori.py](../scripts/sculpt-bori.py)에 있다. NumPy와 scikit-image 환경에서 `python scripts/sculpt-bori.py`를 실행하면 `src/bori.pelt`에 좌표, 삼각형, 털 색과 길이, 관절 번호와 영향도가 저장된다. [puppy.js](../src/puppy.js)에서 뼈대, 얼굴, 목줄, 재질과 동작을 구성한다. 일반 빌드에서는 이미 생성된 메시를 쓴다.
+
+[OpenGame GCD의 MCP](https://opengame.io/gcd/for/coding-agents-mcp)는 캐릭터와 동작을 검색할 수 있다. 이번에 `dog`로 조회한 후보는 모두 두 발로 서는 모델이라 보리는 직접 만들었다. 보호자에는 도심 의상을 갖춘 [Layla Salameh](https://opengame.io/gcd/layla-salameh)의 GLB와 Mixamo 관절 52개를 썼다. 우산과 재회 자세는 [yellow-coat.js](../src/yellow-coat.js)에서 구현했다.
+
+```sh
+node scripts/opengame.mjs search_characters '{"query":"urban","limit":5}'
+node scripts/opengame.mjs get_character '{"id":"layla-salameh","include_image":false}'
+node scripts/opengame.mjs list_animations '{"query":"walk","limit":5}'
+```
+
+첫 빌드는 MCP로 모델 주소를 조회하고 파일 해시를 확인한다. 이후 빌드는 로컬 캐시를 재사용한다. 게임 실행 중에는 OpenGame에 연결하지 않는다. [라이선스](https://github.com/opengamehq/game-character-database/blob/main/LICENSE.md)에 따라 완성된 게임 안에서만 모델을 배포한다. 원본 파일을 저장소에 넣거나 모델 묶음으로 재배포하지 않는다.
+
+### 확인한 동작
+
+`npm test`는 메시의 모든 삼각형과 27개 관절의 가중치 합을 포함해 검사한다. `npm run qa -- --bori`는 Chrome에서 PC 1360×820, 터치 모사 390×844 및 568×320, 네트워크를 끈 1280×800 단일 HTML을 확인한다. 이동은 시뮬레이션 입력을 사용한다. 인물 선택, 첫인사, 재회, 관절 높이와 배지 두 개 획득을 [검증 기록](bori-qa.json)에 남긴다. 실제 휴대폰에서의 발열과 프레임 속도는 측정하지 않았다.

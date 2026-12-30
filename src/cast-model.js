@@ -1,6 +1,8 @@
 import { AnimationMixer } from 'three'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 
+export const parseCharacter = (buffer) => new GLTFLoader().parseAsync(buffer, '')
+
 async function bytes(id, signal) {
   const packed = document.getElementById('glb-' + id)
   if (packed) {
@@ -25,7 +27,7 @@ async function bytes(id, signal) {
 export async function loadActor(id, signal) {
   const buffer = await bytes(id, signal)
   signal.throwIfAborted()
-  const { scene: root, animations } = await new GLTFLoader().parseAsync(buffer, '')
+  const { scene: root, animations } = await parseCharacter(buffer)
   root.name = 'cast-' + id
   const mixer = new AnimationMixer(root)
   const clips = new Map(animations.map((clip) => [clip.name, clip]))

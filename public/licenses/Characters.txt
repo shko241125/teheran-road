@@ -10,3 +10,11 @@ https://github.com/VAST-AI-Research/TripoSG
 걷기, 달리기 등 동작 · CMU Graphics Lab Motion Capture Database
 The data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217.
 동작 자료 자체의 재판매는 허용되지 않습니다.
+
+테헤란로 심야선 · 보리와 노란 우산
+보리의 메시, 털, 리그 및 동작과 노란 우산은 이 게임을 위해 제작했습니다.
+보호자 모델 및 리그 · Layla Salameh, OpenGame Game Character Database
+https://opengame.io/gcd/layla-salameh
+https://github.com/opengamehq/game-character-database/blob/main/LICENSE.md
+OpenGame의 모델은 게임에 통합된 형태로만 배포합니다. 별도 모델로 추출하거나 재배포할 수 없습니다.
+우산을 쥐고 보리를 반기는 동작은 게임에서 계산합니다.

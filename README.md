@@ -6,11 +6,17 @@
 
 게임에서 오른쪽 위 일시정지 또는 Esc → **링크 복사**를 누르면 공개 플레이 주소가 복사됩니다. 게임 진행 상황은 각자 쓰는 브라우저에 남습니다. 복사 권한이 없으면 나타나는 주소를 직접 선택할 수 있습니다.
 
+**[보리 만나기](https://shko241125.github.io/teheran-road/play/?studio=bori)** · [노란 우산 아래 재회](https://shko241125.github.io/teheran-road/play/?studio=reunion) · [40판 전후 비교](https://shko241125.github.io/teheran-road/#build-40)
+
+일시정지 → **보리와 노란 우산**에서 얼굴이나 전신을 선택하고 옆으로 끌어 보세요. **걷기**로 발놀림을 보고, 오른쪽 화살표로 보호자에게 넘어가 **반기기**를 눌러 보세요. **보리 찾기**로 두 번째 임무인 ‘마지막 승객’을 시작할 수 있습니다.
+
+보리의 메시와 27개 관절, 털과 네 발 동작은 직접 제작했습니다. [OpenGame GCD](https://opengame.io/gcd)에서 가져온 [Layla Salameh](https://opengame.io/gcd/layla-salameh)가 노란 우산을 든 보호자로 출연합니다. 두 모델은 일반 주행을 시작할 때 내려받지 않습니다. [제작 방법과 검증 기록](docs/PROGRESS.md#40판--보리와-노란-우산)
+
 **[심야선 사람들 · 11명 만나기](https://shko241125.github.io/teheran-road/play/?studio=cast)** · [39판 장면](https://shko241125.github.io/teheran-road/#build-39) · [모델 출처](public/licenses/Characters.txt)
 
 일시정지 → **등장인물** 또는 **J**로 한이솔, 윤도하, 이안, 라이벌, 요원과 행인 6명을 살펴보세요. 좌우 화살표로 사람을 바꾸고 옆으로 끌어 돌려 볼 수 있습니다. **거리에서 만나기**를 누르면 자유 주행으로 전환되고, 윤해솔이 해당 인물 앞에 도착합니다. 진행 중인 임무로 돌아가려면 이동 전에 × 또는 Esc로 닫으세요.
 
-웹에서는 걸어서 다가가거나 인물을 선택할 때 해당 모델만 불러옵니다. 오프라인 파일(약 31 MB)에는 원본 11개가 모두 들어 있습니다. 원본은 `play/characters`에 보관하며 `npm run build`가 웹 배포본과 단일 HTML을 만듭니다. `npm run qa -- --cast`로 인물 선택, 이동, 대사, 터치와 오프라인 실행을 확인할 수 있습니다.
+웹에서는 걸어서 다가가거나 인물을 선택할 때 해당 모델만 불러옵니다. 오프라인 파일(약 43 MB)에는 원본 11개가 모두 들어 있습니다. 원본은 `play/characters`에 보관하며 `npm run build`가 웹 배포본과 단일 HTML을 만듭니다. `npm run qa -- --cast`로 인물 선택, 이동, 대사, 터치와 오프라인 실행을 확인할 수 있습니다.
 
 **[불빛을 따라 · 해솔의 시선](https://shko241125.github.io/teheran-road/play/?studio=gaze)** · [얼굴 전후 비교](https://shko241125.github.io/teheran-road/#build-38) · [눈과 목의 움직임, 조작과 검증](docs/GAZE.md)
 

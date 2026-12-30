@@ -66,6 +66,7 @@ function select(i) {
   const launch = by('sceneLink')
   const studio = chapter.id === '14' && document.documentElement.dataset.studio
   const extra = {
+    40: ['보리 만나기', '?studio=bori'],
     39: ['열한 명 만나기', '?studio=cast'],
     38: ['해솔의 시선 움직이기', '?studio=gaze'],
     37: ['출발 시각 비교', ''],

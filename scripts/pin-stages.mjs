@@ -8,7 +8,7 @@ import assert from 'node:assert/strict'
 const manifest = fileURLToPath(new URL('./previous-release.json', import.meta.url))
 const digest = (f) => createHash('sha256').update(readFileSync(f)).digest('hex')
 const stage =
-  /^stages\/(?:(?:engine|device|actors)-[a-f0-9]{12}|(?:crew-kit|grove-scene|chunk)-[A-Z0-9]{8})\.js$/
+  /^stages\/(?:(?:engine|device|actors)-[a-f0-9]{12}|(?:crew-kit|grove-scene|puppy|yellow-coat|chunk)-[A-Z0-9]{8})\.js$/
 
 // A session can still be awaiting its on-foot module when Pages changes.
 // Pin exactly one published generation and no intermediate local builds.

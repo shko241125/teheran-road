@@ -4620,3 +4620,19 @@ body.atClock.last-call #hud #touch {
     max-width: 86vw;
   }
 }
+#boriBtn {
+  width: 100%;
+  background: #322818;
+  color: #ffdb89;
+  border-color: #ffce6a66;
+  padding: 12px;
+}
+#panel.ending #boriBtn {
+  display: none;
+}
+#castSheet.closeup .castTools span {
+  color: white;
+  text-shadow:
+    0 1px 3px #071022,
+    0 0 8px #071022;
+}

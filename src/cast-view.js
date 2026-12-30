@@ -1,5 +1,23 @@
 import * as T from 'three'
-import { cast } from './cast-list.js'
+import { cast as people } from './cast-list.js'
+import { dogPortrait } from './bori.js'
+const cast = [
+  ...people,
+  {
+    id: 'bori',
+    rescue: true,
+    name: '보리',
+    place: '달빛 사진관',
+    line: '빗속에서 작은 발자국이 끊겼다. 손을 내밀자 노란 목줄에 달린 이름표가 살짝 흔들렸다.',
+  },
+  {
+    id: 'reunion',
+    rescue: true,
+    name: '노란 우산',
+    place: '역삼역 정류장',
+    line: '“보리야, 집에 가자.” 낯익은 목소리가 들리자 보리의 꼬리가 더 빠르게 흔들렸다.',
+  },
+]
 
 const by = (id) => document.getElementById(id)
 function portraitRoom() {
@@ -61,7 +79,8 @@ export function castView(renderer, pool, leave) {
     by('castZoom').setAttribute('aria-pressed', String(zoom))
     by('castFull').setAttribute('aria-pressed', String(!zoom))
     by('castWalk').setAttribute('aria-pressed', String(walking))
-    by('castWalk').textContent = walking ? '멈추기' : '걷기'
+    by('castWalk').textContent =
+      cast[index].id === 'reunion' ? (walking ? '기다리기' : '반기기') : walking ? '멈추기' : '걷기'
   }
   function select(i) {
     const request = ++version
@@ -69,8 +88,13 @@ export function castView(renderer, pool, leave) {
     const p = cast[index]
     actor?.root.removeFromParent()
     actor = null
-    turn = -0.18
+    turn = p.id === 'bori' ? 0.13 : p.id === 'reunion' ? 0.25 : -0.18
     drag = null
+    by('castTotal').textContent = '/ ' + cast.length
+    by('castHelp').textContent = p.rescue
+      ? '보리 찾기를 누르면 두 번째 임무가 시작됩니다.'
+      : '거리에서 만나면 자유 주행으로 전환됩니다.'
+    by('castMeet').textContent = p.rescue ? '보리 찾기' : '거리에서 만나기'
     by('castName').textContent = p.name
     by('castPlace').textContent = p.place
     by('castLine').textContent = p.line
@@ -80,11 +104,13 @@ export function castView(renderer, pool, leave) {
     by('castStatus').hidden = false
     by('castStatus').textContent = '인물을 불러오는 중'
     setControls()
-    pool
-      .get(p.id)
+    if (p.rescue) pool.cancel()
+    const task = p.rescue ? dogPortrait(p.id) : pool.get(p.id)
+    task
       .then((model) => {
         if (request !== version) return
         actor = model
+        actor.attach?.()
         const root = actor.root
         root.visible = true
         root.position.set(0, 0, 0)
@@ -93,7 +119,8 @@ export function castView(renderer, pool, leave) {
         by('castMeet').disabled = false
         by('castStatus').hidden = true
       })
-      .catch(() => {
+      .catch((error) => {
+        if (location.search.includes('qa')) console.warn(error)
         if (request !== version) return
         by('castStatus').textContent = '인물을 불러오지 못했습니다'
         by('castRetry').hidden = false
@@ -151,6 +178,8 @@ export function castView(renderer, pool, leave) {
       return sheet.open
     },
     enter(id) {
+      walking = id === 'reunion'
+      zoom = false
       document.body.classList.add('inCast')
       sheet.showModal()
       select(
@@ -171,10 +200,26 @@ export function castView(renderer, pool, leave) {
         cy = r.top + r.height * 0.5
       const dpr = renderer.getPixelRatio()
       center.value.set(cx * dpr, (innerHeight - cy) * dpr)
-      const y = zoom ? 1.505 : 0.89
-      const span = Math.max((zoom ? 0.61 : 2.04) / r.height, (zoom ? 0.48 : 1.16) / r.width)
+      const dog = cast[index].id === 'bori',
+        pair = cast[index].id === 'reunion'
+      const y = dog
+        ? zoom
+          ? 0.564
+          : 0.418
+        : pair
+          ? zoom
+            ? 1.49 - (actor?.drop || 0)
+            : 1.14 - (actor?.drop || 0) * 0.42
+          : zoom
+            ? 1.505
+            : 0.89
+      const span = dog
+        ? Math.max((zoom ? 0.64 : 1.08) / r.height, (zoom ? 0.6 : 1.18) / r.width)
+        : pair
+          ? Math.max((zoom ? 1.08 : 2.79) / r.height, (zoom ? 1.03 : 2.06) / r.width)
+          : Math.max((zoom ? 0.61 : 2.04) / r.height, (zoom ? 0.48 : 1.16) / r.width)
       const d = (innerHeight * span) / (2 * Math.tan((camera.fov * Math.PI) / 360))
-      camera.position.set(0, y + (zoom ? 0.05 : 0.28), d)
+      camera.position.set(0, y + (zoom ? 0.05 : 0.28), d + (dog ? 0.28 : 0))
       camera.lookAt(0, y, 0)
       camera.setViewOffset(
         innerWidth,

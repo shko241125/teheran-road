@@ -1,15 +1,11 @@
 import * as T from 'three'
-import { mesh, material, oval, bar, box, bake, charcoal, unlit } from './models.js'
+import { mesh, material, oval, bar, box, bake } from './models.js'
 import { center } from './world.js'
 import { owner } from './rescue.js'
 import { clamp } from './sim.js'
 import { canvasTexture } from './city.js'
 
-const fur = 0xcd6c24,
-  toast = 0x9a451c,
-  cream = 0xffe7c6,
-  belly = 0xfff3df,
-  eye = 0x23121b
+const eye = 0x23121b
 function shadow(radius) {
   const map = canvasTexture(96, 96, (c) => {
     const a = c.createRadialGradient(48, 48, 7, 48, 48, 48)
@@ -157,108 +153,119 @@ function guardian() {
   root.rotation.y = -owner.a
   return root
 }
-export function createBori(scene) {
-  const root = newGroup(scene)
-  const body = newGroup(root, 0, 0.333, 0.02)
-  const chest = newGroup(body, 0, 0, -0.153)
-  oval(body, 0, 0, 0.034, 0.155, 0.176, 0.32, fur)
-  oval(body, 0, -0.068, 0.025, 0.146, 0.12, 0.276, cream)
-  oval(chest, 0, -0.017, -0.019, 0.168, 0.193, 0.17, cream)
-  oval(body, 0, 0.089, 0.026, 0.152, 0.119, 0.266, toast)
-  const head = newGroup(chest, 0, 0.236, -0.116)
-  oval(head, 0, 0, 0, 0.204, 0.194, 0.197, fur)
-  oval(head, 0, 0.067, -0.087, 0.039, 0.13, 0.111, cream)
-  oval(head, 0, -0.054, -0.087, 0.195, 0.126, 0.139, belly)
-  oval(head, 0, -0.073, -0.208, 0.106, 0.061, 0.087, cream)
-  oval(head, 0, -0.037, -0.274, 0.056, 0.035, 0.036, eye)
-  oval(head, -0.012, -0.018, -0.304, 0.014, 0.005, 0.004, 0xfff6f4)
-  oval(head, 0, -0.112, -0.206, 0.071, 0.045, 0.044, eye)
-  const tongue = oval(head, 0, -0.146, -0.222, 0.035, 0.038, 0.015, 0xe37587)
-  tongue.userData.keep = true
-  const ears = []
-  for (const s of [-1, 1]) {
-    oval(head, s * 0.077, 0.006, -0.183, 0.032, 0.037, 0.024, eye)
-    oval(head, s * 0.077 - 0.007, 0.019, -0.206, 0.009, 0.009, 0.006, 0xffffff)
-    oval(head, s * 0.085, 0.064, -0.175, 0.041, 0.019, 0.012, cream).rotation.z = s * 0.2
-    const ear = newGroup(head, s * 0.121, 0.102, 0.023)
-    ear.rotation.z = -s * 0.29
-    mesh(ear, new T.ConeGeometry(0.106, 0.225, 12), material(toast), 0, 0.061).scale.z = 0.67
-    mesh(ear, new T.ConeGeometry(0.065, 0.172, 12), material(0xf1a298), 0, 0.051, -0.027).scale.z = 0.64
-    ears.push(ear)
-    bake(ear)
+
+// The viewer and the mission never render concurrently. Share GPU buffers,
+// the skeleton and the single decoded set of materials between the two.
+let dog, friend, dogFlight, friendFlight
+const getDog = () =>
+  (dogFlight ??= import('./puppy.js')
+    .then((m) => (dog = m.puppy()))
+    .catch((e) => {
+      dogFlight = null
+      throw e
+    }))
+const getFriend = () =>
+  (friendFlight ??= import('./yellow-coat.js')
+    .then((m) => m.guardian())
+    .then((result) => (friend = result))
+    .catch((e) => {
+      friendFlight = null
+      throw e
+    }))
+function attach(parent, object) {
+  if (object.parent !== parent) parent.add(object)
+  object.visible = true
+}
+export async function dogPortrait(id) {
+  const pair = id === 'reunion'
+  const [puppy, person] = await Promise.all([getDog(), pair ? getFriend() : null])
+  const root = new T.Group()
+  let t = 0,
+    bend = 0
+  return {
+    root,
+    get drop() {
+      return bend * 0.45
+    },
+    attach() {
+      attach(root, puppy.root)
+      puppy.root.position.set(pair ? -0.46 : 0, 0, pair ? 0.32 : 0)
+      puppy.root.rotation.y = pair ? -1.12 : Math.PI
+      if (pair) {
+        attach(root, person.root)
+        person.root.position.set(0.41, 0, -0.15)
+        person.root.rotation.y = -0.87
+      }
+    },
+    pose(state, dt, speed, cut) {
+      t += dt
+      const walk = state === 'walk'
+      if (person) {
+        bend += (Number(walk) - bend) * (cut ? 1 : 1 - Math.exp(-dt * 4))
+        person.pose(t, bend)
+        puppy.root.rotation.y = -1.07
+      }
+      puppy.pose(pair ? 'sit' : state, dt, !pair && walk ? 1.41 : 0, cut, 0, true, true, pair ? 0.34 : 0)
+    },
   }
-  const collar = mesh(chest, new T.TorusGeometry(0.149, 0.025, 9, 28), material(0xffac00), 0, 0.108, -0.057)
-  collar.rotation.x = 1.71
-  const medallion = mesh(
-    chest,
-    new T.CylinderGeometry(0.04, 0.04, 0.014, 16),
-    unlit(0xffde3b),
-    0,
-    0.068,
-    -0.208
-  )
-  medallion.rotation.x = Math.PI / 2
-  oval(chest, 0, 0.062, -0.218, 0.015, 0.013, 0.004, 0x89531a)
-  const tail = newGroup(body, 0, 0.04, 0.27)
-  bar(tail, [0, 0, 0], [0, 0.139, 0.126], 0.061, fur)
-  oval(tail, 0, 0.129, 0.122, 0.067, 0.103, 0.088, fur)
-  oval(tail, 0, 0.197, 0.082, 0.073, 0.084, 0.121, cream)
-  oval(tail, 0, 0.211, -0.016, 0.069, 0.061, 0.084, cream)
-  const legs = []
-  for (const s of [-1, 1])
-    for (const b of [-1, 1]) {
-      const front = b < 0
-      const leg = newGroup(root, s * 0.105, 0.344, front ? -0.144 : 0.208)
-      oval(leg, 0, -0.07, 0, 0.069, 0.12, 0.078, front ? cream : fur)
-      const ankle = newGroup(leg, 0, -0.143, 0)
-      bar(ankle, [0, 0, 0], [0, -0.143, 0], 0.046, front ? cream : fur)
-      oval(ankle, 0, -0.153, -0.022, 0.059, 0.058, 0.082, belly)
-      legs.push({ leg, ankle, sign: s * b, front })
-      bake(leg)
-      bake(ankle)
-    }
-  bake(head)
-  bake(chest)
-  bake(body)
-  bake(tail)
-  const s = shadow(1.13)
-  s.scale.x = 0.74
-  s.position.y = 0.008
-  root.add(s)
-  const friend = guardian()
-  scene.add(friend)
-  let step = 0,
-    rest = 1
-  return (g, t, dt) => {
+}
+
+export function createBori(scene) {
+  let fallback, prev
+  const contact = shadow(1.1)
+  scene.add(contact)
+  contact.visible = false
+  function prepare() {
+    getDog().catch(() => {})
+    getFriend().catch(() => {})
+  }
+  prepare()
+  function draw(g, t, dt) {
     const r = g.stage === 6 ? g.rescue : null,
       d = r?.dog
-    friend.visible = !!r && g.z < 150 && Math.abs(g.x - owner.x) < 100 && r.leg === 1
-    if (friend.visible) friend.userData.greet(r.carried ? g : d, t, r.reunion || 0)
-    root.visible = !!d && !r.carried && (g.walk || r.phase === 'reunion' || r.phase === 'trail')
-    if (!root.visible) return
+    const showFriend = !!r && g.z < 150 && Math.abs(g.x - owner.x) < 100 && r.leg === 1
+    const showDog = !!d && !r.carried && (g.walk || r.phase === 'reunion' || r.phase === 'trail')
+    if (dog) dog.root.visible = false
+    if (friend) friend.root.visible = false
+    if (fallback) fallback.visible = false
+    contact.visible = false
+    if (showFriend) {
+      const to = r.carried ? g : d
+      if (friend) {
+        attach(scene, friend.root)
+        friend.root.position.set(owner.x, 0.175, owner.z)
+        friend.root.rotation.y = Math.atan2(to.x - owner.x, to.z - owner.z)
+        const reach = clamp((4.1 - Math.hypot(to.x - owner.x, to.z - owner.z)) / 3, 0, 1)
+        friend.pose(t, reach * reach * (3 - 2 * reach))
+        contact.position.set(owner.x, 0.188, owner.z)
+        contact.visible = true
+      } else {
+        fallback ??= guardian()
+        attach(scene, fallback)
+        fallback.userData.greet(to, t, r.reunion || 0)
+      }
+    }
+    if (!showDog || !dog) {
+      prev = null
+      return
+    }
+    const cut = prev !== r || dog.root.parent !== scene
+    prev = r
+    attach(scene, dog.root)
     const curb = Math.abs(d.x - center(d.z))
     const lift = r.phase === 'reunion' ? clamp((curb - 15.95) / 0.48, 0, 1) : 0
-    root.position.set(d.x, 0.038 + 0.14 * lift, d.z)
-    root.rotation.y = -d.a
-    const speed = Math.min(1, d.v / 3.5)
-    rest += ((d.pose === 'sit' ? 1 : 0) - rest) * (1 - Math.exp(-dt * 6))
-    step += dt * d.v * 3.24
-    body.rotation.x = -0.36 * rest + 0.037 * speed * Math.cos(step)
-    body.position.y =
-      0.351 - 0.061 * rest + 0.015 * Math.sin(t * 4) + 0.042 * speed * Math.abs(Math.cos(step))
-    chest.position.y = 0.128 * rest
-    head.rotation.x = 0.34 * rest + 0.096 + 0.063 * Math.sin(t * 4.2)
-    head.rotation.z = Math.sin(t * 2.6) * 0.055 + (r.phase === 'comfort' ? 0.31 : 0)
-    head.rotation.y = 0.097 * Math.sin(t * 1.73)
-    tongue.scale.y = 0.036 + 0.007 * Math.sin(t * 9)
-    tail.rotation.y = Math.sin(t * (r.buddy ? 16 : 10)) * (r.buddy ? 0.84 : 0.47)
-    tail.rotation.x = -0.23 * rest + 0.17 * Math.cos(t * 8)
-    for (let i = 0; i < 2; i++) ears[i].rotation.x = 0.16 * Math.sin(t * 3 + i) + (r.hide > 0 ? 0.78 : 0)
-    for (const { leg, ankle, sign, front } of legs) {
-      const back = front ? 0 : rest
-      leg.position.y = 0.348 - back * 0.172 + speed * 0.025 * Math.abs(Math.cos(step))
-      leg.rotation.x = 0.66 * sign * Math.sin(step) * speed + 0.93 * back
-      ankle.rotation.x = -0.41 * Math.max(0, sign * Math.cos(step)) * speed - 0.73 * back
-    }
+    dog.root.position.set(d.x, 0.038 + 0.14 * lift, d.z)
+    dog.root.rotation.y = -d.a
+    dog.pose(
+      r.phase === 'comfort' && d.v < 0.05 && d.pose !== 'sit' ? 'greet' : d.pose,
+      dt,
+      d.v,
+      cut,
+      clamp(r.hide * 3, 0, 1),
+      r.buddy,
+      Math.hypot(g.x - d.x, g.z - d.z) < 10,
+      r.greeted ? 0.32 : r.phase === 'trail' && g.walk ? 0.1 : 0
+    )
   }
+  return draw
 }

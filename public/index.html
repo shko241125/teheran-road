@@ -413,7 +413,7 @@
       </button>
       <section class="castInfo" aria-live="polite">
         <div class="castRoute">
-          <strong id="castNumber"></strong><span> / 11</span><i></i><b id="castPlace"></b>
+          <strong id="castNumber"></strong><span id="castTotal"></span><i></i><b id="castPlace"></b>
         </div>
         <h2 id="castName"></h2>
         <p id="castLine"></p>
@@ -422,7 +422,7 @@
           <button id="castNext" aria-label="다음 인물">→</button>
           <button id="castMeet">거리에서 만나기</button>
         </div>
-        <small>거리에서 만나면 자유 주행으로 전환됩니다.</small>
+        <small id="castHelp">거리에서 만나면 자유 주행으로 전환됩니다.</small>
       </section>
       <div class="castTools">
         <span>좌우로 끌어 회전</span>
@@ -493,6 +493,7 @@
           ><button id="castBtn">등장인물</button><button id="quality"></button
           ><button id="cam">시점 변경</button><button id="bigmap">전체 지도</button>
         </div>
+        <button id="boriBtn">보리와 노란 우산　›</button>
         <div id="stickGuide">
           <button id="inputMode" type="button" hidden></button>
           <span>왼손으로 이동하고 오른손으로 기능키를 누르세요.</span>
