@@ -82,6 +82,12 @@ export function makeSim(binary) {
       s[5] = Math.sin(s[2])
       s[6] = Math.cos(s[2])
       s[7] = offset
+      const p = fleet[s[profileIndex]] ?? fleet[0]
+      s[1010] = p.sprint
+      s[1011] = p.resistance
+      s[1012] = p.brake
+      s[1013] = p.top
+      s[1014] = p.turn
       if (core) core.step(stepTime, t, g, +b, +w, N)
       else jsStep(s, stepTime, t, g, b, w, N)
     },

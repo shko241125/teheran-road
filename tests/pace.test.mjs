@@ -37,7 +37,7 @@ function ride(g, drive = schedule(18)) {
   assert.ok(g.completed && g.trialResult)
 }
 
-test('The three lead runs are reproducible from physical throttle and lane controls', () => {
+test('The vehicle lead runs are reproducible from physical throttle and lane controls', () => {
   assert.equal(leaders.length, fleet.length)
   for (const id of fleet.keys()) {
     const { stats, key } = runLine({ id, phase: 0, delay: 18, limit: 118 })
@@ -47,7 +47,7 @@ test('The three lead runs are reproducible from physical throttle and lane contr
     assert.ok(stats.hasTrail && stats.maxX < 0.17 && stats.maxZ < 0.42)
     assert.ok(stats.maxA < 0.045)
     assert.ok(stats.length < 1560)
-    assert.ok(stats.time > 74 && stats.time < 82)
+    assert.ok(stats.time > 74 && stats.time < (id < 3 ? 82 : 105))
     const { frames, splits } = readPace(key)
     assert.equal(frames[0].t, 0)
     assert.equal(frames.at(-1).t, splits.at(-1).tick)

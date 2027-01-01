@@ -10,7 +10,10 @@ export function rollingPose() {
 function phase(value) {
   return value >= wrap ? value % wrap : value
 }
-export function rollTo(t, x, z, tangent, angle, wb) {
+export function rollTo(t, x, z, tangent, angle, wb, fit) {
+  const frontTrack = fit?.frontTrack ?? track,
+    rearTrack = fit?.rearTrack ?? track,
+    r = fit?.radius ?? radius
   const dx = x - t.x,
     dz = z - t.z,
     a = t.yaw
@@ -28,13 +31,13 @@ export function rollTo(t, x, z, tangent, angle, wb) {
     const half = Math.atan2(lateral, wb + ahead)
     const chord = 2 * Math.sin(half)
     const advance = ahead * Math.cos(half) + lateral * chord * 0.5
-    const left = advance + track * chord,
-      right = advance - track * chord,
+    const left = advance + frontTrack * chord,
+      right = advance - frontTrack * chord,
       front = wb * chord
-    t.rl = phase(t.rl + left / radius)
-    t.rr = phase(t.rr + right / radius)
-    t.fl = phase(t.fl + Math.hypot(left, front) / radius)
-    t.fr = phase(t.fr + Math.hypot(right, front) / radius)
+    t.rl = phase(t.rl + (advance + rearTrack * chord) / r)
+    t.rr = phase(t.rr + (advance - rearTrack * chord) / r)
+    t.fl = phase(t.fl + Math.hypot(left, front) / r)
+    t.fr = phase(t.fr + Math.hypot(right, front) / r)
     t.yaw = a + 2 * half
     // Forward velocity at the front axle is equal to that at the rear.
     // Its lateral component is twice that at the centre of the car.

@@ -66,6 +66,7 @@ function select(i) {
   const launch = by('sceneLink')
   const studio = chapter.id === '14' && document.documentElement.dataset.studio
   const extra = {
+    46: ['차고에서 차량 고르기', '?studio=garage'],
     45: ['한이솔 옷장 열기', '?studio=closet'],
     44: ['한이솔 관찰실 열기', '?studio=lab'],
     43: ['관찰실 열기', '?studio=lab'],

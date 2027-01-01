@@ -94,6 +94,6 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     results.push(stats)
   }
   writeFileSync('data/pace.json', JSON.stringify(data, null, 2) + '\n')
-  writeFileSync('docs/simulation/leader36.json', JSON.stringify(results, null, 2) + '\n')
+  writeFileSync('docs/simulation/leader46.json', JSON.stringify(results, null, 2) + '\n')
   console.log(results.map(({ time, length, maxX, maxZ }) => [time, length, maxX, maxZ]))
 }

@@ -75,6 +75,7 @@ async function sequence(names, suite) {
   }
 }
 const suites = {
+  motors: async (s) => (await import('./vehicle-qa.mjs')).vehicleQA(s),
   figureCheck: (s) => sequence(['asset', 'mesh', 'headStudy'], s),
   actingCheck: (s) => sequence(['radio', 'voices', 'helm'], s),
   isol: async (s) => (await import('./isol-qa.mjs')).isolQA(s, tune, driveBranch),
@@ -185,7 +186,7 @@ const suites = {
 }
 const testName = Object.keys(suites).find((k) => process.argv.includes('--' + k))
 const reportFile =
-  ['cast', 'bori', 'unit', 'lab', 'isol'].includes(testName) && process.argv.includes('--live')
+  ['cast', 'bori', 'unit', 'lab', 'isol', 'motors'].includes(testName) && process.argv.includes('--live')
     ? null
     : testName === 'paper' && process.argv.includes('--sample')
       ? 'paper-layout'

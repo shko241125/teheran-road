@@ -9,7 +9,7 @@ export async function helmQA({ open, browser, checks }) {
   const fast = process.argv.includes('--quick')
   const live = process.argv.includes('--live')
   const diagnose = process.argv.includes('--diagnose')
-  const tag = process.argv.find((v) => /^--tag=[\w-]+$/.test(v))?.slice(6) ?? 'helm33'
+  const tag = process.argv.find((v) => /^--tag=[\w-]+$/.test(v))?.slice(6) ?? 'helm46'
   const root = fileURLToPath(new URL('..', import.meta.url))
   const server = createFileServer(root + 'play')
   const reports = []
@@ -57,7 +57,9 @@ export async function helmQA({ open, browser, checks }) {
       page.setDefaultTimeout(12500)
       await page.goto(url + '?qa&studio=helm', { timeout: 25000, waitUntil: 'domcontentloaded' })
       const click = async (sel) => (mobile ? page.locator(sel).tap() : page.locator(sel).click())
-      await page.waitForFunction(() => window.nightline?.garage?.display?.getObjectByName('Grip pads'))
+      await page.waitForFunction(
+        () => window.nightline?.garage?.display?.getObjectByName('Isol • driver')?.parent.visible
+      )
       await page.evaluate(() => document.fonts.ready)
       const captures = []
       reports.push({ width, height, live, file: !!file, captures, errors })
@@ -67,8 +69,7 @@ export async function helmQA({ open, browser, checks }) {
           const door = nightline.garage
           const view = door.display ?? nightline.vehicle.root
           const wheel = view.getObjectByName('steering'),
-            pad = wheel.getObjectByName('Grip pads'),
-            hand = wheel.getObjectByName('grip')
+            driver = view.getObjectByName('Isol • driver')
           const area = document.getElementById('turntable').getBoundingClientRect(),
             selectors = [...document.querySelectorAll('#carView button')]
           const clipped =
@@ -79,16 +80,15 @@ export async function helmQA({ open, browser, checks }) {
           const r = nightline.renderer
           const knobs = []
           let count = 0
-          for (const g of [pad, wheel.getObjectByName('Fitted wheel')])
-            g?.traverse((m) => {
-              if (m.geometry) count += (m.geometry.index?.count ?? m.geometry.attributes.position.count) / 3
-            })
-          for (const f of ['Grip left', 'Grip right']) {
-            const glove = wheel.getObjectByName(f)
-            if (!glove) continue
-            const pos = glove.geometry.attributes.position
-            if (!pos.array.every(Number.isFinite)) throw Error('glove vertices')
-            knobs.push(pos.count)
+          wheel.traverse((m) => {
+            if (m.geometry) count += (m.geometry.index?.count ?? m.geometry.attributes.position.count) / 3
+          })
+          for (const side of ['L', 'R']) {
+            const joint = driver.getObjectByName('finger3_1_' + side)
+            const p = wheel.worldToLocal(joint.getWorldPosition(wheel.position.clone()))
+            if (!Number.isFinite(p.x) || Math.abs(Math.abs(p.x) - 0.192) > 0.005)
+              throw Error('Lost rim contact')
+            knobs.push(p.toArray())
           }
           return {
             key,
@@ -96,8 +96,8 @@ export async function helmQA({ open, browser, checks }) {
             speed: nightline.game.speed,
             name: view.name,
             angle: wheel.rotation.z,
-            hands: hand.visible && pad?.visible,
-            old: hand.children.find((v) => v.isMesh)?.visible,
+            hands: driver.parent.visible,
+            old: !!view.getObjectByName('driver street')?.visible,
             count,
             knobs,
             draws: r.info.render.calls,
@@ -180,8 +180,16 @@ export async function helmQA({ open, browser, checks }) {
         await capture('print')
         await click('#photoClose')
         await click('#poseHold')
-        for (const key of ['moa', 'seolho', 'gt']) {
-          await click('#carNext')
+        for (const [key, nav] of [
+          ['moa', 'Next'],
+          ['seolho', 'Next'],
+          ['moa-return', 'Prev'],
+          ['gt', 'Prev'],
+        ]) {
+          await click('#car' + nav)
+          await page.waitForFunction(
+            () => nightline.garage.display?.getObjectByName('Isol • driver')?.parent.visible
+          )
           const chapter = await capture(key)
           if (!diagnose) assert.ok(chapter.hands)
         }
@@ -189,7 +197,7 @@ export async function helmQA({ open, browser, checks }) {
         await capture('driver')
         await click('#carView button:nth-child(4)')
         const plain = await capture('cabin')
-        if (!diagnose) assert.equal(plain.hands, false)
+        if (!diagnose) assert.ok(plain.hands && !plain.old)
         await click('#carView button:nth-child(7)')
         await capture('dash')
         if (mobile) await click('#carChoose')
@@ -230,7 +238,7 @@ export async function helmQA({ open, browser, checks }) {
         else await page.keyboard.press('v')
         await page.waitForFunction(() => nightline.perspective !== 3)
         const last = await capture('street')
-        if (!diagnose) assert.ok(!last.hands && last.old)
+        if (!diagnose) assert.ok(last.hands && !last.old)
       } finally {
         await page.close()
         writeFileSync('docs/simulation/' + tag + '.json', JSON.stringify(reports, null, 2) + '\n')

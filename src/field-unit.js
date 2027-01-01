@@ -236,20 +236,43 @@ export async function drivingIsol(torso, climb, classic) {
     pole = V(),
     q = Q(),
     solve = solver()
-  unit.position.set(0, -1.13, -0.112)
+  const grip = Q(),
+    inverse = Q(),
+    direction = V(),
+    local = V(),
+    bias = V()
+  const neutral = { L: Q(), R: Q() }
+  unit.position.set(0, 0, 0)
   unit.name = 'Isol • driver'
   let t = 0
   return (dt, steer, helmet, outfit, wheel) => {
     t += dt
     a.dress(outfit)
-    a.sample('drive', (t % 3) / 3, 1, true)
-    a.sample('steer', 0.5 + steer * 0.47, abs(steer) * 0.82)
+    const bike = wheel.userData.nativeVehicle === 'scooter'
+    // Pivot over the saddle, bringing the outside shoulder into reach
+    // of the handlebar at full lock without stretching either forearm.
+    const pitch = bike ? -0.163 : 0
+    unit.rotation.set(pitch, Math.PI, 0)
+    unit.position.set(0, 0.782 * (1 - Math.cos(pitch)), -0.782 * Math.sin(pitch))
+    a.sample(bike ? 'ride' : 'drive', (t % 3) / 3, 1, true)
+    // Save the unsteered palm basis relative to the seat. The native
+    // steering clip poses the torso, while IK locks the knuckles to the rim.
+    torso.getWorldQuaternion(inverse).invert()
+    for (const side of ['L', 'R']) by['hand_' + side].getWorldQuaternion(neutral[side]).premultiply(inverse)
+    if (!bike) a.sample('steer', 0.5 - steer * 0.47, abs(steer) * 0.82)
     for (const s of [-1, 1]) {
       const key = s < 0 ? 'L' : 'R'
       const upper = by['upperarm_' + key],
         fore = by['forearm_' + key],
         hand = by['hand_' + key]
-      wheel.localToWorld(target.set(s * 0.176, -0.026, 0.086))
+      const knuckle = by['finger3_1_' + key]
+      local.copy(knuckle.position).applyQuaternion(neutral[key]).normalize()
+      direction.set(bike ? 0 : -s * 0.016, bike ? -0.019 : 0.011, -0.09).normalize()
+      grip.setFromUnitVectors(local, direction).multiply(neutral[key])
+      wheel.getWorldQuaternion(q)
+      grip.premultiply(q)
+      wheel.localToWorld(bike ? target.set(s * 0.294, 0.029, -0.043) : target.set(s * 0.192, 0.003, -0.005))
+      target.sub(bias.copy(knuckle.position).applyQuaternion(grip))
       upper.getWorldPosition(shoulder)
       axis.subVectors(target, shoulder)
       const a = fore.position.length(),
@@ -265,6 +288,48 @@ export async function drivingIsol(torso, climb, classic) {
         .addScaledVector(pole, Math.sqrt(max(0, a * a - mid * mid)))
       solve(upper, fore, shoulder, elbow)
       solve(fore, hand, elbow, target)
+      hand.quaternion.copy(fore.getWorldQuaternion(q).invert()).multiply(grip)
+      // Curl the four fingers around the measured 35 mm rim section.
+      // The thumb keeps the opposing grip from drive/ride.
+      for (let i = 2; i <= 5; i++) {
+        const base = by['finger' + i + '_1_' + key],
+          knuckle = by['finger' + i + '_2_' + key],
+          tip = by['finger' + i + '_3_' + key]
+        wheel.worldToLocal(base.getWorldPosition(local))
+        const tangent = local.y
+        const across = local.x
+        const radius = (r) => Math.sqrt(max(0.01, r * r - tangent * tangent))
+        const barZ = -0.035 + (Math.abs(across) - 0.294) * 0.49
+        wheel.localToWorld(
+          bike ? target.set(across, 0.002, barZ - 0.032) : target.set(s * radius(0.158), tangent, -0.023)
+        )
+        solve(base, knuckle, base.getWorldPosition(shoulder), target)
+        wheel.localToWorld(
+          bike ? target.set(across, -0.027, barZ - 0.009) : target.set(s * radius(0.149), tangent, 0.006)
+        )
+        solve(knuckle, tip, knuckle.getWorldPosition(shoulder), target)
+      }
+      if (bike) {
+        const thigh = by['thigh_' + key],
+          shin = by['shin_' + key],
+          foot = by['foot_' + key]
+        thigh.getWorldPosition(shoulder)
+        torso.localToWorld(target.set(s * 0.142, 0.318, -0.239))
+        axis.subVectors(target, shoulder)
+        const l = shin.position.length(),
+          r = foot.position.length(),
+          len = clamp(axis.length(), 0.04, l + r - 0.001)
+        axis.normalize()
+        const along = (l * l - r * r + len * len) / (2 * len)
+        pole.set(0.28 * s, 0, -1).applyQuaternion(torso.getWorldQuaternion(q))
+        pole.addScaledVector(axis, -axis.dot(pole)).normalize()
+        elbow
+          .copy(shoulder)
+          .addScaledVector(axis, along)
+          .addScaledVector(pole, Math.sqrt(max(0, l * l - along * along)))
+        solve(thigh, shin, shoulder, elbow)
+        solve(shin, foot, elbow, target)
+      }
     }
     by.neck.rotateY(-steer * 0.13)
     by.head.rotateY(-steer * 0.24)

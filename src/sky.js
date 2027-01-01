@@ -92,6 +92,7 @@ export function atmosphere(scene) {
     resolution: { value: new T.Vector2() },
     reflections: { value: 1 },
     car: { value: new T.Vector3() },
+    footprint: { value: new T.Vector2() },
   }
   const road = new T.Mesh(
     streetPlane(),
@@ -103,6 +104,7 @@ export function atmosphere(scene) {
  varying vec3 P;
  uniform vec2 resolution;
  uniform vec3 car;
+ uniform vec2 footprint;
  uniform sampler2D mirror,paving,lanes;
  uniform vec4 weather;
  uniform float reflections;
@@ -201,6 +203,7 @@ export function atmosphere(scene) {
    col+=vec3(.013,.008,.004)*land.r*(1.-land.g);
    vec2 q=P.xz-car.xy;float s=sin(car.z),c=cos(car.z);
    q=mat2(c,-s,s,c)*q;
+   q*=vec2(1.93,4.58)/footprint;
    col+=vec3(.6,.038,.012)*exp(-abs(abs(q.x)-.7)*3.-abs(q.y-2.52)*.77)*(.66+wet);
    col+=vec3(.17,.2,.25)*exp(-abs(abs(q.x)-.83)*.6-abs(q.y+5.)*.33);
    col*=1.-.84*exp(-pow(abs(q.x)*.76,4.)-pow(abs(q.y)*.41,4.));
@@ -261,6 +264,7 @@ export function atmosphere(scene) {
     camera.layers.enable(2)
     sky.position.copy(camera.position)
     uniforms.car.value.set(x, z, a)
+    uniforms.footprint.value.set(player?.fit?.width ?? 1.93, player?.fit?.length ?? 4.58)
     renderer.getDrawingBufferSize(uniforms.resolution.value)
     if (room?.sealed) {
       // Render a view list. Objects keep their original parents, transforms
@@ -328,7 +332,8 @@ export function atmosphere(scene) {
       const top = innerHeight - bottom
       rear.aspect = width / height
       rear.updateProjectionMatrix()
-      rear.position.set(x - Math.sin(a) * 2.52, 1.48, z + Math.cos(a) * 2.52)
+      const beyondTail = player.fit.length * 0.5 + 0.26
+      rear.position.set(x - Math.sin(a) * beyondTail, 1.48, z + Math.cos(a) * beyondTail)
       rear.rotation.set(-0.066, Math.PI - a, 0, 'YXZ')
       renderer.setViewport(left, top, width, height)
       renderer.setScissor(left, top, width, height)

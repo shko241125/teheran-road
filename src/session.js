@@ -429,10 +429,11 @@ export class Session {
         return
       }
       this.car = { x: this.x, z: this.z, a: this.a }
+      const stepOut = Math.max(1.81, this.vehicle.width / 2 + 0.65)
       let side = this.stage === 1 ? 1 : -1
       for (let sign of [side, -side]) {
-        let x = this.x + Math.cos(this.a) * 1.81 * sign,
-          z = this.z + Math.sin(this.a) * 1.81 * sign
+        let x = this.x + Math.cos(this.a) * stepOut * sign,
+          z = this.z + Math.sin(this.a) * stepOut * sign
         if (!blocked(x, z, 0.36) && !downstairs(x, z)) {
           this.stun = 0
           this.boostTime = 0

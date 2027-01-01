@@ -1,5 +1,6 @@
 import { rollingPose, rollTo } from './tire-track.js'
 import * as T from 'three'
+import { loadTrafficBody, trafficModels } from './road-skin.js'
 import { styles } from './traffic-shapes.js'
 import { fleetShapes } from './street-cast.js'
 import { center, bearing, roadSteering, hash } from './world.js'
@@ -11,7 +12,7 @@ const carVertex = `
  uniform vec2 focus;
  uniform float sweepPosition;
  uniform float blinkPhase;
- attribute float wheelZ;
+ attribute vec3 wheelZ;
  attribute vec4 surface;
  attribute vec4 report;
  attribute vec4 rotationAtWheel;
@@ -36,17 +37,19 @@ const carVertex = `
    if(arm>3.12&&depth>2.4)opacity=max(smoothstep(1.52,2.68,offset),smoothstep(arm+.51,arm+2.57,depth));
    vec3 local=position;
    vec3 n=normal;
-   if(abs(wheelZ)>.01){
-      vec3 pivot=vec3(sign(position.x)*.813,.352,wheelZ);
+   // Single component wheelZ is the legacy distant shape. The near
+   // mesh supplies the complete measured pivot of each independent hub.
+   if(abs(wheelZ.x)+abs(wheelZ.z)>.01){
+      vec3 pivot=wheelZ.y>0.?wheelZ:vec3(sign(position.x)*.813,.352,wheelZ.x);
       local-=pivot;
-      vec2 axle=wheelZ<0.?rotationAtWheel.xy:rotationAtWheel.zw;
+      vec2 axle=pivot.z<0.?rotationAtWheel.xy:rotationAtWheel.zw;
       float a=position.x<0.?-axle.x:-axle.y;
       mat2 rolling=mat2(cos(a),sin(a),-sin(a),cos(a));
       local.yz=rolling*local.yz;
       n.yz=rolling*n.yz;
-      if(wheelZ<0.){
+      if(pivot.z<0.){
          float angle=report.z;
-         angle=atan(tan(angle)/(1.-sign(position.x)*.813*tan(angle)/(-2.*wheelZ)));
+         angle=atan(tan(angle)/(1.-pivot.x*tan(angle)/(-2.*pivot.z)));
          mat2 yaw=mat2(cos(angle),sin(angle),-sin(angle),cos(angle));
          local.xz=yaw*local.xz;
          n.xz=yaw*n.xz;
@@ -61,9 +64,9 @@ const carVertex = `
    skin=surface;
    enamel=instanceColor;
    float code=floor(skin.a+.5);
-   if(code>=9.)skin.a=3.;
+   if(code==9.||code==10.)skin.a=3.;
    flash=0.;
-   if(code==1.)skin.rgb*=instanceColor;
+   if(code==1.||code==11.)skin.rgb*=instanceColor;
    if(code==5.)flash=report.x;
    if(code==6.&&report.y<-.5||code==7.&&report.y>.5)flash=blinkPhase;
    if(code==8.)flash=sweepPosition< -1.? .75 : (1.-smoothstep(.04,.563,abs(position.x-sweepPosition)));
@@ -89,7 +92,13 @@ const carFragment =
     float sky=smoothstep(-.3,.6,r.y);
     float light=clamp(.595+.25*n.y+.205*dot(n,vec3(-.41,.75,-.522)),.32,1.);
     vec3 col=skin.rgb*light;
-    if(code>.5&&code<3.5){
+    if(code==11.||code==12.){
+       float edge=pow(1.-clamp(abs(dot(dir,n)),0.,1.),3.);
+       float windows=smoothstep(.74,.81,fract(r.x*9.+r.z*4.+.031*P.z));
+       vec3 reflection=mix(vec3(.075,.087,.134),vec3(.678,.52,.509),sky)*(.58+.42*windows);
+       col=code==11.?col+reflection*(.14+.42*edge):skin.rgb*.28+reflection*(.39+.32*edge);
+       col*=mix(vec3(1.),vec3(.62,.68,.83),night);
+    }else if(code>.5&&code<3.5){
        float fade=pow(clamp(1.-abs(dot(n,dir)),0.,1.),2.25);
        float highrise=smoothstep(.08,.125,fract(.003*P.z+.017*P.x+r.x*3.5-r.z*2.37));
        float sheen=step(.877,fract(r.y*9.+P.y*.021));
@@ -252,9 +261,10 @@ export function traffic(scene) {
   })
   const pool = [],
     shapes = fleetShapes.take()
+  const nearModels = !!document.getElementById('runtime')
   const movers = Array.from({ length: N + 40 }, (_, i) => identity(i))
   const tyres = Array.from({ length: N + 41 }, rollingPose)
-  const agent = new T.Color(0x302b4c).convertLinearToSRGB()
+  const agent = new T.Color(0xeeeeff).convertLinearToSRGB()
   const target = new T.Object3D()
   for (let i = 0; i < styles.length; i++)
     for (let near of [true, false]) {
@@ -320,14 +330,19 @@ export function traffic(scene) {
       }
       const car = movers[side ? i - 1 : i]
       const who = alert ? 4 : car.style
-      const wb = who === 3 ? 2.78 : 2.712
+      const near = alert || d < high * high
+      const batch = pool[who * 2 + (near ? 0 : 1)]
+      if (nearModels && near && !batch.loading && !(batch.retryAt > performance.now()))
+        loadTrafficBody(batch, trafficModels[who])
+      const spec = pool[who * 2].fit
+      const wb = spec?.wheelbase ?? (who === 3 ? 2.78 : 2.712)
       const steering = alert
         ? pursuer.steer || 0
         : side
           ? Math.atan(wb * side.curvature)
           : roadSteering(z, Math.sign(s[j + 1]), wb)
-      const tyresHere = side?.recordedAxles || rollTo(tyres[i], x, z, a, steering, wb)
-      const batch = pool[who * 2 + (alert || d < high * high ? 0 : 1)]
+      const tyresHere = side?.recordedAxles || rollTo(tyres[i], x, z, a, steering, wb, spec)
+
       const mesh = batch.mesh,
         k = mesh.count++
       target.position.set(x, 0.021, z)

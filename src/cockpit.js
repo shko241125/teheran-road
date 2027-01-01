@@ -92,7 +92,7 @@ function chair(g, x, id, accent) {
   box(g, x, 1.128 + h, z - 0.021, 0.193, 0.139, 0.027, inner, 0.013)
   box(g, x, 1.131 + h, z - 0.041, 0.089, 0.004, 0.012, accent)
 }
-function gloves(rig) {
+export function gloves(rig) {
   const hands = new T.Group()
   hands.name = 'grip'
   rig.add(hands)

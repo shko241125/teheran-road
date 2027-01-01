@@ -60,7 +60,7 @@ test('The terrace shares the reversed tread frame without lowering the street', 
     }
   for (let z = axis - 4.51; z <= axis + 4.51; z += 0.1) assert.ok(solid(end, z, 0.36, 1.65))
 })
-test('Every coupe stops at the apron, even in a gap between the lights', () => {
+test('Every vehicle stops at the apron, even in a gap between the lights', () => {
   for (let k = 0; k < fleet.length; k++)
     for (let z = axis - 4.2; z <= axis + 4.2; z += 0.3) {
       const g = new Game(binary)

@@ -1,0 +1,314 @@
+{
+  "version": "159.0.8154.113",
+  "timing": [],
+  "checks": [
+    {
+      "width": 1400,
+      "offline": false,
+      "key": "sport",
+      "hipsMm": [
+        -360,
+        429,
+        195
+      ],
+      "headMm": [
+        -356,
+        1013,
+        324
+      ],
+      "maxMm": 0,
+      "wheels": 4,
+      "roadTurn": true
+    },
+    {
+      "width": 1400,
+      "offline": false,
+      "key": "hatch",
+      "hipsMm": [
+        -350,
+        649,
+        -75
+      ],
+      "headMm": [
+        -347,
+        1232,
+        54
+      ],
+      "maxMm": 0,
+      "wheels": 4,
+      "roadTurn": true
+    },
+    {
+      "width": 1400,
+      "offline": false,
+      "key": "sedan",
+      "hipsMm": [
+        -370,
+        579,
+        15
+      ],
+      "headMm": [
+        -371,
+        1162,
+        144
+      ],
+      "maxMm": 0,
+      "wheels": 4,
+      "roadTurn": true
+    },
+    {
+      "width": 1400,
+      "offline": false,
+      "key": "taxi",
+      "hipsMm": [
+        -370,
+        579,
+        15
+      ],
+      "headMm": [
+        -367,
+        1162,
+        145
+      ],
+      "maxMm": 0,
+      "wheels": 4,
+      "roadTurn": true
+    },
+    {
+      "width": 1400,
+      "offline": false,
+      "key": "suv",
+      "hipsMm": [
+        -370,
+        769,
+        -25
+      ],
+      "headMm": [
+        -367,
+        1352,
+        104
+      ],
+      "maxMm": 0,
+      "wheels": 4,
+      "roadTurn": true
+    },
+    {
+      "width": 1400,
+      "offline": false,
+      "key": "van",
+      "hipsMm": [
+        -420,
+        889,
+        -1225
+      ],
+      "headMm": [
+        -421,
+        1473,
+        -1096
+      ],
+      "maxMm": 0,
+      "wheels": 4,
+      "roadTurn": true
+    },
+    {
+      "width": 1400,
+      "offline": false,
+      "key": "truck",
+      "hipsMm": [
+        -420,
+        1139,
+        -1365
+      ],
+      "headMm": [
+        -417,
+        1723,
+        -1236
+      ],
+      "maxMm": 0,
+      "wheels": 4,
+      "roadTurn": true
+    },
+    {
+      "width": 1400,
+      "offline": false,
+      "key": "bus",
+      "hipsMm": [
+        -720,
+        1109,
+        -4765
+      ],
+      "headMm": [
+        -717,
+        1693,
+        -4636
+      ],
+      "maxMm": 0,
+      "wheels": 4,
+      "roadTurn": true
+    },
+    {
+      "width": 1400,
+      "offline": false,
+      "key": "patrol",
+      "hipsMm": [
+        -370,
+        579,
+        15
+      ],
+      "headMm": [
+        -371,
+        1163,
+        144
+      ],
+      "maxMm": 0,
+      "wheels": 4,
+      "roadTurn": true
+    },
+    {
+      "width": 1400,
+      "offline": false,
+      "key": "scooter",
+      "hipsMm": [
+        0,
+        889,
+        170
+      ],
+      "headMm": [
+        3,
+        1480,
+        71
+      ],
+      "maxMm": 0,
+      "wheels": 2,
+      "roadTurn": true
+    },
+    {
+      "width": 390,
+      "offline": false,
+      "key": "bus",
+      "hipsMm": [
+        -720,
+        1108,
+        -4765
+      ],
+      "headMm": [
+        -718,
+        1692,
+        -4640
+      ],
+      "maxMm": 0,
+      "wheels": 4,
+      "roadTurn": true
+    },
+    {
+      "width": 390,
+      "offline": false,
+      "key": "patrol",
+      "hipsMm": [
+        -370,
+        578,
+        15
+      ],
+      "headMm": [
+        -368,
+        1161,
+        143
+      ],
+      "maxMm": 0,
+      "wheels": 4,
+      "roadTurn": true
+    },
+    {
+      "width": 390,
+      "offline": false,
+      "key": "scooter",
+      "hipsMm": [
+        0,
+        883,
+        171
+      ],
+      "headMm": [
+        -1,
+        1473,
+        63
+      ],
+      "maxMm": 0,
+      "wheels": 2,
+      "roadTurn": true
+    },
+    {
+      "width": 1280,
+      "offline": true,
+      "key": "truck",
+      "hipsMm": [
+        -420,
+        1139,
+        -1365
+      ],
+      "headMm": [
+        -417,
+        1722,
+        -1239
+      ],
+      "maxMm": 0,
+      "wheels": 4,
+      "roadTurn": true
+    },
+    {
+      "width": 1280,
+      "offline": true,
+      "key": "bus",
+      "hipsMm": [
+        -720,
+        1108,
+        -4765
+      ],
+      "headMm": [
+        -717,
+        1692,
+        -4640
+      ],
+      "maxMm": 0,
+      "wheels": 4,
+      "roadTurn": true
+    },
+    {
+      "width": 1280,
+      "offline": true,
+      "key": "patrol",
+      "hipsMm": [
+        -370,
+        578,
+        15
+      ],
+      "headMm": [
+        -370,
+        1162,
+        140
+      ],
+      "maxMm": 0,
+      "wheels": 4,
+      "roadTurn": true
+    },
+    {
+      "width": 1280,
+      "offline": true,
+      "key": "scooter",
+      "hipsMm": [
+        0,
+        885,
+        170
+      ],
+      "headMm": [
+        1,
+        1476,
+        66
+      ],
+      "maxMm": 0,
+      "wheels": 2,
+      "roadTurn": true
+    }
+  ],
+  "result": [],
+  "errors": []
+}

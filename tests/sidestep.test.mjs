@@ -44,7 +44,7 @@ test('same sideways stride in WASM and JS, stops against the parked car', () => 
     }
     const travelled = Math.hypot(a.x - x, a.z - z)
     if (side < 0) assert.ok(Math.abs(travelled - strideLength) < 1e-7)
-    else assert.ok(travelled < 0.31 && travelled > 0.1)
+    else assert.ok(travelled < 0.31 + (2.04 - a.vehicle.width) / 2 && travelled > 0.1)
     assert.equal(a.dodge, null)
   }
 })

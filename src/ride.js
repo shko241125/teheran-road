@@ -2,7 +2,7 @@ import { fleet, installVehicle } from './vehicles.js'
 
 // Only these local presets can enter a URL. Never pass a game state, text
 // supplied by a sender, a checkpoint, or the sender's storage to a guest.
-export const rideNames = ['gt', 'moa', 'seolho']
+export const rideNames = ['gt', 'moa', 'seolho', ...fleet.slice(3).map((v) => v.key)]
 export function readRide(params) {
   const id = rideNames.indexOf(params.get('ride'))
   if (id < 0 || params.getAll('ride').length !== 1) return null

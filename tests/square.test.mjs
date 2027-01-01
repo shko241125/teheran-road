@@ -64,7 +64,7 @@ test('Street and stair ray intersections agree with the OSM opening and 30 tread
   ])
     assert.ok(Math.abs(height(p)) < 0.001)
 })
-test('Every side of the drop is guarded, all three cars stop before the top step', () => {
+test('Every side of the drop is guarded, all ten vehicles stop before the top step', () => {
   for (const { point, len } of edges)
     for (let d = 0; d < len; d += 0.16) assert.ok(solid(...point(d), 0.36, 1.55))
   for (let k = 0; k < fleet.length; k++)

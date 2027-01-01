@@ -1,6 +1,7 @@
 // Original urban battery exchange tender, BR-07. Metres, forward is local -Z.
 // All static trim and ribs share a vertex-coloured draw, separate from LEDs.
 import * as T from 'three'
+import { serviceVehicle } from './mission-vehicle.js'
 import { curvedBox, joinParts } from './mesh-buffers.js'
 import { canvasTexture, haloTexture } from './city.js'
 const metal = 0x6b7188,
@@ -185,6 +186,16 @@ export function carrier(parent) {
       wheels.push({ w, sign, wrapper, front: z < 0 })
       root.add(wrapper)
     }
+  const oldBody = [...root.children]
+  const truck = serviceVehicle(root, 'truck', paint)
+  truck.ready
+    .then(() => {
+      for (const obj of oldBody) obj.visible = false
+      placard(truck.root, 0, 1.65, 2.762, 1.186, 0.396, stamp())
+      for (const s of [-1, 1])
+        placard(truck.root, s * 1.019, 1.64, 0.65, 1.23, 0.41, sideLabel, s * Math.PI * 0.5)
+    })
+    .catch(() => {})
   const glow = new T.SpriteMaterial({
     map: haloTexture(),
     color: 0xbf6dff,
@@ -218,6 +229,7 @@ export function carrier(parent) {
     update(t, elapsed, phase, motion) {
       root.position.set(t.x, 0, t.z)
       root.rotation.y = -t.a
+      truck.step(t)
       for (const { w, sign, wrapper, front } of wheels) {
         w.rotation.x = (-sign * (t.travel ?? t.z)) / 0.425
         if (front) wrapper.rotation.y = (sign === 1 ? 0 : Math.PI) - (t.steer || 0)

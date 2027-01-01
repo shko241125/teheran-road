@@ -14,7 +14,7 @@ import { walkCamera } from './foot-camera.js'
 import { solid as blocked } from './clearance.js'
 import * as T from 'three'
 import { shelter, onWheels, owner } from './story-stops.js'
-import { eyePoint } from './cockpit.js'
+
 import { fleet, installVehicle, selectPaint } from './vehicles.js'
 import { takeVehicle } from './vehicle-cache.js'
 import { mixer } from './audio.js'
@@ -41,7 +41,7 @@ import { pedestrians } from './crowd.js'
 import { gardenY, gardenFrame, atGrove, upstairs } from './grove-plan.js'
 import { plazaY, stairFrame } from './square-plan.js'
 import { curbY, population } from './footpaths.js'
-import { shuttle } from './models.js'
+import { nightShuttle } from './mission-vehicle.js'
 import { missionScenery } from './signals.js'
 import { readCheckpoint, restore, whereSaved } from './progress.js'
 import { episodeHUD, updatePanel, showPortraits } from './comms.js'
@@ -240,7 +240,7 @@ const vehicles = [],
   people = population(),
   actors = actorPool(),
   updatePeds = pedestrians(scene, people, actors),
-  updateBus = shuttle(scene),
+  updateBus = nightShuttle(scene),
   updateBeacons = missionScenery(scene)
 let walker = null,
   activeFrame = false
@@ -277,7 +277,10 @@ const kit = crewGate({
 Object.defineProperty(game, 'gardenRules', { get: () => kit.garden.current?.rules })
 Object.defineProperty(game, 'stories', { get: () => kit.current?.stories })
 Object.defineProperty(game, 'driverRig', {
-  get: () => (kit.current?.hasIsol() ? kit.current.driver : null),
+  get: () =>
+    kit.current?.hasIsol() || game.vehicle.fit.bike || game.outfit || cameraMode === 3
+      ? kit.current?.driver
+      : null,
 })
 const waitingForIsol = $('isolStatus')
 waitingForIsol.onclick = () => walker?.retry()
@@ -307,10 +310,10 @@ function getVehicle(id, build = true) {
   }
   return vehicles[id]
 }
-let cabinDetail = null
+
 let player = getVehicle(game.vehicleId)
 performance.mark('vehicle')
-if (painted !== player) prime(renderer, scene, camera, quality, player.root)
+if (painted !== player && player.loaded) prime(renderer, scene, camera, quality, player.root)
 const stepHeight = (x, z) => (z < 610 ? gardenY(x, z) : plazaY(x, z))
 let drawGarden, drawCourtyard, drawEcho, drawPaper, drawSteel, drawSummer, drawPace
 let garage, castSheet
@@ -1240,14 +1243,6 @@ function frame(now) {
   const inside = !walk && cameraMode === 3 && !endingShot(game.echo) && rescue?.phase !== 'reunion'
   document.body.classList.toggle('inCabin', inside)
   const viewIndex = cameraMode === 3 ? 0 : cameraMode
-  if (kit.current) {
-    const cabin = inside ? player.root : null
-    if (cabinDetail !== cabin) {
-      if (cabinDetail) kit.current.equipWheel(cabinDetail, 0, false)
-      if (cabin) kit.current.equipWheel(cabin, game.vehicleId)
-      cabinDetail = cabin
-    }
-  }
   player.update(
     walk ? 0 : framePose.speed,
     rescue && !rescue.manual ? rescue.visualTurn : framePose.turn,
@@ -1371,6 +1366,15 @@ function frame(now) {
     height += game.jump.height * 0.58 - 0.077 * game.jump.land
     range += 0.057 * game.jump.tuck
   }
+  if (!walk) {
+    const fit = player.fit
+    range += Math.max(0, fit.length - 4.7) * 0.89
+    height += Math.max(0, fit.height - 1.55) * 1.48
+    if (fit.bike) {
+      range *= 0.79
+      height *= 0.9
+    }
+  }
   range *= portrait ? 1.22 : 1
   const sx = Math.sin(az),
     cz = Math.cos(az)
@@ -1402,6 +1406,7 @@ function frame(now) {
       : 0
   const pitch =
     Math.atan(slope) +
+    (!walk ? Math.max(0, player.fit.height - 1.6) * 0.058 : 0) +
     (eyeView ? 0.041 : walk ? [0.192, 0.31, 0.138][viewIndex] : [0.17, 0.245, 0.098][viewIndex]) +
     tilt * 0.55
   const camDX = car.x - x,
@@ -1468,7 +1473,11 @@ function frame(now) {
   // Restore the overlay if a sideways glance takes the physical cluster off screen.
   document.body.classList.toggle(
     'readDials',
-    inside && Math.abs(orbit) < (portrait ? 0.21 : 0.46) && tilt > -0.19
+    inside &&
+      !player.fit.bike &&
+      player.fit.height < 1.9 &&
+      Math.abs(orbit) < (portrait ? 0.21 : 0.46) &&
+      tilt > -0.19
   )
   if (game.interaction && walk) terminalShot(camera, game, t, motion)
   else if (camera.view?.enabled) camera.clearViewOffset()
@@ -1477,15 +1486,20 @@ function frame(now) {
   if (game.grove?.film && drawGarden) drawGarden.view(camera, game.grove.film, motion)
   else if (endingShot(game.echo)) kit.current.callCamera(camera, game, motion)
   else if (inside) {
-    camera.position.fromArray(eyePoint(game.vehicleId))
+    camera.position.fromArray(player.fit.eye)
     player.cabin.localToWorld(camera.position)
     camera.rotation.set(
-      (portrait ? -0.201 : -0.173) - tilt * 0.44,
+      (player.fit.bike ? -0.432 : player.fit.height > 1.9 ? -0.255 : portrait ? -0.201 : -0.173) -
+        tilt * 0.44,
       -car.a - clamp(orbit, -1.48, 1.48),
       motion ? player.cabin.rotation.z * 0.2 : 0,
       'YXZ'
     )
-    camera.fov = portrait ? 81 : clamp((Math.atan(1.074 / camera.aspect) * 360) / Math.PI, 61, 77)
+    camera.fov = player.fit.bike
+      ? 94
+      : portrait
+        ? 81
+        : clamp((Math.atan(1.074 / camera.aspect) * 360) / Math.PI, 69, 80)
   }
   if (game.stage === 9 && !drawSummer)
     drawSummer = kit.current.summerScene(updateCity.steel, scene, renderer)
@@ -1547,7 +1561,8 @@ function frame(now) {
     else if (studio === 'helm') {
       openGarage(false, 0)
       garage.previewWheel()
-    } else if (studio === 'haetae') openGarage(false, 0)
+    } else if (studio === 'garage') openGarage(false, game.vehicleId)
+    else if (studio === 'haetae') openGarage(false, 0)
     else if (studio === 'seolho' || studio === 'pair') openGarage(false, 2, studio === 'pair')
     else if (new URLSearchParams(location.search).get('atlas') === 'heights') panel('map', true)
   }
@@ -1624,7 +1639,7 @@ if (directEpisode || game.walk || launchParams.has('studio')) {
     : launchPace
       ? Promise.all([kit.request(), west.request()])
       : kit.request()
-  ready.then(
+  Promise.all([ready, player.ready]).then(
     () => {
       if (launchSummer) kit.current.openSummer(game)
       else if (launchPaper) game.startPaper()
@@ -1653,6 +1668,12 @@ if (directEpisode || game.walk || launchParams.has('studio')) {
       )
   )
 } else {
-  boot(4, '첫 화면을 그리는 중')
-  requestAnimationFrame(frame)
+  boot(4, '선택한 차량을 준비하는 중')
+  player.ready.then(
+    () => {
+      last = performance.now()
+      requestAnimationFrame(frame)
+    },
+    () => window.startupIssue('차량 파일을 받지 못했습니다. 연결을 확인한 뒤 다시 열어 주세요.')
+  )
 }

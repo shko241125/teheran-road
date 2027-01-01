@@ -11,7 +11,7 @@ for (const [id, spec] of axles.entries()) {
     const shape = chassis(id)
     let prev = null
     assert.ok(shape.stations.length > 155)
-    assert.ok(Math.abs(shape.tail - shape.nose - fleet[id].length) < 0.06)
+    assert.ok(Math.abs(shape.tail - shape.nose - [4.74, 3.79, 4.542][id]) < 0.06)
     for (const q of shape.stations) {
       if (prev) {
         assert.ok(q.z > prev.z)

@@ -1,6 +1,29 @@
 # 심야선 차량 제작 기록
 
-## 조작과 비교
+## 46판 · 열 가지 탈것
+
+[차고 열기](https://shko241125.github.io/teheran-road/play/?studio=garage) · [실제 게임 화면 22장](https://shko241125.github.io/teheran-road/#build-46)
+
+G 또는 일시정지 메뉴의 차고를 선택한다. 화살표로 탈것을 바꾸고 다섯 가지 도장 중 하나를 선택할 수 있다. 휠 화면에서 바퀴를 살펴보고 핸들 화면에서 좌우로 끌어 조향한다. 키보드에서는 A와 D로 돌리고 S로 가운데에 맞춘다. V로 운전석과 외부 시점을 전환한다. 모바일에서는 상단 카메라 버튼을 사용한다.
+
+| 차고 바로가기 | 원본 | 차종 | 전장 | 축간거리 | 타이어 반지름 |
+|---|---|---|---:|---:|---:|
+| [해태 GT](https://shko241125.github.io/teheran-road/play/?studio=garage&ride=gt) | sport.glb | 스포츠카 | 4.58 m | 2.62 m | 352 mm |
+| [모아 R](https://shko241125.github.io/teheran-road/play/?studio=garage&ride=moa) | hatch.glb | 소형 해치백 | 4.08 m | 2.55 m | 325 mm |
+| [설호 S](https://shko241125.github.io/teheran-road/play/?studio=garage&ride=seolho) | sedan.glb | 세단 | 4.88 m | 2.90 m | 350 mm |
+| [서울 택시](https://shko241125.github.io/teheran-road/play/?studio=garage&ride=taxi) | taxi.glb | 택시 | 4.88 m | 2.90 m | 350 mm |
+| [도심 SUV](https://shko241125.github.io/teheran-road/play/?studio=garage&ride=suv) | suv.glb | SUV | 4.76 m | 2.75 m | 368 mm |
+| [승합차](https://shko241125.github.io/teheran-road/play/?studio=garage&ride=van) | van.glb | 승합차 | 5.25 m | 3.15 m | 352 mm |
+| [배송 트럭](https://shko241125.github.io/teheran-road/play/?studio=garage&ride=truck) | truck.glb | 트럭 | 5.22 m | 2.75 m | 345 mm |
+| [시내버스](https://shko241125.github.io/teheran-road/play/?studio=garage&ride=bus) | bus.glb | 버스 | 11.57 m | 6.00 m | 485 mm |
+| [순찰차](https://shko241125.github.io/teheran-road/play/?studio=garage&ride=patrol) | patrol.glb | 순찰차 | 4.88 m | 2.90 m | 350 mm |
+| [배달 스쿠터](https://shko241125.github.io/teheran-road/play/?studio=garage&ride=scooter) | scooter.glb | 스쿠터 | 1.98 m | 1.31 m | 245 mm |
+
+사용자가 제공한 모델의 README_KO.txt와 장면·노드 이름을 대조했다. 원본에 두 번째 쿠페가 없어 설호 S 선택 칸은 세단으로 전환했다. 기존 차량 세 대를 골랐던 기록과 초대 링크의 키는 그대로 유지된다. 모델은 모두 가상 디자인이다. 가속·최고속도·제동은 게임 설정이며 실제 차의 사양을 뜻하지 않는다.
+
+[차량별 좌표](../src/vehicle-fit.js)는 원본 차체의 미터 단위를 쓴다. 원본 장면에 적용한 반 바퀴 회전을 제외하고 차체의 로컬 전방인 −Z를 그대로 쓴다. 왼쪽 림은 장착 방향을 유지하고 회전축 위에 조향축을 분리했다. 주행한 거리와 곡률로 각 바퀴의 굴림각과 안팎 조향각을 계산한다. 정지, 후진, 차량 변경, 순간 이동 시 회전이 튀지 않게 했다. 스쿠터는 안장에 앉은 원본 동작과 발판을 사용한다.
+
+## 이전 판의 조작과 비교
 
 [차고에서 핸들 돌리기](HELM.md)에서 33판의 손가락과 소매 위치, 계기판, 조향 동작을 확인할 수 있다.
 

@@ -1,0 +1,893 @@
+[
+  {
+    "width": 1450,
+    "height": 919,
+    "live": false,
+    "file": false,
+    "captures": [
+      {
+        "key": "hold",
+        "speedHUD": true,
+        "speed": 0,
+        "name": "vehicle sport",
+        "angle": -0.8251506873284294,
+        "hands": true,
+        "old": false,
+        "count": 12820,
+        "knobs": [
+          [
+            -0.19200000000000012,
+            0.0029999999999999758,
+            -0.005000000000000033
+          ],
+          [
+            0.19200000000000023,
+            0.003000000000000059,
+            -0.0049999999999999776
+          ]
+        ],
+        "draws": 40,
+        "triangles": 122990,
+        "geometries": 125,
+        "clipped": false,
+        "selected": 6,
+        "size": [
+          1015,
+          919
+        ],
+        "gl": 0
+      },
+      {
+        "key": "step",
+        "speedHUD": true,
+        "speed": 0,
+        "name": "vehicle sport",
+        "angle": -0.861797641477629,
+        "hands": true,
+        "old": false,
+        "count": 12820,
+        "knobs": [
+          [
+            -0.19199999999999995,
+            0.003000000000000058,
+            -0.0050000000000001155
+          ],
+          [
+            0.19200000000000006,
+            0.003000000000000169,
+            -0.005000000000000032
+          ]
+        ],
+        "draws": 40,
+        "triangles": 122990,
+        "geometries": 125,
+        "clipped": false,
+        "selected": 6,
+        "size": [
+          1015,
+          919
+        ],
+        "gl": 0
+      },
+      {
+        "key": "left",
+        "speedHUD": true,
+        "speed": 0,
+        "name": "vehicle sport",
+        "angle": 1.204,
+        "hands": true,
+        "old": false,
+        "count": 12820,
+        "knobs": [
+          [
+            -0.19200000000000028,
+            0.0029999999999998916,
+            -0.004999999999999921
+          ],
+          [
+            0.19200000000000006,
+            0.0029999999999998916,
+            -0.0050000000000002265
+          ]
+        ],
+        "draws": 39,
+        "triangles": 122948,
+        "geometries": 125,
+        "clipped": false,
+        "selected": 6,
+        "size": [
+          1015,
+          919
+        ],
+        "gl": 0
+      },
+      {
+        "key": "right",
+        "speedHUD": true,
+        "speed": 0,
+        "name": "vehicle sport",
+        "angle": -1.204,
+        "hands": true,
+        "old": false,
+        "count": 12820,
+        "knobs": [
+          [
+            -0.19199999999999995,
+            0.0030000000000001553,
+            -0.00500000000000006
+          ],
+          [
+            0.19200000000000006,
+            0.003000000000000086,
+            -0.00500000000000006
+          ]
+        ],
+        "draws": 40,
+        "triangles": 122990,
+        "geometries": 125,
+        "clipped": false,
+        "selected": 6,
+        "size": [
+          1015,
+          919
+        ],
+        "gl": 0
+      },
+      {
+        "key": "straight",
+        "speedHUD": true,
+        "speed": 0,
+        "name": "vehicle sport",
+        "angle": 0,
+        "hands": true,
+        "old": false,
+        "count": 12820,
+        "knobs": [
+          [
+            -0.1919999999999999,
+            0.0030000000000001137,
+            -0.005000000000000032
+          ],
+          [
+            0.19200000000000003,
+            0.0030000000000000027,
+            -0.0050000000000000044
+          ]
+        ],
+        "draws": 39,
+        "triangles": 122948,
+        "geometries": 125,
+        "clipped": false,
+        "selected": 6,
+        "size": [
+          1015,
+          919
+        ],
+        "gl": 0
+      },
+      {
+        "key": "key",
+        "speedHUD": true,
+        "speed": 0,
+        "name": "vehicle sport",
+        "angle": 0.21672,
+        "hands": true,
+        "old": false,
+        "count": 12820,
+        "knobs": [
+          [
+            -0.1920000000000001,
+            0.003000000000000113,
+            -0.004999999999999976
+          ],
+          [
+            0.19199999999999995,
+            0.0029999999999998908,
+            -0.005000000000000031
+          ]
+        ],
+        "draws": 39,
+        "triangles": 122948,
+        "geometries": 125,
+        "clipped": false,
+        "selected": 6,
+        "size": [
+          1015,
+          919
+        ],
+        "gl": 0
+      },
+      {
+        "key": "reset",
+        "speedHUD": true,
+        "speed": 0,
+        "name": "vehicle sport",
+        "angle": 0,
+        "hands": true,
+        "old": false,
+        "count": 12820,
+        "knobs": [
+          [
+            -0.1919999999999999,
+            0.0030000000000001137,
+            -0.005000000000000032
+          ],
+          [
+            0.19200000000000003,
+            0.0030000000000000027,
+            -0.0050000000000000044
+          ]
+        ],
+        "draws": 39,
+        "triangles": 122948,
+        "geometries": 125,
+        "clipped": false,
+        "selected": 6,
+        "size": [
+          1015,
+          919
+        ],
+        "gl": 0
+      },
+      {
+        "key": "print",
+        "speedHUD": true,
+        "speed": 0,
+        "name": "vehicle sport",
+        "angle": 0,
+        "hands": true,
+        "old": false,
+        "count": 12820,
+        "knobs": [
+          [
+            -0.1919999999999999,
+            0.0030000000000001137,
+            -0.005000000000000032
+          ],
+          [
+            0.19200000000000003,
+            0.0030000000000000027,
+            -0.0050000000000000044
+          ]
+        ],
+        "draws": 39,
+        "triangles": 122948,
+        "geometries": 125,
+        "clipped": false,
+        "selected": 6,
+        "size": [
+          1015,
+          919
+        ],
+        "gl": 0
+      },
+      {
+        "key": "moa",
+        "speedHUD": true,
+        "speed": 0,
+        "name": "vehicle hatch",
+        "angle": -0.3540759884528231,
+        "hands": true,
+        "old": false,
+        "count": 12820,
+        "knobs": [
+          [
+            -0.192,
+            0.0029999999999998908,
+            -0.005000000000000115
+          ],
+          [
+            0.192,
+            0.0029999999999997798,
+            -0.004999999999999837
+          ]
+        ],
+        "draws": 38,
+        "triangles": 121629,
+        "geometries": 137,
+        "clipped": false,
+        "selected": 6,
+        "size": [
+          1015,
+          919
+        ],
+        "gl": 0
+      },
+      {
+        "key": "seolho",
+        "speedHUD": true,
+        "speed": 0,
+        "name": "vehicle sedan",
+        "angle": -0.779080388373904,
+        "hands": true,
+        "old": false,
+        "count": 12820,
+        "knobs": [
+          [
+            -0.19199999999999987,
+            0.003000000000000057,
+            -0.004999999999999974
+          ],
+          [
+            0.1920000000000001,
+            0.003000000000000057,
+            -0.004999999999999974
+          ]
+        ],
+        "draws": 38,
+        "triangles": 122882,
+        "geometries": 149,
+        "clipped": false,
+        "selected": 6,
+        "size": [
+          1015,
+          919
+        ],
+        "gl": 0
+      },
+      {
+        "key": "moa-return",
+        "speedHUD": true,
+        "speed": 0,
+        "name": "vehicle hatch",
+        "angle": -1.054117371809243,
+        "hands": true,
+        "old": false,
+        "count": 12820,
+        "knobs": [
+          [
+            -0.19199999999999995,
+            0.003000000000000058,
+            -0.005000000000000296
+          ],
+          [
+            0.19199999999999995,
+            0.0030000000000001137,
+            -0.004999999999999796
+          ]
+        ],
+        "draws": 38,
+        "triangles": 121629,
+        "geometries": 149,
+        "clipped": false,
+        "selected": 6,
+        "size": [
+          1015,
+          919
+        ],
+        "gl": 0
+      },
+      {
+        "key": "gt",
+        "speedHUD": true,
+        "speed": 0,
+        "name": "vehicle sport",
+        "angle": -1.1980983868143762,
+        "hands": true,
+        "old": false,
+        "count": 12820,
+        "knobs": [
+          [
+            -0.19199999999999995,
+            0.0030000000000001137,
+            -0.004999999999999755
+          ],
+          [
+            0.19200000000000017,
+            0.0029999999999998916,
+            -0.004999999999999893
+          ]
+        ],
+        "draws": 40,
+        "triangles": 122990,
+        "geometries": 149,
+        "clipped": false,
+        "selected": 6,
+        "size": [
+          1015,
+          919
+        ],
+        "gl": 0
+      },
+      {
+        "key": "driver",
+        "speedHUD": true,
+        "speed": 0,
+        "name": "vehicle sport",
+        "angle": -0.6313736808202408,
+        "hands": true,
+        "old": false,
+        "count": 12820,
+        "knobs": [
+          [
+            -0.19200000000000006,
+            0.003000000000000169,
+            -0.005000000000000032
+          ],
+          [
+            0.19200000000000006,
+            0.0029999999999998916,
+            -0.0050000000000000044
+          ]
+        ],
+        "draws": 38,
+        "triangles": 123867,
+        "geometries": 151,
+        "clipped": false,
+        "selected": 5,
+        "size": [
+          1015,
+          919
+        ],
+        "gl": 0
+      },
+      {
+        "key": "cabin",
+        "speedHUD": true,
+        "speed": 0,
+        "name": "vehicle sport",
+        "angle": -0.5281382988925682,
+        "hands": true,
+        "old": false,
+        "count": 12820,
+        "knobs": [
+          [
+            -0.19200000000000006,
+            0.003000000000000169,
+            -0.00500000000000006
+          ],
+          [
+            0.19200000000000012,
+            0.0030000000000000027,
+            -0.005000000000000143
+          ]
+        ],
+        "draws": 41,
+        "triangles": 122992,
+        "geometries": 152,
+        "clipped": false,
+        "selected": 3,
+        "size": [
+          1015,
+          919
+        ],
+        "gl": 0
+      },
+      {
+        "key": "dash",
+        "speedHUD": true,
+        "speed": 0,
+        "name": "vehicle sport",
+        "angle": -0.27990267361806265,
+        "hands": true,
+        "old": false,
+        "count": 12820,
+        "knobs": [
+          [
+            -0.19200000000000006,
+            0.0029999999999998916,
+            -0.004999999999999949
+          ],
+          [
+            0.19200000000000006,
+            0.0030000000000001137,
+            -0.00499999999999981
+          ]
+        ],
+        "draws": 39,
+        "triangles": 122948,
+        "geometries": 152,
+        "clipped": false,
+        "selected": 6,
+        "size": [
+          1015,
+          919
+        ],
+        "gl": 0
+      },
+      {
+        "key": "drive",
+        "speedHUD": false,
+        "speed": 0,
+        "name": "vehicle sport",
+        "angle": 0,
+        "hands": true,
+        "old": false,
+        "count": 12820,
+        "knobs": [
+          [
+            -0.19200000000000728,
+            0.0029999999997016857,
+            -0.005000000000109139
+          ],
+          [
+            0.19199999999995043,
+            0.0029999999999290594,
+            -0.005000000000109139
+          ]
+        ],
+        "draws": 419,
+        "triangles": 1732915,
+        "geometries": 180,
+        "clipped": false,
+        "selected": 6,
+        "size": [
+          0,
+          0
+        ],
+        "gl": 0
+      },
+      {
+        "key": "roll",
+        "speedHUD": false,
+        "speed": 17.41194752237635,
+        "name": "vehicle sport",
+        "angle": -1.1966698603236896,
+        "hands": true,
+        "old": false,
+        "count": 12820,
+        "knobs": [
+          [
+            -0.19200000000046208,
+            0.0030000000000143254,
+            -0.00500000000010914
+          ],
+          [
+            0.19200000000000733,
+            0.0030000000000995905,
+            -0.004999999999654393
+          ]
+        ],
+        "draws": 322,
+        "triangles": 1241986,
+        "geometries": 184,
+        "clipped": false,
+        "selected": 6,
+        "size": [
+          0,
+          0
+        ],
+        "gl": 0
+      },
+      {
+        "key": "glance",
+        "speedHUD": true,
+        "speed": 18.38185855653245,
+        "name": "vehicle sport",
+        "angle": 1.204,
+        "hands": true,
+        "old": false,
+        "count": 12820,
+        "knobs": [
+          [
+            -0.19200000000000728,
+            0.003000000000156433,
+            -0.004999999999654392
+          ],
+          [
+            0.19200000000012096,
+            0.0030000000000427463,
+            -0.005000000000109139
+          ]
+        ],
+        "draws": 259,
+        "triangles": 1206117,
+        "geometries": 192,
+        "clipped": false,
+        "selected": 6,
+        "size": [
+          0,
+          0
+        ],
+        "gl": 0
+      },
+      {
+        "key": "street",
+        "speedHUD": true,
+        "speed": 17.510950234753484,
+        "name": "vehicle sport",
+        "angle": 0.1466582545636487,
+        "hands": true,
+        "old": false,
+        "count": 12820,
+        "knobs": [
+          [
+            -0.19200000000000728,
+            0.0029999999999290594,
+            -0.005000000000563887
+          ],
+          [
+            0.1920000000000215,
+            0.0029999999997016857,
+            -0.005000000000563887
+          ]
+        ],
+        "draws": 334,
+        "triangles": 1249542,
+        "geometries": 194,
+        "clipped": false,
+        "selected": 6,
+        "size": [
+          0,
+          0
+        ],
+        "gl": 0
+      }
+    ],
+    "errors": []
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "live": false,
+    "file": false,
+    "captures": [
+      {
+        "key": "hold",
+        "speedHUD": true,
+        "speed": 0,
+        "name": "vehicle sport",
+        "angle": -0.7833020596924422,
+        "hands": true,
+        "old": false,
+        "count": 12820,
+        "knobs": [
+          [
+            -0.19199999999999995,
+            0.002999999999999836,
+            -0.0050000000000001155
+          ],
+          [
+            0.19199999999999995,
+            0.0029999999999998916,
+            -0.0050000000000000044
+          ]
+        ],
+        "draws": 40,
+        "triangles": 122990,
+        "geometries": 106,
+        "clipped": false,
+        "selected": 6,
+        "size": [
+          390,
+          388.234375
+        ],
+        "gl": 0
+      },
+      {
+        "key": "step",
+        "speedHUD": true,
+        "speed": 0,
+        "name": "vehicle sport",
+        "angle": -0.8215900389653643,
+        "hands": true,
+        "old": false,
+        "count": 12820,
+        "knobs": [
+          [
+            -0.19199999999999978,
+            0.003000000000000059,
+            -0.005000000000000116
+          ],
+          [
+            0.19200000000000012,
+            0.002999999999999948,
+            -0.005000000000000283
+          ]
+        ],
+        "draws": 40,
+        "triangles": 122990,
+        "geometries": 106,
+        "clipped": false,
+        "selected": 6,
+        "size": [
+          390,
+          388.234375
+        ],
+        "gl": 0
+      },
+      {
+        "key": "left",
+        "speedHUD": true,
+        "speed": 0,
+        "name": "vehicle sport",
+        "angle": 1.204,
+        "hands": true,
+        "old": false,
+        "count": 12820,
+        "knobs": [
+          [
+            -0.19200000000000006,
+            0.0029999999999998916,
+            -0.005000000000000088
+          ],
+          [
+            0.19199999999999984,
+            0.0029999999999998916,
+            -0.005000000000000171
+          ]
+        ],
+        "draws": 39,
+        "triangles": 122948,
+        "geometries": 106,
+        "clipped": false,
+        "selected": 6,
+        "size": [
+          390,
+          388.234375
+        ],
+        "gl": 0
+      },
+      {
+        "key": "right",
+        "speedHUD": true,
+        "speed": 0,
+        "name": "vehicle sport",
+        "angle": -1.204,
+        "hands": true,
+        "old": false,
+        "count": 12820,
+        "knobs": [
+          [
+            -0.19199999999999995,
+            0.002999999999999864,
+            -0.0050000000000000044
+          ],
+          [
+            0.19200000000000017,
+            0.0030000000000001,
+            -0.00500000000000006
+          ]
+        ],
+        "draws": 40,
+        "triangles": 122990,
+        "geometries": 106,
+        "clipped": false,
+        "selected": 6,
+        "size": [
+          390,
+          388.234375
+        ],
+        "gl": 0
+      }
+    ],
+    "errors": []
+  },
+  {
+    "width": 568,
+    "height": 320,
+    "live": false,
+    "file": false,
+    "captures": [
+      {
+        "key": "hold",
+        "speedHUD": true,
+        "speed": 0,
+        "name": "vehicle sport",
+        "angle": -0.7634600803620119,
+        "hands": true,
+        "old": false,
+        "count": 12820,
+        "knobs": [
+          [
+            -0.19199999999999995,
+            0.0030000000000000027,
+            -0.004999999999999838
+          ],
+          [
+            0.19200000000000006,
+            0.0030000000000000027,
+            -0.004999999999999977
+          ]
+        ],
+        "draws": 40,
+        "triangles": 122990,
+        "geometries": 127,
+        "clipped": false,
+        "selected": 6,
+        "size": [
+          357.84375,
+          320
+        ],
+        "gl": 0
+      },
+      {
+        "key": "step",
+        "speedHUD": true,
+        "speed": 0,
+        "name": "vehicle sport",
+        "angle": -0.8024755097954932,
+        "hands": true,
+        "old": false,
+        "count": 12820,
+        "knobs": [
+          [
+            -0.192,
+            0.0030000000000000296,
+            -0.005000000000000031
+          ],
+          [
+            0.192,
+            0.003000000000000113,
+            -0.004999999999999976
+          ]
+        ],
+        "draws": 40,
+        "triangles": 122990,
+        "geometries": 127,
+        "clipped": false,
+        "selected": 6,
+        "size": [
+          357.84375,
+          320
+        ],
+        "gl": 0
+      },
+      {
+        "key": "left",
+        "speedHUD": true,
+        "speed": 0,
+        "name": "vehicle sport",
+        "angle": 1.204,
+        "hands": true,
+        "old": false,
+        "count": 12820,
+        "knobs": [
+          [
+            -0.19200000000000006,
+            0.0029999999999998916,
+            -0.005000000000000088
+          ],
+          [
+            0.19199999999999984,
+            0.0029999999999998916,
+            -0.005000000000000171
+          ]
+        ],
+        "draws": 39,
+        "triangles": 122948,
+        "geometries": 127,
+        "clipped": false,
+        "selected": 6,
+        "size": [
+          357.84375,
+          320
+        ],
+        "gl": 0
+      },
+      {
+        "key": "right",
+        "speedHUD": true,
+        "speed": 0,
+        "name": "vehicle sport",
+        "angle": -1.204,
+        "hands": true,
+        "old": false,
+        "count": 12820,
+        "knobs": [
+          [
+            -0.19199999999999995,
+            0.002999999999999864,
+            -0.0050000000000000044
+          ],
+          [
+            0.19200000000000017,
+            0.0030000000000001,
+            -0.00500000000000006
+          ]
+        ],
+        "draws": 40,
+        "triangles": 122990,
+        "geometries": 127,
+        "clipped": false,
+        "selected": 6,
+        "size": [
+          357.84375,
+          320
+        ],
+        "gl": 0
+      }
+    ],
+    "errors": []
+  }
+]

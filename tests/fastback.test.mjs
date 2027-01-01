@@ -11,8 +11,8 @@ import * as T from 'three'
 test('Seolho production dimensions constrain both axles and tyre profiles', () => {
   const a = fastback.axles
   assert.equal(axles[2], a)
-  assert.equal(fleet[2].length, 4.542)
-  assert.equal(fleet[2].width, 1.852)
+  assert.equal(fastback.length, 4.542)
+  assert.equal(fastback.width, 1.852)
   assert.equal(a.back - a.front, 2.45)
   assert.equal(a.frontTrack * 2000, 1591)
   assert.equal(a.rearTrack * 2000, 1557)
@@ -53,10 +53,10 @@ test('A third car preserves older preferences and cannot grant boost charge or e
   g.paint[1] = 4
   const initial = { v: g.speed, x: g.x, z: g.z, charge: g.charge }
   assert.equal(installVehicle(g, 2), true)
-  assert.deepEqual(g.paint, [3, 4, 0])
+  assert.deepEqual(g.paint, [3, 4, ...Array(8).fill(0)])
   assert.deepEqual({ v: g.speed, x: g.x, z: g.z, charge: g.charge }, initial)
   assert.equal(g.vehicle, fleet[2])
-  assert.equal(installVehicle(g, 3), false)
+  assert.equal(installVehicle(g, fleet.length), false)
   assert.equal(g.vehicleId, 2)
   g.s[3] = 65
   assert.equal(installVehicle(g, 1), true)

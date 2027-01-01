@@ -88,7 +88,7 @@ function align(m, a, b, l, d) {
   m.scale.y = d.length() / l
   m.quaternion.setFromUnitVectors(up, d.normalize())
 }
-export function createSleeves(cabin, tilt, wheel, seat, height) {
+export function createSleeves(cabin, tilt, wheel, seat, height, seatZ = 0.163) {
   const rig = new T.Group()
   rig.name = 'driver arms'
   cabin.add(rig)
@@ -99,7 +99,7 @@ export function createSleeves(cabin, tilt, wheel, seat, height) {
       sign,
       upper: makeSegment(rig, false, sign, climb, unit),
       fore: wheel.makeCuff?.(sign, climb, unit) ?? makeSegment(rig, true, sign, climb, unit),
-      shoulder: new T.Vector3(seat + sign * 0.194, height + 0.065, 0.163),
+      shoulder: new T.Vector3(seat + sign * 0.194, height + 0.065, seatZ),
     }))
   const wrist = new T.Vector3(),
     pole = new T.Vector3(),

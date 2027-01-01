@@ -8,7 +8,7 @@ const initial = () => {
   return g
 }
 
-test('All sixty invitation presets select valid physics and preserve the original guest settings', () => {
+test('All 200 invitation presets select valid physics and preserve the original guest settings', () => {
   assert.equal(rideNames.length, fleet.length)
   let count = 0
   for (const [id, name] of rideNames.entries())
@@ -31,7 +31,7 @@ test('All sixty invitation presets select valid physics and preserve the origina
           count++
         }
     }
-  assert.equal(count, 60)
+  assert.equal(count, 200)
 })
 
 test('Bad, repeated or missing vehicle and paint keys cannot inject choices or URLs', () => {

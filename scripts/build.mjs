@@ -385,8 +385,17 @@ const people = [...isolFiles.map((id) => ({ id })), ...cast]
     )
   })
   .join('')
+mkdirSync('dist/vehicles', { recursive: true })
+const motors = (await import('../src/vehicle-fit.js')).vehicleFit
+  .map(({ key }) => {
+    const name = 'vehicles/' + key + '.glb'
+    copyFileSync('play/' + name, 'dist/' + name)
+    const zipped = gzipSync(readFileSync('play/' + name), { level: 9 }).toString('base64')
+    return '<script type="application/octet-stream" id="vehicle-' + key + '">' + zipped + '</script>'
+  })
+  .join('')
 const standalone = html
-  .replace('<script id="runtime"', () => people + '<script id="runtime"')
+  .replace('<script id="runtime"', () => people + motors + '<script id="runtime"')
   .replace('<head>', '<head>' + oldBookmark)
   .replace(/<link rel="preload" href="game\.js"[^>]*>/, '')
   .replace(/<link rel="stylesheet" href="style\.css"\s*\/?\s*>/, () => '<style>' + css + '</style>')

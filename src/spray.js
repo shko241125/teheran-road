@@ -1,5 +1,5 @@
 import * as T from 'three'
-import { axles } from './running-gear.js'
+import { vehicleFit as axles } from './vehicle-fit.js'
 import { weather, night } from './weather.js'
 
 // Store just the birth point, launch velocity and a seed for each drop.
@@ -107,9 +107,7 @@ function pool(scene) {
           front = random() < 0.19,
           cloud = j < Math.ceil(n * 0.33)
         const off =
-          side *
-          ((front ? spec.frontTrack : spec.rearTrack) +
-            (random() - 0.22) * (!front && spec.rear ? spec.rear.width : spec.width))
+          side * ((front ? spec.frontTrack : spec.rearTrack) + (random() - 0.22) * spec.widthAtTyre)
         const back = (front ? spec.front : spec.back) + dir * (0.17 + random() * 0.18)
         const vx = side * (1 + random() * 5) * force,
           along = v * (0.25 + 0.51 * random())

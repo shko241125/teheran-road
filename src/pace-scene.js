@@ -1,6 +1,6 @@
 import * as T from 'three'
 import { packRigid } from './mesh-buffers.js'
-import { axles, axleAt } from './running-gear.js'
+import { vehicleFit as axles } from './vehicle-fit.js'
 import { poseAt } from './pace-path.js'
 import { gates } from './episode.js'
 import { clamp } from './sim.js'
@@ -28,10 +28,10 @@ function silhouette(car, id, material) {
   })
   const spec = axles[id]
   for (const z of [spec.front, spec.back]) {
-    const { radius, width } = axleAt(spec, z),
+    const { radius, widthAtTyre: width } = spec,
       track = z > 0 ? spec.rearTrack : spec.frontTrack
     const tyre = new T.CylinderGeometry(radius, radius, width, 28).rotateZ(Math.PI / 2)
-    for (const s of [-1, 1]) part(tyre, new T.Matrix4().makeTranslation(s * track, radius, z))
+    for (const s of track ? [-1, 1] : [0]) part(tyre, new T.Matrix4().makeTranslation(s * track, radius, z))
   }
   const geometry = packRigid(parts)
   const mesh = new T.Mesh(geometry, material)
